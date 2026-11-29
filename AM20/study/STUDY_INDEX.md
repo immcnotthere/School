@@ -43,3 +43,7 @@ The GitHub connector currently supports text writes and Git blobs, but this sess
 
 - [Saturday November 21, 1:00–2:30 PM study queue and Todoist-ready task](LECTURE19_TODO.md) — 90-minute timed drill plus unresolved P9/P10 backlog.
 - Source: [Lecture 19 practice PDF](../files/lectures/AM20%20Lecture%2019%20-%20practice%20problems.pdf).
+
+## Lecture 1 — targeted review (November 28)
+
+**[Lecture 1 review register](LECTURE01_REVIEW_REGISTER.md)** — revisit signed force-balance construction (P4) and distinguish nullclines from solution curves (P6). Other attempted material is self-reported intuitive; no formal mastery score changed.
