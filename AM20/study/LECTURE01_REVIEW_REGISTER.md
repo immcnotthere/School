@@ -56,3 +56,17 @@ Student finds the language of stability awkward when applied to mathematical fun
 - Autonomous ODE: recognize y'=f(y) as a rule with no explicit dependence on t; contrast with y'=f(t,y), e.g. P6. Explain why y(3-y) qualifies even though y itself depends on t.
 - Triple-bar notation (≡): in the equilibrium context, y(t) ≡ 0 means y(t)=0 identically for every t in the solution interval, not just at a single time. Contrast y(t₀)=0 with y(t)≡0; verify constant equilibrium candidates by substitution. The symbol can have other meanings in other mathematical contexts.
 - Cold drill: identify autonomous versus non-autonomous examples, read the triple-bar notation aloud, and explain its relation to equilibrium and stability. No mastery score change.
+
+### P9 — dependency: state and state-variable recognition (2026-11-29)
+
+Dependency chain: dependent/independent variable → state variable and state → explicit versus implicit time dependence → autonomous ODE → equilibrium → stability.
+
+State: the value(s) of the modeled variables at an instant that, together with the evolution law (and time for a non-autonomous model), suffice to determine future evolution when the IVP has a unique solution. Distinguish the state variable y, the state value y(t₀), independent variable t, derivative y', parameter, and evolution law. In a first-order scalar model, one state variable suffices; in a first-order system the state can be a vector.
+
+Cue → interpretation → consequence: dy/dt identifies the dependent variable and time; inspect the entire right-hand side for explicit t after simplification; if it can be written f(y), the equation is autonomous. y(t) still varies with t. A constant RHS is also autonomous. Do not infer autonomy from recursion or the ability to solve for constants.
+
+Assessment: student correctly selected the autonomous example but gave an incorrect explanation involving constants and recursion, then asked what 'state' means. Drill state recognition before retrying autonomy; no mastery change. Use unfamiliar notation, not just y(t).
+
+Study method: separate declarative knowledge (meaning), procedural knowledge (operation), conditional knowledge (when/why), and symbol sense (recognition of structure and interpretation). Cue recognition should trigger a justified inference, not merely a memorized visual pattern. Reference: Abraham Arcavi, Symbol Sense: Informal Sense-Making in Formal Mathematics (1994), https://weizmann.elsevierpure.com/en/publications/symbol-sense-informal-sense-making-in-formal-mathematics/. This is a supplemental teaching framework, not a claim about the lecture's terminology.
+
+Cold drill: given dP/dt = 0.3P - 60 and P(0)=100, identify state variable, initial state, independent variable, derivative, and governing law before classifying autonomy. Then vary notation and use explicit time dependence. Keep generated notes and graph unchanged; this dependency is recorded in the study register.
