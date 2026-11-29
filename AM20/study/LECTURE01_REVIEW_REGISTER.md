@@ -1,0 +1,34 @@
+# Lecture 1 — targeted review register
+
+**Session:** 2026-11-28. **Source:** [Lecture 1 practice problems](../files/lectures/AM20%20Lecture%2001%20-%20practice%20problems.pdf), the L1 supplementary-problem study deck, and the student's session report.
+
+## Current evidence
+
+Student reports that the material worked through so far feels easy and intuitive, except for fully composing the signed force-balance equation in Problem 4. In Problem 6, the student explicitly asked for the name of the zero-slope curve that is not a solution. These are targeted review items, not evidence of general difficulty with L1. Independent performance and delayed retention have not been formally assessed in this exchange. Do not infer completion of Problems 7–16 or assign a mastery percentage.
+
+| Priority | Problem | Atomic skill | Status |
+|---|---|---|---|
+| 1 | P4 | Translate each physical force into a signed term and compose Newton's second-law ODE from scratch | Review / cold test |
+| 2 | P6 | Distinguish a zero-slope isocline (nullcline) from an equilibrium or solution curve | Review / cold recall |
+| Low | Other material attempted so far | Student reports intuitive understanding | Self-reported fluency; no new formal mastery score |
+
+## P4 — signed force balance (atomic checkpoint C09)
+
+Choose positive downward. Define v(t) as signed vertical velocity. Gravity is +mg; linear drag is -γv (opposes velocity, including when v is negative). Sum signed forces, rather than subtracting every force indiscriminately.
+
+- Newton's law: m dv/dt = ΣF = mg − γv.
+- Divide by m: dv/dt = g − (γ/m)v.
+- With m=4 kg, γ=2 kg/s, g=9.8 m/s²: dv/dt = 9.8 − 0.5v.
+- Terminal velocity: set dv/dt=0, giving v=mg/γ=19.6 m/s.
+
+Cold drill: a 5 kg object is falling with linear drag coefficient 3 kg/s. Define a sign convention; write each force separately, form ΣF=ma, derive the ODE, and check units. Repeat with positive upward. No template during the attempt.
+
+## P6 — zero-slope isocline versus solution
+
+For y'=t−y, setting the right-hand side equal to zero gives y=t. This is the **zero-slope isocline (nullcline)**, not a solution curve or equilibrium solution. The candidate y(t)=t has derivative 1, while the ODE requires 0 at those points. Actual solution curves have horizontal tangents when they meet the nullcline. A nullcline is a geometric locus of zero prescribed slope, not necessarily an integral curve. For comparison, P5 y'=y−2 has the constant equilibrium y=2.
+
+Cold drill: for y'=2t−y, locate the zero-slope isocline and determine by substitution whether it is a solution. Contrast with y'=2−y. Explain why an instantaneous zero derivative is not sufficient for equilibrium.
+
+## Next session
+
+Begin with the two cold drills above, then continue the supplementary problems from the student's actual stopping point. Record unaided evidence separately from self-reported fluency. Keep the generated Brain/Obsidian snapshots and existing mastery scores unchanged unless a verified attempt warrants an update.
