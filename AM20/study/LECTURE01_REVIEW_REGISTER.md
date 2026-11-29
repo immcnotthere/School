@@ -32,3 +32,7 @@ Cold drill: for y'=2t−y, locate the zero-slope isocline and determine by subst
 ## Next session
 
 Begin with the two cold drills above, then continue the supplementary problems from the student's actual stopping point. Record unaided evidence separately from self-reported fluency. Keep the generated Brain/Obsidian snapshots and existing mastery scores unchanged unless a verified attempt warrants an update.
+
+## P7 — arithmetic slip: distributing a negative sign (2026-11-28)
+
+Student independently chose to multiply by 2 to remove the coefficient 0.5 and multiply by dt, but reported obtaining -2 dv = (19.6 + v) dt from dv/dt = 9.8 - 0.5v. Correct equivalent forms: 2 dv = (19.6 - v) dt and -2 dv = (v - 19.6) dt. The error is failing to negate the constant when negating both sides. Method selection is appropriate; the full solution has not yet been independently verified. Arithmetic review only; no mastery score change. Cold drill: from u' = 6 - 0.25u, clear the decimal and rewrite with a positive u coefficient; check by reversing the operation before integrating.
