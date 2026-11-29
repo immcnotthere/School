@@ -36,3 +36,13 @@ Begin with the two cold drills above, then continue the supplementary problems f
 ## P7 — arithmetic slip: distributing a negative sign (2026-11-28)
 
 Student independently chose to multiply by 2 to remove the coefficient 0.5 and multiply by dt, but reported obtaining -2 dv = (19.6 + v) dt from dv/dt = 9.8 - 0.5v. Correct equivalent forms: 2 dv = (19.6 - v) dt and -2 dv = (v - 19.6) dt. The error is failing to negate the constant when negating both sides. Method selection is appropriate; the full solution has not yet been independently verified. Arithmetic review only; no mastery score change. Cold drill: from u' = 6 - 0.25u, clear the decimal and rewrite with a positive u coefficient; check by reversing the operation before integrating.
+
+### P7 — root conceptual/procedural blocker: recognizing the purpose of separation (2026-11-28)
+
+Student identified the deeper issue: after reaching -2 dv = (v - 19.6) dt, they did not recognize what made the equation unsuitable for direct integration, so they could not direct their algebra toward a useful form. This is distinct from the earlier sign-distribution slip; it is a method-execution/goal-recognition weakness, not simply arithmetic.
+
+Direct integration leaves -2v = ∫v(t) dt - 19.6t + C, with the unknown function still inside an integral. The left is integrable with respect to v; the right contains an unknown function of t. Separate to obtain -2/(v - 19.6) dv = dt (v ≠ 19.6); both integrands are now explicitly known functions of their respective integration variables. Check the excluded equilibrium separately.
+
+Recognition heuristic: before integrating, identify the integration variable on each side, ask whether the integrand is explicitly known in that variable, and identify any unknown cross-variable dependence. Use this to choose the next algebraic operation, not merely a memorized separation recipe.
+
+Cold retest: given dy = (y+3) dx, explain why direct integration does not solve the equation, identify the obstruction, and choose the next algebraic step without prompting. Review priority: conceptual/procedural recognition (B06/B07), alongside the distinct arithmetic issue. Student articulated the root cause after explanation; independent transfer remains untested. No mastery score change.
