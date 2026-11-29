@@ -50,3 +50,9 @@ Cold retest: given dy = (y+3) dx, explain why direct integration does not solve 
 ## P9 — conceptual review: meaning of equilibrium stability (2026-11-28)
 
 Student finds the language of stability awkward when applied to mathematical functions and initially wondered whether instability means growth of the derivative. Review stability as a property of an equilibrium relative to nearby trajectories under perturbations of initial conditions, not an intrinsic property of an isolated function or the magnitude of its derivative. Distinguish Lyapunov stability (remaining nearby), asymptotic stability (remaining nearby and converging), and instability (failure of stability). Practice phase-line sign analysis for y'=y(3-y), then transfer to fresh examples including semistability. Morning drill scheduled for November 29, approximately 8 a.m. Pacific. Independent retention not yet tested; no mastery score change.
+
+### P9 — additional notation and recognition drills
+
+- Autonomous ODE: recognize y'=f(y) as a rule with no explicit dependence on t; contrast with y'=f(t,y), e.g. P6. Explain why y(3-y) qualifies even though y itself depends on t.
+- Triple-bar notation (≡): in the equilibrium context, y(t) ≡ 0 means y(t)=0 identically for every t in the solution interval, not just at a single time. Contrast y(t₀)=0 with y(t)≡0; verify constant equilibrium candidates by substitution. The symbol can have other meanings in other mathematical contexts.
+- Cold drill: identify autonomous versus non-autonomous examples, read the triple-bar notation aloud, and explain its relation to equilibrium and stability. No mastery score change.
