@@ -28,6 +28,10 @@ The GitHub connector currently supports text writes and Git blobs, but this sess
 - [November 18 structured attempt log](attempt-log-2026-11-18.csv) — 21 sortable event rows, with explicit distinction between answer times, approximate times, and GitHub save times.
 - [Current atomic checklist](final-atomic-checkpoints.csv) — live statuses for 170 atomic checkpoints, as of the November 18 evening session.
 
+## Lecture 17 — START HERE (November 30)
+
+**[Lecture 17 review register](LECTURE17_REVIEW_REGISTER.md)** — current semester unit step and translation: six-page lecture, all ten supplemental problems, 20 ranked atomic checkpoints, answer checks and attempt metadata. All checkpoints unassessed at creation. L17 is insurance only for Midterm 3; begin with supplemental P1 and prioritize L18–19 once the time budget is reached.
+
 ## Lecture 18 — quick restart (Nov 19)
 
 **[Resume Lecture 18 supplemental problems here](LECTURE18_RESUME.md)** — immediate next question is Problem 3, isolating x2. No independent answer has been recorded for that step.
