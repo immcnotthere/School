@@ -47,3 +47,7 @@ The GitHub connector currently supports text writes and Git blobs, but this sess
 ## Lecture 1 — targeted review (November 28)
 
 **[Lecture 1 review register](LECTURE01_REVIEW_REGISTER.md)** — revisit signed force-balance construction (P4) and distinguish nullclines from solution curves (P6). Other attempted material is self-reported intuitive; no formal mastery score changed.
+
+## Midterm 3 — November 30 scope update
+
+Student reports professor stated three problems, exclusively Lectures 18–19; no Lecture 20 problems. Prioritize L18/L19, with brief L17/L20 prerequisite/insurance review by student request. Proposed time split 5%/40%/50%/5% for L17–20 respectively; adjust to observed cold performance. Use the L18 supplement reference and L19 review register; then mixed three-problem closed-note mock exams. Exam question distribution beyond lecture scope is unknown. No mastery changes.
