@@ -119,3 +119,9 @@ Student explicitly flagged today's discussion of independent eigenvectors and sh
 - Cold drills: check two vectors in R³ by scalar multiples; test three pairwise nonparallel but dependent vectors; identify when independence follows by theorem; solve a repeated-eigenvalue example and justify the missing-solution construction.
 
 Status: high-priority exam review based on student's class observation, not confirmed exam scope or demonstrated mastery.
+
+### November 30 classroom emphasis — Case II complex eigenvalues
+
+Classroom transcript fragment (student supplied): "TH2 is not different from K1 at all because you have distinct eigenvalues but they are complex numbers. You have distinct eigenvectors with the complex numbers. The solution is the same. You just have to separate out the real part and separate out the imaginary part." Interpreted as Case II versus Case I; exact spoken notation and example unverified.
+
+High-priority exam cue: the ordinary eigenpair algorithm is unchanged for distinct complex eigenvalues. For real A and r=α+iβ (β≠0), solve (A-rI)ξ=0 over the complex numbers, write ξ=a+ib, form e^(rt)ξ, use Euler's formula and take its real and imaginary parts to obtain two independent real solution functions. The conjugate eigenpair supplies no additional real basis directions for that pair. Cold drill: compute the eigenpair and derive both real solutions from scratch; distinguish separating the full complex solution from merely separating the eigenvalues or eigenvectors. Cross-reference L19-R04–R05. No mastery score change; instructor emphasis reported by student, not confirmed exam scope.
