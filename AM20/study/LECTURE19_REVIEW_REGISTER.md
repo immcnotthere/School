@@ -108,3 +108,14 @@ A^T reverses rows and columns. Two vectors v,w are perpendicular if v^T w=0. For
 ## Next step (2026-11-21)
 
 Open [LECTURE19_TODO.md](LECTURE19_TODO.md). Target: cold-check R01–R03, solve P4–P6 rigorously, reconstruct P7, classify P8, and triage P9–P10 without claiming they are complete. The practical success condition is an **explainable diagnostic**, not rushing every problem to completion.
+
+## November 30 in-class emphasis — Midterm 3 high priority
+
+Student explicitly flagged today's discussion of independent eigenvectors and shortcut cases as important exam knowledge. Class fragment refers to checking linear independence of two three-dimensional vectors and an example in the lecture notes/supplement; exact example and board notation not yet verified. Prioritize L19-R09–R11 and R14.
+
+- Two vectors are independent exactly when neither is zero and neither is a scalar multiple of the other; for three vectors in R³ check rank 3 (or nonzero determinant of the column matrix). Pairwise independence is not sufficient for three vectors.
+- Eigenvectors for distinct eigenvalues are automatically independent; for a repeated eigenvalue, check the eigenspace dimension / independence within its basis. Compare geometric multiplicity with algebraic multiplicity.
+- For x'=Ax in dimension n, construct n independent solution functions. Use ordinary eigenvectors when sufficient; when deficient, construct generalized eigenvector chains as needed: (A-rI)ξ=0, (A-rI)η=ξ. For longer chains, continue only when required. Verify the resulting solutions.
+- Cold drills: check two vectors in R³ by scalar multiples; test three pairwise nonparallel but dependent vectors; identify when independence follows by theorem; solve a repeated-eigenvalue example and justify the missing-solution construction.
+
+Status: high-priority exam review based on student's class observation, not confirmed exam scope or demonstrated mastery.
