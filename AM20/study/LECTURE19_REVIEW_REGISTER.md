@@ -135,3 +135,9 @@ Assume real A = [[α,1],[-1,α]], r1=α+i and r2=α-i. Then A-r1 I=[[-i,1],[-1,-
 Form e^((α+i)t)ξ1; Euler gives real solution e^(αt)(cos t,-sin t)^T and imaginary solution e^(αt)(sin t,cos t)^T. General solution is their arbitrary real linear combination. If α=-1/2, both have factor e^(-t/2) and the origin is an asymptotically stable spiral. This α is conditional, not verified from class.
 
 Cold tests: (1) compute det(A-rI) and eigenvalues; (2) construct complex shifted matrix correctly; (3) solve complex homogeneous equations and verify a nonzero eigenvector; (4) obtain conjugate eigenpair without recomputing; (5) extract real and imaginary parts of the entire complex solution, not merely the eigenvector. Cross-reference L19-R04/R05 and R01. Mark high priority per student request, not confirmed exam content or mastery.
+
+### November 30 classroom emphasis — Lecture 9 → Lecture 19 transfer (Midterm 3 HIGH PRIORITY)
+
+Instructor explanation supplied by student: same strategy as Lecture 9 scalar complex roots, now with matrix-vector solutions. For real A, if x=u+iv solves x'=Ax, equating real and imaginary parts gives u'=Au and v'=Av. For a nonreal eigenvalue and associated nonzero eigenvector, Re(e^(rt)ξ) and Im(e^(rt)ξ) are independent; in two dimensions their Wronskian det[u v] is nonzero and x=c1u+c2v with real constants. Arbitrary complex solutions need not have independent real and imaginary parts. Cold drill: derive the real basis, justify independence, and compare to Lecture 9. Exact board example unverified.
+
+November 30 retention observation: learner reported recognition without full recall, then independently described eigenvectors, exponential modes, initial conditions determining constants and the need for independent vectors. Order of eigenvalue/eigenvector calculation and guarantee of independent eigenvectors needed refinement. Strategy partly retrieved; independent computation not yet tested; no mastery score change.
