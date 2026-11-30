@@ -125,3 +125,13 @@ Status: high-priority exam review based on student's class observation, not conf
 Classroom transcript fragment (student supplied): "TH2 is not different from K1 at all because you have distinct eigenvalues but they are complex numbers. You have distinct eigenvectors with the complex numbers. The solution is the same. You just have to separate out the real part and separate out the imaginary part." Interpreted as Case II versus Case I; exact spoken notation and example unverified.
 
 High-priority exam cue: the ordinary eigenpair algorithm is unchanged for distinct complex eigenvalues. For real A and r=α+iβ (β≠0), solve (A-rI)ξ=0 over the complex numbers, write ξ=a+ib, form e^(rt)ξ, use Euler's formula and take its real and imaginary parts to obtain two independent real solution functions. The conjugate eigenpair supplies no additional real basis directions for that pair. Cold drill: compute the eigenpair and derive both real solutions from scratch; distinguish separating the full complex solution from merely separating the eigenvalues or eigenvectors. Cross-reference L19-R04–R05. No mastery score change; instructor emphasis reported by student, not confirmed exam scope.
+
+### November 30 classroom emphasis — complex eigenvector calculation (Midterm 3 HIGH PRIORITY)
+
+Student supplied a fragment referring to plus/minus i eigenvalues, A-rI, zero RHS, entries "minus I one minus one", and "minus half". The exact original matrix/eigenvalues remain unverified: the lecture PDF could not be read via the GitHub text connector. The following is an illustrative reconstruction, NOT a transcription of the professor's example.
+
+Assume real A = [[α,1],[-1,α]], r1=α+i and r2=α-i. Then A-r1 I=[[-i,1],[-1,-i]]. Solve (A-r1 I)ξ=0: -ia+b=0 and -a-ib=0. Choose a=1, b=i; ξ1=(1,i)^T and ξ2=conj(ξ1)=(1,-i)^T. Verify second row -1-i²=0. Only diagonal entries change on subtracting rI. A-rI must be singular/non-invertible for a nonzero eigenvector.
+
+Form e^((α+i)t)ξ1; Euler gives real solution e^(αt)(cos t,-sin t)^T and imaginary solution e^(αt)(sin t,cos t)^T. General solution is their arbitrary real linear combination. If α=-1/2, both have factor e^(-t/2) and the origin is an asymptotically stable spiral. This α is conditional, not verified from class.
+
+Cold tests: (1) compute det(A-rI) and eigenvalues; (2) construct complex shifted matrix correctly; (3) solve complex homogeneous equations and verify a nonzero eigenvector; (4) obtain conjugate eigenpair without recomputing; (5) extract real and imaginary parts of the entire complex solution, not merely the eigenvector. Cross-reference L19-R04/R05 and R01. Mark high priority per student request, not confirmed exam content or mastery.
