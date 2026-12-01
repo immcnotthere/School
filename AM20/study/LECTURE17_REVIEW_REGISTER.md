@@ -231,6 +231,106 @@ learning_events:
     retest_due: null
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-011
+    event_type: application_attempt
+    logged_at: "2026-12-01T02:52:56.379Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: heaviside_integral_support
+    checkpoint_ids: ["L17-R05","L17-R06a"]
+    prerequisite_ids: ["L17-D03","L17-R05"]
+    downstream_ids: ["L17-R06b"]
+    prompt: "Simplify the Laplace integral of u_c by reconsidering bounds and integrand."
+    response: "we end up int only u for the values it's real, but uh what is the heuristic for using the L?"
+    assistance: prior_instruction
+    outcome: partial_conceptual_answer
+    evidence_scope: same_session_application
+    cognitive_nodes: [T3, I1]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: ["support_restriction_intuition"]
+    insight: "Recognized restriction to active support in broad terms; did not explicitly state integral from c to infinity or remove u_c before explanation. Real-valuedness is not the criterion; nonzero support is."
+    remediation: "Independently write the restricted integral."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-012
+    event_type: application_attempt
+    logged_at: "2026-12-01T02:52:56.379Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: exponential_antiderivative
+    checkpoint_ids: ["L17-R06b"]
+    prerequisite_ids: ["L17-R05"]
+    downstream_ids: ["L17-R06c"]
+    prompt: "Integrate exp(-st) with respect to t treating s as constant."
+    response: "Initial: 1/st?; after general rule hint: e^-st/-s"
+    assistance: procedural_hint
+    outcome: correct_after_hint
+    evidence_scope: same_session_application
+    cognitive_nodes: [E1, E2]
+    diagnosis_status: tentative
+    observed_errors: ["initial_antiderivative_error"]
+    failure_mechanism: null
+    observed_strengths: ["correct_rule_instantiation_after_hint"]
+    insight: "Initial incorrect antiderivative; recovered after exponential integration rule and substitution were provided. Constant of integration omitted in shorthand, not consequential to definite integral."
+    remediation: "Cold integrate exponential with a symbolic constant; distinguish integration variable from parameter."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-013
+    event_type: application_attempt
+    logged_at: "2026-12-01T02:52:56.379Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: improper_integral_evaluation
+    checkpoint_ids: ["L17-R06c"]
+    prerequisite_ids: ["L17-R06b"]
+    downstream_ids: ["L17-R06d","L17-R07"]
+    prompt: "Given evaluated-bound expression and s>0, simplify the unit step transform."
+    response: "e^-sc/s?"
+    assistance: procedural_scaffold
+    outcome: correct_final_expression
+    evidence_scope: same_session_application
+    cognitive_nodes: [E1, E2]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: ["correct_final_expression"]
+    insight: "Correct final transform; upper-limit behavior was not independently verbalized and s>0 was supplied."
+    remediation: "Evaluate from antiderivative without scaffold and justify convergence."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-014
+    event_type: application_attempt
+    logged_at: "2026-12-01T02:52:56.379Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: direct_step_transform_and_scalar_linearity
+    checkpoint_ids: ["L17-R06d","L17-R06e"]
+    prerequisite_ids: ["L17-R06c","L17-D05"]
+    downstream_ids: ["L17-R07"]
+    prompt: "Find transforms of u_4(t) and 6u_4(t) using derived formula."
+    response: "log\nSo it's \ne^-4s/s & 6(e^-4s)/s"
+    assistance: prior_instruction
+    outcome: correct
+    evidence_scope: same_session_application
+    cognitive_nodes: [E1, E2]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: ["threshold_substitution","scalar_linearity"]
+    insight: "Both direct substitution and scalar multiplication correct without further hint. Same-session application, not delayed mastery. Convergence condition not independently stated."
+    remediation: "Retest both with new thresholds and signed scalars, then transform a pulse by linearity."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -479,7 +579,7 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Nine historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Thirteen historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
 
 
 ## L17-R04 — atomic workflow refinement
@@ -495,3 +595,16 @@ Keep these distinct: evaluation maps coefficients to levels; construction maps l
 ### L17-R04c — Zero-threshold simplification
 
 Simplify u_0(t)=1 for t>=0 under the lecture convention; hence B u_0(t)=B. Distinct from constructing valid step expressions. Evidence: event AM20-L17-20261130-007, missed simplification self-report. Next L17-R05: Laplace integral definition not recalled (event 008).
+
+
+## L17-R06 — atomic workflow refinement
+
+| ID | Skill | Current evidence |
+|---|---|---|
+| L17-R06a | Restrict integral to active support and simplify integrand | Partial conceptual answer; explicit expression taught |
+| L17-R06b | Integrate exponential kernel with s held constant | Correct after rule hint |
+| L17-R06c | Evaluate improper integral and justify convergence | Correct final expression with bounds and s>0 supplied; independent convergence reasoning pending |
+| L17-R06d | Apply unit step transform by threshold substitution | Correct same-session application |
+| L17-R06e | Apply scalar linearity to step transform | Correct same-session application |
+
+These are distinct from the time-translation theorem L17-R07. Events 011–014 preserve the evidence and assistance levels.
