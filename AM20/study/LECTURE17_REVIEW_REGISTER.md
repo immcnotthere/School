@@ -106,6 +106,81 @@ learning_events:
     retest_due: "2026-12-01"
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-006
+    event_type: construction_attempt
+    logged_at: "2026-12-01T02:10:28.793Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: signed_jump_construction
+    checkpoint_ids: ["L17-R04b"]
+    prerequisite_ids: ["L17-R04a","L17-D05"]
+    downstream_ids: ["L17-R04c","L17-R05"]
+    prompt: "Construct a step function with levels 2,8,5 and thresholds 0,3,6."
+    response: "ah 2u_0,6u_3,-3u_6"
+    assistance: prior_instruction
+    outcome: correct
+    evidence_scope: same_session_application
+    cognitive_nodes: [I1, E1, E2]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: ["baseline_representation","positive_jump","negative_jump"]
+    insight: "Correct coefficients and thresholds; summation implicit in listed terms."
+    remediation: "Retest construction on new levels."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-007
+    event_type: self_report
+    logged_at: "2026-12-01T02:10:28.793Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: zero_threshold_simplification
+    checkpoint_ids: ["L17-R04c"]
+    prerequisite_ids: ["L17-D03","L17-R04b"]
+    downstream_ids: ["L17-R05"]
+    prompt: null
+    response: "include the simplification as a step I missed log"
+    assistance: explanation_after_attempt
+    outcome: simplification_not_independently_identified
+    evidence_scope: self_report
+    cognitive_nodes: []
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: []
+    insight: "Learner reports missing simplification u_0(t)=1 on t>=0. Original construction is mathematically correct; this is an omitted simplification, not an incorrect answer."
+    remediation: "Simplify expressions containing u_0 independently; distinguish u_0 from u_c for c>0."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-008
+    event_type: definition_recall
+    logged_at: "2026-12-01T02:10:28.793Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: laplace_integral_definition
+    checkpoint_ids: ["L17-R05"]
+    prerequisite_ids: []
+    downstream_ids: ["L17-R06","L17-R07"]
+    prompt: "Recall the general definition of the Laplace transform expressed as an integral."
+    response: "The general def of the laplace transform I don't know at all"
+    assistance: prior_instruction
+    outcome: not_recalled
+    evidence_scope: same_session_recall
+    cognitive_nodes: []
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: []
+    insight: "Learner explicitly reports inability to recall definition; no evidence distinguishing absent knowledge from retrieval failure."
+    remediation: "Teach integral definition, symbols, bounds and kernel; then retrieve without notes."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -354,7 +429,7 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Four historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Seven historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
 
 
 ## L17-R04 — atomic workflow refinement
@@ -362,6 +437,11 @@ Four historical events are preserved in the frontmatter; neither establishes del
 | ID | Skill | Dependency | Evidence |
 |---|---|---|---|
 | L17-R04a | Cumulative activation: evaluate the sum of all active weighted steps at a specified input | L17-D03/D04/D05 | Correct values in same-session event AM20-L17-20261130-005; explanation and delayed retention untested |
-| L17-R04b | Signed-jump construction: recover coefficients from successive target levels | L17-R04a, L17-D05 | Independent construction pending |
+| L17-R04b | Signed-jump construction: recover coefficients from successive target levels | L17-R04a, L17-D05 | Correct same-session construction; event AM20-L17-20261130-006 |
 
 Keep these distinct: evaluation maps coefficients to levels; construction maps levels to coefficients. Do not infer mastery of one from the other.
+
+
+### L17-R04c — Zero-threshold simplification
+
+Simplify u_0(t)=1 for t>=0 under the lecture convention; hence B u_0(t)=B. Distinct from constructing valid step expressions. Evidence: event AM20-L17-20261130-007, missed simplification self-report. Next L17-R05: Laplace integral definition not recalled (event 008).
