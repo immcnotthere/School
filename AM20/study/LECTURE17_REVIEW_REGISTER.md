@@ -1,3 +1,63 @@
+---
+schema_version: 1
+document_id: AM20-L17-register
+course: AM20
+lecture: 17
+kind: review_register
+timezone: America/Los_Angeles
+learning_events:
+  - event_id: AM20-L17-20261130-001
+    event_type: definition_recall
+    logged_at: "2026-12-01T01:06:41.880Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: unit_step_definition_and_discrimination
+    checkpoint_ids: [L17-R01, L17-D01, L17-D02, L17-D03, L17-D04]
+    prerequisite_ids: [L17-D01, L17-D02]
+    downstream_ids: [L17-R02, L17-R03, L17-R04, L17-R05, L17-R06, L17-R07, L17-R08, L17-R09, L17-R10, L17-R11]
+    prompt: "State the unit step definition in words and mathematics and interpret c."
+    response: "So a unit step function is a function that goes up by constant increments? first. Second. Heaviside is one such that you essentially turn the domain into a binary switch with 0<t<c is 0 and c<_t is 1 so basically everything after a certain point is regarded as 1 and c becomes the object of interest as it defines the thereshold of two different behaviors"
+    assistance: prior_instruction
+    outcome: partially_correct
+    evidence_scope: same_session_recall
+    cognitive_nodes: [T3, I1, P3]
+    diagnosis_status: tentative
+    observed_errors: [category_conflation, omitted_domain_boundary]
+    failure_mechanism: null
+    observed_strengths: [binary_behavior, threshold_interpretation]
+    insight: "Threshold and binary behavior recalled; staircase behavior and terminology conflated."
+    remediation: "Retrieve four definitions separately, classify examples, and establish unit step–Heaviside equivalence."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-002
+    event_type: conceptual_insight
+    logged_at: "2026-11-30T17:13:20.170-08:00"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: heaviside_algebraic_gating
+    checkpoint_ids: [L17-D03, L17-D04]
+    prerequisite_ids: [L17-D01, L17-D02]
+    downstream_ids: [L17-R02, L17-R03, L17-R04, L17-R07, L17-R08, L17-R09, L17-R10, L17-R11]
+    prompt: null
+    response: "Ah so it's just a way of producing a linear short hand for binary switches and the effect is just a piecewise flip on or off and we can now cite it?"
+    assistance: prior_explanation
+    outcome: conceptual_progress
+    evidence_scope: self_explanation
+    cognitive_nodes: [T3, I1, I3]
+    diagnosis_status: tentative
+    observed_errors: [linear_vs_algebraic_terminology]
+    failure_mechanism: null
+    observed_strengths: [conditional_abstraction, reusable_mathematical_object]
+    insight: "Recognizes conditional behavior as an algebraic object; when versus what."
+    remediation: "Construct a pulse independently, then distinguish gating from delay and retest definitions."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+---
+
 # AM 20 — Lecture 17: The unit step function and translation
 
 > **START HERE for Lecture 17 review.** Current semester sources: [lecture notes](../files/lectures/AM20%20Lecture%2017%20-%20The%20unit%20step%20function%20and%20translation.pdf) and [supplementary problems](../files/lectures/AM20%20Lecture%2017%20-%20practice%20problems.pdf). Both PDFs were retrieved from School and their six pages of text streams inspected on November 30, 2026. Mathematical layout was reconstructed from text streams; no visual rendering was available. Do not use the older S26 Lecture 17 spring-mass notes as the source for this lecture.
@@ -221,7 +281,7 @@ For P10 the transformed solution is Y=e^(-πs)/(s(s²+4)). The decomposition of 
 
 ### Attempt log
 
-No actual L17 learner attempts recorded in this register at creation. No estimated timestamps, scores, quotes or mastery assertions have been fabricated.
+Attempt records are stored in the YAML frontmatter (learning_events). See [logging schema](LEARNING_EVENT_SCHEMA.md).
 
 ## Immediate next question
 
@@ -230,15 +290,6 @@ No actual L17 learner attempts recorded in this register at creation. No estimat
 Then advance to L18's [resume guide](LECTURE18_RESUME.md), followed by L19's [ranked review register](LECTURE19_REVIEW_REGISTER.md).
 
 **Sources:** current semester L17 lecture and practice PDFs linked above. Their topics, formulas and all ten supplemental prompts were checked against extracted PDF text; page layout and graphs were not visually verified. Cognitive taxonomy, prioritization, dependency map and anticipated pitfalls are newly authored teaching aids.
-
-### November 30 — L17-R01 definition recall / concept discrimination
-
-- Recorded at: 2026-12-01T01:06:41.880Z (UTC; Pacific date 2026-11-30 per session context). This is the logging time, not an independently measured answer timestamp; exact response time and duration unknown.
-- Topic: piecewise functions → general step functions → unit step (Heaviside) function; L17-R01, prerequisite to R02–R04 and R05–R11.
-- Prompt: state the unit step definition in words and mathematics and interpret c, without additional hints at the recall prompt (definition had been taught earlier in the session).
-- Learner response (verbatim): "So a unit step function is a function that goes up by constant increments? first. Second. Heaviside is one such that you essentially turn the domain into a binary switch with 0<t<c is 0 and c<_t is 1 so basically everything after a certain point is regarded as 1 and c becomes the object of interest as it defines the thereshold of two different behaviors"
-- Assessment: partial same-session recall; threshold and binary behavior independently articulated; t=0 omitted; conflated generic staircase/increment behavior with unit step and treated unit step and Heaviside as potentially distinct. No delayed mastery established.
-- Cognitive diagnosis: T3 semantic grounding / I1 relational integration / P3 discrimination (tentative); observed category confusion, not proof of a specific memory mechanism.
 
 #### Definitions requiring separate retrieval
 
@@ -251,13 +302,6 @@ Then advance to L18's [resume guide](LECTURE18_RESUME.md), followed by L19's [ra
 
 Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise and signed jumps) → R05–R11 (step transforms and delay). Review each definition separately, then classify a nonconstant piecewise function, a multilevel staircase, a unit step, and a pulse. Retrieve without notes later today and on Dec 1; dates are proposed, not completed attempts. Do not mark D03/D04 as distinct mathematical objects merely because both labels need retrieval. No generated mastery score changes.
 
-### L17 — conceptual insight: Heaviside as algebraic shorthand
+## Learning evidence
 
-- Logged at: 2026-11-30T17:13:20.170-08:00 (PST; recording time, not exact learner response time). Duration unknown.
-- Topic: L17-D03/D04, unit step / Heaviside; downstream R02–R04 and R07–R11.
-- Learner statement (verbatim): "Ah so it's just a way of producing a linear short hand for binary switches and the effect is just a piecewise flip on or off and we can now cite it?"
-- Evidence: learner articulated the purpose of encapsulating a binary conditional as a reusable mathematical object after explanation and an application example. This is self-explanation, not cold independent recall.
-- Refinement: algebraic shorthand, not a linear function. The unit step determines when a term is active; the multiplied function determines what it contributes. Gating g(t)u_c(t) differs from delaying f(t-c)u_c(t).
-- Diagnostic: T3 semantic grounding; I1 relational integration; I3 abstraction (provisional mapping). Earlier label confusion appears to be resolving, but equivalence and definition still need independent retest. No evidence yet of pulse construction, theorem retrieval, or transfer.
-- Dependency: piecewise function → step function → unit step ≡ Heaviside → algebraic gating → pulse/signed jumps → Laplace translation.
-- Next test: construct on/off pulse unaided; later retrieve definitions and explain gating versus delay. No mastery score changes.
+Two historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
