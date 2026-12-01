@@ -230,3 +230,23 @@ No actual L17 learner attempts recorded in this register at creation. No estimat
 Then advance to L18's [resume guide](LECTURE18_RESUME.md), followed by L19's [ranked review register](LECTURE19_REVIEW_REGISTER.md).
 
 **Sources:** current semester L17 lecture and practice PDFs linked above. Their topics, formulas and all ten supplemental prompts were checked against extracted PDF text; page layout and graphs were not visually verified. Cognitive taxonomy, prioritization, dependency map and anticipated pitfalls are newly authored teaching aids.
+
+### November 30 — L17-R01 definition recall / concept discrimination
+
+- Recorded at: 2026-12-01T01:06:41.880Z (UTC; Pacific date 2026-11-30 per session context). This is the logging time, not an independently measured answer timestamp; exact response time and duration unknown.
+- Topic: piecewise functions → general step functions → unit step (Heaviside) function; L17-R01, prerequisite to R02–R04 and R05–R11.
+- Prompt: state the unit step definition in words and mathematics and interpret c, without additional hints at the recall prompt (definition had been taught earlier in the session).
+- Learner response (verbatim): "So a unit step function is a function that goes up by constant increments? first. Second. Heaviside is one such that you essentially turn the domain into a binary switch with 0<t<c is 0 and c<_t is 1 so basically everything after a certain point is regarded as 1 and c becomes the object of interest as it defines the thereshold of two different behaviors"
+- Assessment: partial same-session recall; threshold and binary behavior independently articulated; t=0 omitted; conflated generic staircase/increment behavior with unit step and treated unit step and Heaviside as potentially distinct. No delayed mastery established.
+- Cognitive diagnosis: T3 semantic grounding / I1 relational integration / P3 discrimination (tentative); observed category confusion, not proof of a specific memory mechanism.
+
+#### Definitions requiring separate retrieval
+
+| ID | Object | Definition | Dependency |
+|---|---|---|---|
+| L17-D01 | Piecewise-defined function | A function defined by rules on subsets partitioning its domain; rules need not be constant. | Function, domain, partition |
+| L17-D02 | Step function | A piecewise constant function on intervals (in the usual elementary sense); jumps need not be equal or positive. | D01, constant function |
+| L17-D03 | Unit step function | A step function equal to 0 for 0≤t<c and 1 for t≥c, c≥0 in the lecture convention. | D02, inequalities, threshold |
+| L17-D04 | Heaviside function | Another name for the unit step function; the shifted form H(t-c) is u_c(t). Not a distinct mathematical class in this lecture. | D03, notation equivalence |
+
+Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise and signed jumps) → R05–R11 (step transforms and delay). Review each definition separately, then classify a nonconstant piecewise function, a multilevel staircase, a unit step, and a pulse. Retrieve without notes later today and on Dec 1; dates are proposed, not completed attempts. Do not mark D03/D04 as distinct mathematical objects merely because both labels need retrieval. No generated mastery score changes.
