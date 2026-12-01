@@ -181,6 +181,56 @@ learning_events:
     retest_due: "2026-12-01"
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-009
+    event_type: definition_component_recall
+    logged_at: "2026-12-01T02:28:57.233Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: laplace_definition_components
+    checkpoint_ids: [L17-R05]
+    prerequisite_ids: []
+    downstream_ids: [L17-R06, L17-R07]
+    prompt: "Recall kernel, bounds, and integration variable."
+    response: "we multiply f(t) by the weighting kernel of e^-st which is remarkably like stats132/the gen sol of dif equations int bounds are 0 to inf. we integrate w/ respect to the original iv t"
+    assistance: prior_instruction
+    outcome: correct_components
+    evidence_scope: same_session_cued_recall
+    cognitive_nodes: [T2, T3, I1]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: [kernel_recall, bounds_recall, integration_variable_recall, cross_course_association]
+    insight: "All three components recalled after instruction; complete unprompted formula and delayed retention not tested."
+    remediation: "Apply definition to unit step, then retrieve entire formula independently."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
+  - event_id: AM20-L17-20261130-010
+    event_type: conceptual_question
+    logged_at: "2026-12-01T02:28:57.233Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: transform_information_and_domain
+    checkpoint_ids: [L17-R05]
+    prerequisite_ids: []
+    downstream_ids: []
+    prompt: null
+    response: "I wanna ask how we're allowed to move from one position of value changing and we're just allowed to introduce a new value that the function varies on, which feels like information loss. Also what about the behavior of the function for -inf? like idk. I think if you answer we'll be here for an hour on talking about ntohing and we should prioritze just getting past but wanna say that I'm curious about that. Also log my progress"
+    assistance: none
+    outcome: not_assessed
+    evidence_scope: learner_question
+    cognitive_nodes: [I2, M3]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: [information_preservation_question, domain_awareness, study_priority_regulation]
+    insight: "Learner asks about injectivity/inversion, introduction of transform parameter, and exclusion of negative time; elects to defer deeper investigation to prioritize exam."
+    remediation: "Post-exam investigate uniqueness up to almost-everywhere equality under appropriate hypotheses, parameterized integrals, and unilateral versus bilateral transforms."
+    retest_due: null
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -429,7 +479,7 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Seven historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Nine historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
 
 
 ## L17-R04 — atomic workflow refinement
