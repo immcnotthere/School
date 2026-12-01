@@ -81,6 +81,31 @@ learning_events:
     retest_due: "2026-12-01"
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-005
+    event_type: evaluation_attempt
+    logged_at: "2026-12-01T02:08:15.505Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: cumulative_activation
+    checkpoint_ids: [L17-R04, L17-R04a]
+    prerequisite_ids: [L17-D03, L17-D04, L17-D05]
+    downstream_ids: [L17-R04b]
+    prompt: "Evaluate f(t)=4u_3(t)+5u_6(t) at t=1,4,8 and explain why."
+    response: "I get the concept, it's 0,4,9 make sure that concept is marked individual in the work flow"
+    assistance: prior_instruction
+    outcome: correct_values
+    evidence_scope: same_session_application
+    cognitive_nodes: [I1, E1, E2]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: [cumulative_activation, correct_interval_evaluation]
+    insight: "All three outputs correct without a procedural hint on the specific exercise. Explicit reasoning was requested but not supplied; signed-jump construction and delayed retention remain separately unassessed."
+    remediation: "Retest cumulative evaluation with a negative coefficient; then reverse the operation to construct signed jumps from target levels."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -329,4 +354,14 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Three historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Four historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+
+
+## L17-R04 — atomic workflow refinement
+
+| ID | Skill | Dependency | Evidence |
+|---|---|---|---|
+| L17-R04a | Cumulative activation: evaluate the sum of all active weighted steps at a specified input | L17-D03/D04/D05 | Correct values in same-session event AM20-L17-20261130-005; explanation and delayed retention untested |
+| L17-R04b | Signed-jump construction: recover coefficients from successive target levels | L17-R04a, L17-D05 | Independent construction pending |
+
+Keep these distinct: evaluation maps coefficients to levels; construction maps levels to coefficients. Do not infer mastery of one from the other.
