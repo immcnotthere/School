@@ -331,6 +331,31 @@ learning_events:
     retest_due: "2026-12-01"
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-015
+    event_type: application_attempt
+    logged_at: "2026-12-01T02:59:59.733Z"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: laplace_additive_linearity
+    checkpoint_ids: [L17-R06f]
+    prerequisite_ids: [L17-R02, L17-R06d, L17-R06e]
+    downstream_ids: [L17-R07]
+    prompt: "Transform 5[u_3(t)-u_7(t)]."
+    response: "Initial: 5(e^-s4)/s?; after linearity scaffold: log\nso isn't it 5e^-3s/s -5e^-7s/s?"
+    assistance: procedural_scaffold
+    outcome: correct_after_hint
+    evidence_scope: same_session_application
+    cognitive_nodes: [P3, E1, E2]
+    diagnosis_status: tentative
+    observed_errors: [combined_thresholds_into_single_exponent]
+    failure_mechanism: null
+    observed_strengths: [scalar_retention, correct_termwise_transform_after_scaffold]
+    insight: "Initial expression collapsed two switches into one exponent with value 4. Duration substitution is a plausible interpretation, not confirmed by learner. Corrected both terms after additive linearity was explicitly demonstrated."
+    remediation: "Cold transform a new pulse or multilevel step function; preserve each threshold and signed coefficient separately."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -579,7 +604,7 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Thirteen historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Fourteen historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
 
 
 ## L17-R04 — atomic workflow refinement
@@ -608,3 +633,8 @@ Simplify u_0(t)=1 for t>=0 under the lecture convention; hence B u_0(t)=B. Disti
 | L17-R06e | Apply scalar linearity to step transform | Correct same-session application |
 
 These are distinct from the time-translation theorem L17-R07. Events 011–014 preserve the evidence and assistance levels.
+
+
+### L17-R06f — Additive linearity
+
+Transform each weighted step separately and sum with original signs. Distinct from scalar linearity R06e. Event 015: correct after scaffold; cold application pending.
