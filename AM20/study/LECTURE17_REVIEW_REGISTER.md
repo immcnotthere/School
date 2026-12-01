@@ -250,3 +250,14 @@ Then advance to L18's [resume guide](LECTURE18_RESUME.md), followed by L19's [ra
 | L17-D04 | Heaviside function | Another name for the unit step function; the shifted form H(t-c) is u_c(t). Not a distinct mathematical class in this lecture. | D03, notation equivalence |
 
 Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise and signed jumps) → R05–R11 (step transforms and delay). Review each definition separately, then classify a nonconstant piecewise function, a multilevel staircase, a unit step, and a pulse. Retrieve without notes later today and on Dec 1; dates are proposed, not completed attempts. Do not mark D03/D04 as distinct mathematical objects merely because both labels need retrieval. No generated mastery score changes.
+
+### L17 — conceptual insight: Heaviside as algebraic shorthand
+
+- Logged at: 2026-11-30T17:13:20.170-08:00 (PST; recording time, not exact learner response time). Duration unknown.
+- Topic: L17-D03/D04, unit step / Heaviside; downstream R02–R04 and R07–R11.
+- Learner statement (verbatim): "Ah so it's just a way of producing a linear short hand for binary switches and the effect is just a piecewise flip on or off and we can now cite it?"
+- Evidence: learner articulated the purpose of encapsulating a binary conditional as a reusable mathematical object after explanation and an application example. This is self-explanation, not cold independent recall.
+- Refinement: algebraic shorthand, not a linear function. The unit step determines when a term is active; the multiplied function determines what it contributes. Gating g(t)u_c(t) differs from delaying f(t-c)u_c(t).
+- Diagnostic: T3 semantic grounding; I1 relational integration; I3 abstraction (provisional mapping). Earlier label confusion appears to be resolving, but equivalence and definition still need independent retest. No evidence yet of pulse construction, theorem retrieval, or transfer.
+- Dependency: piecewise function → step function → unit step ≡ Heaviside → algebraic gating → pulse/signed jumps → Laplace translation.
+- Next test: construct on/off pulse unaided; later retrieve definitions and explain gating versus delay. No mastery score changes.
