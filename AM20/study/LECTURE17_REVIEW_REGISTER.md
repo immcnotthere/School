@@ -56,6 +56,31 @@ learning_events:
     retest_due: "2026-12-01"
     retest_result: null
     mastery_change: null
+  - event_id: AM20-L17-20261130-003
+    event_type: application_attempt
+    logged_at: "2026-11-30T17:56:49.384-08:00"
+    occurred_at: null
+    timestamp_basis: logging_time
+    duration_seconds: null
+    topic: scaled_rectangular_pulse
+    checkpoint_ids: [L17-R02, L17-R03]
+    prerequisite_ids: [L17-D03, L17-D04]
+    downstream_ids: [L17-R04, L17-R05]
+    prompt: "Construct a pulse that activates at t=4, deactivates at t=9, and has height 6."
+    response: "uh idk how to manage the height \nBut h(t)=6(u_4-u_9)?"
+    assistance: prior_instruction
+    outcome: correct
+    evidence_scope: same_session_application
+    cognitive_nodes: [I1, I3, E1]
+    diagnosis_status: tentative
+    observed_errors: []
+    failure_mechanism: null
+    observed_strengths: [switch_cancellation, scalar_amplitude_scaling, correct_composition]
+    insight: "Despite expressed uncertainty about height, learner correctly applied scalar multiplication to a pulse without a procedural hint specific to amplitude. Prior pulse construction was explained. Confidence and accuracy diverged; no demonstrated scaling error."
+    remediation: "Cold retest pulse with different start, stop, and amplitude; then construct general step functions using signed changes."
+    retest_due: "2026-12-01"
+    retest_result: null
+    mastery_change: null
 ---
 
 # AM 20 — Lecture 17: The unit step function and translation
@@ -304,4 +329,4 @@ Dependency: D01 → D02 → D03 ≡ D04 → R02 (pulse) → R03/R04 (piecewise a
 
 ## Learning evidence
 
-Two historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
+Three historical events are preserved in the frontmatter; neither establishes delayed mastery. Same-day retests were also proposed in the original entries. See the version history for original prose records.
