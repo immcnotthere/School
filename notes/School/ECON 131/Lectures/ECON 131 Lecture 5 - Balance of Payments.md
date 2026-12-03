@@ -30,6 +30,122 @@ related:
 ---
 # ECON 131 Lecture 5: Balance of Payments
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> OCS here preserves the existing handout transcription and notation; the original PDF has not been independently rechecked. Full previous notes, figures, links, and worked solutions follow. Study prompts are supplemental and numbered, not source quotations.
+
+### L5.1 — BOP accounts and net foreign assets
+
+> 1. Balance of payments (BOP): the value of the transactions between a country's residents, businesses, and government with the rest of the world for a specific period of time.
+>
+> 2. Current account: includes goods and services transactions, transactions associated with income flows from the ownership of foreign assets, and unilateral transfers of money between countries.
+>
+> 3. Capital account (also called financial account): the purchases and sales of foreign assets by domestic residents as well as the purchases and sales of domestic assets by foreign residents.
+>
+> Net foreign asset (NFA): the value of the assets that country owns abroad, minus the value of the domestic assets owned by foreigners.
+>
+> International reserves: the assets of the central bank that are not denominated in the domestic currency, such as gold and assets denominated in foreign currency.
+
+**L5.1.1** **Define** BOP as cross-border transactions over a period; CA includes goods/services, income and transfers; lecture capital account includes asset transactions (modern terminology generally calls most of this financial account).
+
+**L5.1.2** **Distinguish** flows from stocks: net foreign assets $NFA=foreign\ assets-domestic\ liabilities\ to\ foreigners$ at a point in time.
+
+### L5.2 — Double-entry accounting
+
+> 4. Double-entry accounting system: each transaction gives rise to a credit (inflows) and a debit (outflows), both of equal value.
+
+**L5.2.1** **Classify** credit (+) and debit (−); each transaction has two entries of equal value. **Identify** whether goods, services, income, transfer or asset ownership is involved.
+
+**L5.2.2** **Check** every complete transaction nets to zero under the lecture convention. See original exhibit below.
+
+### L5.3 — Classify transactions
+
+> What happens to the BOP of the US?
+> Example 1: Dell sells \$20 million of computers to Samsung in Korea.
+> Example 2: A Japanese resident purchases a condo for \$.5 M in Santa Cruz.
+> Example 3: Alice gives her Dutch cousin a \$36 case of Budweiser in exchange for Heineken.
+
+**L5.3.1** **Identify** home versus foreign resident, transaction type, direction of payment and offsetting entry. **Record** both sides with signs and amounts.
+
+**L5.3.2** **Distinguish** export (CA credit) from foreign purchase of domestic property (financial-account credit under lecture convention); use actual counterpayment for second entry.
+
+### L5.4 — Balance of payments identity
+
+> **BOP identity**: current account + capital account = 0
+
+**L5.4.1** **Solve** $CA+KA=0$ under course's broad capital-account convention, ignoring statistical discrepancy. Thus $KA=-CA$.
+
+**L5.4.2** **Explain** a CA surplus corresponds to net lending abroad (net acquisition of foreign assets) and a deficit to net borrowing.
+
+### L5.5 — National income and product accounts
+
+> 5. National income and product accounts (NIPA)
+>
+> Gross national income (GNI): the flow of resources over a period of time that allows residents of the country to consume during that period and to provide for their future consumption through saving and the accumulation of wealth.
+>
+> Net foreign income (NFI): net factor income from abroad plus net unilateral transfers from abroad 
+> 
+> $$\text{GNI} = \text{GDP} + \text{NFI}$$
+>
+> $$\text{GNI} - (C + I + G) = \text{CA}$$
+>
+> $$S = \text{GNI} - C - G$$
+>
+> $$S - I = \text{CA}$$
+
+**L5.5.1** **Identify** $GNI=GDP+NFI$; $C,I,G$ consumption, investment, government purchases; $S=GNI-C-G$.
+
+**L5.5.2** **Derive** $CA=GNI-(C+I+G)=S-I$. **Solve** for missing variable, keeping units and period consistent.
+
+**L5.5.3** **Interpret** surplus saving over domestic investment as current-account surplus.
+
+### L5.6 — Exchange-rate regimes
+
+> 6. Exchange rate systems around the world
+>
+> Floating currencies – determined by the market forces of supply and demand (i.e., U.S., Japan, European Union, Australia, and Sweden)
+>
+> Managed floating – countries whose Central Banks intervene enough that the IMF can't classify them as freely floating (i.e., Argentina, Brazil, Columbia, Indonesia, Israel, Mexico and South Africa)
+>
+> Fixed/pegged currencies – "pegging" a currency to another or a basket of currencies (i.e., China)
+>
+> No separate legal tender – adopt a foreign currency (i.e., Ecuador, El Salvador and Panama have adopted the U.S. dollar)
+>
+> Target zone – exchange rate is kept within band (e.g. Cyprus)
+>
+> Crawling pegs – changes are kept lower than preset limits that are adjusted regularly w/ inflation
+
+**L5.6.1** **Classify** floating, managed float, fixed/pegged, target zone, and no separate legal tender by policy mechanism and exchange-rate flexibility.
+
+**L5.6.2** **Explain** the distinction between market movements and official changes of the peg. Treat the listed countries as lecture examples, not updated regime classifications.
+
+### L5.7 — Central-bank balance sheet
+
+> 7. Central banks' balance sheet
+> 
+> | Assets | Liabilites |
+> | --- | --- |
+> | Official international reserves | Deposits of private financial institutions (Bank reserves) |
+> | Domestic credit | Currency in circulation |
+> | • Government bonds | Other |
+> | • Loans to domestic financial institutions | |
+> | Other | |
+
+**L5.7.1** **Identify** assets (reserves, domestic credit) and liabilities (bank reserves, currency). **Track** both sides of a central-bank operation.
+
+**L5.7.2** **Check** balance sheet remains balanced; reserve assets are not bank-reserve liabilities.
+
+### L5.8 — FX intervention
+
+> 8. Foreign exchange interventions: non-sterilized and sterilized
+
+**L5.8.1** **Trace** foreign-reserve purchase → domestic base money issued; reserve sale → domestic base money withdrawn, absent offset.
+
+**L5.8.2** **Distinguish** non-sterilized intervention (monetary base changes) from sterilized intervention (offsetting domestic-asset operation keeps base money unchanged). **Predict** asset and liability changes.
+
+## Extended notes and worked problems (retained)
+
 Handout: [[econ131-lec05.pdf]] (2 pages). Date is taken from the course schedule (Thu 10-08); edit it if your lecture was another day. Midterm 1 is Tue 10-20 (weeks 1-3).
 
 How to use this: text in quote blocks (>) is copied from the handout, checked against the page images, including its typos. Anything labelled **Claude's explanation** is mine and not in the handout. After each of mine there is a **My correction** box for you to overwrite me. Math is in LaTeX. Your own notes go in the **My notes** boxes.

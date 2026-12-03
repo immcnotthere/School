@@ -41,6 +41,184 @@ related:
 ---
 # ECON 131 Lecture 3: Interest Rate Parity
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> OCS here reproduces existing lecture-note wording and equations; the original PDF has not been independently rechecked. Full previous notes, figures, links, and worked solutions follow. Study prompts are supplemental and numbered, not source quotations.
+
+### L3.1 — Forward contracts and premium
+
+> A **forward contract** calls for delivery, at a fixed future date, of a specified amount of one currency against payment in another currency. The exchange rate specified in the contract is called the **forward rate**.
+> 
+> - **Forward premium:** occurs when the price of the currency contract is higher than the spot rate: $F_{\$/£} > S_{\$/£}$
+> - **Forward discount:** occurs when the price of the currency contract is lower than the spot rate: $F_{\$/£} < S_{\$/£}$
+> 
+> [!important] Note
+> 1. As with the terms appreciation and depreciation, the terms forward premium and forward discount refer to the currency that is in the **denominator** of the exchange rate. (In $F_{\$/£}$, a premium or discount is on the pound.)
+> 2. Premiums and discounts are often expressed as annualized percentages:
+> $$\text{Annualized percent} = \frac{\text{forward} - \text{spot}}{\text{spot}} \times \frac{360}{N_{\text{days}}}$$
+
+**L3.1.1** **Identify** $S,F,N$: current spot, forward delivery price, days to maturity.
+
+**L3.1.2** **Calculate** $g=(F-S)/S$; annualize $g(360/N)$ using the course's day-count convention. Positive = premium on denominator currency, negative = discount.
+
+**L3.1.3** **Distinguish** forward rate from forecast future spot rate.
+
+### L3.2 — Time value and rate matching
+
+> A unit of currency today is worth $(1 + i)$ units one period from now if invested at interest rate $i$. Rates in this lecture are quoted **per annum**, so for a shorter period scale them: a 3-month (90-day) rate is the annual rate $\times \frac{90}{360}$, i.e. divide by 4.
+
+**L3.2.1** **Convert** annual simple rate $i_a$ to period rate $i=i_aN/360$ where instructed. **Grow** principal $P(1+i)$ or **discount** $FV/(1+i)$.
+
+**L3.2.2** **Check** interest and exchange contracts have the same maturity; distinguish stated annual from effective annual rates.
+
+### L3.3 — Covered interest parity
+
+> Consider an investor with one unit of domestic currency and two alternative investments.
+> - **Alternative 1:** Invest in the domestic market.
+> - **Alternative 2:** Invest in the foreign market: convert the domestic currency into foreign currency, invest in the foreign market, and then sell the foreign currency in the forward market.
+> 
+> | Symbol | Meaning |
+> | --- | --- |
+> | $i$ | the domestic currency interest rate appropriate for one period |
+> | $i^*$ | the foreign currency interest rate appropriate for one period |
+> | $S$ | the spot exchange rate (domestic currency per foreign currency) |
+> | $F$ | the one-period forward exchange rate (domestic currency per foreign currency) |
+> 
+> $$1 + i = \frac{1}{S} \times (1 + i^*) \times F$$
+
+**L3.3.1** **Model** domestic investment $1+i$ and covered foreign investment $S^{-1}(1+i^*)F$. Divide at spot, compound abroad, multiply by forward. Both outputs are domestic currency per initial unit.
+
+**L3.3.2** **Solve** $F^{CIP}=S(1+i)/(1+i^*)$. **Compare** actual $F$ with parity or compare the two covered gross returns.
+
+**L3.3.3** **Arbitrage** borrow on the lower-return side, invest on the higher-return side, fix the terminal conversion; subtract repayment from receipts.
+
+### L3.4 — Carry trade
+
+> **Carry trade:** borrow the low-interest currency, invest in the high-interest one, and leave it uncovered (a bet that UIP fails).
+> 5. **Hedging transaction risk:** a forward hedge or a money market hedge. When CIP holds, the two cost the same.
+> 
+> ## Lecture map
+> 
+> | # | Section | The one idea | Concept note |
+> | --- | --- | --- | --- |
+> | 1 | Forward contracts | $F$ vs $S$ tells you premium or discount on the denominator currency | [[Forward Premium and Discount]] |
+> | 2 | Interest rates | Money today grows by $(1 + i)$; scale annual rates to the period | [[Interest Rate Differential]] |
+> | 3 | CIP | Covered foreign return = home return, or there is free money | [[Covered Interest Rate Parity (CIP)]], [[Covered Interest Arbitrage]] |
+> | 4 | Carry trade | Borrow low-yield, invest high-yield, uncovered | [[Carry Trade]] |
+> | 5 | UIP | Same parity, with the *expected* future spot | [[Uncovered Interest Rate Parity (UIP)]] |
+> | 6 | Transaction risk | Hedge with a forward or with the money markets | [[Transaction Exchange Risk]], [[Forward Hedge vs Money Market Hedge]] |
+> | P | Problems | Yen premium, Zachy's Wine, CIP arbitrage | below |
+> 
+> ## Key terms
+> 
+> | Term | Meaning |
+> | --- | --- |
+> | Forward contract | Delivery of a set amount of one currency for another at a fixed future date |
+> | Forward rate $F$ | The exchange rate written into the forward contract |
+> | Forward premium | $F > S$: the denominator currency is worth more forward than spot |
+> | Forward discount | $F < S$: the denominator currency is worth less forward than spot |
+> | $i$, $i^*$ | Domestic and foreign interest rate for one period |
+> | CIP | $1 + i = \frac{F}{S}(1 + i^*)$, riskless, enforced by arbitrage |
+> | Covered interest arbitrage | Borrow cheap, convert, invest, sell forward: riskless profit when CIP fails |
+> | Carry trade | Borrow low-yield, invest high-yield, **no** forward cover |
+> | UIP | $1 + i = E_t\left[\frac{S(t+1)}{S(t)}\right](1 + i^*)$, holds in expectation only |
+> | Unbiasedness hypothesis | $F_t = E_t[S(t+1)]$: no systematic gap between forward and expected spot |
+> | Transaction exchange risk | Possible loss on a foreign currency payment or receipt due later |
+> | Forward hedge | Lock in the rate with a forward |
+> | Money market hedge | Spot transaction now plus borrowing/lending so nothing is mismatched later |
+> 
+> ## Formula sheet
+> 
+> | Formula | Use it when | Watch out |
+> | --- | --- | --- |
+> | $\dfrac{F - S}{S} \times \dfrac{360}{N_{\text{days}}}$ | Asked for a premium or discount "per annum" | Sign: + premium, minus discount, on the **denominator** currency |
+> | $1 + i = \dfrac{1}{S}(1 + i^*)F$ | Asked "does CIP hold?" | $S$, $F$ in home per foreign; $i$, $i^*$ for the **period**, not per annum |
+> | $F_{\text{parity}} = S \times \dfrac{1 + i}{1 + i^*}$ | Asked what the forward "should" be | Same units as above |
+> | $1 + i = E_t\left[\dfrac{S(t+1)}{S(t)}\right](1 + i^*)$ | UIP, carry trade questions | Expected spot, not $F$ |
+> | Period rate $= \text{annual} \times \dfrac{N_{\text{days}}}{360}$ | Any 90-day or 3-month problem | 3 months = divide by 4 |
+> 
+> [!tip] Your move: any CIP problem in four steps
+> 1. **Write the quote as home per foreign** ($S$ and $F$). Pick the U.S. as home if dollars are in the numerator.
+> 2. **Scale the rates to the period:** 3 months, divide by 4.
+> 3. **Compare** $1 + i$ (left) with $\frac{F}{S}(1 + i^*)$ (right).
+> 4. **Arbitrage, if they differ:** borrow on the smaller side, invest on the bigger side, sell forward today. Profit = what the bigger side returns minus what you owe.
+> 
+> ---
+> 
+> ## 1 Forward contracts, forward premium and discount
+> Concept: [[Forward Premium and Discount]]
+> 
+> A **forward contract** calls for delivery, at a fixed future date, of a specified amount of one currency against payment in another currency. The exchange rate specified in the contract is called the **forward rate**.
+> 
+> - **Forward premium:** occurs when the price of the currency contract is higher than the spot rate: $F_{\$/£} > S_{\$/£}$
+> - **Forward discount:** occurs when the price of the currency contract is lower than the spot rate: $F_{\$/£} < S_{\$/£}$
+> 
+> [!important] Note
+> 1. As with the terms appreciation and depreciation, the terms forward premium and forward discount refer to the currency that is in the **denominator** of the exchange rate. (In $F_{\$/£}$, a premium or discount is on the pound.)
+> 2. Premiums and discounts are often expressed as annualized percentages:
+> $$\text{Annualized percent} = \frac{\text{forward} - \text{spot}}{\text{spot}} \times \frac{360}{N_{\text{days}}}$$
+
+**L3.4.1** **Recognize** borrow low-yield currency, invest high-yield currency, leave exchange rate uncovered. Domestic gross proceeds per initial unit are $(1+i_f)S_T/S_0$; subtract $(1+i_d)$ to obtain profit per initial unit.
+
+**L3.4.2** **Explain** why adverse currency movements can erase the interest differential.
+
+### L3.5 — Uncovered interest parity
+
+> The foreign money market investment has the same ***expected*** return as the domestic investment.
+> 
+> $$1 + i = E_t\left[\frac{S(t+1)}{S(t)}\right] \times (1 + i^*)$$
+> 
+> **Unbiasedness hypothesis:** there is no systematic difference between the forward rate and the expected future spot rate: $F_t = E_t[S(t+1)]$. (If both CIP and UIP hold, this follows.)
+
+**L3.5.1** **Replace** the contracted forward $F$ with expected future spot $E_t[S_{t+1}]$. Compare expected, not guaranteed, returns.
+
+**L3.5.2** **Solve** $E_t[S_{t+1}]=S_t(1+i)/(1+i^*)$; **derive** unbiasedness $F_t=E_t[S_{t+1}]$ if both parity conditions hold.
+
+### L3.6 — Transaction exchange risk and hedging
+
+> **Transaction exchange risk:** the possibility of taking a loss in foreign exchange transactions.
+> 
+> How to avoid transaction exchange risk? **Hedging**: protect against losses.
+> - **Method 1, forward hedge:** use a forward contract and lock in a rate. No uncertainty.
+> - **Method 2, money market hedge:** make a transaction in the spot market to avoid a currency mismatch in the future.
+
+**L3.6.1** **Identify** payable or receivable, foreign amount $N$, maturity, spot, forward and period rates. Payable needs foreign currency; receivable supplies foreign currency.
+
+**L3.6.2** **Compute** forward maturity value $NF$ and money-market maturity value $(N/(1+i_f))S(1+i_d)$ for domestic-per-foreign quote. For payable borrow domestic, invest foreign; for receivable borrow foreign, invest domestic.
+
+**L3.6.3** **Compare** costs for payables (minimize) or receipts for receivables (maximize) at the same date. CIP implies equality.
+
+### L3.7 — Handout problem 1: forward discount
+
+> If the spot exchange rate of the yen relative to the dollar is ¥100/\$, and the 90-day forward rate is ¥90/\$, is the dollar at a forward premium or discount? Express the premium or discount as a percentage per annum for a 360-day year.
+
+**L3.7.1** **Extract** S=100, F=90 JPY/USD, N=90, denominator USD. **Calculate** (90−100)/100 × 360/90 = −40% per annum. **Classify** dollar discount.
+
+### L3.8 — Handout problem 2: forward and money-market hedge
+
+> Zachy's Wine is importing wine from France for €4 million. It is payable in 90 days.
+> - Spot exchange rate: \$1.10/€
+> - 90-day forward: \$1.08/€
+> - 90-day dollar interest rate: 6% p.a.
+> - 90-day euro interest rate: 13.519% p.a.
+
+**L3.8.1** **Extract** foreign payable €4m, 90 days, spot/forward, both annual rates. **Apply** the two methods above; compare maturity USD costs. Full worked answer retained below.
+
+### L3.9 — Handout problem 3: covered interest arbitrage
+
+> Currently, the spot exchange rate is \$1.50/£ and the three-month forward exchange rate is \$1.52/£. The three-month interest rate is 8.0% per annum in the U.S. and 5.8% per annum in the U.K. Assume that you can borrow as much as \$1,500,000 or £1,000,000.
+> 
+> a. Determine whether the covered interest rate parity is currently holding.
+> 
+> b. If the CIP is not holding, how would you carry out covered interest arbitrage? Show all the steps and determine the arbitrage profit.
+> 
+> c. Explain how the CIP will be restored as a result of covered arbitrage activities.
+
+**L3.9.1** **Test** parity with period rates, then **construct** cash-flow timeline and profit. **Explain** spot, forward and borrowing/lending pressure restoring equality. Worked solution and verification below.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > | | |
 > | --- | --- |

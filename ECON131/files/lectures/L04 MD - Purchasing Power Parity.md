@@ -21,6 +21,106 @@ prereqs:
 ---
 # ECON 131 Lecture 4: Purchasing Power Parity
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> OCS here preserves the existing handout transcription and notation; the original PDF has not been independently rechecked. Full previous notes, figures, links, and worked solutions follow. Study prompts are supplemental and numbered, not source quotations.
+
+### L4.1 — Law of one price
+
+> 1. Law of one price (LOOP): The price of a good, when denominated in a particular currency, is the same wherever in the world the good is being sold.
+
+**L4.1.1** **State** identical tradable goods should cost the same in a common currency when arbitrage is frictionless: $P_d=SP_f$.
+
+**L4.1.2** **Explain** departures using trade barriers, transport/transaction costs and nontradable components. **Convert** prices before comparing.
+
+### L4.2 — Price level, index and inflation
+
+> 2. A country's price level: the weighted average of the nominal prices of the goods and services consumed in the economy.
+> $$P(t,\$) = \sum_{i=1}^{N} w_i \, P(t,i,\$)$$
+> Price index: the ratio of a price level at one point in time to the price level in a designated base year.
+> $$PI(t+k,\$) = \frac{P(t+k,\$)}{P(t,\$)}$$
+> Inflation: change in price levels
+> $$\pi = \frac{P(t+k,\$) - P(t,\$)}{P(t,\$)} * 100\%$$
+
+**L4.2.1** **Build** price level $P_t=\sum_i w_iP_{i,t}$ from basket weights and nominal component prices; output currency per bundle.
+
+**L4.2.2** **Normalize** index $PI_t=P_t/P_{base}$ (multiply by 100 if base 100).
+
+**L4.2.3** **Calculate** inflation $\pi=(P_{t+1}-P_t)/P_t$; distinguish decimal and percent. Same formula works with comparable indexes.
+
+### L4.3 — Purchasing power
+
+> 3. Purchasing power: the amount of goods and services that can be purchased per unit of currency.
+>
+> Internal purchasing power of a dollar: the amount of goods and services that can be purchased with a dollar in the United States.
+>
+> External purchasing power of a dollar: the the amount of goods and services that can be purchased with a dollar outside the United States.
+>
+> e.g. Suppose the price level for the average consumption bundle is \$100 in the US, and €160 in Germany. The exchange rate is \$1.25/€. What is the internal and external purchasing power of \$1000?
+
+**L4.3.1** **Compute** domestic purchasing power of amount $A$: $A/P_d$ bundles; foreign purchasing power $A/(SP_f)$ bundles.
+
+**L4.3.2** **Check** currency units cancel. Higher price level means lower purchasing power, other things equal.
+
+### L4.4 — Absolute purchasing power parity
+
+> 4. Absolute purchasing power parity (PPP): the exchange rate will adjust to equalize the internal and external purchasing powers of a currency.
+> $$\frac{1}{P(t,\$)} = \frac{1}{S^{PPP}(t,\$/€)}\,\frac{1}{P(t,€)}$$
+> $$\Rightarrow S^{PPP}(t,\$/€) = \frac{P(t,\$)}{P(t,€)}$$
+
+**L4.4.1** **Equate** internal and external purchasing power $1/P_d=1/(SP_f)$ and isolate $S^{PPP}=P_d/P_f$.
+
+**L4.4.2** **Compare** actual exchange rate to PPP quote in the same orientation; foreign currency is expensive relative to PPP when S exceeds its PPP level.
+
+### L4.5 — Big Mac Index
+
+> 5. The BigMac Index
+>
+> Suppose the price of a Big Mac sandwich is \$5 in the US and ¥550 in Japan. The exchange rate quoted in the forex market is ¥100/\$. Is the Japanese yen overvalued or undervalued according to absolute purchasing power parity based on Big Mac's prices?
+
+**L4.5.1** **Extract** comparable prices $5 and ¥550; quote yen per dollar. **Compute** $S^{PPP}=550/5=110$ ¥/USD.
+
+**L4.5.2** **Compare** 100 versus 110: dollar buys fewer yen than PPP, so USD undervalued / JPY overvalued in this single-good example.
+
+### L4.6 — Relative PPP
+
+> 6. Relative PPP: the percentage change in the exchange rate just offsets the differential rates of inflation.
+> $$1 + s(t,\$/€) = \frac{1 + \pi(t,\$)}{1 + \pi(t,€)}$$
+> $$\Rightarrow s(t,\$/€) = \frac{\pi(t,\$) - \pi(t,€)}{1 + \pi(t,€)} \approx \pi(t,\$) - \pi(t,€)$$
+
+**L4.6.1** **Apply** $1+s=(1+\pi_d)/(1+\pi_f)$; $S_1=S_0(1+s)$. Input inflation rates in the numerator and denominator currencies respectively.
+
+**L4.6.2** **Approximate** $s\approx\pi_d-\pi_f$ only for small rates. **Check** higher numerator-currency inflation tends to weaken that currency.
+
+### L4.7 — Real exchange rate
+
+> 7. Real exchange rate: the nominal exchange rate multiplied by the ratio of the price levels
+> $$RS(t,\$/€) = \frac{S(t,\$/€) \times P(t,€)}{P(t,\$)}$$
+
+**L4.7.1** **Compute** $RS=SP_f/P_d$. Output domestic baskets per foreign basket, not a nominal currency quote.
+
+**L4.7.2** **Classify** $RS=1$ absolute PPP; above 1 foreign basket expensive, below 1 foreign basket cheap. **Compute change** via $(S_1/S_0)(P_{f,1}/P_{f,0})/(P_{d,1}/P_{d,0})-1$.
+
+### L4.8 — Handout exercise: hamburgers and sushi
+
+> Exercise:
+> Suppose the US and Japan only consume two types of goods: hamburgers and sushi. In the US, hamburgers account for 60% of the consumption bundle and sushi accounts for 40%. In Japan, hamburgers account for 40% of the consumption bundle and sushi accounts for 60%. Both hamburgers and sushi satisfy the law of one price. In 2020, a hamburger is as expensive as a box of sushi. In 2021, the price of hamburgers increases by 10%, and the price of sushi falls by 20%. 
+> 
+> 1). Assume the price of a hamburger and the price of a box of sushi are both 100 in 2020. What is the rate of inflation in each country in 2021?
+> 
+> 2). Suppose the exchange rate in 2020 is ¥100/\$. What is the exchange rate in 2021 if relative purchasing power parity holds?
+> 
+> 3). Suppose that in 2021, the dollar weakens relative to the yen by 10% during 2021. What would be the magnitude of the real depreciation of the dollar relative to the yen?
+
+**L4.8.1** **Compute** country-specific price levels from weights × goods prices; calculate inflation separately.
+
+**L4.8.2** **Apply** relative PPP with quote ¥/USD (Japan inflation numerator, US denominator).
+
+**L4.8.3** **Compute** actual real exchange-rate change using observed nominal depreciation and both price-level ratios. Worked exercise retained below.
+
+## Extended notes and worked problems (retained)
+
 Handout: [[econ131-lec04.pdf]] (2 pages). Reading: [[ECON 131 W2 Reading - Textbook Ch 8 - Purchasing Power Parity and Real Exchange Rates]]. Midterm 1, Tue 10-20.
 
 How to use this: text in quote blocks (>) is copied from the handout as closely as I can read it from the page. Anything under **Claude's explanation**, the folded answers, the tables I added and the **Fill in** lines are not in the handout. Your own class notes are left exactly as you typed them. After every folded answer and every explanation of mine there is a **My correction** box for you to overwrite me. Open the folded answers only after you've written your own.

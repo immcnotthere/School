@@ -36,9 +36,9 @@ related:
 ---
 # ECON 131 Lecture 1: Globalization and Multinationals
 
-Slides: [[econ131-lec01.pdf]] (21 slides). Textbook: [[ECON 131 W1 Reading - Textbook Ch 1 - Globalization and the Multinational Corporation]]. Catch-up inventory entry (auto-generated, left as it is): [[ECON 131 W1 Lecture - Lecture 1 - Globalization and multinationals]].
+Slides: [L01 PDF - Globalization and Multinationals.pdf](L01%20PDF%20-%20Globalization%20and%20Multinationals.pdf) (21 slides). Textbook: [[ECON 131 W1 Reading - Textbook Ch 1 - Globalization and the Multinational Corporation]]. Catch-up inventory entry (auto-generated, left as it is): [[ECON 131 W1 Lecture - Lecture 1 - Globalization and multinationals]].
 
-How to use this: text in quote blocks (>) is copied from the slides, checked against the slide images for every figure and table. **Figure** notes are my description of a chart: the numbers are my approximate readings off the picture, not printed on the slide. Anything labelled **Claude's explanation** is mine. After each of mine there is a **My correction** box for you to overwrite me. Your own notes go in the **My notes** boxes.
+How to use this: each slide quotation is followed by its numbered, exam-ready study material. Quotation blocks reproduce the existing slide transcription; figure descriptions and approximate chart readings are identified as such. Numbered study points paraphrase or interpret the source; supplemental explanations are explicitly marked. Correction and personal notes remain editable.
 
 **The question the lecture answers:** why study international finance, and is globalization good or bad?
 
@@ -67,6 +67,8 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 > Economic determinants of prices in international financial markets
 >
 > Decisions facing private individuals and enterprises, with topics including capital financing, investment, and risk management
+
+**L1.0.1 — Scope of international finance:** Explain prices in international financial markets and the financing, investment, and risk-management decisions of individuals and firms.
 
 > TEXTBOOK
 >
@@ -103,10 +105,10 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 >
 > Academic misconduct will be taken very seriously.
 
-**Claude's explanation (not in the handout):** the grading adds to 100%: $4 + 12 + 6 + 48 + 30 = 100$. The two midterms and the final carry 78% of the grade. Week 2 of the schedule is Lectures 3 and 4 (hedging, interest parity, PPP); week 3 is Lecture 5 (balance of payments, exchange rate systems).
+**Course logistics:** The grading adds to 100%; the midterms and final account for 78%. These administrative slides are retained for reference, not numbered as exam concepts.
 
 > [!note]- My correction
-> 
+>
 
 ## Slide 8: why study international finance?
 
@@ -117,27 +119,70 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 **L1.1.1.1 — Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
 
 > An event study
+>
+> **In 2022, the U.S. Dollar reached its strongest level in decades.**
+
 **L1.1.1.2 — Why now? An event study:** The historic appreciation of the U.S. dollar in 2022 underscores the continued importance of exchange rate movements in shaping global economic conditions.
 
+**Figure (my description):** a line chart titled "Trade-Weighted U.S. Dollar Index (Broad)", index level from 110 to 130 over 2000 to 2023. The line is mostly 112 to 122, then climbs sharply to a peak near 130 in late 2022, marked "Late 2022 Peak: Strongest since 1985". A box titled "Bilateral Impact (1-Year Appreciation)" reads: vs. British Pound (£): +9%; vs. Euro (€): +7%; vs. Japanese Yen (¥): +11.5%.
 
-> **Figure (my description):** a line chart titled "Trade-Weighted U.S. Dollar Index (Broad)", index level from 110 to 130 over 2000 to 2023. The line is mostly 112 to 122, then climbs sharply to a peak near 130 in late 2022, marked "Late 2022 Peak: Strongest since 1985". A box titled "Bilateral Impact (1-Year Appreciation)" reads: vs. British Pound (£): +9%; vs. Euro (€): +7%; vs. Japanese Yen (¥): +11.5%.
+**L1.1.1.3 — Trade-weighted dollar index:** A measure of the dollar's value against a basket of trading-partner currencies, weighted by trade importance. [[Trade-Weighted Dollar Index]] (Supplemental definition.)
 
-**In 2022, the U.S. Dollar reached its strongest level in decades.**
+**L1.1.1.4 — Dollar appreciation:** A dollar buys more foreign currency; other things equal, US imports become cheaper in dollars and US exports become more expensive in foreign currency. (Supplemental mechanism.)
+
+> [!note]- My correction
+> 
+
+## Slides 9 to 14: globalization, trade openness, financial openness
 
 ### L1.1.2 — Globalization and the rise of MNCs
 
+> GLOBALIZATION
+
 **L1.1.2.1 — Globalization:** The increasing economic integration and interdependence of national economies through cross-border flows of goods, services, capital, and labor.
 
-**L1.1.2.2 — Three drivers of the rise of multinational corporations (MNCs)**
+**Supplemental study material (user-confirmed outline; not quoted from the slide):**
 
->**Figure (slide 10, my description):** a line chart labelled "WORLD", percent from about 25 to 61, years 1970 to 2020. It rises from about 25% in 1970 to a first peak near 33% in 1974, stays 31 to 37% through the 1980s, climbs from the mid-1990s to about 50% in 2000, reaches about 61% in 2008, drops to about 52% in 2009, recovers to about 60% in 2011, then drifts down to about 52% in 2020 and back to about 56%.
+**L1.1.2.2 — Three drivers of the rise of multinational corporations (MNCs)**
 
 1. **L1.1.2.2.1 — Trade and financial liberalization**
    1. End of Bretton Woods (1971–73): transition away from fixed exchange rates.
    2. GATT Tokyo Round (1973–79): reduction of trade barriers.
    3. Greater freedom of international capital flows.
-   
-> **Figure (slide 13, my transcription):** "Trade flows. Largest global exporters, 2014, $trn" (source: IMF). Each country has an export bar (left) and an import bar (right), with exports and imports as a % of GDP:
+2. **L1.1.2.2.2 — Rise of newly industrialized countries (NICs)**
+   1. Expansion of global consumer markets.
+   2. Access to lower-cost labor and production.
+   3. Emergence of new international competitors.
+3. **L1.1.2.2.3 — Technological advancement**
+   1. Shipping: reduced transportation costs.
+   2. Telecommunications: reduced coordination costs.
+   3. Computing: improved management of international operations.
+
+**L1.1.2.3 — Underlying mechanism:** Fewer barriers, more markets, and lower operating costs made multinational expansion increasingly profitable.
+
+### L1.1.3 — Trade openness
+
+> **GROWTH OF TRADE OPENNESS** Source: World Bank
+
+**Figure (slide 10, my description):** a line chart labelled "WORLD", percent from about 25 to 61, years 1970 to 2020. It rises from about 25% in 1970 to a first peak near 33% in 1974, stays 31 to 37% through the 1980s, climbs from the mid-1990s to about 50% in 2000, reaches about 61% in 2008, drops to about 52% in 2009, recovers to about 60% in 2011, then drifts down to about 52% in 2020 and back to about 56%.
+
+**L1.1.3.1 — Trade openness:** The extent of an economy's international trade relative to its economic size. [[Trade Openness]]
+
+**L1.1.3.2 — Measurement (supplemental formula):**
+
+$$\text{Trade openness}=\frac{X+M}{GDP}$$
+
+**L1.1.3.3 — Global trend:** World trade relative to GDP rose substantially from 1970 to 2008, then fell and partially recovered. Globalization is not necessarily continuous.
+
+> **TRADE OPENNESS BY COUNTRY** Source: UNCAD
+
+**Figure (slides 11 and 12, my approximate readings):** bar charts of trade openness (a ratio from 0 to 0.8) for 1970, 1985, 2000 and 2009. Panel A: United States about 0.08, 0.17, 0.26, 0.27; United Kingdom about 0.33, 0.57, 0.57, 0.56; France about 0.26, 0.50, 0.61, 0.48; Germany about 0.35, 0.56, 0.66, 0.75; Japan about 0.19, 0.27, 0.22, 0.27; Australia about 0.23, 0.35, 0.43, 0.41. Panel B: Brazil about 0.13, 0.20, 0.21, 0.23; India about 0.07, 0.14, 0.27, 0.46; China (no 1970 bar) about 0.24, 0.45, 0.53; Russia (only 2000 and 2009 bars) about 0.69, 0.49.
+
+**L1.1.3.4 — Cross-country variation:** Trade openness generally increased across the countries shown, but its level and growth varied by country.
+
+> (slide 13, a chart from The Economist)
+
+**Figure (slide 13, my transcription):** "Trade flows. Largest global exporters, 2014, $trn" (source: IMF). Each country has an export bar (left) and an import bar (right), with exports and imports as a % of GDP:
 
 | Country | Exports, % of GDP | Imports, % of GDP | Marked |
 | --- | --- | --- | --- |
@@ -156,48 +201,103 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 | Belgium | 85.2 | 83.5 | net exporter |
 | Singapore | 133.1 | 118.9 | net exporter |
 | Mexico | 31.0 | 34.3 | net importer |
-  
 
-2. **L1.1.2.2.2 — Rise of newly industrialized countries (NICs)**
-   1. Expansion of global consumer markets.
-   2. Access to lower-cost labor and production.
-   3. Emergence of new international competitors.
-3. **L1.1.2.2.3 — Technological advancement**
-   1. Shipping: reduced transportation costs.
-   2. Telecommunications: reduced coordination costs.
-   3. Computing: improved management of international operations.
+**L1.1.3.5 — Net exporter:** A country whose exports exceed its imports: $X>M$.
 
-**L1.1.2.3 — Underlying mechanism:** Fewer barriers, more markets, and lower operating costs made multinational expansion increasingly profitable.
+**L1.1.3.6 — Net importer:** A country whose imports exceed its exports: $M>X$.
 
+**L1.1.3.7 — Openness versus trade balance:** Openness measures the sum of trade flows relative to GDP; net exports measure their difference. An open economy need not have a trade surplus. (Supplemental distinction.)
 
-**Figure (slides 11 and 12, my approximate readings):** bar charts of trade openness (a ratio from 0 to 0.8) for 1970, 1985, 2000 and 2009. Panel A: United States about 0.08, 0.17, 0.26, 0.27; United Kingdom about 0.33, 0.57, 0.57, 0.56; France about 0.26, 0.50, 0.61, 0.48; Germany about 0.35, 0.56, 0.66, 0.75; Japan about 0.19, 0.27, 0.22, 0.27; Australia about 0.23, 0.35, 0.43, 0.41. Panel B: Brazil about 0.13, 0.20, 0.21, 0.23; India about 0.07, 0.14, 0.27, 0.46; China (no 1970 bar) about 0.24, 0.45, 0.53; Russia (only 2000 and 2009 bars) about 0.69, 0.49.
+### L1.1.4 — Financial openness
 
+> **FINANCIAL OPENNESS OVER TIME** Source: Ito and Chinn 2016
+
+**Figure (slide 14, my approximate readings):** bars of "KA Openness" (capital account openness, 0 to 1, a red line at 1) for three groups across six periods:
+
+| Period | Industrial countries | Less developed | Emerging markets |
+| --- | --- | --- | --- |
+| 1970-1979 | 0.47 | 0.33 | 0.29 |
+| 1980-1989 | 0.59 | 0.30 | 0.26 |
+| 1990-1999 | 0.84 | 0.37 | 0.37 |
+| 2000-2004 | 0.93 | 0.44 | 0.51 |
+| 2005-2009 | 0.96 | 0.48 | 0.59 |
+| 2010-2014 | 0.95 | 0.47 | 0.53 |
+
+**L1.1.4.1 — Financial openness:** The degree to which capital is permitted to flow across national borders. [[Financial Openness (Capital Account Openness)]]
+
+**L1.1.4.2 — Cross-country trend:** Industrial countries became nearly fully open by the 2000s; emerging and less developed economies remained less open on average.
+
+**L1.1.4.3 — Capital controls and arbitrage (supplemental):** Restrictions on cross-border capital flows can prevent arbitrage from eliminating international price differences (e.g., the Kimchi premium).
+
+> [!note]- My correction
+> 
 
 ## Slide 15: multinational corporations
+
+### L1.2.1 — Multinational corporations
+
 > MULTINATIONAL CORPORATIONS (MNC)
 > • A MNC consists of a parent company in the firm's originating country and operating subsidiaries, branches and affiliates abroad
+
+**L1.2.1.1 — Multinational corporation (MNC):** A firm with a parent company in its home country and operating subsidiaries, branches, or affiliates abroad. [[Multinational Corporation (MNC)]]
+
+### L1.2.2 — Foreign market entry modes
+
 > • How they enter foreign markets
+
 > – Exporting/Importing
+
+**L1.2.2.1 — Exporting and importing:** Selling goods abroad or purchasing goods from abroad.
+
 > – Licensing: gives local firms the right to manufacture their products in exchange for fees
+
+**L1.2.2.2 — Licensing:** Allowing a foreign firm to manufacture products in exchange for fees.
+
 > – Franchising: provides sales or service strategies in exchange for fees
+
+**L1.2.2.3 — Franchising:** Providing a foreign firm with a business model or sales/service strategies in exchange for fees.
+
 > – Joint venture: two or more firms form a new legal entity, jointly owned by all of the firms
+
+**L1.2.2.4 — Joint venture:** Two or more firms create and jointly own a new legal entity.
+
 > – FDI: sets up production facilities by establishing new operations or acquiring business abroad
+
+**L1.2.2.5 — Foreign direct investment (FDI):** Establishing or acquiring business operations abroad.
+
 > – Greenfield: starts a company from scratch
 
-**Claude's explanation (not in the handout):** the list runs from least commitment (exporting) to most (FDI, greenfield). Concept notes: [[Multinational Corporation (MNC)]], [[MNC Foreign Market Entry Modes]].
+**L1.2.2.6 — Greenfield investment:** A form of FDI in which new foreign operations are built from scratch.
+
+**L1.2.2.7 — Resource commitment (supplemental):** Exporting generally requires less direct commitment abroad than ownership-based entry such as FDI; greenfield investment is a type of FDI, not a separate alternative. [[MNC Foreign Market Entry Modes]]
 
 > [!note]- My correction
 > 
 
 ## Slides 16 to 19: trade globalization, benefactor or menace?
+
+### L1.3.1 — Trade globalization: benefits and costs
+
 > GLOBALIZATION: BENEFACTOR OR MENACE?
 
 > TRADE GLOBALIZATION: BENEFACTOR OR MENACE?
 >
 > Benefits: lower goods prices, large foreign markets
+
+**L1.3.1.1 — Benefits of trade globalization:** (1) Lower goods prices for consumers; (2) access to larger foreign markets for producers.
+
 > Costs: revenue and job losses for some local manufacturers
+
+**L1.3.1.2 — Costs of trade globalization:** Import competition can reduce domestic manufacturers' revenues and employment.
+
 > Related Literature
 > Acemoglu et al (2016): empirical estimation of job losses from rising Chinese import competition (~20%)
+
+**L1.3.1.3 — Empirical evidence:** The lecture cites Acemoglu et al. (2016) as evidence of job losses associated with Chinese import competition. The slide's ~20% figure has no specified denominator in the transcription; do not interpret it as a share of all US jobs.
+
+**L1.3.1.4 — Distributional effects:** Trade can generate aggregate benefits while imposing concentrated costs on particular industries and workers. [[Trade Globalization Benefits and Costs]]
+
+### L1.3.2 — Trade war: 2018 and 2025
 
 > 2018 TRADE WAR
 >
@@ -207,33 +307,59 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 >
 > https://www.youtube.com/watch?v=Iwa3vLoeNmQ&t=63s&ab_channel=Vox
 
+**L1.3.2.1 — Trade war:** A conflict in which countries impose and retaliate with trade barriers, such as tariffs. (Supplemental definition.)
+
+**L1.3.2.2 — 2018 US–China trade war:** The US raised tariffs on steel, aluminum, and Chinese imports; China retaliated with tariffs on US goods. [[2018 US-China Trade War (Tariff Escalation)]]
+
 > What changed in the 2025 Trade War?
 
 **Figure (slide 19, my description):** a bar chart titled "\*2016 Trade Balance with China by Product", USD billions from +\$20 to −\$160, source U.S. Department of Commerce & Bloomberg. Only a few categories are positive (Agricultural Products about +\$17B, Transportation Equipment about +\$7B, Waste and Scrap about +\$5B). Most are negative, growing to the right: Electric Equipment & Appliances about −\$37B, Misc. Manufactured Com. about −\$35B, Apparel about −\$30B, and Computer & Electronic Products about −\$145B, by far the largest.
 
-**Claude's explanation (not in the handout):** the figure shows where the US trade deficit with China sits: mostly electronics and manufactured goods. That is why tariffs on those categories are the lever in both trade wars. Concept notes: [[Trade Globalization Benefits and Costs]], [[2018 US-China Trade War (Tariff Escalation)]].
+**L1.3.2.3 — Sectoral trade balances:** The chart shows the 2016 US trade deficit with China concentrated in manufactured goods, especially computers and electronics. It does not itself establish what changed in 2025.
+
+**L1.3.2.4 — 2025 comparison — open lecture question:** The supplied slide transcription asks this question but does not provide the answer; retain for lecture clarification rather than inventing one.
 
 > [!note]- My correction
 > 
 
 ## Slides 20 and 21: financial globalization and final thoughts
+
+### L1.3.3 — Financial globalization: benefits and costs
+
 > FINANCIAL GLOBALIZATION: BENEFACTOR OR MENACE?
 >
 > Benefits of openness
 > Domestic recessions can be buffered through borrowing
 > Cost of capital decreases
+
+**L1.3.3.1 — Recession buffering:** Access to foreign borrowing can cushion domestic recessions by supporting spending when domestic resources are constrained.
+
+**L1.3.3.2 — Lower cost of capital:** Access to international financing can reduce the cost of obtaining funds.
+
 > Costs of openness
 > Sudden stops
 > Tax evasion
+
+**L1.3.3.3 — Sudden stop:** An abrupt reduction or reversal of foreign financing that can force domestic spending to contract. [[Sudden Stop (Capital Flows)]]
+
+**L1.3.3.4 — Tax evasion:** Cross-border financial flows can facilitate concealment of taxable income or assets. [[Financial Globalization Benefits and Costs]]
+
+### L1.3.4 — Overall evaluation of globalization
 
 > GLOBALIZATION : BENEFACTOR OR MENACE?
 >
 > Final thoughts on globalization
 > Generally valuable
+
+**L1.3.4.1 — Overall conclusion:** Globalization is generally valuable, but its benefits and costs are unevenly distributed.
+
 > Gov need to intervene to better spread benefits from trade
+
+**L1.3.4.2 — Government role in trade:** Governments should help distribute the benefits of trade more widely.
+
 > Gov need to watch out for turbulences in international financial flows
 
-**Claude's explanation (not in the handout):** a **sudden stop** is when foreign lenders abruptly stop financing a country, which forces a sharp cut in spending. See [[Sudden Stop (Capital Flows)]] and [[Financial Globalization Benefits and Costs]]. Capital account openness in this lecture is the same idea as the capital account in [[L05 MD - Balance of Payments]].
+**L1.3.4.3 — Government role in finance:** Governments should monitor and manage risks associated with volatile international financial flows.
 
 > [!note]- My correction
 > 
@@ -244,7 +370,7 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 - 
 
 ## Related
-- Next: [[L02 MD - Exchange Rates]]
+- Next: [[ECON 131 Lecture 2 - Exchange Rates]]
 - Course hub: [[ECON 131]]
 
 > [!note] My notes

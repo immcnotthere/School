@@ -39,6 +39,395 @@ related:
 ---
 # ECON 131 Lecture 2: Exchange Rates
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> OCS here means excerpts from the verbatim class notes already in this repository, not a newly verified professor handout. Full previous notes, figures, links, and worked solutions follow. Study prompts are supplemental and numbered, not source quotations.
+
+### L2.1 — FX market structure
+
+> FOREX market done w/o any authorities involved btw two parties as opposed to on a centralized exchange = 'over the counter'
+> Centralized Exchange - Do need a centralized authority to allow for the exchange of assets
+> - e.g.
+> - The NY Stock Exchange would be a centralized exchange
+> the difference between a centralized and an over the counter
+> 
+> Currency exchange is an over-the-counter exchange market
+> 
+> ---
+> 
+> Very huge trading volume is measured in trillions of dollars
+> 
+> ---
+> Currency market is dispersed due to necessity of continuous operation and due to market realities
+> 
+> ---
+> You can always trade soemwhere in the world
+> 
+> ---
+> Lastly the currency market features low margins of profit
+> 
+> Homogeneous is a euro by whomever trades it. There's hardly no ability to find competitive advantage as there are homogenous goods. There is no advantage in a euro from one compared to another.
+> 
+> Q: How do institutions find a competitive advantage?
+> 
+> Business realationsships make the reality of the interbank advantage and not a uniquness in goods
+> 
+> ---
+> 
+> Major participants: large international banks
+> - BLA, DB, the large players, the interbank is a sort of wholesale distributor for the currency market
+> 
+> There are many other players
+> - Central banks, very frequent traders to regualte their own currency
+>     - We will talk about this later
+> 
+> - Multinational Firms
+>     - To do business across national lines
+> 
+> - Smaller Institutional Investors
+>     - Hedge Funds
+>         - Speculate on currency movements to make profits
+>         - Soros would be an example of a currency trader who made billions
+> 
+> ---
+
+**L2.1.1** **Define** OTC versus centralized exchange: bilateral dealer network versus organized exchange.
+
+**L2.1.2** **Identify** the participants and their motives: banks (dealing), central banks (policy), firms (commercial currency needs), investors (return/speculation).
+
+**L2.1.3** **Explain** continuous trading, homogeneous currency units, high turnover and low dealer margins.
+
+### L2.2 — Instruments
+
+> Instruments of Financial Currency Trading
+> - Spot Trading
+>     - Spot
+>         - A place w/ immediate exchange btw currencies
+>             - Most common tool used
+> 
+>     - Forward
+>         - A contract btw buy and sel to agree to exchange rate in the future
+>             - Allows a lock-in future exchange rate for future delivery
+>                 - Ex.
+>                     - We sign a contract to sell in 10 days at 1to1 euro to dollar regardless of the future exchange rate.
+>                     - Even tho the delviery may happen in the future
+> 
+> ---
+> 
+> Derivatives
+> 
+> (See sheet)
+> 
+> ---
+> Swap
+>         - Two parties exchange currencies for a certain length of time and agree to reverse the transaction at a later date
+>             - Ex.
+> Option
+> - The owner has the right but not the obligation to exchange money at a pre-agreed whose payoff over time is derived from the performance of underlying assets.
+> 
+> ---
+
+**L2.2.1** **Distinguish** spot (exchange near today), forward (binding future exchange), swap (exchange now and reverse later), option (right without obligation).
+
+**L2.2.2** **Recognize** the cash-flow timing, obligation, underlying currency and agreed price in each contract.
+
+### L2.3 — Exchange rates and direct/indirect quotes
+
+> Exchange rate: always in relative terms
+> 
+> ---
+> Let's learn about some popular currencies
+> USD\$
+> EUR (euro symbol)
+> ... (You get the idea)
+> currencies listed
+> GBP
+> JPY, symbol for this one also used for the CNY
+> 
+> Let's now try to express these exchange rates using these currencies
+> 
+> ---
+> 
+> If it takes 100 yuan to purchase 1 dollar
+> \# 100 / \$
+> 
+> Here the Hash is the placeholder for the Yuen symbol
+> 
+> Some textbooks put numbers in front of the symbol but our convention for this course is the symbol first
+> 
+> Read as 100 Yen a dollar
+> 
+> ---
+> 
+> Quoting
+> 
+> - Two methods
+>     - Direct and Indirect
+>         - Direct
+>             - With the domestic currency first, i.e. numerator of fraction \$.01 / Yen
+>         - Indirect
+>             - Quoting foreign currency first Yen100/\$
+> 
+> Example: Need 1k euros, have GBP.
+> .1 exchange is pound.9/euro (this is the DIRECT QUOTE)
+> .2 exchange is euro 2/GBP (this is the INDIRECT QUOTE)
+> 
+> ---
+
+**L2.3.1** **Read** $S_{A/B}$ as A currency units per one B. The denominator is the priced currency; domestic/foreign defines a direct quote.
+
+**L2.3.2** **Convert** B to A by multiplying by $S_{A/B}$; convert A to B by dividing. **Invert** by taking the reciprocal $S_{B/A}=1/S_{A/B}$.
+
+**L2.3.3** **Check** units cancel to the currency requested. The class notes have a yen/yuan mix-up and inconsistent illustrative quotes; do not treat those as identities.
+
+### L2.4 — Appreciation, depreciation, devaluation and trade
+
+> Appreciate/depcreciate - the value of a currency increases/decreases in terms of another
+> TRANSITIVE OBVIOUSLY - Relative to #
+> - e.g. The Yen has strengthened relative to the Dollar
+>     - This is typically for free-float currencies, which leads to currency dynamics influencing the value of it : it devalues and revalues
+> 
+> Devalue/Revalue - the value of a currency is changed by the domestic government
+> 
+>         - "fixed" "pegged"
+>     - China is known to change the currency value a lot by let the central bank be a player in the currency market
+>     - In this context devalue would be a better value as it is changed deliberately
+> 
+>     - If China is lowering the supply so the Yen is revalued in this particular example
+> 
+>     - So fixed or pegged receive the language of devalue or revalued as they have influence
+> 
+>     - The main reason is that China wants to keep the exrate to boost their exports
+> 
+> Important claim*star**star*
+> 
+> With devlauations, exports cheaper and imports become more expensive
+> 
+> With revaluations, exports costlier and imports cheaper
+> 
+> - Suppose China exports a shirt to the US, the original price is 100 yen in China
+> 
+> - IF the exchange rate is 4 yen per dollar then the price of the shirt will be 100 yen  divided by 4 yen per dollar = 25 dollars
+> 
+> - Under 5 yen/dollar 100 // 5 yen/dollar = \$20
+> 
+> This strategy is closely linked to its exports oriented industrial strategy
+> 
+> Exchange rate has played an important role in the success of the export strategy
+> 
+> Now the exchange rate is under 'managed floating'
+> 
+> It is no-longer compleletly fixed
+> 
+> Respond to Luis when you get out of class
+> 
+> ---
+
+**L2.4.1** **Classify** market-driven value increases/decreases as appreciation/depreciation; official changes in a peg as revaluation/devaluation.
+
+**L2.4.2** **Explain** a weaker currency generally makes exports cheaper to foreigners and imports dearer domestically, holding local prices fixed.
+
+**L2.4.3** **Calculate** foreign-currency export price: domestic good price divided by domestic currency per foreign unit. Check with 100/4=25 and 100/5=20.
+
+### L2.5 — Percentage change and inverse quotes
+
+> Quanitifying rate of change  (new-old/old)
+> e.g.
+> 2\$/GBP -> \$2.5/GBP
+> 
+> ( (2.5/GBP - \$2/GBP)/ \$2/GBP ) - 25%
+> 
+> GBP appreciates to \$ by 25%
+> 
+> So \$2/GBP = GBP .5/\$
+> 
+> \$2.5/GBP = GBP .4 / \$
+> 
+> ...
+> 
+> .4GBP/\$ - .5GBP/\$) / .5GBP/\$ = -20%
+> 
+> Interpret this as the dollar depreciates to GBP by 20%
+> 
+> STAR THIS IT WOULD NOT BE EASY FOR YOU TO TO DO THIS AT 5 LEVELS OF SEPERATION FROM THE BASIC CALCULATION EG -20% or messing with very awkward permutations
+> 
+> ---
+
+**L2.5.1** **Compute** $g=(S_1-S_0)/S_0$; inputs old and new exchange rates in identical units; output dimensionless percentage change in denominator currency.
+
+**L2.5.2** **Reverse** the currency of interest by inverting both rates first: $g_{inverse}=1/(1+g)-1=-g/(1+g)$.
+
+**L2.5.3** **Check** 2 → 2.5 USD/GBP: GBP +25%; USD −20%. Opposite signs, not equal magnitudes.
+
+### L2.6 — Market shocks and policy actions
+
+> BREXIT June 23 '16
+> 
+> Brexit - A single market buys them access to that single market
+> 
+> Since the UK is so heavily reliant on its exports, if that recession happened of course is going to plummet, on that single day started to sell the GBP and their assets, so the price plummeted. It lost 16% of its value.
+> 
+> And after 2016 manythings were going on w/in the UK.
+> 
+> Theresa May was pro-deal
+> - She wanted to negotiate with other EU members to stay as much as possible in the UK single market
+> 
+> In April 2024, the trade war 2 started in Trump's presidency
+> 
+> Preview of Trade War 2
+> - Dollar and Yuan lost around 10% of their values and the direction and magnitude were fundmeentally different dispite similarity in outcome.
+>     - US depreciated as a result of lack of demand for \$ized assets
+>     - US investors were shocked. They started to seek alternatives as some investors pulled out. So economic risk was sudddenly 'priced in'
+> 
+>     - IF the demand is low for the dollar, the value plummeted (relative in currency terms)
+> 
+>     - So put techinically **market dynamics** led the US dollar to drop
+>     - // I feel like this is the sort of techincal lang. she'll expect idk how to make a card out of that but like fs let's try and decompose the ability to differentiate between causes or levers by which these things can happen and the broadscale language to asses what happens thereby
+> - Yuan case:
+>     - The Chinese exchange rate devalued due to the Chinese Central Bank deciding to sell its currency in FEX market. It was an intentional supply shock. This was done deliberely to absorb the economic blow and protect its core industries
+> 
+>     - To stay competitive in the face of the tarrif they had to devaltute it despite the tarrif.
+> 
+> - The Dollar's plunge, -10.8% sufferest its worst first-half-year performance in over five decades
+>     - Heightened Recession Risk: Global investors bet that aggressive tarrifs would force the Federal Reserve into significant rate cuts ot protect US growth
+>     - Soaring Fiscal Deficits concerns over the us fiscal position erodeedd onfidence
+> 
+>     - Eroding instituational credibility
+>     - Public pressure on FEd REs independence further devalued
+> 
+> - Yuans decent
+>     - Even from the staggered chart, the main goal was to weaken the Yuan just enough to act as a tarrif offset for chinese exporter protecting manufacturing employment
+> 
+> ---
+> COnsequence of currency
+> - Protection for targeted industries
+> - Tarrif Tax on American Households
+>     - This tarrif may offer some protection did benefit from the competition
+>     - Domestic steel and aluminum producers benefited directly from the insulation provided by 25% tarrifs on foreign compeitits
+> - US the tariff Tax on American Households
+>     - US consumers faced a signiicant finaicial burden with the estiamted cost of tariffs on imported goods ranging from 1.1k to 1.8k annually per household.
+> 
+> When goods increase in price, the ability for market entry for retailers entry and lives in the market becomes more difficult as increased prices for wholesaling toys leads to increased prices passed onto customers leading to lower customership leading to exits from the market
+> 
+> ---
+> 
+> China's internal pivot: Industrial upgrades and sacrificies
+> 
+> Prioritizing a high tech future
+> - High-margin, "innovative sectors" were prioritized for state support and industrial upgrades, aligned with long-term strategic goals.
+> 
+> "Lethal" pressure on labor intensive exports
+> - Traditional, labor-intensive manufactureres faced immense pressure and the risk of mass unemployment as they sutruggled ot complete with the
+> 
+> The country wants to transoform, on high margin innovation
+> 
+> If look forward 1 dollar is about 6.8-6.7 to USD. This makes it fairly weak. Whether this is due to market dynamics and uncertainty can be shorted due to the undertanding that national uncertainty to trump is likely to resolve at the elapsement of his term for example.
+> 
+> LOOKING FORWARD: Currency report
+> 
+> She encourages us to do a lot of research
+> 
+> Let's get back to the original lecture materials.
+> 
+> Next we have some definitions.
+> 
+> ---
+
+**L2.6.1** **Trace** cause → demand or supply change → exchange-rate movement → trade or asset-price effect.
+
+**L2.6.2** **Distinguish** a market depreciation from an official devaluation. **Explain** why tariff and currency effects can offset one another without assuming full pass-through.
+
+**L2.6.3** Historical figures/dates in these class notes are not independently verified; use the lecture for exam framing and verify event claims before citing them.
+
+### L2.7 — Vehicle currency and cross rates
+
+> VEHICLE CURRENCY:
+> 
+> A currency that is used in many FEX transactions, USD is 90% of all transactions.
+> 
+> CROSS RATE:
+> 
+> Trading currency in NY market where both currencies ar enot expressed in USD e.g. GBP/EUR
+> 
+> ---
+
+**L2.7.1** **Define** vehicle currency as an intermediary currency used in transactions; a cross rate is an exchange rate between two currencies, often derived using a common vehicle currency.
+
+**L2.7.2** **Construct** $S_{A/C}=S_{A/B}S_{B/C}$; orient the pair so B cancels. Compare implied and quoted cross rates.
+
+### L2.8 — Triangular arbitrage
+
+> TRIANGULAR ARBITRAGE:
+> 
+> Trading 3 currencies in such a way that differences in prices can be arbitrated resulting in a market correcting profit.
+> 
+> E.g. 1.2EUR/GBP, GBP.8/\$, \$2/EUR
+> 
+> Can we make a profit w/ 10 EUR
+> 
+> 1. Sell Euros to GBP, here we divide and get 8.33 GBP alt,
+> 2. Now we sell pounds, buy dollars our 8.33 GBP gets converted at a rate of \$2/GBP into 16.67
+> 3. FInally we sell dollars to buy euros at an exchange rate to get from 16.67 USD  by .8 EUR/\$ giving us 13.34 EUR
+> 
+> That RoR is (13.34 -10)/10 = 33.4%
+> 
+> Q: Due to computerization are such vast TRI ARBIT harder to do? When there are large market forces i.e. Trumpian decision making is there anyway to bandwagon onto firms that make such trades and profit from their moneymaking or someone that will manage your money and use their algos? Does this difference suffer from the same issue as Quant Fi where finding Phi or whatever it is closes that gap due to slippage
+> 
+> The way we find it is in a triangular fashion
+> 
+> EUR/\$ < EUR/\$ * \$/GBP
+> 
+> Since the RoR is always a scalar proportion it is agnostic to quantity CETERIS PARIBUS
+> 
+> SLIPPAGE
+> 
+> EUR/USD > EUR/USD > USD / GBP
+> 
+> The inverse can also be profit making it just depends on relative ratio magnitude
+> 
+> ---
+> 
+> Is triangular arbitratage sustainable?
+> 
+> The answer is: no.
+> 
+> That arbitrage opp. the supply and demand conditions will be updated as the trade is made.
+> 
+> We will now discuss the mechanism by which that correction is made.
+> 
+> ---
+> 
+> If people funnel into the EUR to GBP conversion, the demand increases the value of the GBP, the second step increases the denominator likewise so if EUR to USD the USD will appreciate, and then the RHS will go down from the origin, until the LHS = RHS
+> 
+> **star** STAR I could not explain this, I do not have this in the mouth.
+> 
+> k
+> 
+> ---
+
+**L2.8.1** **Detect** inconsistent direct and indirect prices in the same units. Buy the currency via the cheaper route and sell via the dearer route.
+
+**L2.8.2** **Execute** a closed three-currency cycle using multiplication/division as units dictate; return to initial currency.
+
+**L2.8.3** **Calculate** profit $V_T-V_0$ and return $V_T/V_0-1$. **Check** the reverse loop and account for bid/ask and fees. The class-note example has inconsistent quote labels, so use the checked PS1 solution below.
+
+**L2.8.4** **Explain** arbitrage trades increase demand for cheaper routes and supply on expensive routes until the gap is removed under frictionless assumptions.
+
+### L2.9 — Kimchi premium and capital controls
+
+> Bitcoin aside:
+>
+> USD -> BTC -> KRW ->
+>
+> In FX world it's well known that there's the kimchi
+
+**L2.9.1** **Map** USD → BTC → KRW → USD; each leg must be executable to realize profit.
+
+**L2.9.2** **Identify** the blocked repatriation leg and explain how capital controls can prevent an apparent price difference from closing. This is a class aside, not a verified handout item.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > | | |
 > | --- | --- |
