@@ -112,8 +112,9 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 
 ### L1.1.1 — Relevance of international finance
 
-1. **Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
-2. **Why now? An event study:** The historic appreciation of the U.S. dollar in 2022 underscores the continued importance of exchange rate movements in shaping global economic conditions.
+**L1.1.1.1 — Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
+
+**L1.1.1.2 — Why now? An event study:** The historic appreciation of the U.S. dollar in 2022 underscores the continued importance of exchange rate movements in shaping global economic conditions.
 
 > Why study international finance ?
 >
@@ -129,6 +130,28 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 > 
 
 ## Slides 9 to 14: globalization, trade openness, financial openness
+
+### L1.1.2 — Globalization and the rise of MNCs
+
+**L1.1.2.1 — Globalization:** The increasing economic integration and interdependence of national economies through cross-border flows of goods, services, capital, and labor.
+
+**L1.1.2.2 — Three drivers of the rise of multinational corporations (MNCs)**
+
+1. **L1.1.2.2.1 — Trade and financial liberalization**
+   1. End of Bretton Woods (1971–73): transition away from fixed exchange rates.
+   2. GATT Tokyo Round (1973–79): reduction of trade barriers.
+   3. Greater freedom of international capital flows.
+2. **L1.1.2.2.2 — Rise of newly industrialized countries (NICs)**
+   1. Expansion of global consumer markets.
+   2. Access to lower-cost labor and production.
+   3. Emergence of new international competitors.
+3. **L1.1.2.2.3 — Technological advancement**
+   1. Shipping: reduced transportation costs.
+   2. Telecommunications: reduced coordination costs.
+   3. Computing: improved management of international operations.
+
+**L1.1.2.3 — Underlying mechanism:** Fewer barriers, more markets, and lower operating costs made multinational expansion increasingly profitable.
+
 > GLOBALIZATION
 
 > **GROWTH OF TRADE OPENNESS** Source: World Bank
