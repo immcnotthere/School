@@ -206,8 +206,8 @@ $$\text{Current account} + \text{Capital account} = 0$$
 
 ## PS3 Q2 — Monetary policy transmission (supporting review only)
 
-> [!warning] Source gap
-> The exact primary lecture has not been verified; Lecture 6 is absent from the repository. This material comes from PS3 p. 2 and uses L3 FX mechanisms and L5 NIPA/current-account context. It is not claimed to be L5 handout content.
+> [!note] Lecture attribution
+> The exact primary lecture has not been verified. [[ECON 131 Lecture 6 - Intentionally Omitted|Lecture 6 was intentionally omitted from the course sequence]]; it is not a missing file. This material comes from PS3 p. 2 and uses L3 FX mechanisms and L5 NIPA/current-account context. It is not claimed to be L5 handout content.
 
 **Original question:** What macroeconomic objectives may motivate the Fed to change the federal funds rate? Explain how a higher rate affects aggregate demand through consumption, business investment, and net exports.
 

@@ -29,7 +29,7 @@ The lecture notes contain the actual question, worked derivation, source/errata 
 | PS6 Q3 | Option hedge versus forward hedge | [[ECON 131 Lecture 15 - Risk Hedging and Swap#PS6 Q3 — Option hedge versus forward hedge|L15]] | [[ECON 131 Lecture 3 - Interest Rate Parity|L3]], [[ECON 131 Lecture 13 - Options|L13]], [[ECON 131 Lecture 14 - Option Pricing|L14]], [[ECON 131 Lecture 7 - Bonds and the term structure|L7]] |
 
 ## Source audit
-PS1–2 recovered from original Canvas PDFs in GitHub; PS3–6 from uploaded Canvas PDFs. L2–5, 7–9 retain original notes with homework added; L10–15 expanded from handouts. Lecture 6 is missing: no invented primary attribution for monetary-policy question. PS5–6 solutions are calculated study answers, not an official answer key. ACT/360 for PS6 Q3 is an explicit assumption. Earlier thin notes are superseded by sections in lecture notes; existing PS2 worked note and all source files remain intact.
+PS1–2 recovered from original Canvas PDFs in GitHub; PS3–6 from uploaded Canvas PDFs. L2–5, 7–9 retain original notes with homework added; L10–15 expanded from handouts. [[ECON 131 Lecture 6 - Intentionally Omitted|Lecture 6 was intentionally omitted from the course sequence]]; it is not a missing source. The primary lecture attribution for PS3 Q2 remains unverified. PS5–6 solutions are calculated study answers, not an official answer key. ACT/360 for PS6 Q3 is an explicit assumption. Earlier thin notes are superseded by sections in lecture notes; existing PS2 worked note and all source files remain intact.
 
 ## Closed-book review
 1. Work every question before expanding the answer callout.
