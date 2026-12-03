@@ -12,6 +12,78 @@ tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 14 - Option Pricing
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original PDF inspected from upload; repository source transcription: [L14 MD Source - Option Pricing.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L14%20MD%20Source%20-%20Option%20Pricing.md). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Diagrams and screenshots remain in the original PDF. Bold numbered actions are supplemental study material, not official solutions. Previous notes and worked problems are retained below.
+
+### L14.1 — Reminder: two pricing methods
+
+*OCS · p. 1*
+
+> Reminder: Two ways to calculate the value of an option:
+> Method 1: Find the combination of stock and loan that replicates an investment in the option
+> 
+> $$\delta=\frac{spread\ of\ possible\ option\ prices}{spread\ of\ possible\ share\ prices}$$
+> 
+> Method 2: Calculate the expected future value of the option in the hypothetical risk-neutral world and discount it at the risk-free interest rate
+> 
+> $$p=\frac{interest\ rate-downside\ change}{upside\ change-downside\ change}$$
+> $$value\ of\ optoin=\frac{expected\ value\ of\ option\ (as\ a\ function\ of\ p)}{1+interest\ rate}$$
+
+**L14.1.1** **Recall** L13: $\Delta=(V_u-V_d)/(S_u-S_d)$; match both states, find loan/deposit and price today.
+
+**L14.1.2** **Recall** $p=(r-d)/(u-d)$ with net changes; $V_0=(pV_u+(1-p)V_d)/(1+r)$.
+
+### L14.2 — Two-period options and delta
+
+*OCS · p. 1*
+
+> 1. Two-period options
+> 
+> Example:
+> 
+> The stock price of Heavy Metal (HM) changes only once a month: either it goes up by 20% or it falls by 16.7%. Its price now is \$40. The interest rate is 1% per month.
+> a) Use two methods to price a one-month call option with an exercise price of \$40.
+> b) What is the value of a two-month call option with an exercise price of \$40?
+> c) What is the option delta of the two-month call over the first one-month period?
+
+**L14.2.1** **Extract** $S_0=40,U=1.2,D=.833,r=.01,K=40$. Multiply each node by up/down factors.
+
+**L14.2.2** **Apply** terminal $\max(S_T-K,0)$; one-month price by replication and risk-neutral $p=(1.01-.833)/(1.2-.833)$.
+
+**L14.2.3** **Work backward** month 2 → each month-1 node → time 0; at each node take probability-weighted continuation value divided by 1.01.
+
+**L14.2.4** **Compute** initial delta $(V_{u,1}-V_{d,1})/(S_{u,1}-S_{d,1})$ using intermediate option values, not month-2 payoffs. Check two-month price $\approx4.013$, delta $\approx.5725$ with rounded down factor.
+
+### L14.3 — Foreign-currency option definitions
+
+*OCS · p. 1*
+
+> 2. A foreign currency call option gives the buyer of the option the right, but not the obligation, to buy a specific amount of foreign currency with domestic currency at an exchange rate stated in the contract. A foreign currency put option gives the buyer of the option the right, but not the obligation, to sell a specific amount of foreign currency for domestic currency at an exchange rate stated in the contract.
+
+**L14.3.1** **Identify** quantity $N$, strike $K$ domestic/foreign, terminal spot, domestic and foreign rates.
+
+**L14.3.2** **Write** domestic-currency payoff: call $N\max(S_T-K,0)$, put $N\max(K-S_T,0)$. Foreign deposit accrues foreign interest.
+
+### L14.4 — Currency call pricing
+
+*OCS · p. 1*
+
+> Example:
+> 
+> Suppose we want to price a 1-month European call option, which allows us to purchase 100 pounds at a strike price of \$1.52/£. The current spot exchange rate is \$1.5/£, and assume the spot rate will be either \$1.55/£ or \$1.45/£ one month from now. The USD interest rate is .5% per month and the GBP interest rate is 1% per month. What is the value of the option?
+
+**L14.4.1** **Extract** $N=100,K=1.52,S_0=1.50,S_u=1.55,S_d=1.45,r_d=.005,r_f=.01$; payoffs $V_u=3,V_d=0$ USD.
+
+**L14.4.2** **Construct** $x(1+r_f)S_u-L(1+r_d)=V_u$, $x(1+r_f)S_d-L(1+r_d)=V_d$, with foreign deposit $x$ today and USD loan $L$ today.
+
+**L14.4.3** **Subtract** to solve maturity foreign holding $\Delta_T=(3-0)/(.10)=30$ GBP; $x=30/1.01$, $L=30(1.45)/1.005$. Price $xS_0-L\approx1.27087$ USD.
+
+**L14.4.4** **Cross-check** $p=[S_0(1+r_d)/(1+r_f)-S_d]/(S_u-S_d)$; discount weighted payoff at domestic rate. Verify both state cash flows and quantity.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > Source: [L14 MD Source - Option Pricing.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L14%20MD%20Source%20-%20Option%20Pricing.md). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.

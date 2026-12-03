@@ -12,6 +12,112 @@ tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 13 - Options
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L13 PDF - Options.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L13%20PDF%20-%20Options.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Diagrams and screenshots remain in the original PDF. Bold numbered actions are supplemental study material, not official solutions. Previous notes and worked problems are retained below.
+
+### L13.1 — Option contract and exercise style
+
+*OCS · p. 1*
+
+> 1. Option: a contract that gives its owner the right to buy or sell assets at a specified exercise (or strike) price on or before a specified maturity date. A call option gives its owner the option to buy an asset and a put option gives its owner the option to sell an asset.
+> 
+> European option: exercised only at maturity. American option: exercised prior to or at maturity.
+
+**L13.1.1** **Identify** underlying, strike $K$, expiry $T$, call/put, long/short, quantity.
+
+**L13.1.2** **Write** long terminal payoff $C_T=\max(S_T-K,0)$, $P_T=\max(K-S_T,0)$; short position negates payoff.
+
+**L13.1.3** **Distinguish** payoff from profit (premium and financing), European from American exercise timing.
+
+### L13.2 — Put-call parity
+
+*OCS · p. 1*
+
+> 2. Put-call parity: value of call + present value of exercise price = value of put + share price
+
+**L13.2.1** **Memorize** $C_0+PV(K)=P_0+S_0$ for matched European options and non-dividend-paying stock under frictionless assumptions.
+
+**L13.2.2** **Derive** both portfolios yield $\max(S_T,K)$ at maturity; rearrange to solve unknown; verify equality.
+
+**L13.2.3** **Arbitrage** if violated under assumptions: buy cheaper replicating side, sell dearer.
+
+### L13.3 — Combining options
+
+*OCS · p. 1*
+
+> 3. Combining options
+> 
+> Suppose that you sell a six-month call option on stock Y with an exercise price of \$200 and buy a six-month put option on Y with an exercise price of \$50. Draw a position diagram showing the payoffs when the options expire.
+
+**L13.3.1** **Extract** short call $K_c=200$, long put $K_p=50$, expiry six months, unknown payoff as function of terminal $S_T$.
+
+**L13.3.2** **Write** signed components $-\max(S_T-200,0)+\max(50-S_T,0)$. Split at strikes $S_T<50$, $50\le S_T\le200$, $S_T>200$.
+
+**L13.3.3** **Evaluate** segments $50-S_T$, 0, $200-S_T$ respectively. Plot terminal price on x and combined payoff on y; check continuity at strikes. No premium → payoff, not profit.
+
+### L13.4 — Factors affecting option values
+
+*OCS · p. 1*
+
+> 4. Factors that affect option values:
+> Share price
+> Exercise price
+> Time to expiration
+> Price volatility
+> Risk-free rate
+
+**L13.4.1** **Identify** five inputs. Higher underlying price favors calls, higher strike favors puts; higher volatility generally increases vanilla option value, all else equal.
+
+**L13.4.2** **Qualify** time/rate effects by assumptions, exercise style and dividends.
+
+### L13.5 — Binomial method 1: replication
+
+*OCS · p. 1*
+
+> 5. Two ways to calculate the value of an option in a binomial model:
+> Method 1: Find the combination of stock and loan that replicates an investment in the option
+> 
+> $$\delta=\frac{spread\ of\ possible\ option\ prices}{spread\ of\ possible\ share\ prices}$$
+
+**L13.5.1** **Construct** two equations with unknown stock holding $\Delta$ and current bank deposit $B$: $\Delta S_u+B(1+r)=V_u$, $\Delta S_d+B(1+r)=V_d$.
+
+**L13.5.2** **Subtract** to obtain $\Delta=(V_u-V_d)/(S_u-S_d)$; substitute to obtain $B=(V_d-\Delta S_d)/(1+r)$.
+
+**L13.5.3** **Price** $V_0=\Delta S_0+B$. B<0 borrow, B>0 deposit; verify both maturity cash flows.
+
+### L13.6 — Binomial method 2: risk-neutral valuation
+
+*OCS · p. 1*
+
+> Method 2: Calculate the expected future value of the option in the hypothetical risk-neutral world and discount it at the risk-free interest rate
+> 
+> $$p=\frac{interest\ rate-downside\ change}{upside\ change-downside\ change}$$
+> $$value\ of\ optoin=\frac{expected\ value\ of\ option\ (as\ a\ function\ of\ p)}{1+interest\ rate}$$
+
+**L13.6.1** **Compute** net changes $u=S_u/S_0-1,d=S_d/S_0-1$; $p=(r-d)/(u-d)$. With gross factors use $(1+r-D)/(U-D)$.
+
+**L13.6.2** **Weight** state payoffs: $pV_u+(1-p)V_d$; discount by $1+r$. Check $0\le p\le1$.
+
+**L13.6.3** **Distinguish** pricing probability from actual probability; cross-check replication.
+
+### L13.7 — One-period call and put example
+
+*OCS · p. 1*
+
+> Example:
+> 
+> Assume there is a stock whose current price is \$50. The stock price one year from now can be either \$40 or \$60. The annual risk-free rate is 5.25%. We are interested to price a call/put option which expires in a year with a strike price of \$50.
+
+**L13.7.1** **Extract** $S_0=50,S_u=60,S_d=40,K=50,r=.0525$; call payoffs $(10,0)$; put $(0,10)$.
+
+**L13.7.2** **Apply** $p=(.0525+.2)/.4=.63125$; $C_0=10p/1.0525\approx5.99762$, $P_0=10(1-p)/1.0525\approx3.50356$.
+
+**L13.7.3** **Verify** $C_0+50/1.0525=P_0+50$; solve both by replication too.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > Source: [L13 PDF - Options.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L13%20PDF%20-%20Options.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.

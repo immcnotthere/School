@@ -12,6 +12,121 @@ tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 15 - Risk Hedging and Swap
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original PDF inspected from upload; repository source transcription: [L15 MD Source - Risk Hedging and Swap.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L15%20MD%20Source%20-%20Risk%20Hedging%20and%20Swap.md). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Diagrams and screenshots remain in the original PDF. Bold numbered actions are supplemental study material, not official solutions. Previous notes and worked problems are retained below.
+
+> [!note] Visual source
+> The two option examples on page 1 are embedded images, transcribed from the rendered page. The swap diagram on page 2 remains in the original PDF.
+
+### L15.1 — Hedge transaction risk with options
+
+*OCS · p. 1*
+
+> 1. Hedging transaction exchange risks with options
+
+**L15.1.1** **Classify** payable (buy foreign call; adverse appreciation) or receivable (buy foreign put; adverse depreciation).
+
+**L15.1.2** **Compute** domestic premium $P_0=N\times premium\ per\ unit$; divide quoted contract price by contract size if needed. Future premium $P_T=P_0(1+i_d)$ with period rate.
+
+**L15.1.3** **Model** payable cost $N\min(S_T,K)+P_T$, receivable proceeds $N\max(S_T,K)-P_T$. Compare with forward $NF$ at same date; solve equality and check branch.
+
+### L15.2 — Exporter: Pfimerc
+
+*OCS · p. 1*
+
+> On Friday, October 1, 2010, Pfimerc, an exporter of pharmaceutical products from the United States to the United Kingdom, knew it had an account receivable of £500,000 due on Friday, March 19, 2011. The following data were available:
+> Spot rate (U.S. cents per British pound): 158.34
+> 170-day forward rate (U.S. cents per British pound): 158.05
+> U.S. dollar 170-day interest rate: 0.20% p.a.
+> British pound 170-day interest rate: 0.40% p.a.
+> Option data for March contracts in ¢/£:
+> 
+> | Strike | Call Prices | Put Prices |
+> |---:|---:|---:|
+> | 158 | 5.00 | 4.81 |
+
+**L15.2.1** **Extract** £500,000 receivable, $K=1.58$ USD/GBP, put premium .0481, $F=1.5805$, annual USD rate .002. Convert cents to dollars; ACT/360 170/360.
+
+**L15.2.2** **Calculate** premium today $500000(.0481)=24050$ USD; future premium $\approx24072.71$; minimum receipt $500000(1.58)-24072.71=765927.29$.
+
+**L15.2.3** **Compare** forward 790250; indifference spot $(790250+24072.71)/500000\approx1.6286454$, above strike. Above threshold put hedge yields greater net receipt.
+
+### L15.3 — Importer: Orloge
+
+*OCS · p. 1*
+
+> Consider the case of an importer who must pay in the exporter’s currency. Here, the importer will use call options on the exporter’s currency to hedge.
+> 
+> Suppose it is Thursday, September 16, and Orloge, an importer of Swiss watches to the United States, has an account payable of CHF750,000 due on Wednesday, December 15. The following data are available:
+> Spot rate: 71.42¢/CHF
+> 90-day forward rate: 71.14¢/CHF
+> U.S. dollar 90-day interest rate: 3.75% p.a.
+> Swiss franc 90-day interest rate: 5.33% p.a.
+> Option data for December contracts (¢/CHF):
+> 
+> | Strike | Call | Put |
+> |---:|---:|---:|
+> | 70 | 2.55 | 1.42 |
+> | 72 | 1.55 | 2.40 |
+
+**L15.3.1** **Extract** CHF750,000 payable, call strikes .70/.72 USD/CHF and premiums .0255/.0155; USD period rate $.0375(90/360)$.
+
+**L15.3.2** **Calculate** ceilings $N[K+premium(1+i_d)]$, forward cost $N(.7114)$.
+
+**L15.3.3** **Solve** break-even spot $F-premium(1+i_d)$ on nonexercise branch; verify it lies below strike. Compare protection versus premium.
+
+### L15.4 — Swap
+
+*OCS · p. 1*
+
+> 2. Swaps are agreements between two counterparties to exchange a sequence of cash flows.
+
+**L15.4.1** **Define** swap; identify counterparties, dates, currencies, rates and principal exchanges if applicable.
+
+### L15.5 — Interest-rate swap
+
+*OCS · p. 1*
+
+> 3. An interest rate swap allows a multinational corporation (MNC) to change the nature of its debt from a fixed interest rate to a floating interest rate or from a floating interest rate to a fixed interest rate.
+
+**L15.5.1** **Trace** original debt + swap receipts and payments; net fixed or floating cash flows. Same-currency interest-rate swaps generally exchange interest, not principal.
+
+### L15.6 — Currency swap
+
+*OCS · p. 1*
+
+> 4. A currency swap allows a multinational corporation to change the currency of denomination of its debts.
+
+**L15.6.1** **Identify** original and desired liability currencies; construct loan plus swap net cash flows. Distinguish from single forward and interest-rate swap.
+
+### L15.7 — Comparative borrowing advantages
+
+*OCS · p. 1–2*
+
+> Comparative borrowing advantages in matched currency swaps
+> 
+> Consider two tire companies, Goodweek and Bridgerock, which both want to issue 5-year, fixed-rate debt. Suppose Goodweek wants to raise approximately \$200 million, and Bridgerock wants to raise €100 million, which is equal to \$200 million at the current exchange rate of \$2/€. Investment bankers are quoting dollar interest rates of 8.5% for Goodweek and 9.5% for Bridgerock, with annual interest payments. Both companies would have to pay a 1.875% fee to the banks for their help in issuing the bonds. It is also possible for the two firms to issue euro-denominated debt, in which case the size of the issue must be €100 million in order to raise \$200 million. Investment banks are quoting euro interest rates of 13.5% for Goodweek and 13.75% for Bridgerock. In both cases, there would be a 2.25% fee. Goodweek has positive euro cash flows from the sales of its products in Europe, and Bridgerock has positive dollar cash flows. The financial intermediary who coordinates the swap is Bank Carribus.
+
+**L15.7.1** **Compare** borrowing differentials: USD $9.5\%-8.5\%=1.00$ point; EUR $13.75\%-13.5\%=.25$ point. Goodweek relative advantage USD; Bridgerock EUR. Gross coupon differential .75 point before fees and terms.
+
+**L15.7.2** **Match** Goodweek USD borrowing swapped into EUR liabilities, Bridgerock EUR borrowing swapped into USD liabilities; operating revenues help service net liabilities.
+
+**L15.7.3** **Construct** initial proceeds and coupon/principal obligations with intermediary diagram p. 2. Apply AIC from L8 to net proceeds and cash flows; coupon is not AIC.
+
+### L15.8 — Credit default swap
+
+*OCS · p. 2*
+
+> 5. Credit default swap (CDS): a bilateral insurance contract between a protection buyer and a protection seller to protect against default on a specific bond or loan issued by a corporation or sovereign.
+
+**L15.8.1** **Identify** reference debt, protection buyer, seller, premium and contingent default payment.
+
+**L15.8.2** **Explain** credit-risk transfer and distinguish from currency and interest-rate swaps; counterparty risk remains.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > Source: [L15 MD Source - Risk Hedging and Swap.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L15%20MD%20Source%20-%20Risk%20Hedging%20and%20Swap.md). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.

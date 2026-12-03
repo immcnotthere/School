@@ -12,6 +12,113 @@ tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 11 - International Stock Markets
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L11 PDF - International Stock Markets.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L11%20PDF%20-%20International%20Stock%20Markets.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Diagrams and screenshots remain in the original PDF. Bold numbered actions are supplemental study material, not official solutions. Previous notes and worked problems are retained below.
+
+### L11.1 — Sharpe ratio
+
+*OCS · p. 1*
+
+> 1. Sharpe Ratio: $\frac{r-r_f}{\sigma}$
+> 
+> Ex: A portfolio consists of two U.S. equities, including 40% of stock A and 60% of stock B. The expected return of stock A is 10% and the expected return of stock B is 15%. The standard deviation of stock A’s return is 0.8 and the standard deviation of stock B’s return is 0.7. The correlation between the returns of asset A and asset B is 0. The risk-free rate is 1%.
+> a) What are the Sharpe ratios of stock A and stock B?
+> b) What is the Sharpe ratio of the portfolio?
+
+**L11.1.1** **Compute** excess return $E[r]-r_f$; divide by SD, not variance. Match periods.
+
+**L11.1.2** **Apply** individual Sharpe $.09/.8=.1125$, $.14/.7=.20$; portfolio mean $.4(.10)+.6(.15)=.13$; variance $.4^2(.8)^2+.6^2(.7)^2=.2788$; covariance zero.
+
+**L11.1.3** **Compare** portfolio Sharpe $.12/\sqrt{.2788}\approx.2273$ with both individual ratios. **Explain** diversification benefit.
+
+### L11.2 — Cross-listing and depositary receipts
+
+*OCS · p. 1*
+
+> 2. Cross-listing: when a firm lists its equity shares on one or more foreign stock exchange in addition to its domestic exchange.
+> 
+> Cross-listed stocks can be traded directly on a national stock market, but most often they are traded in the form of a depositary receipt (DR) , which represents a number of original shares held in custody by a financial institution in the country of the exchange. The best-known depositary receipts are American depositary receipts (ADRs) and global depositary receipts (GDRs).
+
+**L11.2.1** **Define** cross-listing, DR, ADR and GDR.
+
+**L11.2.2** **Distinguish** receipt traded on an exchange from underlying shares; domestic trading denomination need not remove economic FX exposure.
+
+### L11.3 — Vehicles for investing in foreign stocks
+
+*OCS · p. 1*
+
+> 3. How to invest in foreign stocks
+> – ADR companies
+> 
+> – closed-end funds/investment trusts: represent a fixed portfolio that may invest in the world markets. The only way to buy into this portfolio is for the investor to buy the fund from another investor selling it.
+> 
+> – open-end funds , where the portfolio grows with new investments and contracts with redemptions, and the fund is not traded on an exchange.
+> 
+> – exchange-traded funds (ETFs): investment funds traded on stock exchanges.
+
+**L11.3.1** **Classify** ADR, closed-end fund, open-end fund and ETF by what is bought and how it is traded.
+
+**L11.3.2** **Distinguish** secondary-market trading from fund subscription/redemption.
+
+### L11.4 — Dollar return and variance of foreign equities
+
+*OCS · p. 1*
+
+> 4. Dollar return and variance of investing in foreign equities
+> 
+> $$r(\$)=r(£)+s(\$/£)$$
+> $$\sigma^2(r(\$))=\sigma^2(r(£))+\sigma^2(s(\$/£))+2\rho\sigma[r(£)]\sigma[s(\$/£)]$$
+
+**L11.4.1** **Identify** local equity return $r_a$ and FX return $s$ in USD/foreign currency. Apply course additive convention; exact simple gross return is $(1+r_a)(1+s)$, so product term is omitted in approximation.
+
+**L11.4.2** **Decompose** variance into equity variance + FX variance + twice covariance. Convert covariance using $\rho\sigma_a\sigma_s$; square root at end.
+
+**L11.4.3** **Check** negative correlation may offset risk; FX exposure need not increase total variance.
+
+### L11.5 — Foreign-equity return example
+
+*OCS · p. 2*
+
+> Ex: Let the expected pound return on a U.K. equity be 15%, and let its volatility (measured by standard deviation) be 20%. The volatility of the dollar/pound exchange rate is 10%. The correlation (denoted as $\rho$) between the U.K. equity’s return in pounds and changes in the dollar/pound exchange rate is 0. Assume that the risk-free rate is 0 for a U.S. investor.
+> 
+> a. Compute the volatility of the dollar return on the U.K. equity.
+> 
+> b. If the pound is expected to appreciate by 5%, what is the Sharpe ratio of the U.K. equity investment?
+> 
+> c. What expected exchange rate change would you expect if the U.K. equity investment is to have a Sharpe ratio of 1.00?
+
+**L11.5.1** **Extract** $\mu_a=.15,\sigma_a=.20,\sigma_s=.10,\rho=0,r_f=0$.
+
+**L11.5.2** **Compute** $\sigma_\$=\sqrt{.04+.01}=.223607$; mean $.15+.05=.20$ under course convention; Sharpe $.20/.223607=.8944$.
+
+**L11.5.3** **Invert** target Sharpe 1: required USD mean .223607; implied FX appreciation $.223607-.15=.073607$.
+
+### L11.6 — Hurdle rate
+
+*OCS · p. 2*
+
+> 5. Hurdle rate: the lowest possible expected foreign return that must be earned for investors with purely domestic assets to improve their Sharpe ratio when they invest in that foreign market.
+> 
+> $$\rho\frac{E(r)-r_f}{\sigma(r)}\sigma(r^*)+r_f$$
+> 
+> Ex: Suppose the expected return for the United States is 10% and the std dev is .156,the correlation between the US and Japan’s stock markets is 0.37, risk-free rate in the US is 5%, std dev of Japan’s stock return is 0.225. What is the hurdle rate?
+
+**L11.6.1** **Build** domestic Sharpe $(.10-.05)/.156$; multiply correlation .37 and foreign SD .225; add .05. Hurdle $\approx7.67\%$.
+
+**L11.6.2** **Compare** foreign expected return to marginal diversification threshold. Lower correlation can lower hurdle; not a standalone CAPM return.
+
+### L11.7 — Home bias
+
+*OCS · p. 2*
+
+> 6. Home bias: the tendency for investors to invest in a large amount of domestic equities, despite the purported benefits of diversifying into foreign equities.
+
+**L11.7.1** **Define** home bias. **Explain** foregone diversification; possible information, familiarity and transaction-cost explanations are supplemental, not listed in handout.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > Source: [L11 PDF - International Stock Markets.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L11%20PDF%20-%20International%20Stock%20Markets.pdf). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
