@@ -109,6 +109,12 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 > 
 
 ## Slide 8: why study international finance?
+
+### L1.1.1 — Relevance of international finance
+
+1. **Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
+2. **Why now? An event study:** The historic appreciation of the U.S. dollar in 2022 underscores the continued importance of exchange rate movements in shaping global economic conditions.
+
 > Why study international finance ?
 >
 > An event study
