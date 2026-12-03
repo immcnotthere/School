@@ -112,24 +112,17 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 
 ### L1.1.1 — Relevance of international finance
 
+> Why study international finance ?
+
 **L1.1.1.1 — Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
 
+> An event study
 **L1.1.1.2 — Why now? An event study:** The historic appreciation of the U.S. dollar in 2022 underscores the continued importance of exchange rate movements in shaping global economic conditions.
 
-> Why study international finance ?
->
-> An event study
 
-> **In 2022, the U.S. Dollar reached its strongest level in decades.**
+> **Figure (my description):** a line chart titled "Trade-Weighted U.S. Dollar Index (Broad)", index level from 110 to 130 over 2000 to 2023. The line is mostly 112 to 122, then climbs sharply to a peak near 130 in late 2022, marked "Late 2022 Peak: Strongest since 1985". A box titled "Bilateral Impact (1-Year Appreciation)" reads: vs. British Pound (£): +9%; vs. Euro (€): +7%; vs. Japanese Yen (¥): +11.5%.
 
-**Figure (my description):** a line chart titled "Trade-Weighted U.S. Dollar Index (Broad)", index level from 110 to 130 over 2000 to 2023. The line is mostly 112 to 122, then climbs sharply to a peak near 130 in late 2022, marked "Late 2022 Peak: Strongest since 1985". A box titled "Bilateral Impact (1-Year Appreciation)" reads: vs. British Pound (£): +9%; vs. Euro (€): +7%; vs. Japanese Yen (¥): +11.5%.
-
-**Claude's explanation (not in the handout):** a **trade-weighted** index averages the dollar's value against many currencies, weighted by how much the US trades with each ([[Trade-Weighted Dollar Index]]). Appreciation here means the dollar bought more pounds, euros and yen, so US exports became costlier abroad and imports cheaper (the same direction as the −20% / +25% example earlier).
-
-> [!note]- My correction
-> 
-
-## Slides 9 to 14: globalization, trade openness, financial openness
+**In 2022, the U.S. Dollar reached its strongest level in decades.**
 
 ### L1.1.2 — Globalization and the rise of MNCs
 
@@ -137,34 +130,14 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 
 **L1.1.2.2 — Three drivers of the rise of multinational corporations (MNCs)**
 
+>**Figure (slide 10, my description):** a line chart labelled "WORLD", percent from about 25 to 61, years 1970 to 2020. It rises from about 25% in 1970 to a first peak near 33% in 1974, stays 31 to 37% through the 1980s, climbs from the mid-1990s to about 50% in 2000, reaches about 61% in 2008, drops to about 52% in 2009, recovers to about 60% in 2011, then drifts down to about 52% in 2020 and back to about 56%.
+
 1. **L1.1.2.2.1 — Trade and financial liberalization**
    1. End of Bretton Woods (1971–73): transition away from fixed exchange rates.
    2. GATT Tokyo Round (1973–79): reduction of trade barriers.
    3. Greater freedom of international capital flows.
-2. **L1.1.2.2.2 — Rise of newly industrialized countries (NICs)**
-   1. Expansion of global consumer markets.
-   2. Access to lower-cost labor and production.
-   3. Emergence of new international competitors.
-3. **L1.1.2.2.3 — Technological advancement**
-   1. Shipping: reduced transportation costs.
-   2. Telecommunications: reduced coordination costs.
-   3. Computing: improved management of international operations.
-
-**L1.1.2.3 — Underlying mechanism:** Fewer barriers, more markets, and lower operating costs made multinational expansion increasingly profitable.
-
-> GLOBALIZATION
-
-> **GROWTH OF TRADE OPENNESS** Source: World Bank
-
-**Figure (slide 10, my description):** a line chart labelled "WORLD", percent from about 25 to 61, years 1970 to 2020. It rises from about 25% in 1970 to a first peak near 33% in 1974, stays 31 to 37% through the 1980s, climbs from the mid-1990s to about 50% in 2000, reaches about 61% in 2008, drops to about 52% in 2009, recovers to about 60% in 2011, then drifts down to about 52% in 2020 and back to about 56%.
-
-> **TRADE OPENNESS BY COUNTRY** Source: UNCAD
-
-**Figure (slides 11 and 12, my approximate readings):** bar charts of trade openness (a ratio from 0 to 0.8) for 1970, 1985, 2000 and 2009. Panel A: United States about 0.08, 0.17, 0.26, 0.27; United Kingdom about 0.33, 0.57, 0.57, 0.56; France about 0.26, 0.50, 0.61, 0.48; Germany about 0.35, 0.56, 0.66, 0.75; Japan about 0.19, 0.27, 0.22, 0.27; Australia about 0.23, 0.35, 0.43, 0.41. Panel B: Brazil about 0.13, 0.20, 0.21, 0.23; India about 0.07, 0.14, 0.27, 0.46; China (no 1970 bar) about 0.24, 0.45, 0.53; Russia (only 2000 and 2009 bars) about 0.69, 0.49.
-
-> (slide 13, a chart from The Economist)
-
-**Figure (slide 13, my transcription):** "Trade flows. Largest global exporters, 2014, $trn" (source: IMF). Each country has an export bar (left) and an import bar (right), with exports and imports as a % of GDP:
+   
+> **Figure (slide 13, my transcription):** "Trade flows. Largest global exporters, 2014, $trn" (source: IMF). Each country has an export bar (left) and an import bar (right), with exports and imports as a % of GDP:
 
 | Country | Exports, % of GDP | Imports, % of GDP | Marked |
 | --- | --- | --- | --- |
@@ -183,27 +156,22 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 | Belgium | 85.2 | 83.5 | net exporter |
 | Singapore | 133.1 | 118.9 | net exporter |
 | Mexico | 31.0 | 34.3 | net importer |
+  
 
-> **FINANCIAL OPENNESS OVER TIME** Source: Ito and Chinn 2016
+2. **L1.1.2.2.2 — Rise of newly industrialized countries (NICs)**
+   1. Expansion of global consumer markets.
+   2. Access to lower-cost labor and production.
+   3. Emergence of new international competitors.
+3. **L1.1.2.2.3 — Technological advancement**
+   1. Shipping: reduced transportation costs.
+   2. Telecommunications: reduced coordination costs.
+   3. Computing: improved management of international operations.
 
-**Figure (slide 14, my approximate readings):** bars of "KA Openness" (capital account openness, 0 to 1, a red line at 1) for three groups across six periods:
+**L1.1.2.3 — Underlying mechanism:** Fewer barriers, more markets, and lower operating costs made multinational expansion increasingly profitable.
 
-| Period | Industrial countries | Less developed | Emerging markets |
-| --- | --- | --- | --- |
-| 1970-1979 | 0.47 | 0.33 | 0.29 |
-| 1980-1989 | 0.59 | 0.30 | 0.26 |
-| 1990-1999 | 0.84 | 0.37 | 0.37 |
-| 2000-2004 | 0.93 | 0.44 | 0.51 |
-| 2005-2009 | 0.96 | 0.48 | 0.59 |
-| 2010-2014 | 0.95 | 0.47 | 0.53 |
 
-**Claude's explanation (not in the handout):**
-- **Trade openness** is trade divided by GDP: $\text{openness} = \dfrac{\text{exports} + \text{imports}}{\text{GDP}}$ (the slides do not give the formula; check the textbook). See [[Trade Openness]].
-- **Financial (capital account) openness** measures how freely money can move across the border: [[Financial Openness (Capital Account Openness)]]. Industrial countries are near fully open; less developed countries and emerging markets are about halfway.
-- The same theme runs through your Kimchi premium notes: openness is what lets arbitrage close gaps. A closed capital account (Korea's limits) leaves the gap open.
+**Figure (slides 11 and 12, my approximate readings):** bar charts of trade openness (a ratio from 0 to 0.8) for 1970, 1985, 2000 and 2009. Panel A: United States about 0.08, 0.17, 0.26, 0.27; United Kingdom about 0.33, 0.57, 0.57, 0.56; France about 0.26, 0.50, 0.61, 0.48; Germany about 0.35, 0.56, 0.66, 0.75; Japan about 0.19, 0.27, 0.22, 0.27; Australia about 0.23, 0.35, 0.43, 0.41. Panel B: Brazil about 0.13, 0.20, 0.21, 0.23; India about 0.07, 0.14, 0.27, 0.46; China (no 1970 bar) about 0.24, 0.45, 0.53; Russia (only 2000 and 2009 bars) about 0.69, 0.49.
 
-> [!note]- My correction
-> 
 
 ## Slide 15: multinational corporations
 > MULTINATIONAL CORPORATIONS (MNC)
