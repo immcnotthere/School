@@ -6,6 +6,84 @@ course: "ECON 131"
 status: draft
 prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
 ---
+
+
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L08 PDF - Debt financing.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L08%20PDF%20-%20Debt%20financing.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Original diagrams remain in the PDF. Bold, numbered action units are supplemental study material, not official answers. Previous worked notes and problem-set links are retained below.
+
+### L8.1 — Sources of funds
+
+*OCS · p. 1*
+
+> 1. Sources of funds for MCNs
+> Internal funds — retained earnings
+> External funds — debt/equity/loans
+> 
+> Financing mix around the world:
+> Equity and bond markets dominate in the U.S.
+> Bond market dominates in Japan
+> Loans dominate in Europe
+
+**L8.1.1** **Classify** internal retained earnings versus external debt, equity and loans.
+
+**L8.1.2** **Compare** lecture examples of financing mixes; these are not updated market statistics.
+
+### L8.2 — All-in-cost
+
+*OCS · p. 1*
+
+> 2. AIC (all-in-cost): The discount rate that equates the present value of all the future interest rate and principal payments to the net proceeds received by the issuer.
+> 
+> Ex. Suppose Intel wishes to raise \$ 2 billion by issuing a five-year bond. The price is \$ 995.18 per \$ 1000 face value. The coupon is 5.125% and the fees are 0.275%. What is the AIC of the bond?
+
+**L8.2.1** **Extract** proceeds per face unit, fee basis, coupon, maturity. With fee on face, $P_{net}=995.18-.00275(1000)=992.43$; $c=.05125(1000)=51.25$.
+
+**L8.2.2** **Solve** $992.43=\sum_{t=1}^5 51.25/(1+AIC)^t+1000/(1+AIC)^5$.
+
+**L8.2.3** **Check** fees reduce proceeds and therefore raise the implied cost versus gross-proceeds yield, all else equal.
+
+### L8.3 — Domestic, foreign and Eurobonds
+
+*OCS · p. 1*
+
+> 3. The international character of debt
+> Domestic bonds are issued and traded within an internal debt market.
+> International bonds are traded outside the country of the issuer. There are two types of international bonds: 1) Foreign bonds are issued in a domestic market by a foreign borrower, denominated in the domestic currency, marketed to domestic residents, and regulated by the domestic authorities. 2) Eurobond is denominated in one or more currencies but is traded in external markets outside the borders of the countries issuing the currencies.
+
+**L8.3.1** **Classify** by issuer home, issue market and currency. Foreign bond: foreign issuer in domestic market/currency. Eurobond: external market outside issuing currency's country.
+
+**L8.3.2** **Distinguish** Eurobond from euro-denominated bond: need not be EUR.
+
+### L8.4 — Currency denomination and break-even FX
+
+*OCS · p. 1*
+
+> 4. Currency of denomination
+> 
+> Ex. A company wishes to raise \$5,000,000 with debt financing. The funds will be repaid with interest in 1 year. The company is considering either borrowing USD at 1.50% or borrowing EUR at 3.00%. The current spot rate is USD .95/EUR. What is the projected USD/EUR rate for which the expected interest costs would be the same for the two loans?
+
+**L8.4.1** **Extract** $D=5000000$ USD, $i_d=.015,i_f=.03,S_0=.95$ USD/EUR; unknown $S_1^*$.
+
+**L8.4.2** **Construct** foreign loan $D/S_0$ EUR → grow by $1+i_f$ → convert at $S_1$; domestic repayment $D(1+i_d)$.
+
+**L8.4.3** **Equate** and cancel $D$: $S_1^*=S_0(1+i_d)/(1+i_f)\approx .93617$ USD/EUR. Above threshold foreign loan is dearer; below cheaper.
+
+### L8.5 — Centralized versus decentralized debt
+
+*OCS · p. 1*
+
+> For MNCs (see graph at the end):
+> Centralized debt denomination: debts for both the parent company and its foreign subsidiaries are denominated in home currencies.
+> Decentralized debt denomination: the parent company borrows in the countries and currencies where the subsidiaries operate or to which it exports.
+
+**L8.5.1** **Distinguish** centralized home-currency funding versus funding where subsidiaries operate.
+
+**L8.5.2** **Explain** natural hedging: match service currency to operating inflows; compare currency exposures as well as coupons. **Inspect** diagram p. 2.
+
+## Extended notes and worked problems (retained)
+
 Source: `~/Documents/ECON131/Lectures/L08 PDF - Debt financing.pdf` (vault copy `econ131-lec08`) (Chenyue Hu, "Debt Financing"), 2 pages. Each topic below has: handout text, definition, formula, use case, what generalizes, and the fill-out of the handout example. Builds directly on [[ECON 131 Lecture 7 - Bonds and the term structure]] (PV, ytm, spot rates).
 
 ## Map

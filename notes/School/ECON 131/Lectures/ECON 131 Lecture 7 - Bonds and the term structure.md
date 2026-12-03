@@ -5,6 +5,166 @@ domain: econ
 course: "ECON 131"
 status: draft
 ---
+
+
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L07 PDF - Bonds and the term structure.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L07%20PDF%20-%20Bonds%20and%20the%20term%20structure.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Original diagrams remain in the PDF. Bold, numbered action units are supplemental study material, not official answers. Previous worked notes and problem-set links are retained below.
+
+### L7.1 — Compound interest
+
+*OCS · p. 1*
+
+> 1. Compound interest rates – used when interest is calculated but not paid.
+> 
+> $$r=(1+r_1)(1+r_2)\ldots(1+r_n)-1$$
+
+**L7.1.1** **Recognize** reinvestment; each growth factor acts on the accumulated balance.
+
+**L7.1.2** **Calculate** cumulative return: multiply $(1+r_t)$, subtract 1. Equal rates: $(1+r)^n-1$.
+
+**L7.1.3** **Check** two periods at 5% give $1.05^2-1=10.25\%$, not 10%.
+
+### L7.2 — Nominal versus effective interest
+
+*OCS · p. 1*
+
+> 2. Nominal/stated rate versus effective rate
+> nominal annual rate and six-month rate
+> effective annual rate and six-month rate
+> nominal annual rate and effective annual rate $r_{1yr}=(1+\frac{i_{1yr}}n)^n-1$
+
+**L7.2.1** **Identify** stated annual rate $i_{1yr}$ and frequency $n$ periods/year.
+
+**L7.2.2** **Convert** stated to periodic $i_{1yr}/n$; compound to effective annual $(1+i_{1yr}/n)^n-1$.
+
+**L7.2.3** **Invert** effective annual rate to periodic $(1+r_{1yr})^{1/n}-1$; do not simply divide effective annual rate.
+
+### L7.3 — Present and future value
+
+*OCS · p. 1*
+
+> 3. Present value and future value
+> With $n$ periods and interest rate $r$ in each period,
+> 
+> $$FV=PV(1+r)^n,\qquad PV=\frac{FV}{(1+r)^n}$$
+> 
+> Example: Michael is interested to purchase some asset that will be worth \$120,000 in two years from today. How much money Michael will need to deposit in a savings account that bears 7% interest per year calculated annually to purchase the asset in two years? What if interest is calculated quarterly?
+
+**L7.3.1** **Identify** terminal amount $FV$, period rate $r$, periods $n$; unknown deposit $PV$.
+
+**L7.3.2** **Calculate** annual $120000/1.07^2$; quarterly $120000/(1+.07/4)^8$. **Check** more frequent compounding at identical stated rate reduces required deposit.
+
+### L7.4 — Bond cash flows and discount factors
+
+*OCS · p. 1*
+
+> 4. Bond: a financial asset that promises its owner periodic interest payment, in addition to the face value of the bond.
+> 
+> - Face value – the nominal value of the bond, or the bond’s principal. This is the amount that the issuer of the bond promises to pay the investor when the bond matures.
+> - Coupon – the periodic amount that the owners of the bond receive as interest payment.
+> 
+> Discount factor: present value of \$1 at time t.
+
+**L7.4.1** **Extract** face value $F$, stated annual coupon rate $k$, payment frequency $m$, maturity, market rate. Coupon $c=Fk/m$, final cash flow $c+F$.
+
+**L7.4.2** **Discount** each cash flow by $DF_t=(1+r_t)^{-t}$ with rates and time measured consistently.
+
+**L7.4.3** **Distinguish** coupon rate (contract), yield (price-implied return), spot rate (date-specific discount rate).
+
+### L7.5 — Bond price
+
+*OCS · p. 1*
+
+> $$PV=\frac{coupon}{(1+r)}+\frac{coupon}{(1+r)^2}+\frac{coupon}{(1+r)^3}+\ldots+\frac{coupon}{(1+r)^n}+\frac{Face\ Value}{(1+r)^n}=coupon\times\frac{(1+r)^n-1}{r\times(1+r)^n}+\frac{Face\ Value}{(1+r)^n}$$
+> 
+> Example: A governmental bond is issued with a face value of \$1,000. The bond will mature in 10 years and they pay 7% interest per year. What is the value of the bond if the discount rate is 5%?
+
+**L7.5.1** **Decompose** price into coupon annuity plus discounted principal: $P=\sum CF_tDF_t$.
+
+**L7.5.2** **Substitute** $c=70,F=1000,r=.05,n=10$; $P=70[1-1.05^{-10}]/.05+1000/1.05^{10}\approx1154.43$.
+
+**L7.5.3** **Check** coupon rate greater than discount rate gives price above par under flat rates.
+
+### L7.6 — Yield to maturity
+
+*OCS · p. 1*
+
+> Yield to maturity (ytm): rate of return earned by an investor who buys the bond today, assuming the bond will be held until maturity.
+> 
+> $$PV=\frac{coupon}{(1+ytm)}+\frac{coupon}{(1+ytm)^2}+\frac{coupon}{(1+ytm)^3}+\ldots+\frac{coupon+Face\ Value}{(1+ytm)^n}$$
+
+**L7.6.1** **Recognize** unknown is the yield, not price. Use observed price and promised cash flows; solve nonlinear equation for discount rate.
+
+**L7.6.2** **Check** repricing at solved yield returns observed price. Realized return requires payment and reinvestment assumptions.
+
+### L7.7 — Term structure and bootstrapping
+
+*OCS · p. 2*
+
+> 5. Term structure: the relationship between short- and long-term spot interest rates.
+> 
+> Spot interest rate $r_t$: discount rate for the cash flows that take place at time t.
+> 
+> Example: Suppose the face value is 100. Calculate 1-,2-,3- year spot rates
+> 
+> Data on bonds with different time to maturity
+> 
+> | Maturity | Coupon | Price |
+> |---|---:|---:|
+> | 1 | 0 | 95.22 |
+> | 2 | 4.5 | 99.40 |
+> | 3 | 5 | 99.16 |
+> | 4 | 6 | 99.91 |
+> | 5 | 5.5 | 98.38 |
+
+**L7.7.1** **Bootstrap** $DF_1=95.22/100$; $DF_2=(99.40-4.5DF_1)/104.5$; $DF_3=(99.16-5DF_1-5DF_2)/105$.
+
+**L7.7.2** **Convert** each discount factor to spot rate $r_t=DF_t^{-1/t}-1$.
+
+**L7.7.3** **Verify** reprice each original bond using its dated cash flows and solved discount factors.
+
+### L7.8 — Why the term structure generally increases
+
+*OCS · p. 2*
+
+> Generally the term structure increases in t. There are three reasons.
+> 
+> 1) Belief that short term interest rate will be higher in the future.
+> 
+> Suppose there are two investment options. You can do a long-run investment at two-year annual rate of $r_2$, or you can do a short-term investment with current one-year rate of $r_1$. Which investment you choose will depend on your forecast of future one-year rate $r_{fut}$.
+> 
+> The expectations hypothesis: long-term interest rates are a weighted average of the current short-term rate and expected future short-term rates.
+> 
+> 2) Risk of higher future inflation.
+> 
+> Fisher Equation: $1+r_{nominal}=(1+r_{real})\times(1+\pi)$
+> 
+> 3) Greater exposure of long-term bonds to changes in interest rates.
+
+**L7.8.1** **Equate** two-year gross returns: $(1+r_2)^2=(1+r_1)(1+r_{fut})$ in the simplified expectations model; solve $r_{fut}=(1+r_2)^2/(1+r_1)-1$.
+
+**L7.8.2** **Decompose** nominal return into purchasing-power growth and inflation: $r_{real}=(1+r_{nominal})/(1+\pi)-1$; small-rate approximation $r_{nominal}\approx r_{real}+\pi$.
+
+**L7.8.3** **Explain** long bonds' greater rate sensitivity; inflation and term premia can raise longer yields. The curve need not always slope upward.
+
+### L7.9 — Bond-pricing exercises
+
+*OCS · p. 2*
+
+> More exercise questions on bond pricing: Calculate the price of bonds in the following cases when the effective annual discount rate is 1%. Assume the face value is \$100.
+> 1) A 6-month Treasury with no coupon.
+> 2) A 2-year U.S. corporate bond that pays 5% in the first year and 2% in the second year.
+> 3) A Consol that pays 2% per year indefinitely.
+> 4) A 1-year Treasury with an annual coupon of 1.5% paid semi-annually.
+
+**L7.9.1** **Construct** cash flows: (1) $100/1.01^{.5}$; (2) $5/1.01+102/1.01^2$; (3) $2/.01$ (perpetuity); (4) $.75/1.01^{.5}+100.75/1.01$.
+
+**L7.9.2** **Check** effective annual rate must be exponentiated for fractional years; include principal only at maturity.
+
+## Extended notes and worked problems (retained)
+
 Source: `L07 PDF - Bonds and the term structure.pdf` (Chenyue Hu), 2 pages. Your live class notes are in [[Econ 131 Lecture 7]] (currency crises, three pillars). This note is the handout.
 
 ## The map

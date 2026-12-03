@@ -6,6 +6,89 @@ course: "ECON 131"
 status: draft
 prereqs: ["[[L07 MD - Bonds and the term structure]]", "[[L08 MD - Debt financing]]"]
 ---
+
+
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L09 PDF - Debt crises.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L09%20PDF%20-%20Debt%20crises.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Original diagrams remain in the PDF. Bold, numbered action units are supplemental study material, not official answers. Previous worked notes and problem-set links are retained below.
+
+### L9.1 — Brady bonds
+
+*OCS · p. 1*
+
+> 1. Brady bonds
+> Brady bonds are dollar-denominated bonds, issued mostly by Latin American countries in the late 1980s. The bonds were named after U.S. Treasury Secretary Nicholas Brady, who proposed a novel debt-reduction agreement for developing countries.
+
+**L9.1.1** **Define** denomination, issuer and restructuring purpose. **Distinguish** risky sovereign promise from secured cash flows.
+
+### L9.2 — Country spread without collateral
+
+*OCS · p. 1*
+
+> Consider a Brady bond with an annual coupon of 7% issued by Peru with 10 years remaining until maturity. If the Peruvian government does not default, the investor in this bond receives \$7 (per \$100 par) each year and receives \$107 of interest and principal 10 years from now. The price of the bond is \$92. Dollar spot rates are listed in the table.
+> 
+> | Year | Dollar Cash Flows | Dollar Spot Rates |
+> |---:|---:|---:|
+> | 1 | 7 | 3.50 |
+> | 2 | 7 | 4.10 |
+> | 3 | 7 | 4.65 |
+> | 4 | 7 | 5.05 |
+> | 5 | 7 | 5.55 |
+> | 6 | 7 | 5.85 |
+> | 7 | 7 | 6.05 |
+> | 8 | 7 | 6.25 |
+> | 9 | 7 | 6.35 |
+> | 10 | 107 | 6.50 |
+> 
+> 1). If there is no collateral, what is the country spread of Peru compared to the US?
+
+**L9.2.1** **Construct** $CF_{1:9}=7,CF_{10}=107$; convert spot rates from percentages.
+
+**L9.2.2** **Price** US equivalent $P_{US}=\sum CF_t/(1+s_t)^t$; solve its flat equivalent yield $y_{US}$; solve Peru yield $y_P$ from price 92.
+
+**L9.2.3** **Subtract** $y_P-y_{US}$ in percentage points or basis points. **Check** compare equivalent cash-flow conventions.
+
+### L9.3 — Strip collateral
+
+*OCS · p. 1*
+
+> 2). Assume that the par value of the bond and the following year’s coupon payments are collateralized by U.S. Treasury bonds. What is the country spread?
+
+**L9.3.1** **Separate** safe value $V_c=100/(1.065)^{10}+7/1.035$.
+
+**L9.3.2** **Subtract** $P_s=92-V_c$. Risky remaining cash flows are coupons in years 2–10, not principal.
+
+**L9.3.3** **Solve** $P_s=\sum_{t=2}^{10}7/(1+y_s)^t$; compare $y_s$ with the course benchmark yield. See retained worked notes for benchmark convention.
+
+### L9.4 — Default probability
+
+*OCS · p. 1*
+
+> 3). The spread is relatively high since there is a probability that Peru will default. Based on your answer to previous questions, estimate Peruvian government’s default probability p.
+
+**L9.4.1** **Model** simplified one-period zero-recovery relation $(1-p)(1+y_s)=1+y_{US}$; solve $p=1-(1+y_{US})/(1+y_s)$.
+
+**L9.4.2** **Distinguish** model-implied probability from observed default frequency. For dated cash flows, constant conditional default probability and zero recovery, a separate model uses $PV=\sum CF_t(1-p)^t/(1+s_t)^t$.
+
+### L9.5 — Latin American debt crisis
+
+*OCS · p. 1*
+
+> 2. the Latin American debt crisis in the 1980s
+
+**L9.5.1** **Explain** from extended class notes: external debt, higher service burdens, FX exposure, loss of refinancing and restructuring. Handout gives only a topic heading.
+
+### L9.6 — European debt crisis
+
+*OCS · p. 1*
+
+> 3. the European debt crisis in the 2010s
+
+**L9.6.1** **Compare** spreads, sovereign refinancing and institutional constraints with Latin American crisis. Detailed historical account in retained notes is supplemental, not OCS.
+
+## Extended notes and worked problems (retained)
+
 Source: `~/Documents/ECON131/Lectures/L09 PDF - Debt crises.pdf` (Chenyue Hu, "Debt Crises"), 1 page. Written live on 2026-11-03: topic 1 is the full handout example, worked out. Topics 2 and 3 are only headings on the handout, so they hold a short background sketch and a slot for what she says in class. Builds on [[L07 MD - Bonds and the term structure]] (spot rates, ytm) and [[L08 MD - Debt financing]] (foreign-currency debt).
 
 ## Map

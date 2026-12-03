@@ -12,6 +12,137 @@ tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 10 - Stock
 
+## OCS → study units (source-first)
+
+> [!info] Source status
+> Original handout: [L10 PDF - Stock.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L10%20PDF%20-%20Stock.pdf). Quotations transcribe readable source wording; line wrapping, LaTeX and table formatting are normalized. Original diagrams remain in the PDF. Bold, numbered action units are supplemental study material, not official answers. Previous worked notes and problem-set links are retained below.
+
+### L10.1 — Valuation by comparables
+
+*OCS · p. 1*
+
+> 1. Valuation by comparables
+> — Market-to-book (MtB)
+> — Price-to-earnings (P/E) ratio
+
+**L10.1.1** **Calculate** $BVPS=book\ equity/N$, $EPS=earnings/N$, $MtB=P/BVPS$, $P/E=P/EPS$.
+
+**L10.1.2** **Compare** ratios to appropriate peers; high multiples can reflect growth/risk, not necessarily overpricing.
+
+### L10.2 — Discounted cash flows
+
+*OCS · p. 1*
+
+> 2. Discounted cash flows (DCF): The value of a stock should equal the PV of its future cash flows, including dividends and capital gains.
+> 
+> $$P_0=\sum_{t=1}^{n}\frac{D_t}{(1+r)^t}+\frac{P_n}{(1+r)^n}$$
+> 
+> With constant dividend growth rate g and discount rate r,
+> 
+> $$P_0=\frac{D_1}{r-g}$$
+> 
+> Ex1: Pharmecology pays a dividend of \$1.35 per share next year. Its future EPS and dividends are expected to grow with inflation, which is forecasted at 2.75% per year. The nominal cost of capital is 9.5%. What should be Pharmecology’s current stock price?
+
+**L10.2.1** **Decompose** price into dividends plus resale price, each discounted. Constant perpetual growth reduces geometric series to Gordon model, valid for $r>g$.
+
+**L10.2.2** **Extract** $D_1=1.35,r=.095,g=.0275$; $P_0=1.35/(.095-.0275)=20$.
+
+**L10.2.3** **Check** D1 already next year's dividend; do not grow it again.
+
+### L10.3 — Growth from retention
+
+*OCS · p. 1*
+
+> Payout ratio: the ratio of dividends to earnings per share
+> 
+> Return on equity (ROE): the ratio of earnings to book value
+> 
+> $$g=(1-payout\ ratio)*ROE$$
+> 
+> Ex2: Pfizer, Inc, 2011
+> — the book value in the company’s balance sheet (\$82,621M).
+> — the earnings in the company’s income statement (\$10,009M).
+> — the number of shares (7,538,520,276).
+> — the company pays dividends \$0.20 every quarter.
+> — the total number of dividends paid (\$6.2B).
+> — investing money elsewhere yields 10% annual rate of return.
+> — share price as of December 31, 2011 from Yahoo finance (\$21.21).
+> 
+> Question: Is Pfizer’s stock overpriced?
+
+**L10.3.1** **Calculate** $ROE=earnings/book\ equity$; payout=dividends/earnings, retention $b=1-payout$, $g=bROE$.
+
+**L10.3.2** **Annualize** quarterly dividend; compute $D_1=D_0(1+g)$, $P_0=D_1/(r-g)$; compare model price with market price.
+
+**L10.3.3** **Check** aggregate dividend and quarterly per-share inputs are not perfectly consistent; state your convention (retained worked example explains).
+
+### L10.4 — CAPM
+
+*OCS · p. 1*
+
+> 3. CAPM (capital asset pricing model): the expected risk premium on each investment is proportional to its beta
+> 
+> $$r=\beta(r_m-r_f)+r_f$$
+> 
+> Risk premium: the return in excess of the risk-free rate of return that an investment is expected to yield.
+
+**L10.4.1** **Identify** $r_f,r_m,\beta$; subtract market risk premium, multiply by beta, add risk-free rate.
+
+**L10.4.2** **Distinguish** required return from offered expected return; CAPM compensates systematic, not all standalone risk.
+
+### L10.5 — Beta and security classification
+
+*OCS · p. 2*
+
+> $\beta$, market risk of a stock, captures the way a stock reacts to market movements. For a given stock $\beta$, if the market index changes by 1%, the stock price will change by $\beta\%$
+> 
+> $$\beta_i=\frac{\sigma_{im}}{\sigma_m^2}=\frac{covariance\ between\ stock\ and\ market}{variance\ of\ market}$$
+> 
+> Ex3: Security C has an expected rate of return of 0.106. It has a beta of 1.1. The risk-free rate is 0.04 and the market expected rate of return is 0.10. Is the security overpriced according to CAPM?
+
+**L10.5.1** **Calculate** required $.04+1.1(.10-.04)=.106$; offered equals required → fairly priced in model.
+
+**L10.5.2** **Classify** offered above required → underpriced; below → overpriced, holding expected future cash flows fixed.
+
+**L10.5.3** **Interpret** beta as estimated sensitivity, not guaranteed point-for-point movement.
+
+### L10.6 — Portfolio mean and variance
+
+*OCS · p. 2*
+
+> 4. Portfolio risk and return
+> 
+> Measuring risks: variance and standard deviation of asset returns
+> 
+> $$VAR(r)=E(r_t-\bar r)^2,\qquad SD(r)=\sqrt{VAR(r)}$$
+> 
+> Suppose a portfolio consists of q stock A and (1-q) stock B (q is the weight of A in the portfolio 0 < q < 1)
+> 
+> $$E(p)=qE(A)+(1-q)E(B)$$
+> $$VAR(p)=q^2VAR(A)+(1-q)^2VAR(B)+2q(1-q)COV(A,B)$$
+> where $COV(A,B)=\rho_{A,B}\times SD(A)\times SD(B)$
+
+**L10.6.1** **Calculate** mean as weighted average. Convert SD to variance by squaring; convert correlation to covariance $\rho\sigma_A\sigma_B$.
+
+**L10.6.2** **Assemble** weighted variance terms plus cross term; take square root after summing to get SD.
+
+**L10.6.3** **Check** weights sum to one, correlation within [−1,1], variance nonnegative.
+
+### L10.7 — N-asset portfolio
+
+*OCS · p. 2*
+
+> In the case of N assets,
+> 
+> $$E(p)=\sum_{i=1}^N q_i E(i)$$
+> $$VAR(p)=\sum_{i=1}^N q_i^2VAR(i)+2\sum_{i\ne j}q_iq_jCOV(i,j)$$
+
+**L10.7.1** **Correct application (supplemental):** If summing all ordered pairs $i\ne j$, omit factor 2; if summing unique pairs $i<j$, retain 2. Printed expression otherwise double-counts.
+
+**L10.7.2** **Calculate** $w^\top\Sigma w$ or own variance terms plus unique covariance pairs; check it reduces to two-asset equation.
+
+## Extended notes and worked problems (retained)
+
 > [!info] Lecture card
 > Source: [L10 PDF - Stock.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L10%20PDF%20-%20Stock.pdf). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
