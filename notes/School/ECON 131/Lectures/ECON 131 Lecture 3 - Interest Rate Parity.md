@@ -307,3 +307,84 @@ c. Explain how the CIP will be restored as a result of covered arbitrage activit
 - Prereqs: [[Spot vs Forward Contract]], [[Direct vs Indirect Quote]], [[Appreciation and Depreciation]], [[Interest Rate Differential]], [[Triangular Arbitrage]]
 - New concepts: [[Forward Premium and Discount]], [[Covered Interest Rate Parity (CIP)]], [[Covered Interest Arbitrage]], [[Carry Trade]], [[Uncovered Interest Rate Parity (UIP)]], [[Transaction Exchange Risk]], [[Forward Hedge vs Money Market Hedge]]
 - Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
+
+---
+
+## Problem Sets 1–2 — Lecture problems
+
+> [!info] Source
+> PS1 pp. 1–2, PS2 p. 1 (original Canvas PDFs); L3 §§2–3 and §6. [[ECON 131 - Problem Set Lecture Map]].
+
+### PS1 Q3 — Covered interest arbitrage
+
+Spot $1.50/£; three-month forward $1.52/£; annual rates US 8%, UK 5.8%. Borrow $1,500,000. Show the steps and determine the arbitrage profit.
+
+**What changes from L2?** The arbitrage trades now occur across time. We must pay interest on borrowed money and collect interest on invested money. The forward ensures the final currency conversion is known today.
+
+> [!example]- Worked solution
+> Period rates: $i_d=.08(3/12)=.02$, $i_f=.058(3/12)=.0145$.
+> $$F^{CIP}=1.50\frac{1.02}{1.0145}=1.50813\ \$/£.$$
+> Actual F=1.52 is above parity, so GBP investment covered by selling GBP forward outperforms the USD borrowing rate.
+>
+> | Time | Trade | Amount |
+> |---|---|---:|
+> | 0 | Borrow USD | $1,500,000 |
+> | 0 | Convert to GBP at spot | £1,000,000 |
+> | 0 | Deposit GBP, sell entire maturity value forward | £1,014,500 |
+> | T | Receive maturity GBP | £1,014,500 |
+> | T | Deliver GBP forward at 1.52 | $1,542,040 |
+> | T | Repay USD loan | $1,530,000 |
+>
+> $$\Pi=\frac{1500000}{1.50}(1.0145)(1.52)-1500000(1.02)=\$12040.$$
+> The official key gives the same result but its printed proceeds expression is malformed. This equation is the corrected cash-flow calculation.
+
+**Failure modes:** using annual rates as quarterly rates; covering only foreign principal rather than interest and principal; using unknown future spot rather than contracted forward.
+
+> [!question]- Transfer: F becomes $1.50/£
+> Same route receives $1,521,750 and owes $1,530,000; loss $8,250. Reverse direction is profitable under symmetric borrowing/lending and frictionless execution.
+
+### PS2 Q1 — Forward versus money market hedge
+
+Japanese grain importer owes $326,434 in 120 days. Spot ¥103.89/$; forward ¥105.33/$; annual USD rate 3.56%; annual JPY rate 2.27%. (a) Explain two hedges. (b) Compare costs and select lower-cost strategy.
+
+**Identify the exposure.** Domestic JPY, foreign USD. The payable fixes how many USD must be obtained, not how many yen it will cost. USD appreciation raises the yen cost. The two hedges lock the domestic currency cost without needing a forecast.
+
+| Method | Today | At maturity |
+|---|---|---|
+| Forward | Buy the future USD amount forward | Pay fixed yen cost and receive USD |
+| Money market | Borrow yen, buy PV of USD liability, deposit USD | Use maturing USD deposit to pay invoice; repay yen loan |
+
+> [!example]- Worked solution (unrounded course ACT/360 rates)
+> Let $L=326434$, $i_d=.0227(120/360)$, $i_f=.0356(120/360)$.
+>
+> Forward cost in 120 days:
+> $$C_T^F=LF=326434(105.33)=¥34383293.22.$$
+> $$C_0^F=\frac{34383293.22}{1.0075666667}=¥34125080.11.$$
+> Money market hedge:
+> $$USD_0=\frac{326434}{1.0118666667}=322605.75,$$
+> $$JPY_0=USD_0(103.89)\approx33515510.86.$$
+> $$C_T^{MM}=33515510.86(1.0075666667)=¥33769111.56.$$
+>
+> | Basis | Forward | Money market |
+> |---|---:|---:|
+> | Today | ¥34,125,080.11 | ¥33,515,510.86 |
+> | Day 120 | ¥34,383,293.22 | ¥33,769,111.56 |
+>
+> Money market is cheaper by ¥609,569 today. Official key reaches the same conclusion but prints different PVs (¥34,123,951.2 and ¥33,514,407.02). Above values are recomputed using original inputs and unrounded rates.
+
+**Derivation worth memorizing:**
+$$PV_F=\frac{LF}{1+i_d},\qquad PV_{MM}=\frac{LS}{1+i_f}.$$
+Equate them and cancel L to recover CIP. Thus two ways of funding exactly the same future liability cost the same under parity.
+
+> [!question]- Transfer: foreign currency receivable rather than payable
+> Sell foreign currency forward or borrow the foreign PV today, convert to domestic currency, invest domestically, repay foreign loan with receivable. Compare domestic receipts and choose the larger, not the smaller.
+
+### Recall gate
+- [ ] Derive CIP rather than memorize an unexplained fraction.
+- [ ] Draw time-0 and maturity cash flows of each hedge.
+- [ ] Compare costs at the same date and with the same domestic currency.
+- [ ] Explain the effect of an FX move on a payable versus a receivable.
+> [!note] My notes
+> 
+
+Existing detailed solution: [[ECON 131 Problem Set 2 - Hedging and PPP]]. Extension: [[ECON 131 Lecture 15 - Risk Hedging and Swap#PS6 Q3 — Option hedge versus forward hedge]].

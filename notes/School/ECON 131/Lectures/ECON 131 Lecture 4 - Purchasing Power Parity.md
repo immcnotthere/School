@@ -326,3 +326,34 @@ The relative price of two consumption bundles, the RS val is =
 
 ## Related
 Previous: [[ECON 131 Lecture 3 - Interest Rate Parity]] · Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
+
+---
+
+## Problem Set 2 — Lecture problems
+
+### PS2 Q2 — Absolute purchasing power parity
+
+Canada price level CAD13,800; France price level EUR12,500; spot CAD1.20/EUR. Calculate internal purchasing power of CAD10,000 and EUR10,000, implied PPP exchange rate, whether euro is over/undervalued, and the required euro appreciation or depreciation.
+
+**Why Lecture 4 §§3–4:** Purchasing power is measured in consumption bundles, not currencies. PPP says the same amount of money, converted correctly, purchases the same basket at home and abroad.
+
+> [!example]- Worked solution
+> $$PP_{CAD}=\frac{10000}{13800}=0.724638\text{ bundles},\qquad PP_{EUR}=\frac{10000}{12500}=0.8.$$
+> For one CAD, purchasing power at home equals purchasing power in France after conversion:
+> $$\frac{1}{P_{CAD}}=\frac{1}{S^{PPP}P_{EUR}}\quad\Rightarrow\quad S^{PPP}=\frac{13800}{12500}=1.104\ \text{CAD/EUR}.$$
+> Market euro costs CAD1.20 but parity says it should cost CAD1.104. Euro is overvalued.
+> $$\frac{1.104-1.20}{1.20}=-8\%.$$
+> Euro must depreciate 8%. The percentage overvaluation relative to PPP is instead $1.20/1.104-1=8.70\%$; these use different bases. Official key agrees with the five requested results.
+>
+> **Check by purchasing power:** EUR10,000 buys 0.8 bundles at home and $12000/13800=0.869565$ bundles in Canada. Its external purchasing power exceeds internal.
+
+> [!question]- Transfer: spot changes to CAD1.00/EUR
+> Euro undervalued; needs 10.4% appreciation to reach CAD1.104/EUR. Internal purchasing power in each country remains unchanged.
+
+### Recall gate
+- [ ] Distinguish purchasing power, PPP exchange rate, valuation gap, and required percentage change.
+- [ ] Derive the price-level ratio from equal purchasing power.
+> [!note] My notes
+> 
+
+Source: PS2 original Canvas PDF, p. 1. [[ECON 131 - Problem Set Lecture Map]]

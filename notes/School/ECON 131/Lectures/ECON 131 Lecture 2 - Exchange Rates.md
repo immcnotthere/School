@@ -628,3 +628,78 @@ Bitcoin's issuance is fixed, so if it became the main currency of a growing econ
 - Concepts: [[Foreign Exchange Market]], [[Spot vs Forward Contract]], [[Direct vs Indirect Quote]], [[Appreciation and Depreciation]], [[Devaluation and Trade]], [[Vehicle Currency and Cross Rates]], [[Triangular Arbitrage]], [[Bid-Ask Spread]], [[Exchange Rate Regimes (Peg and Managed Float)]]
 - Next lecture: [[ECON 131 Lecture 3 - Interest Rate Parity]]
 - Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
+
+---
+
+## Problem Set 1 — Lecture problems
+
+> [!info] Source
+> PS1 original Canvas PDF, p. 1, due 2026-10-06. The question wording is preserved in substance. Solutions below expand the official key; transfer drills are new. [[ECON 131 - Problem Set Lecture Map]].
+
+### PS1 Q1 — Currency appreciation and exports
+
+A US manufacturer exports machinery priced at $150,000. January 1: $1.50/£. June 1: $1.20/£.
+1. Calculate percentage change for the denominator currency.
+2. Did GBP appreciate or depreciate? What happened to USD?
+3. Calculate the machine's cost in GBP on each date.
+4. Explain effects on US export competitiveness.
+
+**What are we measuring?** A quote is a price, with units: USD per GBP. Its numerator measures the cost of one unit of the denominator currency. The exporter does not change the dollar price of the machine.
+
+| Symbol | Meaning | Value |
+|---|---|---:|
+| $S_0$ | USD per GBP initially | 1.50 |
+| $S_1$ | USD per GBP finally | 1.20 |
+| $P$ | Fixed machinery price in USD | 150,000 |
+
+> [!example]- Worked solution
+> $$\frac{S_1-S_0}{S_0}=\frac{1.20-1.50}{1.50}=-20\%.$$
+> The pound depreciates 20%; USD appreciates. To calculate the dollar appreciation, invert the quote first:
+> $$\frac{1/1.20-1/1.50}{1/1.50}=25\%.$$
+> Convert the fixed USD price into GBP by dividing:
+> $$\text{January}=\frac{150000}{1.50}=£100000,\quad\text{June}=\frac{150000}{1.20}=£125000.$$
+> UK buyers pay 25% more pounds for the same good, so US exports become less competitive, other things equal. Official key agrees.
+>
+> **Check:** USD divided by USD/GBP gives GBP. A cheaper pound means a UK buyer needs more pounds to purchase the same dollars.
+
+**Failure mode:** 20% depreciation is not the inverse currency's 20% appreciation; their bases differ.
+
+> [!question]- Transfer: June rate instead $1.80/£
+> GBP appreciates 20%, USD depreciates 16.67%, UK price becomes £83,333.33, US exports become cheaper in GBP. Derive this without notes.
+
+### PS1 Q2 — Triangular arbitrage
+
+Quotes: USD 0.804/CAD; MXN 7.432/CAD; MXN 8.415/USD. Is there an arbitrage opportunity? If so, how would you exploit it?
+
+**Why the mechanism works.** CAD has two prices in MXN: a direct price, and an indirect price through USD. The law of one price requires them to agree if trades are simultaneous and frictionless.
+
+> [!example]- Worked solution
+> $$S_{\mathrm{MXN/CAD,indirect}}=8.415(0.804)=6.76566.$$
+> CAD is cheaper indirectly and dearer directly. Buy CAD via USD, then sell directly for MXN.
+>
+> | Trade | Calculation | Balance |
+> |---|---|---:|
+> | Start with MXN | — | 6.76566 MXN |
+> | Buy USD | 6.76566/8.415 | 0.804 USD |
+> | Buy CAD | 0.804/0.804 | 1 CAD |
+> | Sell CAD | 1×7.432 | 7.432 MXN |
+>
+> $$\Pi=7.432-6.76566=0.66634,\qquad r=\frac{7.432}{6.76566}-1=9.84885\%.$$
+> Official key: MXN → USD → CAD → MXN; approximately 9.8%. The reverse triangle loses money.
+>
+> In a market, demand for the cheaper path and selling on the dearer path push prices toward equality.
+
+**Failure mode:** trying to memorize which currency to start with. Compare the two prices first; follow the profitable path by units.
+
+> [!question]- Transfer: direct price becomes 6.50 MXN/CAD
+> Buy CAD directly, sell CAD for USD, then USD for MXN. Return = 6.76566/6.50−1 ≈ 4.087%. Explain why the direction reverses.
+
+### Recall gate
+- [ ] Identify numerator/denominator, invert rates, and calculate percentage changes.
+- [ ] Explain how a fixed domestic-currency price changes for a foreign buyer.
+- [ ] Discover the profitable triangle without a memorized path.
+- [ ] Carry units through each trade.
+> [!note] My notes
+> 
+
+Next: [[ECON 131 Lecture 3 - Interest Rate Parity#PS1 Q3 — Covered interest arbitrage]].

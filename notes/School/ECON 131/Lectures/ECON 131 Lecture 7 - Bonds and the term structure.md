@@ -140,3 +140,52 @@ My correction:
 
 - Discounting across time is the same comparison as [[ECON 131 Lecture 3 - Interest Rate Parity (fill-in)]].
 - The Fisher equation ties to inflation differences in [[ECON 131 Lecture 4 - Purchasing Power Parity]].
+
+---
+
+## Problem Set 3 — Lecture problems
+
+### PS3 Q1 — Discount factors and DCF bond prices
+
+Given spot rates 3.5%, 4.2%, 5%, 6.5%, 7.2% for years 1 through 5. (1) Find discount factors for each date. (2) Price three $1,000 par bonds, annual compounding: 3% coupon with two-year maturity, 6% coupon with five-year maturity, and 11% coupon with five-year maturity.
+
+**Primitive distinction:** coupon is a promised cash amount; a spot rate is the market return used to discount a particular maturity. Neither can substitute for the other. Each dated coupon and principal payment must be priced separately.
+
+> [!example]- Worked solution part 1
+> $$DF_t=\frac{1}{(1+r_t)^t}.$$
+> | Year | Spot rate | Discount factor |
+> |---|---:|---:|
+> | 1 | 3.5% | 0.966183575 |
+> | 2 | 4.2% | 0.921010459 |
+> | 3 | 5% | 0.863837599 |
+> | 4 | 6.5% | 0.777323091 |
+> | 5 | 7.2% | 0.706359960 |
+> A discount factor measures the price today of one dollar delivered at date t.
+
+> [!example]- Worked solution part 2
+> $$P=\sum_{t=1}^n cDF_t+FDF_n,\qquad c=F\times\text{coupon rate}.$$
+> | Bond | Cash flow 1 | 2 | 3 | 4 | 5 |
+> |---|---:|---:|---:|---:|---:|
+> | 3%, 2y | 30 | 1030 | — | — | — |
+> | 6%, 5y | 60 | 60 | 60 | 60 | 1060 |
+> | 11%, 5y | 110 | 110 | 110 | 110 | 1110 |
+> $$P_{3\%}=30DF_1+1030DF_2=977.63.$$
+> $$P_{6\%}=60(DF_1+DF_2+DF_3+DF_4+DF_5)+1000DF_5=960.44.$$
+> $$P_{11\%}=110(DF_1+DF_2+DF_3+DF_4+DF_5)+1000DF_5=1172.18.$$
+> First two trade below par; third above par. Compare price to face value rather than assuming coupon rate equals spot rate.
+
+> [!warning] Official key versus corrected arithmetic
+> PS3 p. 1 prints 0.63442 for year 3 but $1/(1.05)^3=0.8638376$. Page 2 gives 977.63 and 960.443 (correct); the third formula uses $111 rather than $110 coupons and prints 1176.413. Correct value is $1,172.18. The original source is retained separately.
+
+> [!question]- Transfer: 8% four-year bond using same curve
+> $80(DF_1+DF_2+DF_3+DF_4)+1000DF_4=\$1059.59$. Why is there no fifth-year cash flow?
+
+### Recall gate
+- [ ] Calculate discount factors for unequal spot rates.
+- [ ] Build cash-flow timeline before inserting numbers.
+- [ ] Recognize a coupon as a dollar payment and discount factor as dimensionless.
+> [!note] My notes
+> 
+
+PS3 Q2: [[ECON 131 Lecture 5 - Balance of Payments#PS3 Q2 — Monetary policy transmission (supporting review only)]]. Next: [[ECON 131 Lecture 9 - Debt crises#PS4 Q1 — Brady bonds]].
+[[ECON 131 - Problem Set Lecture Map]]

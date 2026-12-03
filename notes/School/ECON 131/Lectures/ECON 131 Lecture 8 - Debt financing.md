@@ -227,3 +227,52 @@ My correction:
 - [[ECON 131 Lecture 7 - Bonds and the term structure]]: PV, ytm, the idea behind AIC.
 - [[ECON 131 Lecture 3 - Interest Rate Parity (fill-in)]]: the break-even exchange rate in topic 4 is the same equation.
 - [[Econ 131 Lecture 7]]: currency mismatch in the 1997 Asian crisis.
+
+---
+
+## Problem Set 5 — Lecture problems
+
+### PS5 Q1 — Uncovered borrowing and break-even FX
+
+GBA Company must raise $6,000,000, repaid in one year. USD loan 3%; EUR loan 5.5%; GBP loan 4.5%. No European operations or hedging. Foreign currency is converted to USD now and bought back at the future spot.
+
+| Quote | Today | Projected at maturity |
+|---|---:|---:|
+| USD/GBP | 1.45 | 1.48 |
+| USD/EUR | 0.97 | 0.93 |
+
+(a) Calculate expected interest costs of EUR and GBP. (b) Calculate projected rates that make all three loans equally costly.
+
+**Relation to §4:** the debt denomination determines what must be repaid. The USD proceeds are fixed; foreign principal depends on today's quote and USD repayment on tomorrow's quote. No foreign cash flow naturally offsets the exposure.
+
+> [!example]- Derive the formula from cash flows
+> Let D be dollars raised, $S_0$ and $S_1$ USD per foreign unit, $i_f$ foreign loan rate.
+> $$L_f=\frac{D}{S_0},\quad \text{foreign debt}_T=L_f(1+i_f),\quad \text{USD cost}_T=L_f(1+i_f)S_1.$$
+> $$i_{\mathrm{USD,eff}}=\frac{\text{USD cost}_T-D}{D}=(1+i_f)\frac{S_1}{S_0}-1.$$
+> The principal cancels in the rate; exchange rates and interest rates multiply, not simply add.
+
+> [!example]- Part (a)
+> | Loan | Foreign principal | Effective USD repayment factor | Expected USD interest cost |
+> |---|---:|---:|---:|
+> | USD | $6,000,000 | 1.03 | 3.00% |
+> | EUR | €6,185,567.01 | $1.055(.93/.97)$ | 1.1495% |
+> | GBP | £4,137,931.03 | $1.045(1.48/1.45)$ | 6.6621% |
+> USD repayment expected: EUR loan $6,068,969.07; GBP loan $6,399,724.14; USD loan $6,180,000. EUR depreciation offsets its higher interest rate; GBP appreciation increases cost. Expected cost is not a guarantee.
+
+> [!example]- Part (b)
+> Set foreign effective cost equal to USD interest rate:
+> $$1+i_d=(1+i_f)\frac{S_1^*}{S_0}\quad\Rightarrow\quad S_1^*=S_0\frac{1+i_d}{1+i_f}.$$
+> $$S^*_{\$/€}=.97\frac{1.03}{1.055}=.947014,\quad S^*_{\$/£}=1.45\frac{1.03}{1.045}=1.429187.$$
+> If future foreign currency is cheaper than its threshold, that foreign loan is cheaper than USD, all else fixed. This is a break-even future spot, not a contracted forward.
+
+> [!question]- Transfer: EUR future spot $1.02/€
+> $(1.055)(1.02/.97)-1\approx10.9381\%$. Explain why a higher EUR price hurts a USD-based borrower.
+
+### Recall gate
+- [ ] Derive the effective cost from a loan timeline.
+- [ ] Determine the currency exposure and interpret appreciation.
+- [ ] Algebraically solve break-even spot; distinguish expected from covered cost.
+> [!note] My notes
+> 
+
+Source: PS5 p. 1, L8 §4. Solutions are independently calculated; no official key supplied. [[ECON 131 - Problem Set Lecture Map]]

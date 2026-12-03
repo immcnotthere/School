@@ -179,3 +179,45 @@ My correction:
 - [[ECON 131 Lecture 7 - Bonds and the term structure]]: spot rates and ytm drive every number in topic 1.
 - [[ECON 131 Lecture 8 - Debt financing]]: foreign-currency debt and the currency mismatch behind the 1980s crisis.
 - [[ECON 131 Lecture 2 - Exchange Rates]]: why a euro borrower differs from a dollar borrower with its own currency.
+
+---
+
+## Problem Set 4 — Lecture problems
+
+### PS4 Q1 — Brady bonds
+
+Mexico issues a Brady bond with seven years remaining, coupon 11%, face $100, market price $95. Only face value is collateralized by US Treasury bonds. US spot rates are 4% at all maturities.
+(a) Present value of collateral.
+(b) Equation determining stripped YTM.
+(c) Equation estimating constant conditional default probability p.
+
+**Underlying decomposition.** The $95 is the price of safe principal plus risky coupons. If Mexico defaults, the US Treasury collateral still backs principal; do not include that principal in the risky bond. A future coupon is received only if the issuer survives through that coupon date, in the simple no-recovery model.
+
+> [!example]- Part (a): price the safe cash flow
+> $$V_c=\frac{100}{1.04^7}=75.99178.$$
+> $$V_s=95-V_c=19.00822.$$
+> Official key rounds these to $75.99 and $19.01.
+
+> [!example]- Part (b): stripped YTM
+> Each of the seven remaining coupons is $11; no principal in the stripped instrument.
+> $$19.01=\frac{11}{1+y}+\frac{11}{(1+y)^2}+\cdots+\frac{11}{(1+y)^7}.$$
+> y is the rate that prices these promised risky coupons. No numerical root is requested.
+
+> [!example]- Part (c): default probability
+> Probability of surviving t periods is $(1-p)^t$ if conditional default probability p is constant. Expected coupon at t is $11(1-p)^t$. Discount expected cash flow at the risk-free US spot rate as in the course model:
+> $$19.01=\sum_{t=1}^7\frac{11(1-p)^t}{1.04^t}.$$
+> This is the official key's equation; it assumes zero recovery of uncollateralized coupons and a risk-neutral/model-implied default probability, rather than an observed historical frequency.
+>
+> **Check:** when p=0, the coupon PV exceeds the stripped price; increasing p decreases the right-hand side. If the model admitted a positive recovery payment, its expected PV would need to be included.
+
+> [!question]- Transfer: first coupon also collateralized
+> Add $11/1.04$ to safe collateral value and subtract from market price; risky equations now sum from t=2 through 7, with survival probabilities $(1-p)^t$ for those coupons.
+
+### Recall gate
+- [ ] Draw safe and risky cash flows separately.
+- [ ] Remove collateral using Treasury rates before pricing risky claims.
+- [ ] Distinguish YTM (discount promised flows) from p (discount survival-weighted flows).
+> [!note] My notes
+> 
+
+Source: PS4 p. 1 answer figure, L9 §1. [[ECON 131 - Problem Set Lecture Map]]

@@ -200,4 +200,33 @@ $$\text{Current account} + \text{Capital account} = 0$$
 - Course hub: [[ECON 131]]
 
 > [!note] My notes
+>
+
+---
+
+## PS3 Q2 — Monetary policy transmission (supporting review only)
+
+> [!warning] Source gap
+> The exact primary lecture has not been verified; Lecture 6 is absent from the repository. This material comes from PS3 p. 2 and uses L3 FX mechanisms and L5 NIPA/current-account context. It is not claimed to be L5 handout content.
+
+**Original question:** What macroeconomic objectives may motivate the Fed to change the federal funds rate? Explain how a higher rate affects aggregate demand through consumption, business investment, and net exports.
+
+**Conceptual bridge:** aggregate demand is $C+I+G+NX$. A policy rate influences the cost of credit and opportunity cost of spending; in an open economy it also affects exchange rates.
+
+> [!example]- Worked answer
+> Policy objectives include price stability and maximum employment. Higher rates can restrain excess demand/inflation; lower rates can support activity when demand is weak.
+>
+> | Channel | Mechanism | Expected direction (other things equal) |
+> |---|---|---|
+> | Consumption | Saving becomes more attractive and borrowing dearer | C falls |
+> | Business investment | Financing/discount rate rises; fewer projects have positive NPV | I falls |
+> | Net exports | Higher relative US yields can attract foreign capital → USD appreciation → exports dearer abroad and imports cheaper at home | NX falls |
+>
+> These are textbook transmission mechanisms, not unconditional predictions. Exchange rates depend on expectations; trade quantities may adjust with a lag. The official PS3 answer gives the three channels; the explicit policy objectives are added context.
+
+> [!question]- Self-check
+> Reverse each chain for a rate cut. Explain why a higher interest rate can affect exchange rates before actual export volumes move.
+
+> [!note] My notes
 > 
+[[ECON 131 - Problem Set Lecture Map]]
