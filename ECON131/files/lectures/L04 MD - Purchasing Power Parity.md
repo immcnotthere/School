@@ -408,7 +408,7 @@ The relative price of two consumption bundles, the RS val is =
 - Exact: real change = (1 − 0.10) × ___ / ___ = ___
 
 > [!check]- Answer 3
-> PPP alone predicted the dollar falling about 6.1%. It fell 10%, so the real depreciation is roughly 10% − 6% = **about 4%**. Exact, with ¥/\$ falling 10%: $0.90 \times \frac{0.98}{0.92} = 0.9587$, a **real depreciation of about 4.1%**. (If you read "weakens 10%" as \$/¥ rising 10%, you get about 3.3%. Ask which reading she wants.)
+> PPP alone predicted the dollar falling about 6.1%. It fell 10%, so the real depreciation is roughly 10% − 6% = **about 4%**. Exact, with ¥/\$ falling 10%: $0.90 \times \frac{0.98}{0.92} = 0.9587$, a **real depreciation of about 4.1%**. (If you read "weakens 10%" as \$/¥ rising 10%, you get a real depreciation of about 3.2%. Ask which reading she wants.)
 
 > [!note]- My correction
 > 
