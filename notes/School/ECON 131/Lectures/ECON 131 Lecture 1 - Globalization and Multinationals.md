@@ -116,7 +116,7 @@ How to use this: each slide quotation is followed by its numbered, exam-ready st
 
 > Why study international finance ?
 
-**L1.1.1.1 — Why study international finance?:** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
+**L1.1.1.1 — Why study international finance?** To understand how changes in one nation's financial conditions affect other economies through exchange rates, trade, and capital flows.
 
 > An event study
 >
@@ -129,8 +129,6 @@ How to use this: each slide quotation is followed by its numbered, exam-ready st
 **L1.1.1.3 — Trade-weighted dollar index:** A measure of the dollar's value against a basket of trading-partner currencies, weighted by trade importance. [[Trade-Weighted Dollar Index]] (Supplemental definition.)
 
 **L1.1.1.4 — Dollar appreciation:** A dollar buys more foreign currency; other things equal, US imports become cheaper in dollars and US exports become more expensive in foreign currency. (Supplemental mechanism.)
-
-
 
 > [!note]- My correction
 > 
@@ -231,8 +229,6 @@ $$\text{Trade openness}=\frac{X+M}{GDP}$$
 
 **L1.1.4.3 — Capital controls and arbitrage (supplemental):** Restrictions on cross-border capital flows can prevent arbitrage from eliminating international price differences (e.g., the Kimchi premium).
 
-
-
 > [!note]- My correction
 > 
 
@@ -275,8 +271,6 @@ $$\text{Trade openness}=\frac{X+M}{GDP}$$
 
 **L1.2.2.7 — Resource commitment (supplemental):** Exporting generally requires less direct commitment abroad than ownership-based entry such as FDI; greenfield investment is a type of FDI, not a separate alternative. [[MNC Foreign Market Entry Modes]]
 
-
-
 > [!note]- My correction
 > 
 
@@ -299,7 +293,7 @@ $$\text{Trade openness}=\frac{X+M}{GDP}$$
 > Related Literature
 > Acemoglu et al (2016): empirical estimation of job losses from rising Chinese import competition (~20%)
 
-**L1.3.1.3 — Empirical evidence:** The lecture cites Acemoglu et al. (2016) as evidence of job losses associated with Chinese import competition. The slide's ~20% figure is not a share of all US jobs; the exact denominator is not specified in the transcription.
+**L1.3.1.3 — Empirical evidence:** The lecture cites Acemoglu et al. (2016) as evidence of job losses associated with Chinese import competition. The slide's ~20% figure has no specified denominator in the transcription; do not interpret it as a share of all US jobs.
 
 **L1.3.1.4 — Distributional effects:** Trade can generate aggregate benefits while imposing concentrated costs on particular industries and workers. [[Trade Globalization Benefits and Costs]]
 
@@ -324,8 +318,6 @@ $$\text{Trade openness}=\frac{X+M}{GDP}$$
 **L1.3.2.3 — Sectoral trade balances:** The chart shows the 2016 US trade deficit with China concentrated in manufactured goods, especially computers and electronics. It does not itself establish what changed in 2025.
 
 **L1.3.2.4 — 2025 comparison — open lecture question:** The supplied slide transcription asks this question but does not provide the answer; retain for lecture clarification rather than inventing one.
-
-
 
 > [!note]- My correction
 > 
@@ -368,8 +360,6 @@ $$\text{Trade openness}=\frac{X+M}{GDP}$$
 > Gov need to watch out for turbulences in international financial flows
 
 **L1.3.4.3 — Government role in finance:** Governments should monitor and manage risks associated with volatile international financial flows.
-
-
 
 > [!note]- My correction
 > 
