@@ -15,7 +15,7 @@ aliases:
   - "ECON 131 L4"
   - "ECON 131 Lecture 4"
 prereqs:
-  - "[[ECON 131 Lecture 3 - Interest Rate Parity]]"
+  - "[[L03 MD - Interest Rate Parity]]"
   - "[[Appreciation and Depreciation]]"
   - "[[Direct vs Indirect Quote]]"
 ---
@@ -325,7 +325,7 @@ The relative price of two consumption bundles, the RS val is =
 - 
 
 ## Related
-Previous: [[ECON 131 Lecture 3 - Interest Rate Parity]] · Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
+Previous: [[L03 MD - Interest Rate Parity]] · Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
 
 ---
 
@@ -356,4 +356,4 @@ Canada price level CAD13,800; France price level EUR12,500; spot CAD1.20/EUR. Ca
 > [!note] My notes
 > 
 
-Source: PS2 original Canvas PDF, p. 1. [[ECON 131 - Problem Set Lecture Map]]
+Source: PS2 original Canvas PDF, p. 1. [[L00 MD - Problem Set Lecture Map]]

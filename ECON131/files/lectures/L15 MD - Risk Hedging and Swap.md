@@ -7,13 +7,13 @@ lecture: 15
 lecturer: "Chenyue Hu"
 status: draft
 mastery: 0
-prereqs: ["[[ECON 131 Lecture 3 - Interest Rate Parity]]","[[ECON 131 Lecture 14 - Option Pricing]]"]
+prereqs: ["[[L03 MD - Interest Rate Parity]]","[[L14 MD - Option Pricing]]"]
 tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 15 - Risk Hedging and Swap
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 15 - Risk hedging and swap (transcription).md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2015%20-%20Risk%20hedging%20and%20swap%20(transcription).md). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L15 MD Source - Risk Hedging and Swap.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L15%20MD%20Source%20-%20Risk%20Hedging%20and%20Swap.md). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
@@ -22,7 +22,7 @@ tags: [econ131, lecture, final-review]
 
 ## 1. Hedging transaction exchange risks with options
 
-First classify the underlying exposure (see [[ECON 131 Lecture 3 - Interest Rate Parity]]):
+First classify the underlying exposure (see [[L03 MD - Interest Rate Parity]]):
 
 | Business exposure | Adverse movement in home/foreign quote | Offset |
 |---|---|---|
@@ -146,7 +146,7 @@ flowchart LR
  K <-->|"EUR for USD streams"| B
 ~~~
 
-Source exhibit 21.8: Goodweek net proceeds $196.25m, original USD AIC 8.98%; exchange for €99.83m and service euros at AIC 13.80%. Bridgerock net €97.75m, original EUR AIC 14.41%; exchange for $191.57m and service dollars at AIC 9.60%. Bank intermediates; the loans to outside investors still exist. Compare effective all-in-cost (including fees), not coupon alone (see [[ECON 131 Lecture 8 - Debt financing]]).
+Source exhibit 21.8: Goodweek net proceeds $196.25m, original USD AIC 8.98%; exchange for €99.83m and service euros at AIC 13.80%. Bridgerock net €97.75m, original EUR AIC 14.41%; exchange for $191.57m and service dollars at AIC 9.60%. Bank intermediates; the loans to outside investors still exist. Compare effective all-in-cost (including fees), not coupon alone (see [[L08 MD - Debt financing]]).
 
 ## 5. Credit default swap
 

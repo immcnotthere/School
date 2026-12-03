@@ -7,13 +7,13 @@ lecture: 10
 lecturer: "Chenyue Hu"
 status: draft
 mastery: 0
-prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
+prereqs: ["[[L07 MD - Bonds and the term structure]]"]
 tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 10 - Stock
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 10 - Stock.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2010%20-%20Stock.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L10 PDF - Stock.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L10%20PDF%20-%20Stock.pdf). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
@@ -41,7 +41,7 @@ A multiple does not tell you unconditionally whether stock is expensive. Compare
 Handout §2: price equals PV of future dividends and terminal resale proceeds.
 $$P_0=\sum_{t=1}^n\frac{D_t}{(1+r)^t}+\frac{P_n}{(1+r)^n}.$$
 
-This is the same temporal valuation as [[ECON 131 Lecture 7 - Bonds and the term structure]]; dividends and resale value replace coupon and principal. For perpetual constant growth, $D_t=D_1(1+g)^{t-1}$:
+This is the same temporal valuation as [[L07 MD - Bonds and the term structure]]; dividends and resale value replace coupon and principal. For perpetual constant growth, $D_t=D_1(1+g)^{t-1}$:
 $$P_0=\frac{D_1}{r-g},\quad r>g.$$
 
 **Derivation:** write $D_1/(1+r)$ times the geometric series with ratio $(1+g)/(1+r)$. The ratio must be below 1 for convergence.
@@ -106,7 +106,7 @@ For N assets:
 $$\operatorname{Var}(r_p)=\sum_iw_i^2\sigma_i^2+2\sum_{i<j}w_iw_j\operatorname{Cov}(r_i,r_j).$$
 The factor 2 is used when counting each unordered pair once; do not use it again if summing all ordered pairs. This corrects a potentially ambiguous index in the handout.
 
-The full portfolio computation and risk-adjusted return appear in [[ECON 131 Lecture 11 - International Stock Markets#PS4 Q3 — Portfolio Sharpe ratio]] and [[ECON 131 Lecture 12 - Portfolio Analysis]].
+The full portfolio computation and risk-adjusted return appear in [[L11 MD - International Stock Markets#PS4 Q3 — Portfolio Sharpe ratio]] and [[L12 MD - Portfolio Analysis]].
 
 ### Recall gate
 - [ ] Differentiate comparables from fundamental valuation.

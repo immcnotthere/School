@@ -13,7 +13,7 @@ tags: [econ131, lecture, final-review]
 # ECON 131 Lecture 11 - International Stock Markets
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 11 - International stock markets.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2011%20-%20International%20stock%20markets.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L11 PDF - International Stock Markets.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L11%20PDF%20-%20International%20Stock%20Markets.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 

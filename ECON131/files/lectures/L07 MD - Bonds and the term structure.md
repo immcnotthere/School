@@ -5,7 +5,7 @@ domain: econ
 course: "ECON 131"
 status: draft
 ---
-Source: `ECON131 Lecture 07 - Bonds and the term structure.pdf` (Chenyue Hu), 2 pages. Your live class notes are in [[Econ 131 Lecture 7]] (currency crises, three pillars). This note is the handout.
+Source: `L07 PDF - Bonds and the term structure.pdf` (Chenyue Hu), 2 pages. Your live class notes are in [[Econ 131 Lecture 7]] (currency crises, three pillars). This note is the handout.
 
 ## The map
 
@@ -139,7 +139,7 @@ My correction:
 ## Connections
 
 - Discounting across time is the same comparison as [[ECON 131 Lecture 3 - Interest Rate Parity (fill-in)]].
-- The Fisher equation ties to inflation differences in [[ECON 131 Lecture 4 - Purchasing Power Parity]].
+- The Fisher equation ties to inflation differences in [[L04 MD - Purchasing Power Parity]].
 
 ---
 
@@ -187,5 +187,5 @@ Given spot rates 3.5%, 4.2%, 5%, 6.5%, 7.2% for years 1 through 5. (1) Find disc
 > [!note] My notes
 > 
 
-PS3 Q2: [[ECON 131 Lecture 5 - Balance of Payments#PS3 Q2 — Monetary policy transmission (supporting review only)]]. Next: [[ECON 131 Lecture 9 - Debt crises#PS4 Q1 — Brady bonds]].
-[[ECON 131 - Problem Set Lecture Map]]
+PS3 Q2: [[L05 MD - Balance of Payments#PS3 Q2 — Monetary policy transmission (supporting review only)]]. Next: [[L09 MD - Debt crises#PS4 Q1 — Brady bonds]].
+[[L00 MD - Problem Set Lecture Map]]

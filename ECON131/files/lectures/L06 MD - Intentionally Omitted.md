@@ -12,6 +12,6 @@ tags: [econ131, course-sequence]
 > [!info] No Lecture 6
 > The course numbering skips Lecture 6, as confirmed by the student. No lecture material is missing at this number, and there is nothing to retrieve or study for Lecture 6.
 
-**Sequence:** [[ECON 131 Lecture 5 - Balance of Payments|Lecture 5 — Balance of Payments]] → [[ECON 131 Lecture 7 - Bonds and the term structure|Lecture 7 — Bonds and the Term Structure]].
+**Sequence:** [[L05 MD - Balance of Payments|Lecture 5 — Balance of Payments]] → [[L07 MD - Bonds and the term structure|Lecture 7 — Bonds and the Term Structure]].
 
-[[ECON 131 - Problem Set Lecture Map]]
+[[L00 MD - Problem Set Lecture Map]]

@@ -265,7 +265,7 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 > Gov need to intervene to better spread benefits from trade
 > Gov need to watch out for turbulences in international financial flows
 
-**Claude's explanation (not in the handout):** a **sudden stop** is when foreign lenders abruptly stop financing a country, which forces a sharp cut in spending. See [[Sudden Stop (Capital Flows)]] and [[Financial Globalization Benefits and Costs]]. Capital account openness in this lecture is the same idea as the capital account in [[ECON 131 Lecture 5 - Balance of Payments]].
+**Claude's explanation (not in the handout):** a **sudden stop** is when foreign lenders abruptly stop financing a country, which forces a sharp cut in spending. See [[Sudden Stop (Capital Flows)]] and [[Financial Globalization Benefits and Costs]]. Capital account openness in this lecture is the same idea as the capital account in [[L05 MD - Balance of Payments]].
 
 > [!note]- My correction
 > 
@@ -276,7 +276,7 @@ How to use this: text in quote blocks (>) is copied from the slides, checked aga
 - 
 
 ## Related
-- Next: [[ECON 131 Lecture 2 - Exchange Rates]]
+- Next: [[L02 MD - Exchange Rates]]
 - Course hub: [[ECON 131]]
 
 > [!note] My notes

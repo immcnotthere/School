@@ -6,7 +6,7 @@ course: "ECON 131"
 status: draft
 prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]", "[[ECON 131 Lecture 8 - Debt financing]]"]
 ---
-Source: `~/Documents/ECON131/Lectures/ECON131 Lecture 09 - Debt crises.pdf` (Chenyue Hu, "Debt Crises"), 1 page. Written live on 2026-11-03: topic 1 is the full handout example, worked out. Topics 2 and 3 are only headings on the handout, so they hold a short background sketch and a slot for what she says in class. Builds on [[ECON 131 Lecture 7 - Bonds and the term structure]] (spot rates, ytm) and [[ECON 131 Lecture 8 - Debt financing]] (foreign-currency debt).
+Source: `~/Documents/ECON131/Lectures/L09 PDF - Debt crises.pdf` (Chenyue Hu, "Debt Crises"), 1 page. Written live on 2026-11-03: topic 1 is the full handout example, worked out. Topics 2 and 3 are only headings on the handout, so they hold a short background sketch and a slot for what she says in class. Builds on [[ECON 131 Lecture 7 - Bonds and the term structure]] (spot rates, ytm) and [[ECON 131 Lecture 8 - Debt financing]] (foreign-currency debt).
 
 ## Map
 

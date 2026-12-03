@@ -4,9 +4,9 @@ parent: "[[ECON 131]]"
 domain: econ
 course: "ECON 131"
 status: draft
-prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]", "[[ECON 131 Lecture 8 - Debt financing]]"]
+prereqs: ["[[L07 MD - Bonds and the term structure]]", "[[L08 MD - Debt financing]]"]
 ---
-Source: `~/Documents/ECON131/Lectures/ECON131 Lecture 09 - Debt crises.pdf` (Chenyue Hu, "Debt Crises"), 1 page. Written live on 2026-11-03: topic 1 is the full handout example, worked out. Topics 2 and 3 are only headings on the handout, so they hold a short background sketch and a slot for what she says in class. Builds on [[ECON 131 Lecture 7 - Bonds and the term structure]] (spot rates, ytm) and [[ECON 131 Lecture 8 - Debt financing]] (foreign-currency debt).
+Source: `~/Documents/ECON131/Lectures/L09 PDF - Debt crises.pdf` (Chenyue Hu, "Debt Crises"), 1 page. Written live on 2026-11-03: topic 1 is the full handout example, worked out. Topics 2 and 3 are only headings on the handout, so they hold a short background sketch and a slot for what she says in class. Builds on [[L07 MD - Bonds and the term structure]] (spot rates, ytm) and [[L08 MD - Debt financing]] (foreign-currency debt).
 
 ## Map
 
@@ -138,7 +138,7 @@ My correction:
 
 The handout gives only the heading. **Background sketch, not from the handout, check against what she says:**
 - In the 1970s, Latin American governments borrowed heavily from international banks, in **dollars**, at floating interest rates.
-- In the early 1980s U.S. interest rates rose sharply and the dollar strengthened, so debt service on dollar loans got more expensive in local-currency terms while commodity export income fell. This is the currency mismatch from [[ECON 131 Lecture 8 - Debt financing]] (dollar debt, local income) at the scale of a country.
+- In the early 1980s U.S. interest rates rose sharply and the dollar strengthened, so debt service on dollar loans got more expensive in local-currency terms while commodity export income fell. This is the currency mismatch from [[L08 MD - Debt financing]] (dollar debt, local income) at the scale of a country.
 - Mexico announced in 1982 that it could not service its debt, and others followed. A long period of renegotiation followed.
 - The **Brady plan** (1989) swapped the defaulted bank loans for tradable dollar bonds, the Brady bonds of topic 1, with a reduction in face value or interest and U.S. Treasury collateral behind part of the payments.
 
@@ -152,7 +152,7 @@ My correction:
 
 The handout gives only the heading. **Background sketch, not from the handout, check against what she says:**
 - After the 2008 financial crisis, doubts about government finances in Greece, Ireland, Portugal, Spain and Italy pushed their bond yields far above Germany's, the same **country spread** as topic 1.
-- The difference from Latin America is the currency. These governments borrowed in **euros**, a currency they do not control, so they could not inflate or devalue their way out (compare the exchange-rate lessons of [[ECON 131 Lecture 2 - Exchange Rates]]).
+- The difference from Latin America is the currency. These governments borrowed in **euros**, a currency they do not control, so they could not inflate or devalue their way out (compare the exchange-rate lessons of [[L02 MD - Exchange Rates]]).
 - Responses were bailouts with conditions (austerity) from the EU and IMF and, in Greece, a restructuring of private debt.
 
 Class notes:
@@ -176,9 +176,9 @@ My correction:
 
 ## Connections
 
-- [[ECON 131 Lecture 7 - Bonds and the term structure]]: spot rates and ytm drive every number in topic 1.
-- [[ECON 131 Lecture 8 - Debt financing]]: foreign-currency debt and the currency mismatch behind the 1980s crisis.
-- [[ECON 131 Lecture 2 - Exchange Rates]]: why a euro borrower differs from a dollar borrower with its own currency.
+- [[L07 MD - Bonds and the term structure]]: spot rates and ytm drive every number in topic 1.
+- [[L08 MD - Debt financing]]: foreign-currency debt and the currency mismatch behind the 1980s crisis.
+- [[L02 MD - Exchange Rates]]: why a euro borrower differs from a dollar borrower with its own currency.
 
 ---
 
@@ -220,4 +220,4 @@ Mexico issues a Brady bond with seven years remaining, coupon 11%, face $100, ma
 > [!note] My notes
 > 
 
-Source: PS4 p. 1 answer figure, L9 §1. [[ECON 131 - Problem Set Lecture Map]]
+Source: PS4 p. 1 answer figure, L9 §1. [[L00 MD - Problem Set Lecture Map]]

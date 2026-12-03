@@ -49,7 +49,7 @@ related:
 > | **Recording** | `~/Documents/ECON131/Recordings/ECON131 Lecture 02 - recording 2026-09-29.m4a` (transcript next to it) |
 > | **Flashcards** | [[ECON 131 Cards - ECON131 Lecture 2]] (11 concepts, plus practice problems at the bottom) |
 > | **On the exam** | Midterm 1, Tue 2026-10-20 17:20 (weeks 1-3) |
-> | **Next** | [[ECON 131 Lecture 3 - Interest Rate Parity]] |
+> | **Next** | [[L03 MD - Interest Rate Parity]] |
 
 > [!abstract] What is in this note
 > 1. **My class notes** (Tue 2026-09-29): forex market, instruments, quotes, appreciation vs devaluation, Brexit and Trade War 2, cross rates, triangular arbitrage.
@@ -368,7 +368,7 @@ k
 
 # End of Lecture 2 (Thu 2026-10-01): Bitcoin aside
 > [!info] Where this came from
-> Class finished Lecture 2 on Thursday with an aside on Bitcoin and the Kimchi premium before starting [[ECON 131 Lecture 3 - Interest Rate Parity]]. My class notes from the aside are in the first "My notes" box below.
+> Class finished Lecture 2 on Thursday with an aside on Bitcoin and the Kimchi premium before starting [[L03 MD - Interest Rate Parity]]. My class notes from the aside are in the first "My notes" box below.
 
 ## Kimchi premium (an arbitrage that will not close)
 Class aside on Thu 2026-10-01 that finished Lecture 2. It takes [[Triangular Arbitrage]] into crypto and sets up Lecture 3's big idea: **arbitrage forces prices into line only when money can move freely.**
@@ -626,7 +626,7 @@ Bitcoin's issuance is fixed, so if it became the main currency of a growing econ
 ## Related
 - Flashcards: [[ECON 131 Cards - ECON131 Lecture 2]]
 - Concepts: [[Foreign Exchange Market]], [[Spot vs Forward Contract]], [[Direct vs Indirect Quote]], [[Appreciation and Depreciation]], [[Devaluation and Trade]], [[Vehicle Currency and Cross Rates]], [[Triangular Arbitrage]], [[Bid-Ask Spread]], [[Exchange Rate Regimes (Peg and Managed Float)]]
-- Next lecture: [[ECON 131 Lecture 3 - Interest Rate Parity]]
+- Next lecture: [[L03 MD - Interest Rate Parity]]
 - Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
 
 ---
@@ -634,7 +634,7 @@ Bitcoin's issuance is fixed, so if it became the main currency of a growing econ
 ## Problem Set 1 — Lecture problems
 
 > [!info] Source
-> PS1 original Canvas PDF, p. 1, due 2026-10-06. The question wording is preserved in substance. Solutions below expand the official key; transfer drills are new. [[ECON 131 - Problem Set Lecture Map]].
+> PS1 original Canvas PDF, p. 1, due 2026-10-06. The question wording is preserved in substance. Solutions below expand the official key; transfer drills are new. [[L00 MD - Problem Set Lecture Map]].
 
 ### PS1 Q1 — Currency appreciation and exports
 
@@ -702,4 +702,4 @@ Quotes: USD 0.804/CAD; MXN 7.432/CAD; MXN 8.415/USD. Is there an arbitrage oppor
 > [!note] My notes
 > 
 
-Next: [[ECON 131 Lecture 3 - Interest Rate Parity#PS1 Q3 — Covered interest arbitrage]].
+Next: [[L03 MD - Interest Rate Parity#PS1 Q3 — Covered interest arbitrage]].

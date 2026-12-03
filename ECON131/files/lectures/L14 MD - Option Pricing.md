@@ -7,13 +7,13 @@ lecture: 14
 lecturer: "Chenyue Hu"
 status: draft
 mastery: 0
-prereqs: ["[[ECON 131 Lecture 13 - Options]]","[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
+prereqs: ["[[L13 MD - Options]]","[[L07 MD - Bonds and the term structure]]"]
 tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 14 - Option Pricing
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 14 - Option pricing (transcription).md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2014%20-%20Option%20pricing%20(transcription).md). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L14 MD Source - Option Pricing.md](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L14%20MD%20Source%20-%20Option%20Pricing.md). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
@@ -22,7 +22,7 @@ tags: [econ131, lecture, final-review]
 
 ## Reminder — two methods
 
-From [[ECON 131 Lecture 13 - Options]]: choose stock units and a loan/deposit to reproduce each future payoff, or compute a hypothetical risk-neutral expected payoff and discount. A two-period model uses backward induction, rather than a single average of all terminal payoffs without regard to intermediate states.
+From [[L13 MD - Options]]: choose stock units and a loan/deposit to reproduce each future payoff, or compute a hypothetical risk-neutral expected payoff and discount. A two-period model uses backward induction, rather than a single average of all terminal payoffs without regard to intermediate states.
 
 ## 1. Two-period options
 

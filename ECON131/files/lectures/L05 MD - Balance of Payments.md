@@ -22,7 +22,7 @@ tags:
   - exchange-rate-systems
   - midterm1
 prereqs:
-  - "[[ECON 131 Lecture 2 - Exchange Rates]]"
+  - "[[L02 MD - Exchange Rates]]"
 related:
   - "[[Exchange Rate Regimes (Peg and Managed Float)]]"
   - "[[Financial Openness (Capital Account Openness)]]"
@@ -194,7 +194,7 @@ $$\text{Current account} + \text{Capital account} = 0$$
 - 
 
 ## Related
-- Previous: [[ECON 131 Lecture 4 - Purchasing Power Parity]]
+- Previous: [[L04 MD - Purchasing Power Parity]]
 - Concepts: [[Exchange Rate Regimes (Peg and Managed Float)]], [[Financial Openness (Capital Account Openness)]], [[Trade Openness]]
 - Homework that used earlier lectures: [[ECON 131 Problem Set 2 - Hedging and PPP]]
 - Course hub: [[ECON 131]]
@@ -207,7 +207,7 @@ $$\text{Current account} + \text{Capital account} = 0$$
 ## PS3 Q2 — Monetary policy transmission (supporting review only)
 
 > [!note] Lecture attribution
-> The exact primary lecture has not been verified. [[ECON 131 Lecture 6 - Intentionally Omitted|Lecture 6 was intentionally omitted from the course sequence]]; it is not a missing file. This material comes from PS3 p. 2 and uses L3 FX mechanisms and L5 NIPA/current-account context. It is not claimed to be L5 handout content.
+> The exact primary lecture has not been verified. [[L06 MD - Intentionally Omitted|Lecture 6 was intentionally omitted from the course sequence]]; it is not a missing file. This material comes from PS3 p. 2 and uses L3 FX mechanisms and L5 NIPA/current-account context. It is not claimed to be L5 handout content.
 
 **Original question:** What macroeconomic objectives may motivate the Fed to change the federal funds rate? Explain how a higher rate affects aggregate demand through consumption, business investment, and net exports.
 
@@ -229,4 +229,4 @@ $$\text{Current account} + \text{Capital account} = 0$$
 
 > [!note] My notes
 > 
-[[ECON 131 - Problem Set Lecture Map]]
+[[L00 MD - Problem Set Lecture Map]]

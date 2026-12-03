@@ -7,13 +7,13 @@ lecture: 13
 lecturer: "Chenyue Hu"
 status: draft
 mastery: 0
-prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
+prereqs: ["[[L07 MD - Bonds and the term structure]]"]
 tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 13 - Options
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 13 - Options.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2013%20-%20Options.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L13 PDF - Options.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L13%20PDF%20-%20Options.pdf). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
@@ -140,6 +140,6 @@ $$V_0=\frac{pV_u+(1-p)V_d}{1+r}.$$
 - [ ] Distinguish risk-neutral p from real-world frequency.
 - [ ] Check using both methods and parity.
 
-Next: [[ECON 131 Lecture 14 - Option Pricing]] extends the tree through multiple periods and replaces stock with an interest-bearing foreign currency. More detailed legacy guide: [Lecture 13 study module](https://github.com/immcnotthere/School/blob/main/ECON131/study/lecture-13-options.md).
+Next: [[L14 MD - Option Pricing]] extends the tree through multiple periods and replaces stock with an interest-bearing foreign currency. More detailed legacy guide: [Lecture 13 study module](https://github.com/immcnotthere/School/blob/main/ECON131/study/lecture-13-options.md).
 > [!note] My notes
 > 

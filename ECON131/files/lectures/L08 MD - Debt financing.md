@@ -4,9 +4,9 @@ parent: "[[ECON 131]]"
 domain: econ
 course: "ECON 131"
 status: draft
-prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
+prereqs: ["[[L07 MD - Bonds and the term structure]]"]
 ---
-Source: `~/Documents/ECON131/Lectures/ECON131 Lecture 08 - Debt financing.pdf` (vault copy `econ131-lec08`) (Chenyue Hu, "Debt Financing"), 2 pages. Each topic below has: handout text, definition, formula, use case, what generalizes, and the fill-out of the handout example. Builds directly on [[ECON 131 Lecture 7 - Bonds and the term structure]] (PV, ytm, spot rates).
+Source: `~/Documents/ECON131/Lectures/L08 PDF - Debt financing.pdf` (vault copy `econ131-lec08`) (Chenyue Hu, "Debt Financing"), 2 pages. Each topic below has: handout text, definition, formula, use case, what generalizes, and the fill-out of the handout example. Builds directly on [[L07 MD - Bonds and the term structure]] (PV, ytm, spot rates).
 
 ## Map
 
@@ -224,7 +224,7 @@ My correction:
 
 ## Connections
 
-- [[ECON 131 Lecture 7 - Bonds and the term structure]]: PV, ytm, the idea behind AIC.
+- [[L07 MD - Bonds and the term structure]]: PV, ytm, the idea behind AIC.
 - [[ECON 131 Lecture 3 - Interest Rate Parity (fill-in)]]: the break-even exchange rate in topic 4 is the same equation.
 - [[Econ 131 Lecture 7]]: currency mismatch in the 1997 Asian crisis.
 
@@ -275,4 +275,4 @@ GBA Company must raise $6,000,000, repaid in one year. USD loan 3%; EUR loan 5.5
 > [!note] My notes
 > 
 
-Source: PS5 p. 1, L8 §4. Solutions are independently calculated; no official key supplied. [[ECON 131 - Problem Set Lecture Map]]
+Source: PS5 p. 1, L8 §4. Solutions are independently calculated; no official key supplied. [[L00 MD - Problem Set Lecture Map]]

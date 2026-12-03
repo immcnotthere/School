@@ -7,13 +7,13 @@ lecture: 12
 lecturer: "Chenyue Hu"
 status: draft
 mastery: 0
-prereqs: ["[[ECON 131 Lecture 10 - Stock]]","[[ECON 131 Lecture 11 - International Stock Markets]]"]
+prereqs: ["[[L10 MD - Stock]]","[[L11 MD - International Stock Markets]]"]
 tags: [econ131, lecture, final-review]
 ---
 # ECON 131 Lecture 12 - Portfolio Analysis
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 12 - Portfolio analysis.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2012%20-%20Portfolio%20analysis.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L12 PDF - Portfolio Analysis.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L12%20PDF%20-%20Portfolio%20Analysis.pdf). Course: [[ECON 131]]. Problem index: [[L00 MD - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
@@ -52,7 +52,7 @@ For each candidate w from zero to one, calculate expected return and SD. The fir
 
 ### PS4 Q3 — Apply the portfolio formulas
 
-The exact question and full worked derivation are in [[ECON 131 Lecture 11 - International Stock Markets#PS4 Q3 — Portfolio Sharpe ratio]]. Here it becomes a one-row spreadsheet check:
+The exact question and full worked derivation are in [[L11 MD - International Stock Markets#PS4 Q3 — Portfolio Sharpe ratio]]. Here it becomes a one-row spreadsheet check:
 | wA | wB | Mean | Covariance | Variance | SD | Sharpe |
 |---:|---:|---:|---:|---:|---:|---:|
 | .3 | .7 | .17 | .024 | .12088 | .34768 | .4602 |
@@ -86,7 +86,7 @@ Report the observation window, assets, return units, weights, mean, variance/SD,
 - [ ] Explain frontier axes, dominance and maximum Sharpe.
 - [ ] Diagnose invalid inputs or Solver weights outside constraints.
 
-Related currency-risk application: [[ECON 131 Lecture 11 - International Stock Markets#PS5 Q2 — Japanese equity fund]].
+Related currency-risk application: [[L11 MD - International Stock Markets#PS5 Q2 — Japanese equity fund]].
 
 > [!note] My notes
 > 

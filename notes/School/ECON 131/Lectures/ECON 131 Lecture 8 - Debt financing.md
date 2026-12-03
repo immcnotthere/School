@@ -6,7 +6,7 @@ course: "ECON 131"
 status: draft
 prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]"]
 ---
-Source: `~/Documents/ECON131/Lectures/ECON131 Lecture 08 - Debt financing.pdf` (vault copy `econ131-lec08`) (Chenyue Hu, "Debt Financing"), 2 pages. Each topic below has: handout text, definition, formula, use case, what generalizes, and the fill-out of the handout example. Builds directly on [[ECON 131 Lecture 7 - Bonds and the term structure]] (PV, ytm, spot rates).
+Source: `~/Documents/ECON131/Lectures/L08 PDF - Debt financing.pdf` (vault copy `econ131-lec08`) (Chenyue Hu, "Debt Financing"), 2 pages. Each topic below has: handout text, definition, formula, use case, what generalizes, and the fill-out of the handout example. Builds directly on [[ECON 131 Lecture 7 - Bonds and the term structure]] (PV, ytm, spot rates).
 
 ## Map
 

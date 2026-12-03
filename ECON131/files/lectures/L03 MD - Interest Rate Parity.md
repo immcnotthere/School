@@ -50,8 +50,8 @@ related:
 > | **Handout** | [[econ131-lec03.pdf]] (2 pages) |
 > | **Textbook** | Bekaert & Hodrick ch 3 and ch 6 |
 > | **On the exam** | Midterm 1, Tue 2026-10-20 17:20 (weeks 1-3) |
-> | **Comes after** | [[ECON 131 Lecture 2 - Exchange Rates]] (spot, forward, quotes, arbitrage) |
-> | **Bitcoin aside** | Moved to the end of [[ECON 131 Lecture 2 - Exchange Rates]] (Kimchi premium, crypto vs FX, my argument) |
+> | **Comes after** | [[L02 MD - Exchange Rates]] (spot, forward, quotes, arbitrage) |
+> | **Bitcoin aside** | Moved to the end of [[L02 MD - Exchange Rates]] (Kimchi premium, crypto vs FX, my argument) |
 
 > [!abstract] The lecture in five lines
 > 1. A **forward rate** $F$ is the rate locked in today for a trade on a future date. $F > S$ is a **forward premium** on the denominator currency; $F < S$ is a **forward discount**.
@@ -303,7 +303,7 @@ c. Explain how the CIP will be restored as a result of covered arbitrage activit
 ---
 
 ## Related
-- Previous: [[ECON 131 Lecture 2 - Exchange Rates]] and its cards [[ECON 131 Cards - ECON131 Lecture 2]]
+- Previous: [[L02 MD - Exchange Rates]] and its cards [[ECON 131 Cards - ECON131 Lecture 2]]
 - Prereqs: [[Spot vs Forward Contract]], [[Direct vs Indirect Quote]], [[Appreciation and Depreciation]], [[Interest Rate Differential]], [[Triangular Arbitrage]]
 - New concepts: [[Forward Premium and Discount]], [[Covered Interest Rate Parity (CIP)]], [[Covered Interest Arbitrage]], [[Carry Trade]], [[Uncovered Interest Rate Parity (UIP)]], [[Transaction Exchange Risk]], [[Forward Hedge vs Money Market Hedge]]
 - Course hub: [[ECON 131]] · Topic hub: [[Exchange Rates]]
@@ -313,7 +313,7 @@ c. Explain how the CIP will be restored as a result of covered arbitrage activit
 ## Problem Sets 1–2 — Lecture problems
 
 > [!info] Source
-> PS1 pp. 1–2, PS2 p. 1 (original Canvas PDFs); L3 §§2–3 and §6. [[ECON 131 - Problem Set Lecture Map]].
+> PS1 pp. 1–2, PS2 p. 1 (original Canvas PDFs); L3 §§2–3 and §6. [[L00 MD - Problem Set Lecture Map]].
 
 ### PS1 Q3 — Covered interest arbitrage
 
@@ -387,4 +387,4 @@ Equate them and cancel L to recover CIP. Thus two ways of funding exactly the sa
 > [!note] My notes
 > 
 
-Existing detailed solution: [[ECON 131 Problem Set 2 - Hedging and PPP]]. Extension: [[ECON 131 Lecture 15 - Risk Hedging and Swap#PS6 Q3 — Option hedge versus forward hedge]].
+Existing detailed solution: [[ECON 131 Problem Set 2 - Hedging and PPP]]. Extension: [[L15 MD - Risk Hedging and Swap#PS6 Q3 — Option hedge versus forward hedge]].

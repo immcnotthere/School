@@ -5,7 +5,7 @@ domain: econ
 course: "ECON 131"
 status: draft
 ---
-Source: `ECON131 Lecture 07 - Bonds and the term structure.pdf` (Chenyue Hu), 2 pages. Your live class notes are in [[Econ 131 Lecture 7]] (currency crises, three pillars). This note is the handout.
+Source: `L07 PDF - Bonds and the term structure.pdf` (Chenyue Hu), 2 pages. Your live class notes are in [[Econ 131 Lecture 7]] (currency crises, three pillars). This note is the handout.
 
 ## The map
 

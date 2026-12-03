@@ -13,7 +13,7 @@ tags: [econ131, lecture, final-review]
 # ECON 131 Lecture 12 - Portfolio Analysis
 
 > [!info] Lecture card
-> Source: [ECON131 Lecture 12 - Portfolio analysis.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/ECON131%20Lecture%2012%20-%20Portfolio%20analysis.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
+> Source: [L12 PDF - Portfolio Analysis.pdf](https://github.com/immcnotthere/School/blob/main/ECON131/files/lectures/L12%20PDF%20-%20Portfolio%20Analysis.pdf). Course: [[ECON 131]]. Problem index: [[ECON 131 - Problem Set Lecture Map]].
 > This is a source-aligned study guide, not verbatim student notes. Worked derivations, explanatory commentary and transfer drills are added; official key status is explicitly labeled. Recall boxes are not evidence of prior mastery.
 
 
