@@ -160,6 +160,16 @@ Spot $1.25/€, future $1.20 or $1.30/€, USD .4% and EUR .3% monthly, strike $
 
 **Identify what we need to reproduce.** The option only pays when euros become more expensive than the strike. For one euro notional the up payoff is $.05; down payoff zero.
 
+> [!tip]- Plain-words walkthrough
+> 1. **Call payoff:** at \$1.30 you buy at 1.25, so it pays \$0.05. At \$1.20 you don't exercise: \$0.
+> 2. **Euros needed at month end:** $\Delta=(0.05-0)/(1.30-1.20)=0.5$.
+> 3. **Deposit today:** it earns 0.3%, so $0.5/1.003=€0.498504$.
+> 4. **Borrow today:** at \$1.20 your €0.5 is worth \$0.60 but the call pays 0, so you must owe \$0.60: $0.60/1.004=\$0.597610$.
+> 5. **Check:** $0.65-0.60=0.05$ and $0.60-0.60=0$.
+> 6. **Value (not asked):** $0.498504\times1.25-0.597610=\$0.025521$ per euro.
+>
+> **Mistakes:** depositing €0.5 today; swapping the two rates; borrowing \$0.60 today (that is what you repay).
+
 > [!example]- Worked solution, per €1 notional
 > $$1.30(1.003)x-1.004L=.05,\qquad1.20(1.003)x-1.004L=0.$$
 > Subtract:
