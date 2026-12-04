@@ -1,0 +1,344 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/Saving-Investment Identity (S - I = CA).md",
+      "blob": "6a169909b47eabfe47ab30db4b4d18fc282eae3a",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.2\"",
+      "prerequisites": [
+        "Gross National Income (GNI)",
+        "BOP Identity"
+      ],
+      "body_first_paragraph": "$GNI-(C+I+G)=CA$ and $S=GNI-C-G$, so $S-I=CA$. A country that saves more than it invests runs a current account surplus.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "$GNI-(C+I+G)=CA$ and $S=GNI-C-G$, so $S-I=CA$. A country that saves more than it invests runs a current account surplus."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Gross National Income (GNI)",
+        "BOP Identity",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Spot Interest Rate.md",
+      "blob": "0159222b8c68a64ca8c2e79216ea4deb900305e3",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Yield to Maturity (YTM)",
+        "Discount Factor"
+      ],
+      "body_first_paragraph": "The discount rate $r_t$ for a cash flow at time $t$. Found from zero-coupon bonds, or stripped from coupon bond prices one maturity at a time.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "The discount rate $r_t$ for a cash flow at time $t$. Found from zero-coupon bonds, or stripped from coupon bond prices one maturity at a time."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Yield to Maturity (YTM)",
+        "Discount Factor",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Spot vs Forward Contract.md",
+      "blob": "172337ce83069148630a1a44eaf5de567ffbfa86",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.1\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "Spot: exchange now. Forward: agree now on a rate for a future exchange. Swaps and options are the other instruments; forwards, swaps and options are derivatives.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Spot vs Forward Contract]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Sterilized vs Non-Sterilized Intervention.md",
+      "blob": "2e1cd594f8015fa3b1376057846009188216974b",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.2\"",
+      "prerequisites": [
+        "Central Bank Balance Sheet",
+        "Exchange Rate Regimes (Peg and Managed Float)"
+      ],
+      "body_first_paragraph": "Intervention is buying or selling foreign currency to move the rate. Non-sterilized: the money supply changes with it. Sterilized: the central bank offsets with a domestic asset trade so the money supply stays put.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Central Bank Balance Sheet",
+        "Exchange Rate Regimes (Peg and Managed Float)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Strong Dollar Spillovers (Winners and Losers).md",
+      "blob": "21010171d66a9dcb9da4c4004048236aaf8a1272",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.5\"",
+      "prerequisites": [
+        "Trade-Weighted Dollar Index"
+      ],
+      "body_first_paragraph": "A strong dollar helps US consumers via cheaper imports but hurts US exporters and raises the local cost of servicing emerging markets' dollar debt.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Strong Dollar Spillovers (Winners and Losers)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Trade-Weighted Dollar Index",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Sudden Stop (Capital Flows).md",
+      "blob": "977d2d7bf547ba5ac34ae160c14aa56501a0ffbc",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.20\"",
+      "prerequisites": [
+        "Financial Openness (Capital Account Openness)"
+      ],
+      "body_first_paragraph": "An abrupt, large reversal of capital inflows into a country, often triggering a currency or financial crisis; a key cost of financial openness.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Sudden Stop (Capital Flows)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "Financial Openness (Capital Account Openness)",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Term Structure of Interest Rates.md",
+      "blob": "417957c9d475505d1d38d86a0d9d602c82f101b5",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Spot Interest Rate"
+      ],
+      "body_first_paragraph": "The relationship between short- and long-term spot rates. Usually upward sloping, for three reasons: expected higher short rates, inflation risk, interest rate risk of long bonds.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Spot Interest Rate",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade Globalization Benefits and Costs.md",
+      "blob": "34212e966a2178372f2cbf620c31abd737a2ff81",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.17\"",
+      "prerequisites": [
+        "Trade Openness"
+      ],
+      "body_first_paragraph": "Trade globalization lowers goods prices and expands markets for firms, but can cause revenue and job losses for exposed domestic manufacturers.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Trade Globalization Benefits and Costs]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "Trade Openness",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade Openness.md",
+      "blob": "180fc907e9865af15918930271da0e12621f61c2",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.10\"",
+      "prerequisites": [
+        "Globalization"
+      ],
+      "body_first_paragraph": "A measure of an economy's exposure to trade, typically exports plus imports as a share of GDP; risen globally since 1970 but varies widely by country.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Trade Openness]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade-Weighted Dollar Index.md",
+      "blob": "d29c16c6fa94daf7f1a27b7fd2c1897ad9b4f27e",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.2\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "A broad index measuring the US dollar's value against a weighted basket of foreign currencies; it reached its strongest level since 1985 in late 2022.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Trade-Weighted Dollar Index]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Transaction Exchange Risk.md",
+      "blob": "8dc4b6c2b42128f00416acdf1b33e2d2065823ca",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.2\"",
+      "prerequisites": [
+        "Spot vs Forward Contract"
+      ],
+      "body_first_paragraph": "The possibility of taking a loss in a foreign exchange transaction: you owe (or are owed) foreign currency on a future date, and the exchange rate moves against you before then.\nProtection is **hedging**: see [[Forward Hedge vs Money Market Hedge]].",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Spot vs Forward Contract",
+        "Forward Hedge vs Money Market Hedge",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Triangular Arbitrage.md",
+      "blob": "94295fe1e4a4949799c359a828155003bbd536d8",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Vehicle Currency and Cross Rates"
+      ],
+      "body_first_paragraph": "Profit from a quoted cross rate that differs from the implied one; arbitrage keeps cross rates consistent.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Triangular Arbitrage]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Vehicle Currency and Cross Rates",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Uncovered Interest Rate Parity (UIP).md",
+      "blob": "97c46e923c968bfcba0f43e88b981acdb66fef8f",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.1-2\"",
+      "prerequisites": [
+        "Covered Interest Rate Parity (CIP)"
+      ],
+      "body_first_paragraph": "Same comparison as CIP but with no forward: the foreign money market investment has the same **expected** return as the domestic one.\n$$1 + i = E_t\\left[\\frac{S(t+1)}{S(t)}\\right] \\times (1 + i^*)$$",
+      "equation_candidates": [
+        {
+          "line": 21,
+          "text": "$$1 + i = E_t\\left[\\frac{S(t+1)}{S(t)}\\right] \\times (1 + i^*)$$"
+        },
+        {
+          "line": 23,
+          "text": "**Unbiasedness hypothesis:** there is no systematic difference between the forward rate and the expected future spot rate, $F_t = E_t[S(t+1)]$. (CIP plus UIP together imply it.)"
+        },
+        {
+          "line": 25,
+          "text": "CIP vs UIP: CIP uses $F$ and is riskless; UIP uses the expected future spot and holds only on average."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Covered Interest Rate Parity (CIP)",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Vehicle Currency and Cross Rates.md",
+      "blob": "b780ee88377411432c406c353848903dabcafb54",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Direct vs Indirect Quote"
+      ],
+      "body_first_paragraph": "The dollar is the vehicle currency; a cross rate like €/£ is implied by chaining through the dollar: (€/\\$)(\\$/£).\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Vehicle Currency and Cross Rates]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "The dollar is the vehicle currency; a cross rate like €/£ is implied by chaining through the dollar: (€/\\$)(\\$/£)."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Direct vs Indirect Quote",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Yield to Maturity (YTM).md",
+      "blob": "20ee103e7492535889b4f1eabe1962a5a6e7d995",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Bond Pricing (Coupon Bond)"
+      ],
+      "body_first_paragraph": "The rate of return from buying today and holding to maturity: the $ytm$ that solves $PV_{market}=\\sum \\text{CF}_t/(1+ytm)^t$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "The rate of return from buying today and holding to maturity: the $ytm$ that solves $PV_{market}=\\sum \\text{CF}_t/(1+ytm)^t$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond Pricing (Coupon Bond)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
