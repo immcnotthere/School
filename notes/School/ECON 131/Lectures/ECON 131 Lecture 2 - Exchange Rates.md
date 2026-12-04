@@ -338,7 +338,7 @@ related:
 
 **L2.6.2** **Distinguish** a market depreciation from an official devaluation. **Explain** why tariff and currency effects can offset one another without assuming full pass-through.
 
-**L2.6.3** Historical figures/dates in these class notes are not independently verified; use the lecture for exam framing and verify event claims before citing them.
+**L2.6.3** Historical figures/dates in these class notes are not independently verified; use the lecture for exam framing and verify event claims before citing them. Correction (2026-12-03 review, general knowledge): the second trade war began in 2025, not April 2024.
 
 ### L2.7 — Vehicle currency and cross rates
 
@@ -410,7 +410,7 @@ related:
 
 **L2.8.2** **Execute** a closed three-currency cycle using multiplication/division as units dictate; return to initial currency.
 
-**L2.8.3** **Calculate** profit $V_T-V_0$ and return $V_T/V_0-1$. **Check** the reverse loop and account for bid/ask and fees. The class-note example has inconsistent quote labels, so use the checked PS1 solution below.
+**L2.8.3** **Calculate** profit $V_T-V_0$ and return $V_T/V_0-1$. **Check** the reverse loop and account for bid/ask and fees. The class-note example has inconsistent quote labels (handout: €1.2/£, €0.8/\$, \$2/£; return 33.3%, not 33.4%), so use the checked PS1 solution below.
 
 **L2.8.4** **Explain** arbitrage trades increase demand for cheaper routes and supply on expensive routes until the gap is removed under frictionless assumptions.
 
@@ -425,6 +425,26 @@ related:
 **L2.9.1** **Map** USD → BTC → KRW → USD; each leg must be executable to realize profit.
 
 **L2.9.2** **Identify** the blocked repatriation leg and explain how capital controls can prevent an apparent price difference from closing. This is a class aside, not a verified handout item.
+
+### L2.10 — Bid-ask spreads
+
+*OCS · p. 2* (added 2026-12-03 review)
+
+> Bid — rate at which banks will buy the base currency. Ask — rate at which banks will sell the base currency. Bid-ask spread — 100 * (ask-bid)/midpoint.
+> Q: Mississippi Mud Pies, Inc. needs to buy 150 Swiss francs (CHF) to pay its Swiss chocolate supplier. Its banker quotes bid–ask rates of CHF 1.2–1.5/USD (with dollars being the base currency). What will be the dollar cost of the CHF150?
+
+**L2.10.1** **Choose** the rate: the firm sells USD for CHF, so the bank buys the base currency at the bid, 1.2 CHF/USD.
+
+**L2.10.2** **Compute** $150/1.2=\$125$. **Spread** $100(1.5-1.2)/1.35\approx22.2\%$.
+
+### L2.11 — Real effective exchange rate (REER)
+
+*OCS · p. 2* (added 2026-12-03 review)
+
+> Real effective exchange rate (REER): the weighted average of a country’s currency in relation to an index or basket of other major currencies.
+> Example: Suppose the US accounts for 60% of the UK’s total manufacturing trade, and Japan accounts for 40%. If the pound appreciates by 20% relative to the dollar and depreciates by 30% relative to the yen, by how much has the REER of the pound changed?
+
+**L2.11.1** **Weight** each bilateral change by trade share and add: $0.6(+20\%)+0.4(-30\%)=0\%$.
 
 ## Extended notes and worked problems (retained)
 

@@ -67,9 +67,9 @@ prereqs: ["[[ECON 131 Lecture 7 - Bonds and the term structure]]", "[[ECON 131 L
 
 > 3). The spread is relatively high since there is a probability that Peru will default. Based on your answer to previous questions, estimate Peruvian government’s default probability p.
 
-**L9.4.1** **Model** simplified one-period zero-recovery relation $(1-p)(1+y_s)=1+y_{US}$; solve $p=1-(1+y_{US})/(1+y_s)$.
+**L9.4.1** **Model** (PS4 official key form) constant conditional default probability, zero recovery, discounting at US spot rates: $31.96=\sum_{t=2}^{10}7(1-p)^t/(1+s_t)^t$, which gives $p\approx6.34\%$.
 
-**L9.4.2** **Distinguish** model-implied probability from observed default frequency. For dated cash flows, constant conditional default probability and zero recovery, a separate model uses $PV=\sum CF_t(1-p)^t/(1+s_t)^t$.
+**L9.4.2** **Distinguish** model-implied probability from observed default frequency. The one-period shortcut $p=1-(1+y_{US})/(1+y_s)$ is only an approximation ($5.9\%$ here).
 
 ### L9.5 — Latin American debt crisis
 
@@ -186,9 +186,16 @@ $$\frac{100}{1.065^{10}}+\frac{7}{1.035}=53.27+6.76=\$60.04$$
 - Compare to the same US benchmark as question 1, $y_{US}\approx 6.26\%$.
 - **Country spread $\approx 12.88-6.26=6.62\%$** (the class answer).
 
+> [!warning] Correction (2026-12-03 review): different cash flows
+> $6.26\%$ is the US yield of the full bond, but $12.88\%$ is the yield of the year 2-10 coupons only. On those same flows the US yield is $5.82\%$, so the spread by the definition above is $12.88-5.82=7.06\%$. $6.62\%$ is kept as the recorded class answer.
+
 The spread jumps from 1.94% to 6.62% because the collateral hides the risk. Most of the bond's value is safe, so the headline yield averages a very safe part with a very risky part. Removing the safe part shows what the market really charges for lending to Peru.
 
 *Question 3: implied default probability.*
+
+> [!warning] Correction (2026-12-03 review): use the PS4 key method
+> $$31.96=\sum_{t=2}^{10}\frac{7(1-p)^t}{(1+s_t)^t}\quad\Rightarrow\quad p\approx\mathbf{6.34\%}$$
+> This is the form in the official PS4 key. The $5.9\%$ below is a one-period shortcut; use it only if Hu showed it in class.
 
 $$(1-p)(1.1288)=1.0626\quad\Rightarrow\quad p=1-\frac{1.0626}{1.1288}\approx\mathbf{5.9\%}\text{ per year}$$
 
@@ -249,13 +256,13 @@ My correction:
 | Brady bond | Dollar bond from a debt restructuring, part backed by U.S. Treasuries | none |
 | Country spread | Yield on the country bond minus yield on a default-free bond with the same flows | $y_{\text{Peru}}-y_{US}$ |
 | Stripped yield | Remove collateralized flows, find the yield on what is left, compare to the US yield | price $-$ PV(collateral) $=\sum\frac{CF_t}{(1+y_s)^t}$, spread $=y_s-y_{US}$ |
-| Default probability | Expected return on Peru equals the US return | $p=1-\frac{1+y_{US}}{1+y_s}$ |
+| Default probability | PV of survival-weighted risky flows equals stripped price (PS4 key) | $P_s=\sum\frac{CF_t(1-p)^t}{(1+s_t)^t}$ |
 
 ## Answers at a glance
 
 - Q1 no collateral: spread about **1.94%** ($8.20\%$ vs $6.26\%$).
 - Q2 collateralized: stripped yield **12.88%**, country spread **6.62%** ($12.88\%$ vs $6.26\%$).
-- Q3: $p\approx$ **5.9% per year** ($1-1.0626/1.1288$), not yet confirmed in class.
+- Q3: $p\approx$ **6.34% per year** by the PS4 key method (shortcut $1-1.0626/1.1288$ gives 5.9%), not yet confirmed in class.
 
 ## Connections
 

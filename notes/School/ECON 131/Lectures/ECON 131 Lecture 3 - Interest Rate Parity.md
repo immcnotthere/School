@@ -514,7 +514,7 @@ Spot $1.50/£; three-month forward $1.52/£; annual rates US 8%, UK 5.8%. Borrow
 > | T | Repay USD loan | $1,530,000 |
 >
 > $$\Pi=\frac{1500000}{1.50}(1.0145)(1.52)-1500000(1.02)=\$12040.$$
-> The official key gives the same result but its printed proceeds expression is malformed. This equation is the corrected cash-flow calculation.
+> The official key gives the same result: its $1{,}500{,}000\times 1.52/1.5\times(1+1.45\%)=\$1{,}542{,}040$ is the same cash flow written in one line.
 
 **Failure modes:** using annual rates as quarterly rates; covering only foreign principal rather than interest and principal; using unknown future spot rather than contracted forward.
 

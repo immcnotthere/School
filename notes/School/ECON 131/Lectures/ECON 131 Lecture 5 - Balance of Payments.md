@@ -273,7 +273,7 @@ $$\text{Current account} + \text{Capital account} = 0$$
 >
 > Crawling pegs – changes are kept lower than preset limits that are adjusted regularly w/ inflation
 
-**Claude's explanation (not in the handout):** the list runs from **least** central bank control (floating) to **most** (no separate legal tender, where the country has no currency of its own to manage). Your Lecture 2 notes use *appreciate/depreciate* for floating currencies and *revalue/devalue* for currencies a government sets; see [[Exchange Rate Regimes (Peg and Managed Float)]].
+**Claude's explanation (not in the handout):** the list is not a single ranking of central bank control. It starts floating, managed floating, fixed; then no separate legal tender (the country has no currency of its own to manage); then target zones and crawling pegs, which sit between floating and fixed. Your Lecture 2 notes use *appreciate/depreciate* for floating currencies and *revalue/devalue* for currencies a government sets; see [[Exchange Rate Regimes (Peg and Managed Float)]].
 
 > [!note]- My correction
 > 
