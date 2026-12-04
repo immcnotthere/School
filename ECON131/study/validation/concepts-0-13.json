@@ -1,0 +1,305 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/2018 US-China Trade War (Tariff Escalation).md",
+      "blob": "9503fad261626b4036eee6c8357773a59b52ed92",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.18\"",
+      "prerequisites": [
+        "Trade Globalization Benefits and Costs"
+      ],
+      "body_first_paragraph": "A 2018 case study in tariff escalation: the US raised tariffs on steel/aluminum then on Chinese imports, and China retaliated with tariffs on US goods.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#2018 US-China Trade War (Tariff Escalation)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "Trade Globalization Benefits and Costs",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/2026 Dollar Outlook (Cyclical versus Structural Risks).md",
+      "blob": "7d337ffdbf2153681edf29061bbdf134d96a6467",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.12\"",
+      "prerequisites": [
+        "Fed Policy Pivot and Dollar Appreciation Mechanism",
+        "Exorbitant Privilege"
+      ],
+      "body_first_paragraph": "A near-term cyclical dollar weakening is expected as the Fed cuts rates, but the deeper long-term threats are domestic: Fed independence uncertainty and fiscal deficit sustainability.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#2026 Dollar Outlook (Cyclical versus Structural Risks)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Fed Policy Pivot and Dollar Appreciation Mechanism",
+        "Exorbitant Privilege",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Absolute Purchasing Power Parity.md",
+      "blob": "ca395cc4bf9b8992d3273c1d3496de61788e9f11",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.2\"",
+      "prerequisites": [
+        "Internal and External Purchasing Power",
+        "Law of One Price (LOOP)"
+      ],
+      "body_first_paragraph": "The exchange rate adjusts until internal and external purchasing power are equal: $S^{PPP}(\\$/€)=P(\\$)/P(€)$.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "The exchange rate adjusts until internal and external purchasing power are equal: $S^{PPP}(\\$/€)=P(\\$)/P(€)$."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Internal and External Purchasing Power",
+        "Law of One Price (LOOP)",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/All-in-Cost (AIC).md",
+      "blob": "82fe088ab70cc9f15dfe19672d9f89d3e1445664",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 8 p.1\"",
+      "prerequisites": [
+        "Yield to Maturity (YTM)",
+        "Internal vs External Funds"
+      ],
+      "body_first_paragraph": "The discount rate that equates the present value of all interest and principal payments to the net proceeds the issuer receives, after price discount and fees.\nLecture: [[ECON 131 Lecture 8 - Debt financing]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Yield to Maturity (YTM)",
+        "Internal vs External Funds",
+        "ECON 131 Lecture 8 - Debt financing"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Appreciation and Depreciation.md",
+      "blob": "9dbca386a4511d8e99782a348277fdfc7e503e5a",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Direct vs Indirect Quote"
+      ],
+      "body_first_paragraph": "Market-driven rise or fall of a currency's value; percent change (new minus old)/old refers to the denominator currency. Devaluation/revaluation are government-set.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Appreciation and Depreciation]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Direct vs Indirect Quote",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/BOP Identity.md",
+      "blob": "02907a266d0fc3eb62e4fcfd097939f84888057e",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Current Account",
+        "Capital Account (Financial Account)",
+        "Double-Entry Accounting (BOP)"
+      ],
+      "body_first_paragraph": "Current account + capital account = 0.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Current Account",
+        "Capital Account (Financial Account)",
+        "Double-Entry Accounting (BOP)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Balance of Payments (BOP).md",
+      "blob": "e60bff401c9d380ee71569d81bf035fb0d942e96",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "The value of transactions between a country's residents, firms and government and the rest of the world over a period. Two main accounts: current and capital.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bid-Ask Spread.md",
+      "blob": "cba8d7c143be15230fcd82b3af4277fda769d983",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Direct vs Indirect Quote"
+      ],
+      "body_first_paragraph": "Banks buy the base currency at the bid and sell at the ask; spread = 100(ask - bid)/midpoint.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Bid-Ask Spread]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Direct vs Indirect Quote",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Big Mac Index.md",
+      "blob": "4c71832aa65b6bb4b8bc4b95b37455e070325342",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.2\"",
+      "prerequisites": [
+        "Absolute Purchasing Power Parity"
+      ],
+      "body_first_paragraph": "Absolute PPP using one good. Compare the market rate with price in one country over price in the other: if the market rate buys fewer Big Macs than at home, the foreign currency is overvalued.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Absolute Purchasing Power Parity",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bond Pricing (Coupon Bond).md",
+      "blob": "7eca47dc4cf58494b294ad51066e1a0ea2e8826a",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Bond",
+        "Discount Factor"
+      ],
+      "body_first_paragraph": "$PV=\\sum_{t=1}^{n}\\dfrac{\\text{coupon}}{(1+r)^t}+\\dfrac{\\text{Face}}{(1+r)^n}=\\text{coupon}\\times\\dfrac{(1+r)^n-1}{r(1+r)^n}+\\dfrac{\\text{Face}}{(1+r)^n}$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "$PV=\\sum_{t=1}^{n}\\dfrac{\\text{coupon}}{(1+r)^t}+\\dfrac{\\text{Face}}{(1+r)^n}=\\text{coupon}\\times\\dfrac{(1+r)^n-1}{r(1+r)^n}+\\dfrac{\\text{Face}}{(1+r)^n}$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond",
+        "Discount Factor",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bond.md",
+      "blob": "68ccbdbfa1bdd40119ab565941ad79fd6c0048e3",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Present Value and Future Value"
+      ],
+      "body_first_paragraph": "A financial asset promising periodic coupon payments plus the face value at maturity.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Present Value and Future Value",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bonds and Debt.md",
+      "blob": "1bf5e5bf05375c607cd3cc552b967f2047803f06",
+      "type": "topic",
+      "prerequisites": [],
+      "body_first_paragraph": "Lectures 7 to 9: compounding and present value, pricing a bond, spot rates and the term structure, how a multinational finances itself with debt, and what a country's default risk does to the price.\nLectures: [[ECON 131 Lecture 7 - Bonds and the term structure]], [[ECON 131 Lecture 8 - Debt financing]], [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "ECON 131",
+        "ECON 131 Lecture 7 - Bonds and the term structure",
+        "ECON 131 Lecture 8 - Debt financing",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Brady Bond.md",
+      "blob": "7d5b8b7290d95f413b55a108880c46adcfed8357",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 9 p.1\"",
+      "prerequisites": [
+        "Bond Pricing (Coupon Bond)",
+        "Domestic vs International Bonds (Foreign Bond and Eurobond)"
+      ],
+      "body_first_paragraph": "Dollar-denominated bonds issued mostly by Latin American countries in the late 1980s under Treasury Secretary Nicholas Brady's debt-reduction deal. Par value and some coupons were collateralized by US Treasuries.\nLecture: [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond Pricing (Coupon Bond)",
+        "Domestic vs International Bonds (Foreign Bond and Eurobond)",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Capital Account (Financial Account).md",
+      "blob": "cd2f1c19d1b2397ca04685ecc5329cbb7c2fa7b9",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Balance of Payments (BOP)"
+      ],
+      "body_first_paragraph": "Purchases and sales of foreign assets by residents, and of domestic assets by foreigners.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Balance of Payments (BOP)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
