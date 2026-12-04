@@ -41,7 +41,7 @@ MEDIA = re.compile(r"\.(m4a|mp3|wav|aac|ogg|flac|mp4|mov|mkv|webm)$", re.I)
 # ---------------------------------------------------------------- 1. vault notes
 KEEP = re.compile(r"(stat(s)? ?(131|132)|econ ?(104|131|140)|\bam ?(10|20)|am20|international ?financial"
                   r"|^(am20|stats 131|canvas decks|computer science|differential equations)/)", re.I)
-SKIP = re.compile(r"\.(pdf|zip|deckssynclog)$|^\.obsidian|^\.claude|^(90 )?System/|^Personal/(Daily|Weekly)/|Diary|Philosoph", re.I)
+SKIP = re.compile(r"\.(pdf|zip|deckssynclog)$|^\.obsidian|^\.claude|^(90 )?System/|^Personal/(Daily|Weekly)/|^School/Repo/|Diary|Philosoph", re.I)
 COURSE_FM = re.compile(r"^course:\s*[\"'\[]*\s*(am ?(10|20)|stats? ?13[12]|econ ?(104|131|140)|econometrics)\b",
                        re.I | re.M)
 
@@ -59,7 +59,9 @@ def frontmatter(path):
 
 
 def sync_notes():
-    files = subprocess.check_output(["git", "-C", VAULT, "ls-files", "-z"]).decode().split("\0")
+    files = subprocess.check_output(
+        ["git", "-C", VAULT, "ls-files", "--cached", "--others", "--exclude-standard", "-z"]
+    ).decode().split("\0")
     n, kept = 0, set()
     for f in files:
         if not f or SKIP.search(f):

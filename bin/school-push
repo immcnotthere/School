@@ -31,10 +31,9 @@ fi
 cd "$REPO" || fail "no repo at $REPO"
 branch=$(git branch --show-current)
 [ "$branch" = main ] || fail "checkout is on '$branch', not main; skipped"
-# chats commit on GitHub and brain school commits here: rebase local commits onto theirs, never force
-if ! git pull -q --rebase --autostash origin main; then
-  git rebase --abort 2>/dev/null
-  fail "git pull --rebase failed (a conflict with GitHub; nothing changed, resolve by hand)"
+# chats commit on GitHub and brain school commits here: pull and sync into vault before sync.py runs
+if ! "$REPO/bin/school-pull" --no-lock; then
+  fail "school-pull failed before sync.py"
 fi
 python3 -I sync.py >>"$LOG" 2>&1 || fail "sync.py failed"
 
@@ -55,5 +54,7 @@ ahead=$(git rev-list --count origin/main..main)
 if [ "$ahead" -gt 0 ]; then
   git push -q origin main >>"$LOG" 2>&1 || fail "git push failed with $ahead commit(s) waiting"
   log "pushed $ahead commit(s)"
+  # our own commit came from the vault: school-pull must not copy it back (false conflicts)
+  git rev-parse HEAD >"$DIR/last-vault-sync-sha"
 fi
 date -Is >"$OK"

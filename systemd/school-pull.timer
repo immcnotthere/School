@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically pull School repo main into Obsidian vault
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

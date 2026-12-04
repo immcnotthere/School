@@ -28,6 +28,9 @@ UCSC coursework, private. One folder per class:
   away), then pushes anything unpushed. Desktop alert when a run fails or nothing has succeeded for 3 days.
   `school-push status` shows the last success; log in `~/.local/share/school-push/log`.
   Install: `cp systemd/school-push.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now school-push.timer`.
+- **Pull** (`bin/school-pull`, `school-pull.timer`, every 10 min; `school-push` runs it first): pulls GitHub, copies notes
+  that chats added or changed under `notes/` into the vault (a note edited on both sides gets a `(school-repo conflict)`
+  copy), and links the study pages under the vault's `School/Repo/`. Install like the push timer, with `school-pull.*`.
 - The ECON 131 textbook PDF (Bekaert and Hodrick, *International Financial Management*, 2nd ed.) was committed at the repo's start and stays at the top level.
 
 Part of the [workspace](https://github.com/immcnotthere/workspace) index.

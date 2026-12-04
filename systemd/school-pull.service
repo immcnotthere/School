@@ -1,0 +1,7 @@
+[Unit]
+Description=Pull School repo main and sync notes/study files into Obsidian vault
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/code/School/bin/school-pull

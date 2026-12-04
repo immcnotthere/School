@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Pull origin/main for the School repo, copy new/updated notes/ into the Obsidian vault,
+# and keep symlinks to repo-only study files in the vault under School/Repo/.
+#   school-pull           run now
+#   school-pull status    last success and recent log lines
+set -uo pipefail
+
+REPO="${SCHOOL_REPO:-$HOME/code/School}"
+VAULT="${OBSIDIAN_VAULT:-$HOME/Documents/Second Brain}"
+DIR="${SCHOOL_PUSH_STATE:-$HOME/.local/share/school-push}"
+LOG="$DIR/pull.log"
+OK="$DIR/last-pull-ok"
+SHA_FILE="$DIR/last-vault-sync-sha"
+mkdir -p "$DIR"
+
+log() { echo "$(date -Is) $*" >>"$LOG"; }
+alert() { notify-send -u critical -a school-pull "$1" "$2" 2>/dev/null || true; }
+fail() { log "FAIL: $*"; alert "School pull failed" "$* (log: $LOG)"; exit 1; }
+
+if [ "${1:-}" = status ]; then
+  echo "last pull ok: $(cat "$OK" 2>/dev/null || echo never)"
+  echo "last synced sha: $(cat "$SHA_FILE" 2>/dev/null || echo none)"
+  tail -n 10 "$LOG" 2>/dev/null
+  exit 0
+fi
+
+if [ "${1:-}" != "--no-lock" ]; then
+  exec 9>"$DIR/lock"
+  flock -n 9 || exit 0
+fi
+
+cd "$REPO" || fail "no repo at $REPO"
+branch=$(git branch --show-current)
+[ "$branch" = main ] || fail "checkout is on '$branch', not main; skipped"
+
+old_head=$(git rev-parse HEAD)
+if ! git pull -q --rebase --autostash origin main; then
+  git rebase --abort 2>/dev/null
+  fail "git pull --rebase failed (conflict with GitHub; resolve by hand)"
+fi
+new_head=$(git rev-parse HEAD)
+
+base_sha=$(cat "$SHA_FILE" 2>/dev/null || echo "$old_head")
+
+# Sync newly added or modified files under notes/ from School repo -> Obsidian vault
+if [ -n "$base_sha" ] && git cat-file -e "$base_sha^{commit}" 2>/dev/null; then
+  if [ "$base_sha" != "$new_head" ]; then
+    python3 - "$REPO" "$VAULT" "$base_sha" "$new_head" <<'PY' >>"$LOG" 2>&1 || fail "notes sync failed"
+import os
+import shutil
+import subprocess
+import sys
+
+repo, vault, base_sha, new_sha = sys.argv[1:5]
+raw = subprocess.check_output(
+    ["git", "-C", repo, "diff", "-z", "--name-status", f"{base_sha}..{new_sha}", "--", "notes/"]
+).split(b"\0")
+
+i = 0
+copied = 0
+conflicts = []
+while i < len(raw) and raw[i]:
+    status = raw[i].decode("utf-8", "replace")
+    i += 1
+    if status.startswith(("R", "C")):
+        i += 1  # skip source path
+        path = raw[i].decode("utf-8", "replace")
+        i += 1
+    else:
+        path = raw[i].decode("utf-8", "replace")
+        i += 1
+
+    if status.startswith("D") or not path.startswith("notes/"):
+        continue
+
+    rel = path[len("notes/"):]
+    src = os.path.join(repo, path)
+    dst = os.path.join(vault, rel)
+    if not os.path.isfile(src):
+        continue
+
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.exists(dst):
+        shutil.copy2(src, dst)
+        copied += 1
+        print(f"copied new: {rel}")
+        continue
+
+    with open(src, "rb") as f:
+        src_bytes = f.read()
+    with open(dst, "rb") as f:
+        dst_bytes = f.read()
+    if src_bytes == dst_bytes:
+        continue
+
+    # Check if vault copy still matches the base commit (safe to overwrite)
+    base_res = subprocess.run(
+        ["git", "-C", repo, "show", f"{base_sha}:{path}"],
+        capture_output=True,
+    )
+    if base_res.returncode == 0 and base_res.stdout == dst_bytes:
+        shutil.copy2(src, dst)
+        copied += 1
+        print(f"updated: {rel}")
+    else:
+        root_name, ext = os.path.splitext(dst)
+        conflict_dst = f"{root_name} (school-repo conflict){ext}"
+        shutil.copy2(src, conflict_dst)
+        conflicts.append(rel)
+        print(f"CONFLICT saved copy: {conflict_dst}")
+
+print(f"synced {copied} note(s), {len(conflicts)} conflict(s)")
+if conflicts:
+    subprocess.run(
+        ["notify-send", "-u", "critical", "-a", "school-pull",
+         "School note conflict", f"{len(conflicts)} note(s) had local edits; saved conflict copies in vault"],
+        check=False,
+    )
+PY
+  fi
+fi
+
+printf '%s\n' "$new_head" >"$SHA_FILE"
+
+# Keep symlinks to repo-only study files in Vault/School/Repo/
+REPO_LINKS="$VAULT/School/Repo"
+mkdir -p "$REPO_LINKS"
+[ -f "$REPO/CORKSCREW.md" ] && ln -sfn "$REPO/CORKSCREW.md" "$REPO_LINKS/CORKSCREW.md"
+[ -d "$REPO/planned-coursework" ] && ln -sfn "$REPO/planned-coursework" "$REPO_LINKS/planned-coursework"
+
+for course in AM20 STAT132 ECON131; do
+  [ -d "$REPO/$course" ] || continue
+  mkdir -p "$REPO_LINKS/$course"
+  for item in NEEDS.md PROGRESS.md study concepts; do
+    if [ -e "$REPO/$course/$item" ]; then
+      ln -sfn "$REPO/$course/$item" "$REPO_LINKS/$course/$item"
+    fi
+  done
+done
+
+if [ "$old_head" != "$new_head" ]; then
+  log "pulled ${old_head:0:7}..${new_head:0:7}"
+fi
+date -Is >"$OK"
