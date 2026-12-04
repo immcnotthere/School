@@ -1,0 +1,347 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/Carry Trade.md",
+      "blob": "8da8ff12936c99c67d9e4ab26c9477970ef144ec",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.1\"",
+      "prerequisites": [
+        "Interest Rate Differential",
+        "Uncovered Interest Rate Parity (UIP)"
+      ],
+      "body_first_paragraph": "A strategy in which an investor borrows in low-yield currencies and invests in high-yield currencies, **without** forward cover.\nIt earns the interest gap unless the high-yield currency depreciates by more than the gap, so it carries exchange rate risk. It is a bet that UIP fails.",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Interest Rate Differential",
+        "Uncovered Interest Rate Parity (UIP)",
+        "Covered Interest Arbitrage",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Central Bank Balance Sheet.md",
+      "blob": "c5cb2b16f6afdb4baf6d1030aefdb0c3fe9c0cbc",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.2\"",
+      "prerequisites": [
+        "International Reserves"
+      ],
+      "body_first_paragraph": "Assets: international reserves and domestic assets (such as government bonds). Liabilities: currency in circulation and bank reserves. Intervention changes both sides.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "International Reserves",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Centralized vs Decentralized Debt Denomination.md",
+      "blob": "ac4e905cae0d80aea1da9817e9be4da4f7966097",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 8 p.1\"",
+      "prerequisites": [
+        "Currency of Denomination (Debt)",
+        "Transaction Exchange Risk"
+      ],
+      "body_first_paragraph": "Centralized: parent and subsidiaries borrow in the home currency. Decentralized: the parent borrows in the currencies where subsidiaries operate or export, matching debt to revenue currency.\nLecture: [[ECON 131 Lecture 8 - Debt financing]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Currency of Denomination (Debt)",
+        "Transaction Exchange Risk",
+        "ECON 131 Lecture 8 - Debt financing"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Compound Interest Rates (Discrete).md",
+      "blob": "0c91a814c8ad9364ad6e692877896af9fee81313",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [],
+      "body_first_paragraph": "Interest calculated but not paid compounds: $1+r=(1+r_1)(1+r_2)\\cdots(1+r_n)$. Growth factors multiply; rates do not add.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 12,
+          "text": "Interest calculated but not paid compounds: $1+r=(1+r_1)(1+r_2)\\cdots(1+r_n)$. Growth factors multiply; rates do not add."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Consol (Perpetuity).md",
+      "blob": "ab69029b1d7756f84457bf9a50e1216e841c4453",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Bond Pricing (Coupon Bond)"
+      ],
+      "body_first_paragraph": "A bond with a coupon forever and no face value: $PV=\\text{coupon}/r$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "A bond with a coupon forever and no face value: $PV=\\text{coupon}/r$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond Pricing (Coupon Bond)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Country Spread.md",
+      "blob": "48589b3cce377eca34b7723363edbeaa8e20116d",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 9 p.1\"",
+      "prerequisites": [
+        "Yield to Maturity (YTM)",
+        "Spot Interest Rate"
+      ],
+      "body_first_paragraph": "The country's bond YTM minus the US Treasury YTM at the same maturity. Compensates for default risk. For a collateralized bond, strip out the collateralized cash flows first and compute the spread on the remainder.\nLecture: [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Yield to Maturity (YTM)",
+        "Spot Interest Rate",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Covered Interest Arbitrage.md",
+      "blob": "110ff44e56e268c64c55ec9aeb316b3f4b654ff4",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.1-2\"",
+      "prerequisites": [
+        "Covered Interest Rate Parity (CIP)"
+      ],
+      "body_first_paragraph": "When CIP fails, take the side with the higher covered return:\n1. Borrow in the currency with the **lower** covered return.",
+      "equation_candidates": [
+        {
+          "line": 23,
+          "text": "Everyone doing this pushes $S$, $F$, $i$ and $i^*$ back toward parity, which is why CIP holds closely in practice."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Covered Interest Rate Parity (CIP)",
+        "Carry Trade",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Covered Interest Rate Parity (CIP).md",
+      "blob": "b2a592f0448339a475b3e67876911d58de5c3c28",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.1\"",
+      "prerequisites": [
+        "Forward Premium and Discount",
+        "Interest Rate Differential"
+      ],
+      "body_first_paragraph": "Investing at home must pay the same as converting at spot, investing abroad, and selling the proceeds forward:\n$$1 + i = \\frac{1}{S} \\times (1 + i^*) \\times F \\quad\\Longleftrightarrow\\quad \\frac{F}{S} = \\frac{1 + i}{1 + i^*}$$",
+      "equation_candidates": [
+        {
+          "line": 22,
+          "text": "$$1 + i = \\frac{1}{S} \\times (1 + i^*) \\times F \\quad\\Longleftrightarrow\\quad \\frac{F}{S} = \\frac{1 + i}{1 + i^*}$$"
+        },
+        {
+          "line": 24,
+          "text": "$S$ and $F$ are quoted as domestic currency per foreign currency; $i$ and $i^*$ are for the same period as the forward (divide annual rates by 4 for 3 months)."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Forward Premium and Discount",
+        "Interest Rate Differential",
+        "Uncovered Interest Rate Parity (UIP)",
+        "Covered Interest Arbitrage",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Currency Appreciation and Quote Direction.md",
+      "blob": "e7046a405d61f0e2639b84b7c4697594f7954ef5",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.2\"",
+      "prerequisites": [
+        "Trade-Weighted Dollar Index"
+      ],
+      "body_first_paragraph": "A currency's percent appreciation is $(E_1-E_0)/E_0$ for a given quote direction, and is not exactly symmetric with the reciprocal-quote depreciation of the other currency.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Currency Appreciation and Quote Direction]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "A currency's percent appreciation is $(E_1-E_0)/E_0$ for a given quote direction, and is not exactly symmetric with the reciprocal-quote depreciation of the other currency."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Trade-Weighted Dollar Index",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Currency of Denomination (Debt).md",
+      "blob": "877965b4dc098f0d388b41b3f8e2e7996465c669",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 8 p.1\"",
+      "prerequisites": [
+        "Uncovered Interest Rate Parity (UIP)",
+        "Domestic vs International Bonds (Foreign Bond and Eurobond)"
+      ],
+      "body_first_paragraph": "Borrow in the currency with the lower interest rate only if the currency does not appreciate enough to cancel it. Break-even: the future rate that makes expected interest cost the same in both currencies, $(1+i_{\\$})=(1+i_{€})\\,S_1/S_0$.\nLecture: [[ECON 131 Lecture 8 - Debt financing]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "Borrow in the currency with the lower interest rate only if the currency does not appreciate enough to cancel it. Break-even: the future rate that makes expected interest cost the same in both currencies, $(1+i_{\\$})=(1+i_{€})\\,S_1/S_0$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Uncovered Interest Rate Parity (UIP)",
+        "Domestic vs International Bonds (Foreign Bond and Eurobond)",
+        "ECON 131 Lecture 8 - Debt financing"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Current Account.md",
+      "blob": "da2a2d469855c7b17888c0b059c337e9f73a1385",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Balance of Payments (BOP)"
+      ],
+      "body_first_paragraph": "Goods and services trade, income from owned foreign assets, and unilateral transfers.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Balance of Payments (BOP)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Default Probability from Spreads.md",
+      "blob": "613c6f971df514a302fb7c3fd54bc76fcac6baf3",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 9 p.1\"",
+      "prerequisites": [
+        "Country Spread",
+        "Brady Bond"
+      ],
+      "body_first_paragraph": "If the bond pays in full with probability $1-p$ and nothing uncollateralized with probability $p$, then price $=$ (collateralized PV) $+\\,(1-p)\\times$ (PV of the rest at the risk-free spot rates). Solve for $p$.\nLecture: [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "If the bond pays in full with probability $1-p$ and nothing uncollateralized with probability $p$, then price $=$ (collateralized PV) $+\\,(1-p)\\times$ (PV of the rest at the risk-free spot rates). Solve for $p$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Country Spread",
+        "Brady Bond",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Devaluation and Trade.md",
+      "blob": "5abf01d21ef77ca7c1a5befb8dc8b34985e280b3",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Appreciation and Depreciation"
+      ],
+      "body_first_paragraph": "A deliberate cut in a managed currency's value makes exports cheaper abroad and imports dearer at home; China's peg (8.28 yuan/\\$) and later managed float are the case.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Devaluation and Trade]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "A deliberate cut in a managed currency's value makes exports cheaper abroad and imports dearer at home; China's peg (8.28 yuan/\\$) and later managed float are the case."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Appreciation and Depreciation",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Direct vs Indirect Quote.md",
+      "blob": "c5409cbf947ca1216ff003c7607a9ea1edd8b07c",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.1\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "Direct: domestic per foreign (\\$0.01/¥). Indirect: foreign per domestic (¥100/\\$). A quote X/Y prices currency Y.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Direct vs Indirect Quote]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "Direct: domestic per foreign (\\$0.01/¥). Indirect: foreign per domestic (¥100/\\$). A quote X/Y prices currency Y."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
