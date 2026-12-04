@@ -276,3 +276,57 @@ Handout definition: bilateral insurance contract between protection buyer and pr
 
 > [!note] My notes
 > 
+
+
+## In-class material — 2026-12-03
+
+### Comparative borrowing advantages in matched currency swaps
+
+*OCS · projected slide (verbatim transcription; line wrapping normalized)*
+
+> Consider two tire companies, Goodweek and Bridgerock, which both want to issue 5-year, fixed-rate debt. Suppose Goodweek wants to raise approximately $200 million, and Bridgerock wants to raise €100 million, which is equal to $200 million at the current exchange rate of $2/€. Investment bankers are quoting dollar interest rates of 8.5% for Goodweek and 9.5% for Bridgerock, with annual interest payments. Both companies would have to pay a 1.875% fee to the banks for their help in issuing the bonds. It is also possible for the two firms to issue euro-denominated debt, in which case the size of the issue must be €100 million in order to raise $200 million. Investment banks are quoting euro interest rates of 13.5% for Goodweek and 13.75% for Bridgerock. In both cases, there would be a 2.25% fee. Goodweek has positive euro cash flows from the sales of its products in Europe, and Bridgerock has positive dollar cash flows. The financial intermediary who coordinates the swap is Bank Carribus.
+
+### Blackboard — verbatim transcription
+
+*OCS · in-class board work (equations typeset in LaTeX)*
+
+- G prefers € debt, B prefers $ debt
+- AIC (borrowing cost): internal rate of return r that sets NPV = 0.
+
+If borrow $: proceeds to the firms:
+
+$$
+(1-0.01875)\times \$200M=\$196.25M
+$$
+
+G's coupon payments:
+
+$$
+0.085\times \$200M=\$17M
+$$
+
+B's coupon payments:
+
+$$
+0.095\times \$200M=\$19M
+$$
+
+G's AIC in $:
+
+$$
+NPV=196.25-\frac{17}{1+r}-\frac{17}{(1+r)^2}-\cdots-\frac{217}{(1+r)^5}=0
+$$
+
+$$
+\Rightarrow r(G,\$)=8.98\%
+$$
+
+B's AIC in $:
+
+$$
+NPV=196.25-\frac{19}{1+r}-\frac{19}{(1+r)^2}-\cdots-\frac{219}{(1+r)^5}=0
+$$
+
+$$
+\Rightarrow r(B,\$)=9.99\%
+$$
