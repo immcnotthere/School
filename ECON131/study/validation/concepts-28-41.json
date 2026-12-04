@@ -1,0 +1,316 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/Discount Factor.md",
+      "blob": "5bd42f6407ad19f4e8f9dd8412b9581827435379",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Present Value and Future Value"
+      ],
+      "body_first_paragraph": "Present value of 1 at time $t$: $1/(1+r)^t$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "Present value of 1 at time $t$: $1/(1+r)^t$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Present Value and Future Value",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dollar Smile Theory.md",
+      "blob": "0bb266f8a9427933a740158fcecffc688d907eb3",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.9\"",
+      "prerequisites": [
+        "Flight to Safety (Safe Haven Demand)",
+        "Interest Rate Differential"
+      ],
+      "body_first_paragraph": "The USD strengthens at both extremes, global turmoil (flight to safety) and US economic exceptionalism, and weakens during merely sluggish, middling global growth.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Dollar Smile Theory]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Flight to Safety (Safe Haven Demand)",
+        "Interest Rate Differential",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dollar's Outsized Financial Footprint.md",
+      "blob": "f2c0b49b55cc42ca3ca4ee9ebc79a3cb5cef0768",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.8\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "The dollar's role in global finance (FX transactions, world debt, trade invoicing) far exceeds the roughly 26% US share of world GDP.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Dollar's Outsized Financial Footprint]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Domestic vs International Bonds (Foreign Bond and Eurobond).md",
+      "blob": "fc1f5d214efdaa87c9cb59ca0113db203a1db70c",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 8 p.1\"",
+      "prerequisites": [
+        "Bond",
+        "Multinational Corporation (MNC)"
+      ],
+      "body_first_paragraph": "Domestic: issued and traded in the issuer's market. Foreign bond: issued in a domestic market by a foreign borrower, in the domestic currency. Eurobond: denominated in one or more currencies and traded outside the countries issuing them.\nLecture: [[ECON 131 Lecture 8 - Debt financing]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond",
+        "Multinational Corporation (MNC)",
+        "ECON 131 Lecture 8 - Debt financing"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Double-Entry Accounting (BOP).md",
+      "blob": "ecbe8668868e3255626da59f657f135779e61b09",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Balance of Payments (BOP)"
+      ],
+      "body_first_paragraph": "Every transaction is a credit (inflow) and a debit (outflow) of equal value. Handout examples: Dell sells computers to Samsung; a Japanese buyer purchases a Santa Cruz condo; Budweiser swapped for Heineken.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Balance of Payments (BOP)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dutch Disease Argument (Cost of Exorbitant Privilege).md",
+      "blob": "0349f17c92e81ebf34f31202238d65bd9c0f9e92",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.11\"",
+      "prerequisites": [
+        "Exorbitant Privilege"
+      ],
+      "body_first_paragraph": "Persistent reserve-currency demand keeps the dollar structurally overvalued, hurting US manufacturing competitiveness and worsening trade deficits.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Dutch Disease Argument (Cost of Exorbitant Privilege)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Exorbitant Privilege",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/ECON 131.md",
+      "blob": "f7192f079e956b8cfc9407092796540d192ff26c",
+      "type": "topic",
+      "prerequisites": [],
+      "body_first_paragraph": "Text: Bekaert & Hodrick, *International Financial Management* (3rd ed. 2017; 2nd ed. also fine). Have the 2nd ed. PDF: `~/Documents/ECON131/Textbook/ECON131 Textbook - Bekaert and Hodrick, International Financial Management 2e.pdf`.\nOrder for each chapter: summary, then questions, then problems (the number ones), then the bold terms, then the full chapter.",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Courses",
+        "INTERNATIONALFINANCIALMANAGEMENT2ed Chapter 1 Questions",
+        "INTERNATIONALFINANCIALMANAGEMENT2ed Chapter 2 Questions",
+        "econ131-syllabus.pdf",
+        "econ131-lec01.pdf",
+        "ECON 131 Lecture 1 - Globalization and Multinationals",
+        "econ131-lec02.pdf",
+        "ECON 131 Lecture 2 - Exchange Rates",
+        "econ131-lec03.pdf",
+        "ECON 131 Lecture 3 - Interest Rate Parity",
+        "econ131-lec04.pdf",
+        "ECON 131 Lecture 4 - Purchasing Power Parity",
+        "econ131-lec05.pdf",
+        "ECON 131 Lecture 5 - Balance of Payments",
+        "ECON 131 Problem Set 2 - Hedging and PPP",
+        "econ131-lec10.pdf",
+        "econ131-lec11.pdf",
+        "econ131-lec12.pdf",
+        "econ131-exam-practice-midterm-2.pdf",
+        "econ131-exam-practice-midterm-2-key.pdf",
+        "econ131-slides-ai-boom.pdf",
+        "econ131-slides-asian-financial-crisis-1997.pdf",
+        "econ131-slides-cryptocurrency.pdf",
+        "econ131-slides-euro-crisis.pdf",
+        "econ131-slides-latin-american-debt-crisis.pdf",
+        "econ131-slides-usd-cny-trade-war.pdf"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/European Debt Crisis (2010s).md",
+      "blob": "c5cfd9daf223ad5548bc78d1e641c8a5c2a6548f",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 9 p.1\"",
+      "prerequisites": [
+        "Country Spread",
+        "Exchange Rate Regimes (Peg and Managed Float)"
+      ],
+      "body_first_paragraph": "Sovereign default fears inside a currency union. Handout lists only the heading; add what she says in class.\nLecture: [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Country Spread",
+        "Exchange Rate Regimes (Peg and Managed Float)",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exchange Rate Regimes (Peg and Managed Float).md",
+      "blob": "168b2d7fa8c0ca1ca5239c171eec6112f9d3f198",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2\"",
+      "prerequisites": [
+        "Appreciation and Depreciation",
+        "Devaluation and Trade"
+      ],
+      "body_first_paragraph": "How a country manages its exchange rate. A **peg** fixes it to another currency (China pegged to the US dollar for about 10 years). A **managed float** lets the market set it while the central bank steps in to limit large moves.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Exchange Rate Regimes (Peg and Managed Float)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "ECON 131",
+        "Appreciation and Depreciation",
+        "Devaluation and Trade",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exchange Rates.md",
+      "blob": "4d34e0099e4dcbb76c2d76754423909593069216",
+      "type": "topic",
+      "prerequisites": [],
+      "body_first_paragraph": "TABLE WITHOUT ID file.link AS note, type, status, mastery\nWHERE parent = this.file.link",
+      "equation_candidates": [],
+      "wikilinks": [
+        "ECON 131"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exorbitant Privilege.md",
+      "blob": "8dbf2d1191339eac3d843fee09fb14ef0339c056",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.11\"",
+      "prerequisites": [
+        "Dollar's Outsized Financial Footprint"
+      ],
+      "body_first_paragraph": "The benefits the US gets from issuing the reserve currency: sustaining a higher debt burden at lower borrowing cost, plus seigniorage from foreign dollar holdings.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Exorbitant Privilege]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Dollar's Outsized Financial Footprint",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Expectations Hypothesis.md",
+      "blob": "54f85bf1fe6f796d0ad9d79f36933d2bddf83e6b",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Term Structure of Interest Rates",
+        "Compound Interest Rates (Discrete)"
+      ],
+      "body_first_paragraph": "The long rate is a weighted average of the current short rate and expected future short rates. Two-year: $(1+r_2)^2=(1+r_1)(1+r^{fut})$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "The long rate is a weighted average of the current short rate and expected future short rates. Two-year: $(1+r_2)^2=(1+r_1)(1+r^{fut})$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Term Structure of Interest Rates",
+        "Compound Interest Rates (Discrete)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exporting Inflation Channel (USD Commodity Pricing).md",
+      "blob": "9e7744ac50bf3d6da3e7db6ab1e521398b505e6c",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.6\"",
+      "prerequisites": [
+        "Strong Dollar Spillovers (Winners and Losers)"
+      ],
+      "body_first_paragraph": "A three-stage mechanism: dollar-priced commodities plus a weak local currency create a double whammy for other countries, forcing their central banks to hike rates even in weak economies.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Exporting Inflation Channel (USD Commodity Pricing)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Strong Dollar Spillovers (Winners and Losers)",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Fed Policy Pivot and Dollar Appreciation Mechanism.md",
+      "blob": "ff19f320928894ef7b3f297f2ec4366cca19ea63",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.3\"",
+      "prerequisites": [
+        "Interest Rate Differential"
+      ],
+      "body_first_paragraph": "2022 US inflation of 9.1% led the Fed to hike rates faster than the ECB or BoJ, widening interest rate differentials, pulling in capital, and strengthening the dollar.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Fed Policy Pivot and Dollar Appreciation Mechanism]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Interest Rate Differential",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
