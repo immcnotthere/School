@@ -1,0 +1,325 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/Financial Globalization Benefits and Costs.md",
+      "blob": "1fa7861008a287818362cb0e45897d4ccf2700f8",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.20\"",
+      "prerequisites": [
+        "Financial Openness (Capital Account Openness)",
+        "Sudden Stop (Capital Flows)"
+      ],
+      "body_first_paragraph": "Financial openness lets countries buffer recessions by borrowing and lowers the cost of capital, but exposes them to sudden stops and tax evasion.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Financial Globalization Benefits and Costs]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "Financial Openness (Capital Account Openness)",
+        "Sudden Stop (Capital Flows)",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Financial Openness (Capital Account Openness).md",
+      "blob": "b0a5bb1e7916fcb6123f16166b8af4a593513e80",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.14\"",
+      "prerequisites": [
+        "Globalization"
+      ],
+      "body_first_paragraph": "The degree to which a country allows free cross-border capital flows; industrial countries are near fully open while emerging/less-developed countries are more restricted.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Financial Openness (Capital Account Openness)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Fisher Equation.md",
+      "blob": "eb1b85d0f8d48a5466a454a4cb755f61c10fc116",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Inflation Rate",
+        "Term Structure of Interest Rates"
+      ],
+      "body_first_paragraph": "$1+r_{nominal}=(1+r_{real})(1+\\pi)$. Long bonds pay more nominal interest when higher future inflation is feared.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "$1+r_{nominal}=(1+r_{real})(1+\\pi)$. Long bonds pay more nominal interest when higher future inflation is feared."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Inflation Rate",
+        "Term Structure of Interest Rates",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Flight to Safety (Safe Haven Demand).md",
+      "blob": "f7982b1c18061527b7535f60d16cea26c44b90a4",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.4\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "In global crises, investors move capital into deep, liquid, stable US financial markets rather than riskier assets abroad.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Flight to Safety (Safe Haven Demand)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Foreign Exchange Market.md",
+      "blob": "115cb61ccf43101a9ffae315374d2552d16b9e51",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.1\"",
+      "prerequisites": [
+        "Globalization"
+      ],
+      "body_first_paragraph": "The global, decentralized, over-the-counter market for trading currencies; dominated by large international banks.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Foreign Exchange Market]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Globalization",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Forward Hedge vs Money Market Hedge.md",
+      "blob": "8c0274daabf74e8d17c8b35159831a8471be7c1d",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.2\"",
+      "prerequisites": [
+        "Transaction Exchange Risk",
+        "Covered Interest Rate Parity (CIP)"
+      ],
+      "body_first_paragraph": "Two ways to remove [[Transaction Exchange Risk]]:\n- **Forward hedge:** lock in the rate today with a forward contract. No uncertainty.",
+      "equation_candidates": [
+        {
+          "line": 19,
+          "text": "When CIP holds, the two cost the same. Zachy's Wine (€4M in 90 days): about \\$4.32M either way."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Transaction Exchange Risk",
+        "Covered Interest Rate Parity (CIP)",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Forward Premium and Discount.md",
+      "blob": "8942c542d5dabb4fe4037804610d34e584fd7aab",
+      "type": "concept",
+      "status": "stub",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 3 p.1\"",
+      "prerequisites": [
+        "Spot vs Forward Contract",
+        "Appreciation and Depreciation"
+      ],
+      "body_first_paragraph": "Forward rate above spot ($F > S$): the **denominator** currency is at a **forward premium**. Below spot ($F < S$): a **forward discount**.\nAnnualized: $\\frac{F - S}{S} \\times \\frac{360}{N_{\\text{days}}}$",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "Forward rate above spot ($F > S$): the **denominator** currency is at a **forward premium**. Below spot ($F < S$): a **forward discount**."
+        },
+        {
+          "line": 17,
+          "text": "Annualized: $\\frac{F - S}{S} \\times \\frac{360}{N_{\\text{days}}}$"
+        },
+        {
+          "line": 19,
+          "text": "Example: ¥100/\\$ spot, ¥90/\\$ 90-day forward. The dollar is at a 40% per annum forward discount."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Spot vs Forward Contract",
+        "Appreciation and Depreciation",
+        "ECON 131 Lecture 3 - Interest Rate Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Globalization.md",
+      "blob": "b4280c28958d6403181e559c56035850c978abcd",
+      "type": "topic",
+      "prerequisites": [],
+      "body_first_paragraph": "TABLE WITHOUT ID file.link AS note, type, status, mastery\nWHERE parent = this.file.link",
+      "equation_candidates": [],
+      "wikilinks": [
+        "ECON 131"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Gross National Income (GNI).md",
+      "blob": "18b072d3dae5d6ffb36e0469c1738cf02ff9f207",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.2\"",
+      "prerequisites": [
+        "Current Account"
+      ],
+      "body_first_paragraph": "$GNI = GDP + NFI$, where net foreign income is net factor income from abroad plus net unilateral transfers.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "$GNI = GDP + NFI$, where net foreign income is net factor income from abroad plus net unilateral transfers."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Current Account",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Inflation Rate.md",
+      "blob": "2d69a1e004130187d4d9732295e70a466a17f1d7",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.1\"",
+      "prerequisites": [
+        "Price Level and Price Index"
+      ],
+      "body_first_paragraph": "$\\pi = \\dfrac{P(t+k)-P(t)}{P(t)} \\times 100\\%$, the percentage change in the price level.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "$\\pi = \\dfrac{P(t+k)-P(t)}{P(t)} \\times 100\\%$, the percentage change in the price level."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Price Level and Price Index",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Interest Rate Differential.md",
+      "blob": "855007cc0cc4eb9a1fd0c2912b73d51e544a3d81",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.3\"",
+      "prerequisites": [
+        "Foreign Exchange Market"
+      ],
+      "body_first_paragraph": "The gap between one country's central bank policy rate and another's; a wider positive US gap attracts foreign capital and strengthens the dollar.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Interest Rate Differential]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Internal and External Purchasing Power.md",
+      "blob": "36a0154d51e4251fe6b0a6dc787e00e4432c27c4",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.1\"",
+      "prerequisites": [
+        "Price Level and Price Index",
+        "Direct vs Indirect Quote"
+      ],
+      "body_first_paragraph": "Purchasing power = goods per unit of currency. Internal: what one dollar buys in the US, $1/P(\\$)$. External: what one dollar buys abroad, $S(€/\\$)/P(€)$.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "Purchasing power = goods per unit of currency. Internal: what one dollar buys in the US, $1/P(\\$)$. External: what one dollar buys abroad, $S(€/\\$)/P(€)$."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Price Level and Price Index",
+        "Direct vs Indirect Quote",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Internal vs External Funds.md",
+      "blob": "4a78e7e25d0b8f9eca084d61c6a70cf56f570d11",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 8 p.1\"",
+      "prerequisites": [
+        "Multinational Corporation (MNC)"
+      ],
+      "body_first_paragraph": "Internal: retained earnings. External: debt, equity, loans. Mix differs by region: equity and bonds in the US, bonds in Japan, loans in Europe.\nLecture: [[ECON 131 Lecture 8 - Debt financing]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Multinational Corporation (MNC)",
+        "ECON 131 Lecture 8 - Debt financing"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/International Reserves.md",
+      "blob": "728819189956a696e13a1309b722ea126c8d96e1",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Capital Account (Financial Account)"
+      ],
+      "body_first_paragraph": "Central bank assets not denominated in the domestic currency: gold and foreign-currency assets.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Capital Account (Financial Account)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
