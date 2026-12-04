@@ -1,0 +1,2526 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Mathematical exegesis and hermeneutics — Boolean validation protocol",
+  "root_gates": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "status_enum": [
+    "pass",
+    "fail",
+    "unknown",
+    "not_applicable",
+    "blocked"
+  ],
+  "status_semantics": {
+    "pass": "Criterion met by explicit evidence.",
+    "fail": "Applicable criterion contradicted or demonstrably absent.",
+    "unknown": "Applicability or satisfaction cannot be established.",
+    "not_applicable": "Criterion shown irrelevant; include reason.",
+    "blocked": "Applicable requirement cannot be evaluated until required evidence or prerequisite exists."
+  },
+  "evaluation": {
+    "granularity": "document and atomic study unit; learner assessments stored separately",
+    "gate_logic": "FAIL if any applicable child fails; PASS only if at least one applicable child passes and all applicable children pass; UNKNOWN or BLOCKED if unresolved and no failure; N/A if all N/A.",
+    "prerequisite_logic": "Evaluate applicable prerequisites at nearest relevant scope; N/A does not block; unresolved prerequisites may block dependent tests, but evidence may still be collected. Do not derive a pass from keyword matches.",
+    "terminal_logic": "Documentation readiness (1–9) and demonstrated mastery (10) are separate. Overall understanding requires both. Missing evidence is not failure of learner.",
+    "evidence_record": {
+      "unit_id": "stable source-qualified ID",
+      "requirement_id": "schema node ID",
+      "status": "one of status_enum",
+      "evidence": "path, line range, quote and/or test record",
+      "reason": "why this status applies",
+      "corrective_action": "specific next action when not pass",
+      "evaluated_at": "ISO date/time",
+      "source_revision": "commit SHA"
+    }
+  },
+  "applicability": {
+    "document": "Evaluate per document.",
+    "unit": "Evaluate per atomic study unit.",
+    "source_comparison": "Requires corresponding original source text or image.",
+    "source_numbered": "Original has numbering.",
+    "has_visual": "Source contains a figure, table or diagram.",
+    "suspected_error": "A source error or learner misconception is identified.",
+    "contains_math": "Unit contains substantive mathematics.",
+    "definition": "Unit expresses a definition.",
+    "procedure": "Unit gives or requires an operation/procedure.",
+    "assumption": "Model has explicit or necessary assumptions.",
+    "compound_expression": "Expression has multiple substantive terms or operations.",
+    "dimension_relevant": "Units, shape or dimensions matter.",
+    "function_relation": "Input/output or dependency relation exists.",
+    "parameterized": "Parameters are present.",
+    "problem": "Unit asks a question or gives a task.",
+    "confusable": "Nearby alternatives could be confused.",
+    "real_world": "Context refers to a real entity or phenomenon.",
+    "causal": "Unit asserts a causal mechanism.",
+    "solve_unknown": "An unknown must be solved.",
+    "numeric_problem": "Numerical data or a numerical answer is required.",
+    "alternative_method": "Independent valid method exists.",
+    "boundary_case": "Meaningful limiting or boundary case exists.",
+    "discrepancy": "Methods/sources disagree.",
+    "learner_assessment": "Requires actual learner performance, not document content."
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "kind": "gate",
+      "question": "Are all applicable requirements for source preservation satisfied?",
+      "applicability": "document",
+      "prerequisites": [],
+      "children": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "1.1",
+      "kind": "requirement",
+      "question": "Has original wording been preserved?",
+      "applicability": "source_comparison",
+      "prerequisites": [],
+      "criterion": "Compare source and quotation text; permit only documented formatting normalization.",
+      "corrective_action": "Restore exact wording or label paraphrase.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "source_review"
+    },
+    {
+      "id": "1.2",
+      "kind": "requirement",
+      "question": "Has original mathematical notation been preserved?",
+      "applicability": "contains_math",
+      "prerequisites": [],
+      "criterion": "Compare every source equation including signs, indices and bounds.",
+      "corrective_action": "Restore notation; annotate corrections separately.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "1.3",
+      "kind": "requirement",
+      "question": "Has original enumeration been preserved?",
+      "applicability": "source_numbered",
+      "prerequisites": [],
+      "criterion": "Compare section/problem numbering against source.",
+      "corrective_action": "Restore original numbering or provide explicit mapping.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "source_review"
+    },
+    {
+      "id": "1.4",
+      "kind": "requirement",
+      "question": "Has original organizational hierarchy been preserved?",
+      "applicability": "document",
+      "prerequisites": [],
+      "criterion": "Map source sections/pages to study nodes.",
+      "corrective_action": "Restore sequence or record mapping.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "1.5",
+      "kind": "requirement",
+      "question": "Have figures, tables and diagrams been accounted for?",
+      "applicability": "has_visual",
+      "prerequisites": [],
+      "criterion": "Inventory visual elements with original page references and readable labels.",
+      "corrective_action": "Transcribe or reference each visual; flag inaccessible content.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "source_review"
+    },
+    {
+      "id": "1.6",
+      "kind": "requirement",
+      "question": "Is supplementary information distinguishable from source?",
+      "applicability": "document",
+      "prerequisites": [],
+      "criterion": "Inspect quotation boundaries and source-status labels.",
+      "corrective_action": "Separate original from explanation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "1.7",
+      "kind": "requirement",
+      "question": "Are suspected source errors explicitly identified?",
+      "applicability": "suspected_error",
+      "prerequisites": [],
+      "criterion": "Locate each suspected error and compare original with marked correction.",
+      "corrective_action": "Preserve original and state correction and justification.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "1.8",
+      "kind": "requirement",
+      "question": "Can each interpretation be traced to its source?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "criterion": "Each study unit identifies source location or explicitly supplemental provenance.",
+      "corrective_action": "Add page, section, equation or quotation locator.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2",
+      "kind": "gate",
+      "question": "Are all applicable requirements for atomization satisfied?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "children": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "2.1",
+      "kind": "requirement",
+      "question": "Has each independent assertion been identified?",
+      "applicability": "unit",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Enumerate separately testable propositions without dropping content.",
+      "corrective_action": "Split compound assertions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.2",
+      "kind": "requirement",
+      "question": "Has each definition been isolated?",
+      "applicability": "definition",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Each definition has its own labeled unit.",
+      "corrective_action": "Extract definition.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.3",
+      "kind": "requirement",
+      "question": "Has each mathematical relationship been isolated?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Each relationship has an identifiable equation or proposition.",
+      "corrective_action": "Extract and label relationship.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.4",
+      "kind": "requirement",
+      "question": "Has each mathematical operation been isolated?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Every nontrivial transformation is identifiable.",
+      "corrective_action": "Split operation into independently executable steps.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.5",
+      "kind": "requirement",
+      "question": "Has each assumption been isolated?",
+      "applicability": "assumption",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "All explicit and necessary implicit assumptions are labeled.",
+      "corrective_action": "State assumptions separately.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.6",
+      "kind": "requirement",
+      "question": "Has each unit a unique hierarchical ID?",
+      "applicability": "unit",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "IDs are unique within scope and stable across revisions.",
+      "corrective_action": "Assign stable lecture-qualified identifier.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.7",
+      "kind": "requirement",
+      "question": "Can each unit be studied independently of unrelated information?",
+      "applicability": "unit",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Unit is self-contained or links necessary prerequisites only.",
+      "corrective_action": "Remove unrelated material and link prerequisites.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "2.8",
+      "kind": "requirement",
+      "question": "Is further decomposition unnecessary for the intended level?",
+      "applicability": "unit",
+      "prerequisites": [
+        "1.6"
+      ],
+      "criterion": "Student can perform each leaf task or deficiency is separately represented.",
+      "corrective_action": "Decompose the smallest failed task.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3",
+      "kind": "gate",
+      "question": "Are all applicable requirements for mathematical exegesis satisfied?",
+      "applicability": "contains_math",
+      "prerequisites": [],
+      "children": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "3.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 3.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.1.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "3.1.1",
+      "kind": "requirement",
+      "question": "Has every symbol been identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Every meaningful symbol appears in a symbol inventory or is conventional and explicitly scoped.",
+      "corrective_action": "Add symbol inventory.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.1.2",
+      "kind": "requirement",
+      "question": "Has each symbol's mathematical object been identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Symbol maps to number, variable, function, operator, set or other type.",
+      "corrective_action": "Assign object type.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.1.3",
+      "kind": "requirement",
+      "question": "Are objects distinguished from their representations?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Notation changes do not imply object changes.",
+      "corrective_action": "Explain object versus symbol.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.1.4",
+      "kind": "requirement",
+      "question": "Have compound expressions been decomposed?",
+      "applicability": "compound_expression",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Expression tree identifies constituent subexpressions.",
+      "corrective_action": "Break expression into terms/factors.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 3.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "3.2.1",
+      "kind": "requirement",
+      "question": "Is mathematical type identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State scalar/vector/matrix/function/set etc.",
+      "corrective_action": "Add type.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.2.2",
+      "kind": "requirement",
+      "question": "Is dimensionality identified?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State shape or dimension when applicable.",
+      "corrective_action": "Add dimension/shape.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.2.3",
+      "kind": "requirement",
+      "question": "Is domain identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State admissible input domain.",
+      "corrective_action": "Add domain.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.2.4",
+      "kind": "requirement",
+      "question": "Are permissible values identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State ranges, sign restrictions or allowed values.",
+      "corrective_action": "Add range and restrictions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.2.5",
+      "kind": "requirement",
+      "question": "Are constraints identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Identify equality, inequality and model constraints.",
+      "corrective_action": "Add constraints.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 3.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "3.3.4",
+        "3.3.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "3.3.1",
+      "kind": "requirement",
+      "question": "Are independent and dependent variables distinguished?",
+      "applicability": "function_relation",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Specify inputs and outputs.",
+      "corrective_action": "Identify functional dependence.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.3.2",
+      "kind": "requirement",
+      "question": "Are variables distinguished from constants?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Identify what varies and what is fixed.",
+      "corrective_action": "Label varying/fixed quantities.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.3.3",
+      "kind": "requirement",
+      "question": "Are parameters distinguished from variables?",
+      "applicability": "parameterized",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State parameter roles.",
+      "corrective_action": "Label parameters.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.3.4",
+      "kind": "requirement",
+      "question": "Are known and unknown quantities distinguished?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State givens and requested unknowns.",
+      "corrective_action": "Add given/unknown inventory.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.3.5",
+      "kind": "requirement",
+      "question": "Are given and derived quantities distinguished?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Trace each derived quantity to given inputs.",
+      "corrective_action": "Mark provenance of quantities.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.4",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 3.4 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "3.4.1",
+        "3.4.2",
+        "3.4.3",
+        "3.4.4",
+        "3.4.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "3.4.1",
+      "kind": "requirement",
+      "question": "Is each operator identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Name each nontrivial operator.",
+      "corrective_action": "Identify operations.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.4.2",
+      "kind": "requirement",
+      "question": "Are operands identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Specify inputs of each operator.",
+      "corrective_action": "Identify operands.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.4.3",
+      "kind": "requirement",
+      "question": "Is execution order understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Ordered steps respect dependencies.",
+      "corrective_action": "Specify order.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.4.4",
+      "kind": "requirement",
+      "question": "Is mathematical effect understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State transformation and what it changes.",
+      "corrective_action": "Explain operation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.4.5",
+      "kind": "requirement",
+      "question": "Is resulting mathematical object understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Specify output type and expression.",
+      "corrective_action": "Name output object.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.5",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 3.5 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "3.5.1",
+        "3.5.2",
+        "3.5.3",
+        "3.5.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "3.5.1",
+      "kind": "requirement",
+      "question": "Is expression's classification identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State expression/equation/identity/optimization/etc.",
+      "corrective_action": "Classify expression.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.5.2",
+      "kind": "requirement",
+      "question": "Is the relationship established understood?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "State relation between constituents.",
+      "corrective_action": "Explain mathematical relation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.5.3",
+      "kind": "requirement",
+      "question": "Are validity conditions identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Specify domain and assumptions under which it holds.",
+      "corrective_action": "State validity conditions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "3.5.4",
+      "kind": "requirement",
+      "question": "Can it be distinguished from similar expressions?",
+      "applicability": "confusable",
+      "prerequisites": [
+        "2.3"
+      ],
+      "criterion": "Contrast alternatives by discriminating feature.",
+      "corrective_action": "Add contrast/example.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4",
+      "kind": "gate",
+      "question": "Are all applicable requirements for mathematical hermeneutics satisfied?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "children": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "4.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 4.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3",
+        "4.1.4",
+        "4.1.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "4.1.1",
+      "kind": "requirement",
+      "question": "Is what each object represents identified?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Map mathematical objects or concepts to contextual meaning.",
+      "corrective_action": "Provide semantic mapping.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.1.2",
+      "kind": "requirement",
+      "question": "Is each contextual role identified?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "State role in economic model or problem.",
+      "corrective_action": "Specify contextual role.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.1.3",
+      "kind": "requirement",
+      "question": "Are units identified where applicable?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "State currency, time basis, percent, dimensionless etc.",
+      "corrective_action": "Add units.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.1.4",
+      "kind": "requirement",
+      "question": "Is real-world referent identified where applicable?",
+      "applicability": "real_world",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Identify asset, agent, event, or phenomenon.",
+      "corrective_action": "Name referent.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.1.5",
+      "kind": "requirement",
+      "question": "Are intrinsic properties distinct from assigned meaning?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Separate mathematical type from economic interpretation.",
+      "corrective_action": "Split object/type and contextual meaning.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 4.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4",
+        "4.2.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "4.2.1",
+      "kind": "requirement",
+      "question": "Can the equation be expressed in ordinary language?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Provide equivalent verbal statement.",
+      "corrective_action": "Add plain-language reading.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.2.2",
+      "kind": "requirement",
+      "question": "Is significance of each term understood?",
+      "applicability": "compound_expression",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Explain contextual contribution of each term.",
+      "corrective_action": "Annotate terms.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.2.3",
+      "kind": "requirement",
+      "question": "Is reason for each operation understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Explain why each step is needed.",
+      "corrective_action": "Add purpose of transformation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.2.4",
+      "kind": "requirement",
+      "question": "Is meaning of resulting quantity understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Interpret output and its units.",
+      "corrective_action": "Add result interpretation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.2.5",
+      "kind": "requirement",
+      "question": "Are mathematical relationships distinct from causal claims?",
+      "applicability": "causal",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "State identity, association or causal mechanism and supporting assumptions.",
+      "corrective_action": "Qualify causality.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 4.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "4.3.1",
+        "4.3.2",
+        "4.3.3",
+        "4.3.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "4.3.1",
+      "kind": "requirement",
+      "question": "Are modeling assumptions understood?",
+      "applicability": "assumption",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "State model assumptions and their implications.",
+      "corrective_action": "Add assumptions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.3.2",
+      "kind": "requirement",
+      "question": "Are identities distinguished from empirical relationships?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Label identity, model condition, approximation or estimate.",
+      "corrective_action": "Classify epistemic status.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.3.3",
+      "kind": "requirement",
+      "question": "Are exact relationships distinguished from approximations?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "Explicitly label approximations and their conditions.",
+      "corrective_action": "Mark approximation and exact alternative.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "4.3.4",
+      "kind": "requirement",
+      "question": "Are failure circumstances understood?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.1"
+      ],
+      "criterion": "State invalid cases and limiting assumptions.",
+      "corrective_action": "Add failure conditions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5",
+      "kind": "gate",
+      "question": "Are all applicable requirements for formalization and translation satisfied?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "children": [
+        "5.1",
+        "5.2"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "5.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 5.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "5.1.1",
+        "5.1.2",
+        "5.1.3",
+        "5.1.4",
+        "5.1.5",
+        "5.1.6"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "5.1.1",
+      "kind": "requirement",
+      "question": "Can relevant quantities be extracted from language?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Given-to-variable mapping covers relevant facts.",
+      "corrective_action": "Extract givens.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.1.2",
+      "kind": "requirement",
+      "question": "Can appropriate notation be assigned?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Assign unique symbols to quantities.",
+      "corrective_action": "Define notation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.1.3",
+      "kind": "requirement",
+      "question": "Can linguistic relationships be encoded as operations?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Each operative phrase maps to an expression.",
+      "corrective_action": "Translate phrases.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.1.4",
+      "kind": "requirement",
+      "question": "Can implicit constraints be identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "State inferred constraints and assumptions.",
+      "corrective_action": "Expose constraints.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.1.5",
+      "kind": "requirement",
+      "question": "Can requested quantity be represented mathematically?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Target is expressed as symbol/function/condition.",
+      "corrective_action": "Formalize target.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.1.6",
+      "kind": "requirement",
+      "question": "Can complete mathematical problem be constructed?",
+      "applicability": "problem",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Givens, target and relationships form solvable model or missing data is stated.",
+      "corrective_action": "Construct problem.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 5.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "5.2.1",
+        "5.2.2",
+        "5.2.3",
+        "5.2.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "5.2.1",
+      "kind": "requirement",
+      "question": "Can each term be verbalized?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Term-by-term language mapping.",
+      "corrective_action": "Explain terms.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.2.2",
+      "kind": "requirement",
+      "question": "Can relation be expressed without notation?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Equivalent plain-language proposition.",
+      "corrective_action": "Translate equation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.2.3",
+      "kind": "requirement",
+      "question": "Can result be interpreted contextually?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "State answer in original question's context.",
+      "corrective_action": "Interpret result.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "5.2.4",
+      "kind": "requirement",
+      "question": "Does reverse translation preserve meaning?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "3.1.1",
+        "4.1.1"
+      ],
+      "criterion": "Round-trip interpretation keeps signs, quantities and conditions.",
+      "corrective_action": "Check round-trip translation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6",
+      "kind": "gate",
+      "question": "Are all applicable requirements for dependency decomposition satisfied?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "children": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "6.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 6.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "6.1.1",
+        "6.1.2",
+        "6.1.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "6.1.1",
+      "kind": "requirement",
+      "question": "Are prerequisite definitions identified?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Each necessary definition linked or locally defined.",
+      "corrective_action": "Link definitions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.1.2",
+      "kind": "requirement",
+      "question": "Are prerequisite mathematical relationships identified?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Link governing prior equations.",
+      "corrective_action": "Link prior relationships.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.1.3",
+      "kind": "requirement",
+      "question": "Are prerequisite contextual interpretations identified?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Link relevant contextual concepts.",
+      "corrective_action": "Link interpretations.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 6.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "6.2.1",
+        "6.2.2",
+        "6.2.3",
+        "6.2.4",
+        "6.2.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "6.2.1",
+      "kind": "requirement",
+      "question": "Are prerequisite calculations identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Identify all preliminary computations.",
+      "corrective_action": "List prerequisite calculations.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.2.2",
+      "kind": "requirement",
+      "question": "Are intermediate quantities identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Name outputs of intermediate steps.",
+      "corrective_action": "Label intermediate values.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.2.3",
+      "kind": "requirement",
+      "question": "Are required inputs for each intermediate identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Each step lists or refers to inputs.",
+      "corrective_action": "Connect intermediate inputs.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.2.4",
+      "kind": "requirement",
+      "question": "Is order of dependency established?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Directed prerequisite graph has no cycles and steps are topologically ordered.",
+      "corrective_action": "Order and validate dependency graph.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.2.5",
+      "kind": "requirement",
+      "question": "Can each intermediate be traced to inputs?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Each intermediate has derivation/provenance.",
+      "corrective_action": "Trace calculations.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "6.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 6.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "6.3.1",
+        "6.3.2",
+        "6.3.3",
+        "6.3.4",
+        "6.3.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "6.3.1",
+      "kind": "requirement",
+      "question": "Can conceptual and procedural deficiency be distinguished?",
+      "applicability": "learner_assessment",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Actual response identifies error class.",
+      "corrective_action": "Diagnose observed error.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "6.3.2",
+      "kind": "requirement",
+      "question": "Can translation and algebraic deficiency be distinguished?",
+      "applicability": "learner_assessment",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Actual response isolates parsing vs manipulation.",
+      "corrective_action": "Test translation and algebra separately.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "6.3.3",
+      "kind": "requirement",
+      "question": "Can method-selection and execution deficiency be distinguished?",
+      "applicability": "learner_assessment",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Observe selection independently of execution.",
+      "corrective_action": "Drill method selection separately.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "6.3.4",
+      "kind": "requirement",
+      "question": "Can smallest missing prerequisite be identified?",
+      "applicability": "learner_assessment",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Failed response mapped to smallest prerequisite ID.",
+      "corrective_action": "Localize deficiency.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "6.3.5",
+      "kind": "requirement",
+      "question": "Can prerequisite be remediated independently?",
+      "applicability": "learner_assessment",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Targeted remediation then retest.",
+      "corrective_action": "Teach and retest smallest failed node.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "7",
+      "kind": "gate",
+      "question": "Are all applicable requirements for operationalization satisfied?",
+      "applicability": "unit",
+      "prerequisites": [],
+      "children": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "7.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 7.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "7.1.1",
+        "7.1.2",
+        "7.1.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "7.1.1",
+      "kind": "requirement",
+      "question": "Are structural distinguishing properties identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "List observable features determining method.",
+      "corrective_action": "Add recognition cues.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.1.2",
+      "kind": "requirement",
+      "question": "Are contextual distinguishing properties identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "List economic conditions determining method.",
+      "corrective_action": "Add contextual cues.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.1.3",
+      "kind": "requirement",
+      "question": "Can similar problem types be distinguished?",
+      "applicability": "confusable",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Provide discriminating decision rule.",
+      "corrective_action": "Contrast problem types.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 7.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "7.2.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "7.2.1",
+      "kind": "requirement",
+      "question": "Is requested output identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Explicit target.",
+      "corrective_action": "State requested output.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.2.2",
+      "kind": "requirement",
+      "question": "Is output mathematical type identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "State scalar/vector/function/etc.",
+      "corrective_action": "Label output type.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.2.3",
+      "kind": "requirement",
+      "question": "Are output units identified?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "State target units.",
+      "corrective_action": "Add output units.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.2.4",
+      "kind": "requirement",
+      "question": "Are output constraints identified?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "State conditions answer must meet.",
+      "corrective_action": "Add target constraints.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 7.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "7.3.4",
+        "7.3.5"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "7.3.1",
+      "kind": "requirement",
+      "question": "Is governing equation or procedure identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Provide applicable equation or rule.",
+      "corrective_action": "Link rule.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.3.2",
+      "kind": "requirement",
+      "question": "Is originating lecture or knowledge unit identified?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Provide stable source/knowledge ID.",
+      "corrective_action": "Add provenance link.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.3.3",
+      "kind": "requirement",
+      "question": "Is reason for applicability understood?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Connect problem features to method assumptions.",
+      "corrective_action": "Explain why method applies.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.3.4",
+      "kind": "requirement",
+      "question": "Are required inputs available or derivable?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Trace every required input to given or earlier output.",
+      "corrective_action": "Resolve missing inputs.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.3.5",
+      "kind": "requirement",
+      "question": "Can inapplicable methods be distinguished?",
+      "applicability": "confusable",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Explain rejected alternatives.",
+      "corrective_action": "Add method comparison.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 7.4 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "7.4.1",
+        "7.4.2",
+        "7.4.3",
+        "7.4.4",
+        "7.4.5",
+        "7.4.6",
+        "7.4.7",
+        "7.4.8"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "7.4.1",
+      "kind": "requirement",
+      "question": "Can given information be extracted?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Inventory of givens with notation.",
+      "corrective_action": "Extract givens.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.2",
+      "kind": "requirement",
+      "question": "Can units be normalized?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Convert time/currency/rate basis consistently.",
+      "corrective_action": "Normalize units.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.3",
+      "kind": "requirement",
+      "question": "Can equation be constructed?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Write complete governing equation.",
+      "corrective_action": "Construct equation.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.4",
+      "kind": "requirement",
+      "question": "Can unknown be isolated?",
+      "applicability": "solve_unknown",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Show algebra or numerical root procedure.",
+      "corrective_action": "Isolate target.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.5",
+      "kind": "requirement",
+      "question": "Can intermediate quantities be calculated?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Show intermediate calculations.",
+      "corrective_action": "Calculate intermediates.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.6",
+      "kind": "requirement",
+      "question": "Can known quantities be substituted?",
+      "applicability": "numeric_problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Show substitution with units.",
+      "corrective_action": "Substitute.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.7",
+      "kind": "requirement",
+      "question": "Can final calculation be performed?",
+      "applicability": "numeric_problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Show result with adequate precision.",
+      "corrective_action": "Evaluate expression.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.4.8",
+      "kind": "requirement",
+      "question": "Can result be expressed in required form?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Answer matches required representation.",
+      "corrective_action": "Format answer.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.5",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 7.5 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "7.5.1",
+        "7.5.2",
+        "7.5.3",
+        "7.5.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "7.5.1",
+      "kind": "requirement",
+      "question": "Is each operation associated with actionable verb?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Each study action starts with explicit task verb.",
+      "corrective_action": "Add bold action verb.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.5.2",
+      "kind": "requirement",
+      "question": "Is each action sufficiently particularized?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Verb has object and measurable output.",
+      "corrective_action": "Specify object/output.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.5.3",
+      "kind": "requirement",
+      "question": "Can each action be practiced independently?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Provide independent drill or assessable task.",
+      "corrective_action": "Add atomic drill.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "7.5.4",
+      "kind": "requirement",
+      "question": "Does highlighting communicate student ability?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6",
+        "6.1.1"
+      ],
+      "criterion": "Bold emphasis identifies action or indispensable concept, not decorative prose.",
+      "corrective_action": "Highlight abilities.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8",
+      "kind": "gate",
+      "question": "Are all applicable requirements for verification satisfied?",
+      "applicability": "procedure",
+      "prerequisites": [],
+      "children": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "8.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 8.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.3",
+        "8.1.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "8.1.1",
+      "kind": "requirement",
+      "question": "Does substitution satisfy original equation?",
+      "applicability": "solve_unknown",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Substitute computed unknown into original relation.",
+      "corrective_action": "Check residual.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.1.2",
+      "kind": "requirement",
+      "question": "Are algebraic transformations valid?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Check transformation and domain restrictions.",
+      "corrective_action": "Audit algebra.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.1.3",
+      "kind": "requirement",
+      "question": "Is arithmetic correct?",
+      "applicability": "numeric_problem",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Independently recompute numerical values.",
+      "corrective_action": "Recompute.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.1.4",
+      "kind": "requirement",
+      "question": "Are mathematical constraints satisfied?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Check ranges, inequalities, positivity, feasibility.",
+      "corrective_action": "Test constraints.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 8.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "8.2.1",
+        "8.2.2",
+        "8.2.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "8.2.1",
+      "kind": "requirement",
+      "question": "Are input units compatible?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Verify units before computation.",
+      "corrective_action": "Check input units.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.2.2",
+      "kind": "requirement",
+      "question": "Do units cancel appropriately?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Show dimensional cancellation.",
+      "corrective_action": "Perform unit analysis.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.2.3",
+      "kind": "requirement",
+      "question": "Does output have expected dimensions?",
+      "applicability": "dimension_relevant",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Compare resulting units to target.",
+      "corrective_action": "Check output units.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 8.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "8.3.1",
+        "8.3.2",
+        "8.3.3",
+        "8.3.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "8.3.1",
+      "kind": "requirement",
+      "question": "Does result answer original question?",
+      "applicability": "problem",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Match output to requested quantity.",
+      "corrective_action": "Check question coverage.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.3.2",
+      "kind": "requirement",
+      "question": "Is sign contextually meaningful?",
+      "applicability": "numeric_problem",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Interpret sign or direction.",
+      "corrective_action": "Check sign.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.3.3",
+      "kind": "requirement",
+      "question": "Is magnitude contextually reasonable?",
+      "applicability": "numeric_problem",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Compare against bounds/benchmarks.",
+      "corrective_action": "Check magnitude.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.3.4",
+      "kind": "requirement",
+      "question": "Is interpretation consistent with assumptions?",
+      "applicability": "assumption",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Check answer under stated model.",
+      "corrective_action": "Check assumptions.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.4",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 8.4 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "8.4.1",
+        "8.4.2",
+        "8.4.3",
+        "8.4.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "8.4.1",
+      "kind": "requirement",
+      "question": "Can alternative method verify result?",
+      "applicability": "alternative_method",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Compute independently using valid alternative.",
+      "corrective_action": "Cross-check method.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.4.2",
+      "kind": "requirement",
+      "question": "Can relationship be tested at limits?",
+      "applicability": "boundary_case",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Test meaningful boundary/limiting cases.",
+      "corrective_action": "Test boundaries.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.4.3",
+      "kind": "requirement",
+      "question": "Can discrepancies between methods be explained?",
+      "applicability": "discrepancy",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "Resolve rounding, assumptions or errors explicitly.",
+      "corrective_action": "Explain discrepancy.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "8.4.4",
+      "kind": "requirement",
+      "question": "Is what each verification establishes explained?",
+      "applicability": "procedure",
+      "prerequisites": [
+        "7.3.1"
+      ],
+      "criterion": "State whether check proves feasibility, equality, independence, or plausibility.",
+      "corrective_action": "Specify scope of check.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9",
+      "kind": "gate",
+      "question": "Are all applicable requirements for knowledge organization satisfied?",
+      "applicability": "document",
+      "prerequisites": [],
+      "children": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8",
+        "9.9"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "9.1",
+      "kind": "requirement",
+      "question": "Does each unit have a stable identifier?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Unique stable source-qualified IDs.",
+      "corrective_action": "Assign IDs.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.2",
+      "kind": "requirement",
+      "question": "Does each source quotation immediately precede interpretation?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Inspect adjacency of source and corresponding study actions.",
+      "corrective_action": "Move interpretation beneath source.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.3",
+      "kind": "requirement",
+      "question": "Are prerequisite units linked?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Resolvable links to prerequisite IDs.",
+      "corrective_action": "Link prerequisites.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.4",
+      "kind": "requirement",
+      "question": "Are relevant equations linked?",
+      "applicability": "contains_math",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Resolvable links or anchors to equation IDs.",
+      "corrective_action": "Link equations.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.5",
+      "kind": "requirement",
+      "question": "Are worked problems linked?",
+      "applicability": "problem",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Resolvable link to worked example where applicable.",
+      "corrective_action": "Link worked problem.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.6",
+      "kind": "requirement",
+      "question": "Are practice problems linked?",
+      "applicability": "unit",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Resolvable independent exercise or assessment.",
+      "corrective_action": "Link practice.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.7",
+      "kind": "requirement",
+      "question": "Are misconceptions and corrections documented?",
+      "applicability": "suspected_error",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Keep source error/correction or learner misconception with evidence.",
+      "corrective_action": "Document correction.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.8",
+      "kind": "requirement",
+      "question": "Is unnecessary duplication avoided?",
+      "applicability": "document",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Canonical source and aliases explicit; duplicate text compared.",
+      "corrective_action": "Define canonical and sync copies.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "9.9",
+      "kind": "requirement",
+      "question": "Can humans and machines understand material?",
+      "applicability": "document",
+      "prerequisites": [
+        "2.6"
+      ],
+      "criterion": "Parseable hierarchy, consistent IDs, valid Markdown/Math and clear prose.",
+      "corrective_action": "Normalize structure and metadata.",
+      "evidence_required": "source locator plus observed evidence and evaluator judgment",
+      "verification_mode": "content_review"
+    },
+    {
+      "id": "10",
+      "kind": "gate",
+      "question": "Are all applicable requirements for mastery satisfied?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "children": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5",
+        "10.6"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children; never infer mastery."
+    },
+    {
+      "id": "10.1",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.1 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.1.1",
+        "10.1.2",
+        "10.1.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.1.1",
+      "kind": "requirement",
+      "question": "Can object be recognized?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided recognition.",
+      "corrective_action": "Test recognition.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.1.2",
+      "kind": "requirement",
+      "question": "Can it be defined without assistance?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided definition.",
+      "corrective_action": "Test definition.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.1.3",
+      "kind": "requirement",
+      "question": "Can constituent parts be identified?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided constituent inventory.",
+      "corrective_action": "Test decomposition.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.2",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.2 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.2.1",
+        "10.2.2",
+        "10.2.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.2.1",
+      "kind": "requirement",
+      "question": "Can canonical equation be recalled?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed recall without reference.",
+      "corrective_action": "Test recall.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.2.2",
+      "kind": "requirement",
+      "question": "Can givens be substituted correctly?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed accurate substitution.",
+      "corrective_action": "Drill substitution.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.2.3",
+      "kind": "requirement",
+      "question": "Can canonical problem be solved independently?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed complete correct solution unaided.",
+      "corrective_action": "Test canonical problem.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.3",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.3 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.3.1",
+        "10.3.2",
+        "10.3.3",
+        "10.3.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.3.1",
+      "kind": "requirement",
+      "question": "Can different variable be isolated?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed correct algebraic permutation.",
+      "corrective_action": "Test alternative unknown.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.3.2",
+      "kind": "requirement",
+      "question": "Can alternative notation be recognized?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed identification under changed notation.",
+      "corrective_action": "Test notation variation.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.3.3",
+      "kind": "requirement",
+      "question": "Can equivalent representations be recognized?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed equivalence justification.",
+      "corrective_action": "Test equivalence.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.3.4",
+      "kind": "requirement",
+      "question": "Can changes in assumptions be accommodated?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed adaptation to changed assumptions.",
+      "corrective_action": "Test assumption variation.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.4",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.4 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.4.1",
+        "10.4.2",
+        "10.4.3"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.4.1",
+      "kind": "requirement",
+      "question": "Can multiple knowledge units be combined?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed integration of prerequisite skills.",
+      "corrective_action": "Test composition.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.4.2",
+      "kind": "requirement",
+      "question": "Can intermediate objectives be independently established?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided planning.",
+      "corrective_action": "Test planning.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.4.3",
+      "kind": "requirement",
+      "question": "Can multistep solution be independently constructed?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed coherent complete solution.",
+      "corrective_action": "Test multistep solution.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.5",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.5 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.5.1",
+        "10.5.2",
+        "10.5.3",
+        "10.5.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.5.1",
+      "kind": "requirement",
+      "question": "Can unfamiliar problem be classified without prompting?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed classification of novel problem.",
+      "corrective_action": "Test novel classification.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.5.2",
+      "kind": "requirement",
+      "question": "Can necessary knowledge be independently retrieved?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided retrieval of prerequisites.",
+      "corrective_action": "Test retrieval.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.5.3",
+      "kind": "requirement",
+      "question": "Can appropriate solution method be constructed?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed novel method construction.",
+      "corrective_action": "Test transfer.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.5.4",
+      "kind": "requirement",
+      "question": "Can result be independently verified?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Observed unaided check with justification.",
+      "corrective_action": "Test verification.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.6",
+      "kind": "gate",
+      "question": "Are all applicable requirements in subgroup 10.6 satisfied?",
+      "applicability": "any_child",
+      "prerequisites": [],
+      "children": [
+        "10.6.1",
+        "10.6.2",
+        "10.6.3",
+        "10.6.4"
+      ],
+      "criterion": "AND over applicable child statuses",
+      "corrective_action": "Resolve failed or unverified children."
+    },
+    {
+      "id": "10.6.1",
+      "kind": "requirement",
+      "question": "Can ability be reproduced after delay?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Dated delayed retest.",
+      "corrective_action": "Schedule and perform retest.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.6.2",
+      "kind": "requirement",
+      "question": "Can it be reproduced without reviewing original?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Dated no-review retest.",
+      "corrective_action": "Test without reference.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.6.3",
+      "kind": "requirement",
+      "question": "Have confusion or failure been recorded?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Dated learner error record.",
+      "corrective_action": "Log errors with unit IDs.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    },
+    {
+      "id": "10.6.4",
+      "kind": "requirement",
+      "question": "Have deficiencies been retested?",
+      "applicability": "learner_assessment",
+      "prerequisites": [],
+      "criterion": "Dated remediation and retest evidence.",
+      "corrective_action": "Retest failed nodes.",
+      "evidence_required": "dated unaided learner attempt and evaluator judgment",
+      "verification_mode": "learner_test"
+    }
+  ]
+}

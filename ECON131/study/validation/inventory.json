@@ -1,0 +1,1286 @@
+{
+  "source_tree": "234173b5288ee351f3f3133bf1d0e877335a0362",
+  "total": 212,
+  "counts": {
+    "md": 151,
+    "csv": 4,
+    "pdf": 51,
+    "docx": 3,
+    "tex": 1,
+    "txt": 2
+  },
+  "files": [
+    {
+      "path": "ECON131/NEEDS.md",
+      "bytes": 363,
+      "sha": "224cd15e37937d3808af457d842c41f431859879",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/PROGRESS.md",
+      "bytes": 20949,
+      "sha": "d4277780d07cf1194bc3c8443335e1326b52c660",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/README.md",
+      "bytes": 662,
+      "sha": "9cddc88eefcefb153b2dc47afebc4f29e82d5732",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/assignments/INDEX.md",
+      "bytes": 474,
+      "sha": "4433cc8b0764fca4829071f63f1cdc875bdec8c3",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/assignments/assignments.csv",
+      "bytes": 145,
+      "sha": "36ac4c6defc9be64f67a56ca2c351e6a9dd7fe67",
+      "extension": "csv"
+    },
+    {
+      "path": "ECON131/assignments/problem-set-2-hedging-and-ppp/ASSIGNMENT.md",
+      "bytes": 1287,
+      "sha": "5b0e7ef94127cae1d534ce0d9b80830ba3343d02",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/assignments/status.csv",
+      "bytes": 96,
+      "sha": "07a1164ce984879a49fd5d11fc997f1d73935a78",
+      "extension": "csv"
+    },
+    {
+      "path": "ECON131/files/course-info/ECON131 Syllabus F26 (earlier copy).pdf",
+      "bytes": 85291,
+      "sha": "a0ba44c992c2358cf1dc23493e878ce2c9318dbe",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/course-info/ECON131 Syllabus F26.pdf",
+      "bytes": 85290,
+      "sha": "073c0354bec10bac953f09e0009ad22b6784dcdb",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/exams/ECON131 Midterm 1 - practice exam.pdf",
+      "bytes": 418764,
+      "sha": "7a9e0ffcaacfc9dcbf534e62ae4b1e436fc9c846",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/exams/ECON131 Midterm 2 - practice exam key.pdf",
+      "bytes": 350977,
+      "sha": "385bd939ceab9b09d7f84fcaff8f5078097a4ca5",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/exams/ECON131 Midterm 2 - practice exam.pdf",
+      "bytes": 433740,
+      "sha": "30cb13f57d93414acd46eb9a9acb0dfde2659fed",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Essay 01 - Currency report prompt.pdf",
+      "bytes": 525354,
+      "sha": "9f6ed9e18ee7a7252fdb856a942ac8a8733aedb4",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Essay 01 - Indonesian rupiah (final draft 2026-10-27).pdf",
+      "bytes": 267783,
+      "sha": "894c9c2a367c741e07900c98bc200deb753a18c5",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 01 - FX, triangular and covered interest arbitrage (Canvas page).pdf",
+      "bytes": 75426,
+      "sha": "f085936b03b298d0536bdf8b83e9543183de56bc",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 02 - Hedging FX risk (Canvas page).pdf",
+      "bytes": 67494,
+      "sha": "fd855022571104bb44d1b8e5d52f8aa420fa42c8",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 03 - Bond pricing and monetary policy (transcription).md",
+      "bytes": 1638,
+      "sha": "5f5ae9eeb530e30fc1937560ab04e9bb90df9d26",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 04 - Brady bonds CAPM and portfolio risk (transcription).md",
+      "bytes": 1459,
+      "sha": "f847cafd08cf63b01068d5922903a96a31d5c3c2",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 05 - International financing and investment (transcription).md",
+      "bytes": 1345,
+      "sha": "11bc5ae3dadd0ed361fd8c78019801c7086fb4bb",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/homework/ECON131 Problem Set 06 - Options and currency hedging (transcription).md",
+      "bytes": 1160,
+      "sha": "73369c87b9c54a040aaec48ba96c74abf3747192",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/Currency Report(1).pdf",
+      "bytes": 32255,
+      "sha": "54f0fc6528970d555acc5d1199e3e9e4d16cb54e",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/Econ 131 Essay 1.pdf",
+      "bytes": 525354,
+      "sha": "9f6ed9e18ee7a7252fdb856a942ac8a8733aedb4",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/Indonesian Rupiah Fundamentals, Regime and Forecast(1).docx",
+      "bytes": 145356,
+      "sha": "8df18da044bf78d6fc65968722be152109c12922",
+      "extension": "docx"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/Indonesian Rupiah Fundamentals, Regime and Forecast.docx",
+      "bytes": 152515,
+      "sha": "3593b9906617ed1a970822469f244dae279a2d03",
+      "extension": "docx"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/The Indonesian Rupiah(1).pdf",
+      "bytes": 7380411,
+      "sha": "7c8e5e2735a0831ea57451ffedee1d50dd2ac38c",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/The Indonesian Rupiah.pdf",
+      "bytes": 4829433,
+      "sha": "de04c93af6a8570be1f495526e1394ce066c4225",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(1).pdf",
+      "bytes": 249445,
+      "sha": "e1db9609bba1e0a66b6ed5cf8a467b22c4dc755a",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(2).pdf",
+      "bytes": 249445,
+      "sha": "e1db9609bba1e0a66b6ed5cf8a467b22c4dc755a",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(3).pdf",
+      "bytes": 250734,
+      "sha": "ce545cf6207d96915630e2b7128a1661fe417ddb",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(4).pdf",
+      "bytes": 250638,
+      "sha": "533bf82a20f7e1aa27a135d0af8df8999e14ff6c",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(5).pdf",
+      "bytes": 250610,
+      "sha": "76973d13ccc1dd0a933b0dd4a4dccce14a2a2b52",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(6).pdf",
+      "bytes": 250503,
+      "sha": "9d0d05f5a05d96842eb1bd1fbe2268f6828f4919",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay(7).pdf",
+      "bytes": 267783,
+      "sha": "894c9c2a367c741e07900c98bc200deb753a18c5",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay.docx",
+      "bytes": 69195,
+      "sha": "8185581a7849d6f732cf517dc608aaa35de401bf",
+      "extension": "docx"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay.pdf",
+      "bytes": 216920,
+      "sha": "84be9a0934f998183164476eac39cbeb687ec0c5",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_essay_final_draft.pdf",
+      "bytes": 267783,
+      "sha": "894c9c2a367c741e07900c98bc200deb753a18c5",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/homework/Essay 01 - drafts and sources/rupiah_report.tex",
+      "bytes": 13743,
+      "sha": "98d2c0323076c08836ab71714b30ffa9c4442a25",
+      "extension": "tex"
+    },
+    {
+      "path": "ECON131/files/lectures/L00 MD - Problem Set Lecture Map.md",
+      "bytes": 4100,
+      "sha": "469bb9ce0cb56ebe8bace60a49ca08021ce72fb7",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+      "bytes": 17483,
+      "sha": "8dc752d2561f98317eef08223905f83e888aca37",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L01 PDF - Globalization and Multinationals.pdf",
+      "bytes": 641163,
+      "sha": "7382f0a3d61ed1cba47fb72036da48e461bfef2b",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+      "bytes": 65234,
+      "sha": "14742b689f63aa03ca5fb2a25be0a65604ab250f",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L02 PDF - Class Notes.pdf",
+      "bytes": 11519511,
+      "sha": "bdde0ac60feefc686c55719a9b5766a52c991112",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L02 PDF - Exchange Rates.pdf",
+      "bytes": 63247,
+      "sha": "a83c0e80213af10e3a06d1d43f1f4c8816bbbe96",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+      "bytes": 32411,
+      "sha": "919684a163f3b9297ed56b95bf5a1202fca4fc92",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L03 PDF - Interest Rate Parity.pdf",
+      "bytes": 113017,
+      "sha": "91b100f5fa5011a835520ae308502418e64b62f2",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+      "bytes": 21948,
+      "sha": "20b1a802a6d9d8996f0fdfd06d8c210de32cd4a4",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L04 PDF - Purchasing Power Parity.pdf",
+      "bytes": 106676,
+      "sha": "d1369ce9ad14e41dfb7ce5c7782d65d283e02254",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+      "bytes": 19186,
+      "sha": "f0f76a4726058349ab67d0fe2cd4d05617e62606",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L05 PDF - Balance of Payments.pdf",
+      "bytes": 113618,
+      "sha": "6e44bda3b46829f3b6e88df2c05f079e1f388c92",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L06 MD - Intentionally Omitted.md",
+      "bytes": 596,
+      "sha": "1149b6b8ec881e2fd6a7035e798830a356ab64ae",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+      "bytes": 16789,
+      "sha": "3b47413e281d142a1537c508cba97f99422540f2",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L07 PDF - Bonds and the term structure.pdf",
+      "bytes": 130179,
+      "sha": "0bf452cdc073f1deac509f3a5a4b0caaad371015",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+      "bytes": 19994,
+      "sha": "01e9eebc16ce46c450549c3b27560d7f96de2458",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L08 PDF - Debt financing.pdf",
+      "bytes": 42160,
+      "sha": "2b54f1b6728867c1d26df3859324875ea89a5afa",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+      "bytes": 18411,
+      "sha": "880b8fb5a603b25304ddffef62d88677e5b9ee62",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L09 PDF - Debt crises.pdf",
+      "bytes": 39805,
+      "sha": "76464d395658a038af6317530ea97bfe67fe13be",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L10 MD - Stock.md",
+      "bytes": 12752,
+      "sha": "b86c033d2e7223ec585d1775a346bf8e1850d763",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L10 PDF - Stock.pdf",
+      "bytes": 95094,
+      "sha": "cf4f10021ac4f26dedcce9cb6d5d4962bedc82dd",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+      "bytes": 13504,
+      "sha": "b6fd33de5c710c72fdc35f1166a0368a7fa1ffc3",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L11 PDF - International Stock Markets.pdf",
+      "bytes": 110055,
+      "sha": "551da26f63690cbbe68640246dbf8a5b1aabd290",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+      "bytes": 11653,
+      "sha": "b2fcbd20c88aa6fb55bb632683062b449b1df6a1",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L12 PDF - Portfolio Analysis.pdf",
+      "bytes": 1120762,
+      "sha": "8165d621ec9f8a45bbd5bfc8a5bb39b5e38e443c",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L13 MD - Options.md",
+      "bytes": 12529,
+      "sha": "815c12ca86ebfd68fe70dd78878d8023d3b3f4fc",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L13 PDF - Options.pdf",
+      "bytes": 43994,
+      "sha": "1886ae1e215e2d2314b898d61904562873f5879f",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/lectures/L14 MD - Option Pricing.md",
+      "bytes": 10885,
+      "sha": "dac1a4a65b1ced5d0362163c644aa8f58c38d155",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L14 MD Source - Option Pricing.md",
+      "bytes": 1296,
+      "sha": "68eed5cc25f278a3e01fe609bfcec3f3b8b48606",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+      "bytes": 18037,
+      "sha": "ba60fa172bb7c6b4d7a0beb394c54db359215165",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/lectures/L15 MD Source - Risk Hedging and Swap.md",
+      "bytes": 2440,
+      "sha": "9dfd2da70d78b054abc47c554458eb2fe5873816",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/files/other/Forward FEX markets their.txt",
+      "bytes": 7317,
+      "sha": "a8daae878c6436c08ab110ad31426cb83c35ddcb",
+      "extension": "txt"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/Lecture 10-2.pdf",
+      "bytes": 95094,
+      "sha": "cf4f10021ac4f26dedcce9cb6d5d4962bedc82dd",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/Lecture 5.pdf",
+      "bytes": 113618,
+      "sha": "6e44bda3b46829f3b6e88df2c05f079e1f388c92",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/Lecture 7.pdf",
+      "bytes": 130179,
+      "sha": "0bf452cdc073f1deac509f3a5a4b0caaad371015",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/Lecture 8.pdf",
+      "bytes": 42160,
+      "sha": "2b54f1b6728867c1d26df3859324875ea89a5afa",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/Lecture 9.pdf",
+      "bytes": 39805,
+      "sha": "76464d395658a038af6317530ea97bfe67fe13be",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/monetary20260916a1(1).pdf",
+      "bytes": 169571,
+      "sha": "867e8cfc5efda563c1b0e7065f6097af377a9a9a",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/other/duplicates/monetary20260916a1.pdf",
+      "bytes": 169571,
+      "sha": "867e8cfc5efda563c1b0e7065f6097af377a9a9a",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Reading - Dollar dominance.pdf",
+      "bytes": 10416915,
+      "sha": "7258c6aaf3837bb4232cf89c628d7f6052b9bafb",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Reading - FOMC statement 2026-09-16.pdf",
+      "bytes": 169571,
+      "sha": "867e8cfc5efda563c1b0e7065f6097af377a9a9a",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - 1997 Asian financial crisis.pdf",
+      "bytes": 12523366,
+      "sha": "8bb7a671886f1d65f2ab11db055bd7cf5ab8ce67",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - AI boom.pdf",
+      "bytes": 11084531,
+      "sha": "15ae1561dca84f35cc44782e9b4a0e1895842ec7",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - Cryptocurrency.pdf",
+      "bytes": 12162373,
+      "sha": "0f488c63be0452453c8866233785289a7e5fff01",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - Euro crisis.pdf",
+      "bytes": 14995073,
+      "sha": "f8659170585d4d45366d95e39d60c5dd62374104",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - Latin American debt crisis.pdf",
+      "bytes": 15847251,
+      "sha": "056a7664b14d3fc75ad9779acdacc076233fb7a8",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/readings/ECON131 Slides - USD-CNY trade war.pdf",
+      "bytes": 10513962,
+      "sha": "07f225d9bedb163ff4efea3e51f3ddb81a3cd602",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/files/recordings/ECON131 Lecture 02 - transcript 2026-09-29.txt",
+      "bytes": 44992,
+      "sha": "cf07e78209a13894a55dfd07db6abfdc86e2a026",
+      "extension": "txt"
+    },
+    {
+      "path": "ECON131/files/textbook/ECON131 Textbook - Bekaert and Hodrick, International Financial Management 2e.pdf",
+      "bytes": 8282982,
+      "sha": "8d328fa38f05fbc212138ce12f7d761b722c3691",
+      "extension": "pdf"
+    },
+    {
+      "path": "ECON131/progress.csv",
+      "bytes": 8958,
+      "sha": "e67e7aa832a784eeb5d91cfbe6647a5d7bf10bde",
+      "extension": "csv"
+    },
+    {
+      "path": "ECON131/reps.csv",
+      "bytes": 381,
+      "sha": "d17a539fe3f1885870aea9b38a5745f6de015d53",
+      "extension": "csv"
+    },
+    {
+      "path": "ECON131/study/lecture-13-options.md",
+      "bytes": 11456,
+      "sha": "43eea1dea88a33589474dd01989aaa94e5cf2bda",
+      "extension": "md"
+    },
+    {
+      "path": "ECON131/study/lecture-13-problem-bank.md",
+      "bytes": 5916,
+      "sha": "1eb5fdbcc7ce63427002b9277ec8e177d94b895f",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/2018 US-China Trade War (Tariff Escalation).md",
+      "bytes": 509,
+      "sha": "9503fad261626b4036eee6c8357773a59b52ed92",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/2026 Dollar Outlook (Cyclical versus Structural Risks).md",
+      "bytes": 621,
+      "sha": "7d337ffdbf2153681edf29061bbdf134d96a6467",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Absolute Purchasing Power Parity.md",
+      "bytes": 441,
+      "sha": "ca395cc4bf9b8992d3273c1d3496de61788e9f11",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/All-in-Cost (AIC).md",
+      "bytes": 451,
+      "sha": "82fe088ab70cc9f15dfe19672d9f89d3e1445664",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Appreciation and Depreciation.md",
+      "bytes": 480,
+      "sha": "9dbca386a4511d8e99782a348277fdfc7e503e5a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/BOP Identity.md",
+      "bytes": 371,
+      "sha": "02907a266d0fc3eb62e4fcfd097939f84888057e",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Balance of Payments (BOP).md",
+      "bytes": 426,
+      "sha": "e60bff401c9d380ee71569d81bf035fb0d942e96",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bid-Ask Spread.md",
+      "bytes": 379,
+      "sha": "cba8d7c143be15230fcd82b3af4277fda769d983",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Big Mac Index.md",
+      "bytes": 461,
+      "sha": "4c71832aa65b6bb4b8bc4b95b37455e070325342",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bond Pricing (Coupon Bond).md",
+      "bytes": 440,
+      "sha": "7eca47dc4cf58494b294ad51066e1a0ea2e8826a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bond.md",
+      "bytes": 348,
+      "sha": "68ccbdbfa1bdd40119ab565941ad79fd6c0048e3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Bonds and Debt.md",
+      "bytes": 436,
+      "sha": "1bf5e5bf05375c607cd3cc552b967f2047803f06",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Brady Bond.md",
+      "bytes": 530,
+      "sha": "7d5b8b7290d95f413b55a108880c46adcfed8357",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Capital Account (Financial Account).md",
+      "bytes": 369,
+      "sha": "cd2f1c19d1b2397ca04685ecc5329cbb7c2fa7b9",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Carry Trade.md",
+      "bytes": 639,
+      "sha": "8da8ff12936c99c67d9e4ab26c9477970ef144ec",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Central Bank Balance Sheet.md",
+      "bytes": 435,
+      "sha": "c5cb2b16f6afdb4baf6d1030aefdb0c3fe9c0cbc",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Centralized vs Decentralized Debt Denomination.md",
+      "bytes": 518,
+      "sha": "ac4e905cae0d80aea1da9817e9be4da4f7966097",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Compound Interest Rates (Discrete).md",
+      "bytes": 364,
+      "sha": "0c91a814c8ad9364ad6e692877896af9fee81313",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Consol (Perpetuity).md",
+      "bytes": 343,
+      "sha": "ab69029b1d7756f84457bf9a50e1216e841c4453",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Country Spread.md",
+      "bytes": 492,
+      "sha": "48589b3cce377eca34b7723363edbeaa8e20116d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Covered Interest Arbitrage.md",
+      "bytes": 728,
+      "sha": "110ff44e56e268c64c55ec9aeb316b3f4b654ff4",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Covered Interest Rate Parity (CIP).md",
+      "bytes": 1028,
+      "sha": "b2a592f0448339a475b3e67876911d58de5c3c28",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Currency Appreciation and Quote Direction.md",
+      "bytes": 529,
+      "sha": "e7046a405d61f0e2639b84b7c4697594f7954ef5",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Currency of Denomination (Debt).md",
+      "bytes": 591,
+      "sha": "877965b4dc098f0d388b41b3f8e2e7996465c669",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Current Account.md",
+      "bytes": 345,
+      "sha": "da2a2d469855c7b17888c0b059c337e9f73a1385",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Default Probability from Spreads.md",
+      "bytes": 490,
+      "sha": "613c6f971df514a302fb7c3fd54bc76fcac6baf3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Devaluation and Trade.md",
+      "bytes": 473,
+      "sha": "5abf01d21ef77ca7c1a5befb8dc8b34985e280b3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Direct vs Indirect Quote.md",
+      "bytes": 420,
+      "sha": "c5409cbf947ca1216ff003c7607a9ea1edd8b07c",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Discount Factor.md",
+      "bytes": 318,
+      "sha": "5bd42f6407ad19f4e8f9dd8412b9581827435379",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dollar Smile Theory.md",
+      "bytes": 522,
+      "sha": "0bb266f8a9427933a740158fcecffc688d907eb3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dollar's Outsized Financial Footprint.md",
+      "bytes": 478,
+      "sha": "f2c0b49b55cc42ca3ca4ee9ebc79a3cb5cef0768",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Domestic vs International Bonds (Foreign Bond and Eurobond).md",
+      "bytes": 557,
+      "sha": "fc1f5d214efdaa87c9cb59ca0113db203a1db70c",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Double-Entry Accounting (BOP).md",
+      "bytes": 480,
+      "sha": "ecbe8668868e3255626da59f657f135779e61b09",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Dutch Disease Argument (Cost of Exorbitant Privilege).md",
+      "bytes": 522,
+      "sha": "0349f17c92e81ebf34f31202238d65bd9c0f9e92",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/ECON 131.md",
+      "bytes": 6530,
+      "sha": "f7192f079e956b8cfc9407092796540d192ff26c",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/European Debt Crisis (2010s).md",
+      "bytes": 418,
+      "sha": "c5cfd9daf223ad5548bc78d1e641c8a5c2a6548f",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exchange Rate Regimes (Peg and Managed Float).md",
+      "bytes": 603,
+      "sha": "168b2d7fa8c0ca1ca5239c171eec6112f9d3f198",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exchange Rates.md",
+      "bytes": 226,
+      "sha": "4d34e0099e4dcbb76c2d76754423909593069216",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exorbitant Privilege.md",
+      "bytes": 489,
+      "sha": "8dbf2d1191339eac3d843fee09fb14ef0339c056",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Expectations Hypothesis.md",
+      "bytes": 465,
+      "sha": "54f85bf1fe6f796d0ad9d79f36933d2bddf83e6b",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Exporting Inflation Channel (USD Commodity Pricing).md",
+      "bytes": 582,
+      "sha": "9e7744ac50bf3d6da3e7db6ab1e521398b505e6c",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Fed Policy Pivot and Dollar Appreciation Mechanism.md",
+      "bytes": 541,
+      "sha": "ff19f320928894ef7b3f297f2ec4366cca19ea63",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Financial Globalization Benefits and Costs.md",
+      "bytes": 547,
+      "sha": "1fa7861008a287818362cb0e45897d4ccf2700f8",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Financial Openness (Capital Account Openness).md",
+      "bytes": 508,
+      "sha": "b0a5bb1e7916fcb6123f16166b8af4a593513e80",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Fisher Equation.md",
+      "bytes": 414,
+      "sha": "eb1b85d0f8d48a5466a454a4cb755f61c10fc116",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Flight to Safety (Safe Haven Demand).md",
+      "bytes": 465,
+      "sha": "f7982b1c18061527b7535f60d16cea26c44b90a4",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Foreign Exchange Market.md",
+      "bytes": 407,
+      "sha": "115cb61ccf43101a9ffae315374d2552d16b9e51",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Forward Hedge vs Money Market Hedge.md",
+      "bytes": 764,
+      "sha": "8c0274daabf74e8d17c8b35159831a8471be7c1d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Forward Premium and Discount.md",
+      "bytes": 616,
+      "sha": "8942c542d5dabb4fe4037804610d34e584fd7aab",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Globalization.md",
+      "bytes": 225,
+      "sha": "b4280c28958d6403181e559c56035850c978abcd",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Gross National Income (GNI).md",
+      "bytes": 369,
+      "sha": "18b072d3dae5d6ffb36e0469c1738cf02ff9f207",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Inflation Rate.md",
+      "bytes": 354,
+      "sha": "2d69a1e004130187d4d9732295e70a466a17f1d7",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Interest Rate Differential.md",
+      "bytes": 469,
+      "sha": "855007cc0cc4eb9a1fd0c2912b73d51e544a3d81",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Internal and External Purchasing Power.md",
+      "bytes": 482,
+      "sha": "36a0154d51e4251fe6b0a6dc787e00e4432c27c4",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Internal vs External Funds.md",
+      "bytes": 415,
+      "sha": "4a78e7e25d0b8f9eca084d61c6a70cf56f570d11",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/International Reserves.md",
+      "bytes": 372,
+      "sha": "728819189956a696e13a1309b722ea126c8d96e1",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Lack of Credible Dollar Alternatives.md",
+      "bytes": 512,
+      "sha": "67a6e1cf240fa9e44eb8c7ff85068742b803a9b2",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Latin American Debt Crisis (1980s).md",
+      "bytes": 354,
+      "sha": "0f611cc1addc3798ab6434e33a5cf0d158cef174",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Law of One Price (LOOP).md",
+      "bytes": 546,
+      "sha": "32bf98630006985b64452e176264b33b0d9e6310",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Long Bond Interest Rate Risk.md",
+      "bytes": 432,
+      "sha": "983e92b2b9288b40a2373658e6a008c1bf5344c4",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/MNC Foreign Market Entry Modes.md",
+      "bytes": 461,
+      "sha": "6463d5da28328387e51687936a1a1c95b6fce05a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Multinational Corporation (MNC).md",
+      "bytes": 417,
+      "sha": "203c69d62f18b6c5c83266dfb807ccf409691a1e",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Net Foreign Assets (NFA).md",
+      "bytes": 350,
+      "sha": "110c8203d9c57fc7d1da1012f00017ab96f850dd",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Nominal vs Effective Rate.md",
+      "bytes": 441,
+      "sha": "89ebda611a92c0c7c5829b12f23825026f4b2e0a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Present Value and Future Value.md",
+      "bytes": 325,
+      "sha": "03f424c29a6704dc152f302e95c57ce7517297ec",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Price Level and Price Index.md",
+      "bytes": 377,
+      "sha": "ad01b254de3383382383449476681aedfda3bd7d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Real Effective Exchange Rate (REER).md",
+      "bytes": 419,
+      "sha": "a0c254b593e4d31fe3c636c20c9a12fd5f9d4d93",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Real Exchange Rate.md",
+      "bytes": 447,
+      "sha": "78126a2bb6323d88b920814e3954e517edd1da72",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Relative Purchasing Power Parity.md",
+      "bytes": 499,
+      "sha": "3943dbe558c4234b28e5874e600e5f8b9f9009ac",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Safe Haven Moat (Pillars of Dollar Dominance).md",
+      "bytes": 473,
+      "sha": "e0fb8ba66e530bd9b0ef4fbc964110bca83508f2",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Saving-Investment Identity (S - I = CA).md",
+      "bytes": 429,
+      "sha": "6a169909b47eabfe47ab30db4b4d18fc282eae3a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Spot Interest Rate.md",
+      "bytes": 438,
+      "sha": "0159222b8c68a64ca8c2e79216ea4deb900305e3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Spot vs Forward Contract.md",
+      "bytes": 466,
+      "sha": "172337ce83069148630a1a44eaf5de567ffbfa86",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Sterilized vs Non-Sterilized Intervention.md",
+      "bytes": 557,
+      "sha": "2e1cd594f8015fa3b1376057846009188216974b",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Strong Dollar Spillovers (Winners and Losers).md",
+      "bytes": 512,
+      "sha": "21010171d66a9dcb9da4c4004048236aaf8a1272",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Sudden Stop (Capital Flows).md",
+      "bytes": 476,
+      "sha": "977d2d7bf547ba5ac34ae160c14aa56501a0ffbc",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Term Structure of Interest Rates.md",
+      "bytes": 458,
+      "sha": "417957c9d475505d1d38d86a0d9d602c82f101b5",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade Globalization Benefits and Costs.md",
+      "bytes": 467,
+      "sha": "34212e966a2178372f2cbf620c31abd737a2ff81",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade Openness.md",
+      "bytes": 425,
+      "sha": "180fc907e9865af15918930271da0e12621f61c2",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Trade-Weighted Dollar Index.md",
+      "bytes": 475,
+      "sha": "d29c16c6fa94daf7f1a27b7fd2c1897ad9b4f27e",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Transaction Exchange Risk.md",
+      "bytes": 519,
+      "sha": "8dc4b6c2b42128f00416acdf1b33e2d2065823ca",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Triangular Arbitrage.md",
+      "bytes": 412,
+      "sha": "94295fe1e4a4949799c359a828155003bbd536d8",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Uncovered Interest Rate Parity (UIP).md",
+      "bytes": 884,
+      "sha": "97c46e923c968bfcba0f43e88b981acdb66fef8f",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Vehicle Currency and Cross Rates.md",
+      "bytes": 442,
+      "sha": "b780ee88377411432c406c353848903dabcafb54",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Yield to Maturity (YTM).md",
+      "bytes": 403,
+      "sha": "20ee103e7492535889b4f1eabe1962a5a6e7d995",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Decks/ECON 131 Cards - ECON131 Dollar Dominance.md",
+      "bytes": 17109,
+      "sha": "838d449921dca50ee7c8f8a2c56d212037fa0393",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Decks/ECON 131 Cards - ECON131 Lecture 1.md",
+      "bytes": 11167,
+      "sha": "3b19499c24a9d26c3ec91c25cef59e59e64de19d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Decks/ECON 131 Cards - ECON131 Lecture 2.md",
+      "bytes": 13145,
+      "sha": "4a5530fbe6bde1c60a22e04fdd1f6e0a6935584d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Isolated/Econ 131 L4.md",
+      "bytes": 11,
+      "sha": "a7cd5a43efb7c22b2a74ad5ec79c6ca0866ae2d6",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Isolated/Econ 131 Lecture 7.md",
+      "bytes": 3510,
+      "sha": "4ffb56c2c6a7cdad5af55840f2d273e66060810a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 - Problem Set Lecture Map.md",
+      "bytes": 4568,
+      "sha": "95bdb26f766b6535eac90ab072271b5f143ab988",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 1 - Globalization and Multinationals.md",
+      "bytes": 17398,
+      "sha": "78a5ea1c5888fcc2b3da127cd0dbc817a31bfa43",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 10 - Stock.md",
+      "bytes": 12804,
+      "sha": "b874305b9a79b7d51e1735a1025c6e36230c8e41",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 11 - International Stock Markets.md",
+      "bytes": 13531,
+      "sha": "4b94f2fd84412eaa33fce9f0132c75719b3d76fd",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 12 - Portfolio Analysis.md",
+      "bytes": 11707,
+      "sha": "34f3104c471bd17d905db72ab1dd4aebc5bc9356",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 13 - Options.md",
+      "bytes": 12556,
+      "sha": "3ff6508fe0c16806f925cf9c70571b024c3371af",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 14 - Option Pricing.md",
+      "bytes": 10271,
+      "sha": "2ae2b0922c29eda78a8a5413073121e879554b15",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 15 - Risk Hedging and Swap.md",
+      "bytes": 16242,
+      "sha": "79fce481a1345a0671fef830da6f7ea7c2ceb54a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 2 - Exchange Rates.md",
+      "bytes": 63833,
+      "sha": "2a2ed80589fdbe23ee4944b08aec2cc070aa21ec",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 3 - Interest Rate Parity.md",
+      "bytes": 32455,
+      "sha": "c7ff13f017dd636b0d8677df481e500f3b49c5a3",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 4 - Purchasing Power Parity.md",
+      "bytes": 21951,
+      "sha": "edb5b714536b1749e053c81cf9b4ac56e97af880",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 5 - Balance of Payments.md",
+      "bytes": 19121,
+      "sha": "970d43051e745e5e8dabee9cd46f56d42eb610fa",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 6 - Intentionally Omitted.md",
+      "bytes": 622,
+      "sha": "4d328054fe724e9bbe18c26588b6eb436b76a3ae",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 7 - Bonds and the term structure.md",
+      "bytes": 16827,
+      "sha": "5e4f9b58f1916f78d1527d3e4e3a60ccef43702e",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 8 - Debt financing.md",
+      "bytes": 20032,
+      "sha": "87b3f483f4fe533f515de6612afcf9b97c11d48e",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Lectures/ECON 131 Lecture 9 - Debt crises.md",
+      "bytes": 17790,
+      "sha": "f982a5adfa18f596ded4cdbb823ade35b3a92cbe",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Problems/ECON 131 Problem Set 2 - Hedging and PPP.md",
+      "bytes": 14757,
+      "sha": "f227b6c505c40e75507512e7db0abd0daec20e8c",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Problems/Pound-Euro Conversion Problem.md",
+      "bytes": 391,
+      "sha": "f58bc6d6c671aa8e60bed3a856e4f27d6679d95f",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/Argument - Bitcoin Fails as a Currency (Link Brink Impact).md",
+      "bytes": 10336,
+      "sha": "8128ee354b27d266af9b7509d90672d082d8581d",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 Lecture 3 - Interest Rate Parity (fill-in).md",
+      "bytes": 13727,
+      "sha": "051fa53a4fbe4a476eeaea12c80e234941e801b2",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W1 Lecture - Lecture 1 - Globalization and multinationals.md",
+      "bytes": 1137,
+      "sha": "1438c3f7e67f1c3cd6c527053597df257173a833",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W1 Reading - Textbook Ch 1 - Globalization and the Multinational Corporation.md",
+      "bytes": 2720,
+      "sha": "d416db194a72d181f01ac3d304d893530077010a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W1 Reading - Textbook Ch 2 - The Foreign Exchange Market.md",
+      "bytes": 2813,
+      "sha": "88d4a323aecdbba1e570d28b1e34c7d36be58bdc",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Lecture - Lecture 2 - Exchange rates.md",
+      "bytes": 1388,
+      "sha": "ec63781010250e21cdbbc05207831bfcf4136799",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Lecture - Lecture 3 - Interest rate parity.md",
+      "bytes": 1291,
+      "sha": "731f02e721ca475837dca97cbc4f3827c9f114d1",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Lecture Problems - Lecture 2 practice problems.md",
+      "bytes": 1343,
+      "sha": "a24464e93d524ef2e76f3802ae91d03f021e2598",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Lecture Problems - Lecture 3 problems P1-P3.md",
+      "bytes": 1150,
+      "sha": "b708c00796a5d1e99d30fdc75f13186bb14ade08",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Reading - Dollar dominance.md",
+      "bytes": 1003,
+      "sha": "b2121ee61d0c5a16031063cf354e3f9ea12c863b",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Reading - Textbook Ch 3 - Forward Markets and Transaction Exchange Risk.md",
+      "bytes": 2987,
+      "sha": "7f946c7c126f6da0ddb09c5a49333c64e36a3f4a",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Reading - Textbook Ch 6 - Interest Rate Parity.md",
+      "bytes": 2883,
+      "sha": "9de81e8cf0c5ca2b5eb43d7416f4bfae2433f9a0",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Reading - Textbook Ch 7 - Speculation and Risk in the Foreign Exchange Market.md",
+      "bytes": 2603,
+      "sha": "44d5a9b2c87041adab1c702011f24245fb838843",
+      "extension": "md"
+    },
+    {
+      "path": "notes/School/ECON 131/Study/ECON 131 W2 Reading - Textbook Ch 8 - Purchasing Power Parity and Real Exchange Rates.md",
+      "bytes": 3080,
+      "sha": "95461d116c93324596b28f68803f670a4aaf970a",
+      "extension": "md"
+    }
+  ]
+}
