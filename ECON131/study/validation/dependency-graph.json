@@ -1,0 +1,2888 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "kind": "course prerequisite graph",
+  "direction": "node depends on prerequisite",
+  "lecture_graph": {
+    "nodes": [
+      {
+        "id": "L1.1.1",
+        "title": "Relevance of international finance",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 115,
+        "line_end": 135,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L1.1.2"
+        ],
+        "transitive_dependent_count": 8,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.1.2",
+        "title": "Globalization and the rise of MNCs",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 138,
+        "line_end": 162,
+        "prerequisites": [
+          "L1.1.1",
+          "L1.2.1"
+        ],
+        "direct_dependents": [
+          "L1.1.3",
+          "L1.1.4"
+        ],
+        "transitive_dependent_count": 7,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.1.3",
+        "title": "Trade openness",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 163,
+        "line_end": 210,
+        "prerequisites": [
+          "L1.1.2"
+        ],
+        "direct_dependents": [
+          "L1.3.1"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.1.4",
+        "title": "Financial openness",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 211,
+        "line_end": 234,
+        "prerequisites": [
+          "L1.1.2"
+        ],
+        "direct_dependents": [
+          "L1.3.3",
+          "L2.9"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.2.1",
+        "title": "Multinational corporations",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 237,
+        "line_end": 243,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L1.1.2",
+          "L1.2.2",
+          "L8.1",
+          "L8.5"
+        ],
+        "transitive_dependent_count": 16,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.2.2",
+        "title": "Foreign market entry modes",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 244,
+        "line_end": 276,
+        "prerequisites": [
+          "L1.2.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.3.1",
+        "title": "Trade globalization: benefits and costs",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 279,
+        "line_end": 299,
+        "prerequisites": [
+          "L1.1.3"
+        ],
+        "direct_dependents": [
+          "L1.3.2",
+          "L1.3.4"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.3.2",
+        "title": "Trade war: 2018 and 2025",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 300,
+        "line_end": 324,
+        "prerequisites": [
+          "L1.3.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.3.3",
+        "title": "Financial globalization: benefits and costs",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 327,
+        "line_end": 346,
+        "prerequisites": [
+          "L1.1.4"
+        ],
+        "direct_dependents": [
+          "L1.3.4"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L1.3.4",
+        "title": "Overall evaluation of globalization",
+        "path": "ECON131/files/lectures/L01 MD - Globalization and Multinationals.md",
+        "line_start": 347,
+        "line_end": 368,
+        "prerequisites": [
+          "L1.3.1",
+          "L1.3.3"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.1",
+        "title": "FX market structure",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 47,
+        "line_end": 100,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L2.2",
+          "L2.3"
+        ],
+        "transitive_dependent_count": 39,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.2",
+        "title": "Instruments",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 101,
+        "line_end": 134,
+        "prerequisites": [
+          "L2.1"
+        ],
+        "direct_dependents": [
+          "L3.1"
+        ],
+        "transitive_dependent_count": 10,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.3",
+        "title": "Exchange rates and direct/indirect quotes",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 135,
+        "line_end": 183,
+        "prerequisites": [
+          "L2.1"
+        ],
+        "direct_dependents": [
+          "L2.4",
+          "L2.5",
+          "L2.7",
+          "L2.10",
+          "L3.1",
+          "L3.6",
+          "L4.1",
+          "L4.3",
+          "L4.7",
+          "L8.4",
+          "L14.3"
+        ],
+        "transitive_dependent_count": 37,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.4",
+        "title": "Appreciation, depreciation, devaluation and trade",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 184,
+        "line_end": 232,
+        "prerequisites": [
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L2.5",
+          "L2.6",
+          "L5.6"
+        ],
+        "transitive_dependent_count": 20,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.5",
+        "title": "Percentage change and inverse quotes",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 233,
+        "line_end": 262,
+        "prerequisites": [
+          "L2.3",
+          "L2.4"
+        ],
+        "direct_dependents": [
+          "L2.6",
+          "L2.11",
+          "L3.1",
+          "L3.4",
+          "L4.6",
+          "L11.4"
+        ],
+        "transitive_dependent_count": 17,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.6",
+        "title": "Market shocks and policy actions",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 263,
+        "line_end": 342,
+        "prerequisites": [
+          "L2.4",
+          "L2.5"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.7",
+        "title": "Vehicle currency and cross rates",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 343,
+        "line_end": 358,
+        "prerequisites": [
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L2.8"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.8",
+        "title": "Triangular arbitrage",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 359,
+        "line_end": 416,
+        "prerequisites": [
+          "L2.7"
+        ],
+        "direct_dependents": [
+          "L2.9"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.9",
+        "title": "Kimchi premium and capital controls",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 417,
+        "line_end": 428,
+        "prerequisites": [
+          "L2.8",
+          "L1.1.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.10",
+        "title": "Bid-ask spreads",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 429,
+        "line_end": 439,
+        "prerequisites": [
+          "L2.3"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L2.11",
+        "title": "Real effective exchange rate (REER)",
+        "path": "ECON131/files/lectures/L02 MD - Exchange Rates.md",
+        "line_start": 440,
+        "line_end": 448,
+        "prerequisites": [
+          "L2.5"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.1",
+        "title": "Forward contracts and premium",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 49,
+        "line_end": 66,
+        "prerequisites": [
+          "L2.2",
+          "L2.3",
+          "L2.5"
+        ],
+        "direct_dependents": [
+          "L3.3",
+          "L3.6",
+          "L3.7"
+        ],
+        "transitive_dependent_count": 9,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.2",
+        "title": "Time value and rate matching",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 67,
+        "line_end": 74,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L3.3",
+          "L3.4",
+          "L3.6",
+          "L7.1",
+          "L8.4",
+          "L13.5",
+          "L13.6",
+          "L14.4"
+        ],
+        "transitive_dependent_count": 40,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.3",
+        "title": "Covered interest parity",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 75,
+        "line_end": 95,
+        "prerequisites": [
+          "L3.1",
+          "L3.2"
+        ],
+        "direct_dependents": [
+          "L3.5",
+          "L3.9"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.4",
+        "title": "Carry trade",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 96,
+        "line_end": 165,
+        "prerequisites": [
+          "L3.2",
+          "L2.5"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.5",
+        "title": "Uncovered interest parity",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 166,
+        "line_end": 177,
+        "prerequisites": [
+          "L3.3"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.6",
+        "title": "Transaction exchange risk and hedging",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 178,
+        "line_end": 191,
+        "prerequisites": [
+          "L3.1",
+          "L3.2",
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L3.8",
+          "L15.1"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.7",
+        "title": "Handout problem 1: forward discount",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 192,
+        "line_end": 197,
+        "prerequisites": [
+          "L3.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.8",
+        "title": "Handout problem 2: forward and money-market hedge",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 198,
+        "line_end": 207,
+        "prerequisites": [
+          "L3.6"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L3.9",
+        "title": "Handout problem 3: covered interest arbitrage",
+        "path": "ECON131/files/lectures/L03 MD - Interest Rate Parity.md",
+        "line_start": 208,
+        "line_end": 219,
+        "prerequisites": [
+          "L3.3"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.1",
+        "title": "Law of one price",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 29,
+        "line_end": 36,
+        "prerequisites": [
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L4.4"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.2",
+        "title": "Price level, index and inflation",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 37,
+        "line_end": 51,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L4.3",
+          "L4.6",
+          "L4.7",
+          "L4.8"
+        ],
+        "transitive_dependent_count": 6,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.3",
+        "title": "Purchasing power",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 52,
+        "line_end": 65,
+        "prerequisites": [
+          "L4.2",
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L4.4"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.4",
+        "title": "Absolute purchasing power parity",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 66,
+        "line_end": 75,
+        "prerequisites": [
+          "L4.1",
+          "L4.3"
+        ],
+        "direct_dependents": [
+          "L4.5",
+          "L4.6"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.5",
+        "title": "Big Mac Index",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 76,
+        "line_end": 85,
+        "prerequisites": [
+          "L4.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.6",
+        "title": "Relative PPP",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 86,
+        "line_end": 95,
+        "prerequisites": [
+          "L4.2",
+          "L4.4",
+          "L2.5"
+        ],
+        "direct_dependents": [
+          "L4.8"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.7",
+        "title": "Real exchange rate",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 96,
+        "line_end": 104,
+        "prerequisites": [
+          "L4.2",
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L4.8"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L4.8",
+        "title": "Handout exercise: hamburgers and sushi",
+        "path": "ECON131/files/lectures/L04 MD - Purchasing Power Parity.md",
+        "line_start": 105,
+        "line_end": 121,
+        "prerequisites": [
+          "L4.2",
+          "L4.6",
+          "L4.7"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.1",
+        "title": "BOP accounts and net foreign assets",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 38,
+        "line_end": 53,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L5.2"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.2",
+        "title": "Double-entry accounting",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 54,
+        "line_end": 61,
+        "prerequisites": [
+          "L5.1"
+        ],
+        "direct_dependents": [
+          "L5.3",
+          "L5.4"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.3",
+        "title": "Classify transactions",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 62,
+        "line_end": 72,
+        "prerequisites": [
+          "L5.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.4",
+        "title": "Balance of payments identity",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 73,
+        "line_end": 80,
+        "prerequisites": [
+          "L5.2"
+        ],
+        "direct_dependents": [
+          "L5.5"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.5",
+        "title": "National income and product accounts",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 81,
+        "line_end": 102,
+        "prerequisites": [
+          "L5.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.6",
+        "title": "Exchange-rate regimes",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 103,
+        "line_end": 122,
+        "prerequisites": [
+          "L2.4"
+        ],
+        "direct_dependents": [
+          "L5.8"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.7",
+        "title": "Central-bank balance sheet",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 123,
+        "line_end": 138,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L5.8"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L5.8",
+        "title": "FX intervention",
+        "path": "ECON131/files/lectures/L05 MD - Balance of Payments.md",
+        "line_start": 139,
+        "line_end": 146,
+        "prerequisites": [
+          "L5.6",
+          "L5.7"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.1",
+        "title": "Compound interest",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 15,
+        "line_end": 28,
+        "prerequisites": [
+          "L3.2"
+        ],
+        "direct_dependents": [
+          "L7.2",
+          "L7.3"
+        ],
+        "transitive_dependent_count": 21,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.2",
+        "title": "Nominal versus effective interest",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 29,
+        "line_end": 43,
+        "prerequisites": [
+          "L7.1"
+        ],
+        "direct_dependents": [
+          "L7.3",
+          "L7.8"
+        ],
+        "transitive_dependent_count": 20,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.3",
+        "title": "Present and future value",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 44,
+        "line_end": 58,
+        "prerequisites": [
+          "L7.1",
+          "L7.2"
+        ],
+        "direct_dependents": [
+          "L7.4",
+          "L10.2",
+          "L13.2"
+        ],
+        "transitive_dependent_count": 19,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.4",
+        "title": "Bond cash flows and discount factors",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 59,
+        "line_end": 75,
+        "prerequisites": [
+          "L7.3"
+        ],
+        "direct_dependents": [
+          "L7.5",
+          "L7.7",
+          "L8.3",
+          "L9.1"
+        ],
+        "transitive_dependent_count": 15,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.5",
+        "title": "Bond price",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 76,
+        "line_end": 89,
+        "prerequisites": [
+          "L7.4"
+        ],
+        "direct_dependents": [
+          "L7.6",
+          "L7.7",
+          "L7.9",
+          "L8.2"
+        ],
+        "transitive_dependent_count": 11,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.6",
+        "title": "Yield to maturity",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 90,
+        "line_end": 101,
+        "prerequisites": [
+          "L7.5"
+        ],
+        "direct_dependents": [
+          "L8.2",
+          "L9.2"
+        ],
+        "transitive_dependent_count": 7,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.7",
+        "title": "Term structure and bootstrapping",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 102,
+        "line_end": 127,
+        "prerequisites": [
+          "L7.4",
+          "L7.5"
+        ],
+        "direct_dependents": [
+          "L7.8",
+          "L9.2"
+        ],
+        "transitive_dependent_count": 6,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.8",
+        "title": "Why the term structure generally increases",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 128,
+        "line_end": 151,
+        "prerequisites": [
+          "L7.2",
+          "L7.7"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L7.9",
+        "title": "Bond-pricing exercises",
+        "path": "ECON131/files/lectures/L07 MD - Bonds and the term structure.md",
+        "line_start": 152,
+        "line_end": 165,
+        "prerequisites": [
+          "L7.5"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L8.1",
+        "title": "Sources of funds",
+        "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+        "line_start": 16,
+        "line_end": 32,
+        "prerequisites": [
+          "L1.2.1"
+        ],
+        "direct_dependents": [
+          "L8.3",
+          "L8.4"
+        ],
+        "transitive_dependent_count": 6,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L8.2",
+        "title": "All-in-cost",
+        "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+        "line_start": 33,
+        "line_end": 46,
+        "prerequisites": [
+          "L7.5",
+          "L7.6"
+        ],
+        "direct_dependents": [
+          "L15.7"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L8.3",
+        "title": "Domestic, foreign and Eurobonds",
+        "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+        "line_start": 47,
+        "line_end": 58,
+        "prerequisites": [
+          "L8.1",
+          "L7.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L8.4",
+        "title": "Currency denomination and break-even FX",
+        "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+        "line_start": 59,
+        "line_end": 72,
+        "prerequisites": [
+          "L2.3",
+          "L3.2",
+          "L8.1"
+        ],
+        "direct_dependents": [
+          "L8.5",
+          "L9.5",
+          "L15.6"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L8.5",
+        "title": "Centralized versus decentralized debt",
+        "path": "ECON131/files/lectures/L08 MD - Debt financing.md",
+        "line_start": 73,
+        "line_end": 84,
+        "prerequisites": [
+          "L8.4",
+          "L1.2.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.1",
+        "title": "Brady bonds",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 16,
+        "line_end": 24,
+        "prerequisites": [
+          "L7.4"
+        ],
+        "direct_dependents": [
+          "L9.2",
+          "L9.5"
+        ],
+        "transitive_dependent_count": 6,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.2",
+        "title": "Country spread without collateral",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 25,
+        "line_end": 51,
+        "prerequisites": [
+          "L9.1",
+          "L7.6",
+          "L7.7"
+        ],
+        "direct_dependents": [
+          "L9.3",
+          "L9.6"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.3",
+        "title": "Strip collateral",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 52,
+        "line_end": 63,
+        "prerequisites": [
+          "L9.2"
+        ],
+        "direct_dependents": [
+          "L9.4"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.4",
+        "title": "Default probability",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 64,
+        "line_end": 73,
+        "prerequisites": [
+          "L9.3"
+        ],
+        "direct_dependents": [
+          "L15.8"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.5",
+        "title": "Latin American debt crisis",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 74,
+        "line_end": 81,
+        "prerequisites": [
+          "L9.1",
+          "L8.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L9.6",
+        "title": "European debt crisis",
+        "path": "ECON131/files/lectures/L09 MD - Debt crises.md",
+        "line_start": 82,
+        "line_end": 89,
+        "prerequisites": [
+          "L9.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.1",
+        "title": "Valuation by comparables",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 20,
+        "line_end": 31,
+        "prerequisites": [],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.2",
+        "title": "Discounted cash flows",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 32,
+        "line_end": 51,
+        "prerequisites": [
+          "L7.3"
+        ],
+        "direct_dependents": [
+          "L10.3"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.3",
+        "title": "Growth from retention",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 52,
+        "line_end": 78,
+        "prerequisites": [
+          "L10.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.4",
+        "title": "CAPM",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 79,
+        "line_end": 92,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L10.5"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.5",
+        "title": "Beta and security classification",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 93,
+        "line_end": 108,
+        "prerequisites": [
+          "L10.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.6",
+        "title": "Portfolio mean and variance",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 109,
+        "line_end": 130,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L10.7",
+          "L11.1",
+          "L11.4",
+          "L11.6",
+          "L12.4",
+          "L12.8"
+        ],
+        "transitive_dependent_count": 10,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L10.7",
+        "title": "N-asset portfolio",
+        "path": "ECON131/files/lectures/L10 MD - Stock.md",
+        "line_start": 131,
+        "line_end": 143,
+        "prerequisites": [
+          "L10.6"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.1",
+        "title": "Sharpe ratio",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 20,
+        "line_end": 35,
+        "prerequisites": [
+          "L10.6"
+        ],
+        "direct_dependents": [
+          "L11.5",
+          "L11.6",
+          "L12.9"
+        ],
+        "transitive_dependent_count": 5,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.2",
+        "title": "Cross-listing and depositary receipts",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 36,
+        "line_end": 47,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L11.3"
+        ],
+        "transitive_dependent_count": 7,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.3",
+        "title": "Vehicles for investing in foreign stocks",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 48,
+        "line_end": 64,
+        "prerequisites": [
+          "L11.2"
+        ],
+        "direct_dependents": [
+          "L12.5"
+        ],
+        "transitive_dependent_count": 6,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.4",
+        "title": "Dollar return and variance of foreign equities",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 65,
+        "line_end": 79,
+        "prerequisites": [
+          "L2.5",
+          "L10.6"
+        ],
+        "direct_dependents": [
+          "L11.5"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.5",
+        "title": "Foreign-equity return example",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 80,
+        "line_end": 97,
+        "prerequisites": [
+          "L11.4",
+          "L11.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.6",
+        "title": "Hurdle rate",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 98,
+        "line_end": 111,
+        "prerequisites": [
+          "L11.1",
+          "L10.6"
+        ],
+        "direct_dependents": [
+          "L11.7"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L11.7",
+        "title": "Home bias",
+        "path": "ECON131/files/lectures/L11 MD - International Stock Markets.md",
+        "line_start": 112,
+        "line_end": 119,
+        "prerequisites": [
+          "L11.6"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.1",
+        "title": "Portfolio assignment",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 23,
+        "line_end": 39,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L12.2",
+          "L12.5"
+        ],
+        "transitive_dependent_count": 9,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.2",
+        "title": "Economic analysis",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 40,
+        "line_end": 51,
+        "prerequisites": [
+          "L12.1"
+        ],
+        "direct_dependents": [
+          "L12.3",
+          "L12.4",
+          "L12.10"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.3",
+        "title": "Event studies",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 52,
+        "line_end": 59,
+        "prerequisites": [
+          "L12.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.4",
+        "title": "Trade-war hedge",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 60,
+        "line_end": 71,
+        "prerequisites": [
+          "L12.2",
+          "L10.6"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.5",
+        "title": "Narrow search",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 72,
+        "line_end": 83,
+        "prerequisites": [
+          "L12.1",
+          "L11.3"
+        ],
+        "direct_dependents": [
+          "L12.6"
+        ],
+        "transitive_dependent_count": 5,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.6",
+        "title": "Get data",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 84,
+        "line_end": 95,
+        "prerequisites": [
+          "L12.5"
+        ],
+        "direct_dependents": [
+          "L12.7"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.7",
+        "title": "Calculate returns and estimates",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 96,
+        "line_end": 109,
+        "prerequisites": [
+          "L12.6"
+        ],
+        "direct_dependents": [
+          "L12.8"
+        ],
+        "transitive_dependent_count": 3,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.8",
+        "title": "Vary weights and plot frontier",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 110,
+        "line_end": 121,
+        "prerequisites": [
+          "L12.7",
+          "L10.6"
+        ],
+        "direct_dependents": [
+          "L12.9"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.9",
+        "title": "Optimize Sharpe",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 122,
+        "line_end": 131,
+        "prerequisites": [
+          "L12.8",
+          "L11.1"
+        ],
+        "direct_dependents": [
+          "L12.10"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L12.10",
+        "title": "Present summary",
+        "path": "ECON131/files/lectures/L12 MD - Portfolio Analysis.md",
+        "line_start": 132,
+        "line_end": 139,
+        "prerequisites": [
+          "L12.9",
+          "L12.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.1",
+        "title": "Option contract and exercise style",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 20,
+        "line_end": 33,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L13.2",
+          "L13.3",
+          "L13.4",
+          "L13.5",
+          "L13.6",
+          "L14.3"
+        ],
+        "transitive_dependent_count": 13,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.2",
+        "title": "Put-call parity",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 34,
+        "line_end": 45,
+        "prerequisites": [
+          "L13.1",
+          "L7.3"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.3",
+        "title": "Combining options",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 46,
+        "line_end": 59,
+        "prerequisites": [
+          "L13.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.4",
+        "title": "Factors affecting option values",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 60,
+        "line_end": 74,
+        "prerequisites": [
+          "L13.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.5",
+        "title": "Binomial method 1: replication",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 75,
+        "line_end": 89,
+        "prerequisites": [
+          "L13.1",
+          "L3.2"
+        ],
+        "direct_dependents": [
+          "L13.7",
+          "L14.1"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.6",
+        "title": "Binomial method 2: risk-neutral valuation",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 90,
+        "line_end": 104,
+        "prerequisites": [
+          "L13.1",
+          "L3.2"
+        ],
+        "direct_dependents": [
+          "L13.7",
+          "L14.1"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L13.7",
+        "title": "One-period call and put example",
+        "path": "ECON131/files/lectures/L13 MD - Options.md",
+        "line_start": 105,
+        "line_end": 118,
+        "prerequisites": [
+          "L13.5",
+          "L13.6"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L14.1",
+        "title": "Reminder: two pricing methods",
+        "path": "ECON131/files/lectures/L14 MD - Option Pricing.md",
+        "line_start": 20,
+        "line_end": 37,
+        "prerequisites": [
+          "L13.5",
+          "L13.6"
+        ],
+        "direct_dependents": [
+          "L14.2",
+          "L14.4"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L14.2",
+        "title": "Two-period options and delta",
+        "path": "ECON131/files/lectures/L14 MD - Option Pricing.md",
+        "line_start": 38,
+        "line_end": 58,
+        "prerequisites": [
+          "L14.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L14.3",
+        "title": "Foreign-currency option definitions",
+        "path": "ECON131/files/lectures/L14 MD - Option Pricing.md",
+        "line_start": 59,
+        "line_end": 68,
+        "prerequisites": [
+          "L13.1",
+          "L2.3"
+        ],
+        "direct_dependents": [
+          "L14.4",
+          "L15.1"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L14.4",
+        "title": "Currency call pricing",
+        "path": "ECON131/files/lectures/L14 MD - Option Pricing.md",
+        "line_start": 69,
+        "line_end": 84,
+        "prerequisites": [
+          "L14.1",
+          "L14.3",
+          "L3.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.1",
+        "title": "Hedge transaction risk with options",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 23,
+        "line_end": 34,
+        "prerequisites": [
+          "L14.3",
+          "L3.6"
+        ],
+        "direct_dependents": [
+          "L15.2",
+          "L15.3"
+        ],
+        "transitive_dependent_count": 2,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.2",
+        "title": "Exporter: Pfimerc",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 35,
+        "line_end": 55,
+        "prerequisites": [
+          "L15.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.3",
+        "title": "Importer: Orloge",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 56,
+        "line_end": 79,
+        "prerequisites": [
+          "L15.1"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.4",
+        "title": "Swap",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 80,
+        "line_end": 87,
+        "prerequisites": [],
+        "direct_dependents": [
+          "L15.5",
+          "L15.6",
+          "L15.8"
+        ],
+        "transitive_dependent_count": 4,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.5",
+        "title": "Interest-rate swap",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 88,
+        "line_end": 95,
+        "prerequisites": [
+          "L15.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.6",
+        "title": "Currency swap",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 96,
+        "line_end": 103,
+        "prerequisites": [
+          "L15.4",
+          "L8.4"
+        ],
+        "direct_dependents": [
+          "L15.7"
+        ],
+        "transitive_dependent_count": 1,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.7",
+        "title": "Comparative borrowing advantages",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 104,
+        "line_end": 117,
+        "prerequisites": [
+          "L15.6",
+          "L8.2"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      },
+      {
+        "id": "L15.8",
+        "title": "Credit default swap",
+        "path": "ECON131/files/lectures/L15 MD - Risk Hedging and Swap.md",
+        "line_start": 118,
+        "line_end": 127,
+        "prerequisites": [
+          "L15.4",
+          "L9.4"
+        ],
+        "direct_dependents": [],
+        "transitive_dependent_count": 0,
+        "dependency_provenance": "proposed by semantic review of topic titles and extracted actions; not claimed as original professor prerequisites",
+        "verification_status": "unknown"
+      }
+    ],
+    "edges": 145,
+    "topological_order": [
+      "L1.1.1",
+      "L1.2.1",
+      "L1.1.2",
+      "L1.1.3",
+      "L1.1.4",
+      "L1.2.2",
+      "L1.3.1",
+      "L1.3.2",
+      "L1.3.3",
+      "L1.3.4",
+      "L2.1",
+      "L2.2",
+      "L2.3",
+      "L2.4",
+      "L2.5",
+      "L2.6",
+      "L2.7",
+      "L2.8",
+      "L2.9",
+      "L2.10",
+      "L2.11",
+      "L3.1",
+      "L3.2",
+      "L3.3",
+      "L3.4",
+      "L3.5",
+      "L3.6",
+      "L3.7",
+      "L3.8",
+      "L3.9",
+      "L4.1",
+      "L4.2",
+      "L4.3",
+      "L4.4",
+      "L4.5",
+      "L4.6",
+      "L4.7",
+      "L4.8",
+      "L5.1",
+      "L5.2",
+      "L5.3",
+      "L5.4",
+      "L5.5",
+      "L5.6",
+      "L5.7",
+      "L5.8",
+      "L7.1",
+      "L7.2",
+      "L7.3",
+      "L7.4",
+      "L7.5",
+      "L7.6",
+      "L7.7",
+      "L7.8",
+      "L7.9",
+      "L8.1",
+      "L8.2",
+      "L8.3",
+      "L8.4",
+      "L8.5",
+      "L9.1",
+      "L9.2",
+      "L9.3",
+      "L9.4",
+      "L9.5",
+      "L9.6",
+      "L10.1",
+      "L10.2",
+      "L10.3",
+      "L10.4",
+      "L10.5",
+      "L10.6",
+      "L10.7",
+      "L11.1",
+      "L11.2",
+      "L11.3",
+      "L11.4",
+      "L11.5",
+      "L11.6",
+      "L11.7",
+      "L12.1",
+      "L12.2",
+      "L12.3",
+      "L12.4",
+      "L12.5",
+      "L12.6",
+      "L12.7",
+      "L12.8",
+      "L12.9",
+      "L12.10",
+      "L13.1",
+      "L13.2",
+      "L13.3",
+      "L13.4",
+      "L13.5",
+      "L13.6",
+      "L13.7",
+      "L14.1",
+      "L14.2",
+      "L14.3",
+      "L14.4",
+      "L15.1",
+      "L15.2",
+      "L15.3",
+      "L15.4",
+      "L15.5",
+      "L15.6",
+      "L15.7",
+      "L15.8"
+    ],
+    "cycles": []
+  },
+  "concept_graph": {
+    "nodes": [
+      {
+        "id": "2018 US-China Trade War (Tariff Escalation)",
+        "path": "notes/School/ECON 131/Concepts/2018 US-China Trade War (Tariff Escalation).md",
+        "prerequisites": [
+          "Trade Globalization Benefits and Costs"
+        ],
+        "source": "\"ECON131 Lecture 1 p.18\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "2026 Dollar Outlook (Cyclical versus Structural Risks)",
+        "path": "notes/School/ECON 131/Concepts/2026 Dollar Outlook (Cyclical versus Structural Risks).md",
+        "prerequisites": [
+          "Fed Policy Pivot and Dollar Appreciation Mechanism",
+          "Exorbitant Privilege"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.12\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Absolute Purchasing Power Parity",
+        "path": "notes/School/ECON 131/Concepts/Absolute Purchasing Power Parity.md",
+        "prerequisites": [
+          "Internal and External Purchasing Power",
+          "Law of One Price (LOOP)"
+        ],
+        "source": "\"ECON131 Lecture 4 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "All-in-Cost (AIC)",
+        "path": "notes/School/ECON 131/Concepts/All-in-Cost (AIC).md",
+        "prerequisites": [
+          "Yield to Maturity (YTM)",
+          "Internal vs External Funds"
+        ],
+        "source": "\"ECON131 Lecture 8 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Appreciation and Depreciation",
+        "path": "notes/School/ECON 131/Concepts/Appreciation and Depreciation.md",
+        "prerequisites": [
+          "Direct vs Indirect Quote"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "BOP Identity",
+        "path": "notes/School/ECON 131/Concepts/BOP Identity.md",
+        "prerequisites": [
+          "Current Account",
+          "Capital Account (Financial Account)",
+          "Double-Entry Accounting (BOP)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Balance of Payments (BOP)",
+        "path": "notes/School/ECON 131/Concepts/Balance of Payments (BOP).md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Bid-Ask Spread",
+        "path": "notes/School/ECON 131/Concepts/Bid-Ask Spread.md",
+        "prerequisites": [
+          "Direct vs Indirect Quote"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Big Mac Index",
+        "path": "notes/School/ECON 131/Concepts/Big Mac Index.md",
+        "prerequisites": [
+          "Absolute Purchasing Power Parity"
+        ],
+        "source": "\"ECON131 Lecture 4 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Bond Pricing (Coupon Bond)",
+        "path": "notes/School/ECON 131/Concepts/Bond Pricing (Coupon Bond).md",
+        "prerequisites": [
+          "Bond",
+          "Discount Factor"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Bond",
+        "path": "notes/School/ECON 131/Concepts/Bond.md",
+        "prerequisites": [
+          "Present Value and Future Value"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Bonds and Debt",
+        "path": "notes/School/ECON 131/Concepts/Bonds and Debt.md",
+        "prerequisites": []
+      },
+      {
+        "id": "Brady Bond",
+        "path": "notes/School/ECON 131/Concepts/Brady Bond.md",
+        "prerequisites": [
+          "Bond Pricing (Coupon Bond)",
+          "Domestic vs International Bonds (Foreign Bond and Eurobond)"
+        ],
+        "source": "\"ECON131 Lecture 9 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Capital Account (Financial Account)",
+        "path": "notes/School/ECON 131/Concepts/Capital Account (Financial Account).md",
+        "prerequisites": [
+          "Balance of Payments (BOP)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Carry Trade",
+        "path": "notes/School/ECON 131/Concepts/Carry Trade.md",
+        "prerequisites": [
+          "Interest Rate Differential",
+          "Uncovered Interest Rate Parity (UIP)"
+        ],
+        "source": "\"ECON131 Lecture 3 p.1\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Central Bank Balance Sheet",
+        "path": "notes/School/ECON 131/Concepts/Central Bank Balance Sheet.md",
+        "prerequisites": [
+          "International Reserves"
+        ],
+        "source": "\"ECON131 Lecture 5 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Centralized vs Decentralized Debt Denomination",
+        "path": "notes/School/ECON 131/Concepts/Centralized vs Decentralized Debt Denomination.md",
+        "prerequisites": [
+          "Currency of Denomination (Debt)",
+          "Transaction Exchange Risk"
+        ],
+        "source": "\"ECON131 Lecture 8 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Compound Interest Rates (Discrete)",
+        "path": "notes/School/ECON 131/Concepts/Compound Interest Rates (Discrete).md",
+        "prerequisites": [],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Consol (Perpetuity)",
+        "path": "notes/School/ECON 131/Concepts/Consol (Perpetuity).md",
+        "prerequisites": [
+          "Bond Pricing (Coupon Bond)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Country Spread",
+        "path": "notes/School/ECON 131/Concepts/Country Spread.md",
+        "prerequisites": [
+          "Yield to Maturity (YTM)",
+          "Spot Interest Rate"
+        ],
+        "source": "\"ECON131 Lecture 9 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Covered Interest Arbitrage",
+        "path": "notes/School/ECON 131/Concepts/Covered Interest Arbitrage.md",
+        "prerequisites": [
+          "Covered Interest Rate Parity (CIP)"
+        ],
+        "source": "\"ECON131 Lecture 3 p.1-2\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Covered Interest Rate Parity (CIP)",
+        "path": "notes/School/ECON 131/Concepts/Covered Interest Rate Parity (CIP).md",
+        "prerequisites": [
+          "Forward Premium and Discount",
+          "Interest Rate Differential"
+        ],
+        "source": "\"ECON131 Lecture 3 p.1\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Currency Appreciation and Quote Direction",
+        "path": "notes/School/ECON 131/Concepts/Currency Appreciation and Quote Direction.md",
+        "prerequisites": [
+          "Trade-Weighted Dollar Index"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Currency of Denomination (Debt)",
+        "path": "notes/School/ECON 131/Concepts/Currency of Denomination (Debt).md",
+        "prerequisites": [
+          "Uncovered Interest Rate Parity (UIP)",
+          "Domestic vs International Bonds (Foreign Bond and Eurobond)"
+        ],
+        "source": "\"ECON131 Lecture 8 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Current Account",
+        "path": "notes/School/ECON 131/Concepts/Current Account.md",
+        "prerequisites": [
+          "Balance of Payments (BOP)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Default Probability from Spreads",
+        "path": "notes/School/ECON 131/Concepts/Default Probability from Spreads.md",
+        "prerequisites": [
+          "Country Spread",
+          "Brady Bond"
+        ],
+        "source": "\"ECON131 Lecture 9 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Devaluation and Trade",
+        "path": "notes/School/ECON 131/Concepts/Devaluation and Trade.md",
+        "prerequisites": [
+          "Appreciation and Depreciation"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Direct vs Indirect Quote",
+        "path": "notes/School/ECON 131/Concepts/Direct vs Indirect Quote.md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Lecture 2 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Discount Factor",
+        "path": "notes/School/ECON 131/Concepts/Discount Factor.md",
+        "prerequisites": [
+          "Present Value and Future Value"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Dollar Smile Theory",
+        "path": "notes/School/ECON 131/Concepts/Dollar Smile Theory.md",
+        "prerequisites": [
+          "Flight to Safety (Safe Haven Demand)",
+          "Interest Rate Differential"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.9\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Dollar's Outsized Financial Footprint",
+        "path": "notes/School/ECON 131/Concepts/Dollar's Outsized Financial Footprint.md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.8\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Domestic vs International Bonds (Foreign Bond and Eurobond)",
+        "path": "notes/School/ECON 131/Concepts/Domestic vs International Bonds (Foreign Bond and Eurobond).md",
+        "prerequisites": [
+          "Bond",
+          "Multinational Corporation (MNC)"
+        ],
+        "source": "\"ECON131 Lecture 8 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Double-Entry Accounting (BOP)",
+        "path": "notes/School/ECON 131/Concepts/Double-Entry Accounting (BOP).md",
+        "prerequisites": [
+          "Balance of Payments (BOP)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Dutch Disease Argument (Cost of Exorbitant Privilege)",
+        "path": "notes/School/ECON 131/Concepts/Dutch Disease Argument (Cost of Exorbitant Privilege).md",
+        "prerequisites": [
+          "Exorbitant Privilege"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.11\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "ECON 131",
+        "path": "notes/School/ECON 131/Concepts/ECON 131.md",
+        "prerequisites": []
+      },
+      {
+        "id": "European Debt Crisis (2010s)",
+        "path": "notes/School/ECON 131/Concepts/European Debt Crisis (2010s).md",
+        "prerequisites": [
+          "Country Spread",
+          "Exchange Rate Regimes (Peg and Managed Float)"
+        ],
+        "source": "\"ECON131 Lecture 9 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Exchange Rate Regimes (Peg and Managed Float)",
+        "path": "notes/School/ECON 131/Concepts/Exchange Rate Regimes (Peg and Managed Float).md",
+        "prerequisites": [
+          "Appreciation and Depreciation",
+          "Devaluation and Trade"
+        ],
+        "source": "\"ECON131 Lecture 2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Exchange Rates",
+        "path": "notes/School/ECON 131/Concepts/Exchange Rates.md",
+        "prerequisites": []
+      },
+      {
+        "id": "Exorbitant Privilege",
+        "path": "notes/School/ECON 131/Concepts/Exorbitant Privilege.md",
+        "prerequisites": [
+          "Dollar's Outsized Financial Footprint"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.11\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Expectations Hypothesis",
+        "path": "notes/School/ECON 131/Concepts/Expectations Hypothesis.md",
+        "prerequisites": [
+          "Term Structure of Interest Rates",
+          "Compound Interest Rates (Discrete)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Exporting Inflation Channel (USD Commodity Pricing)",
+        "path": "notes/School/ECON 131/Concepts/Exporting Inflation Channel (USD Commodity Pricing).md",
+        "prerequisites": [
+          "Strong Dollar Spillovers (Winners and Losers)"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.6\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Fed Policy Pivot and Dollar Appreciation Mechanism",
+        "path": "notes/School/ECON 131/Concepts/Fed Policy Pivot and Dollar Appreciation Mechanism.md",
+        "prerequisites": [
+          "Interest Rate Differential"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.3\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Financial Globalization Benefits and Costs",
+        "path": "notes/School/ECON 131/Concepts/Financial Globalization Benefits and Costs.md",
+        "prerequisites": [
+          "Financial Openness (Capital Account Openness)",
+          "Sudden Stop (Capital Flows)"
+        ],
+        "source": "\"ECON131 Lecture 1 p.20\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Financial Openness (Capital Account Openness)",
+        "path": "notes/School/ECON 131/Concepts/Financial Openness (Capital Account Openness).md",
+        "prerequisites": [
+          "Globalization"
+        ],
+        "source": "\"ECON131 Lecture 1 p.14\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Fisher Equation",
+        "path": "notes/School/ECON 131/Concepts/Fisher Equation.md",
+        "prerequisites": [
+          "Inflation Rate",
+          "Term Structure of Interest Rates"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Flight to Safety (Safe Haven Demand)",
+        "path": "notes/School/ECON 131/Concepts/Flight to Safety (Safe Haven Demand).md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.4\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Foreign Exchange Market",
+        "path": "notes/School/ECON 131/Concepts/Foreign Exchange Market.md",
+        "prerequisites": [
+          "Globalization"
+        ],
+        "source": "\"ECON131 Lecture 2 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Forward Hedge vs Money Market Hedge",
+        "path": "notes/School/ECON 131/Concepts/Forward Hedge vs Money Market Hedge.md",
+        "prerequisites": [
+          "Transaction Exchange Risk",
+          "Covered Interest Rate Parity (CIP)"
+        ],
+        "source": "\"ECON131 Lecture 3 p.2\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Forward Premium and Discount",
+        "path": "notes/School/ECON 131/Concepts/Forward Premium and Discount.md",
+        "prerequisites": [
+          "Spot vs Forward Contract",
+          "Appreciation and Depreciation"
+        ],
+        "source": "\"ECON131 Lecture 3 p.1\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Globalization",
+        "path": "notes/School/ECON 131/Concepts/Globalization.md",
+        "prerequisites": []
+      },
+      {
+        "id": "Gross National Income (GNI)",
+        "path": "notes/School/ECON 131/Concepts/Gross National Income (GNI).md",
+        "prerequisites": [
+          "Current Account"
+        ],
+        "source": "\"ECON131 Lecture 5 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Inflation Rate",
+        "path": "notes/School/ECON 131/Concepts/Inflation Rate.md",
+        "prerequisites": [
+          "Price Level and Price Index"
+        ],
+        "source": "\"ECON131 Lecture 4 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Interest Rate Differential",
+        "path": "notes/School/ECON 131/Concepts/Interest Rate Differential.md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.3\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Internal and External Purchasing Power",
+        "path": "notes/School/ECON 131/Concepts/Internal and External Purchasing Power.md",
+        "prerequisites": [
+          "Price Level and Price Index",
+          "Direct vs Indirect Quote"
+        ],
+        "source": "\"ECON131 Lecture 4 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Internal vs External Funds",
+        "path": "notes/School/ECON 131/Concepts/Internal vs External Funds.md",
+        "prerequisites": [
+          "Multinational Corporation (MNC)"
+        ],
+        "source": "\"ECON131 Lecture 8 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "International Reserves",
+        "path": "notes/School/ECON 131/Concepts/International Reserves.md",
+        "prerequisites": [
+          "Capital Account (Financial Account)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Lack of Credible Dollar Alternatives",
+        "path": "notes/School/ECON 131/Concepts/Lack of Credible Dollar Alternatives.md",
+        "prerequisites": [
+          "Dollar's Outsized Financial Footprint"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.10\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Latin American Debt Crisis (1980s)",
+        "path": "notes/School/ECON 131/Concepts/Latin American Debt Crisis (1980s).md",
+        "prerequisites": [
+          "Brady Bond"
+        ],
+        "source": "\"ECON131 Lecture 9 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Law of One Price (LOOP)",
+        "path": "notes/School/ECON 131/Concepts/Law of One Price (LOOP).md",
+        "prerequisites": [
+          "Foreign Exchange Market",
+          "Direct vs Indirect Quote"
+        ],
+        "source": "\"ECON131 Lecture 4 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Long Bond Interest Rate Risk",
+        "path": "notes/School/ECON 131/Concepts/Long Bond Interest Rate Risk.md",
+        "prerequisites": [
+          "Bond Pricing (Coupon Bond)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "MNC Foreign Market Entry Modes",
+        "path": "notes/School/ECON 131/Concepts/MNC Foreign Market Entry Modes.md",
+        "prerequisites": [
+          "Multinational Corporation (MNC)"
+        ],
+        "source": "\"ECON131 Lecture 1 p.15\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Multinational Corporation (MNC)",
+        "path": "notes/School/ECON 131/Concepts/Multinational Corporation (MNC).md",
+        "prerequisites": [
+          "Globalization"
+        ],
+        "source": "\"ECON131 Lecture 1 p.15\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Net Foreign Assets (NFA)",
+        "path": "notes/School/ECON 131/Concepts/Net Foreign Assets (NFA).md",
+        "prerequisites": [
+          "Capital Account (Financial Account)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Nominal vs Effective Rate",
+        "path": "notes/School/ECON 131/Concepts/Nominal vs Effective Rate.md",
+        "prerequisites": [
+          "Compound Interest Rates (Discrete)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Present Value and Future Value",
+        "path": "notes/School/ECON 131/Concepts/Present Value and Future Value.md",
+        "prerequisites": [
+          "Compound Interest Rates (Discrete)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Price Level and Price Index",
+        "path": "notes/School/ECON 131/Concepts/Price Level and Price Index.md",
+        "prerequisites": [],
+        "source": "\"ECON131 Lecture 4 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Real Effective Exchange Rate (REER)",
+        "path": "notes/School/ECON 131/Concepts/Real Effective Exchange Rate (REER).md",
+        "prerequisites": [
+          "Appreciation and Depreciation"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Real Exchange Rate",
+        "path": "notes/School/ECON 131/Concepts/Real Exchange Rate.md",
+        "prerequisites": [
+          "Absolute Purchasing Power Parity",
+          "Price Level and Price Index"
+        ],
+        "source": "\"ECON131 Lecture 4 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Relative Purchasing Power Parity",
+        "path": "notes/School/ECON 131/Concepts/Relative Purchasing Power Parity.md",
+        "prerequisites": [
+          "Absolute Purchasing Power Parity",
+          "Inflation Rate",
+          "Appreciation and Depreciation"
+        ],
+        "source": "\"ECON131 Lecture 4 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Safe Haven Moat (Pillars of Dollar Dominance)",
+        "path": "notes/School/ECON 131/Concepts/Safe Haven Moat (Pillars of Dollar Dominance).md",
+        "prerequisites": [
+          "Dollar's Outsized Financial Footprint"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.9\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Saving-Investment Identity (S - I = CA)",
+        "path": "notes/School/ECON 131/Concepts/Saving-Investment Identity (S - I = CA).md",
+        "prerequisites": [
+          "Gross National Income (GNI)",
+          "BOP Identity"
+        ],
+        "source": "\"ECON131 Lecture 5 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Spot Interest Rate",
+        "path": "notes/School/ECON 131/Concepts/Spot Interest Rate.md",
+        "prerequisites": [
+          "Yield to Maturity (YTM)",
+          "Discount Factor"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Spot vs Forward Contract",
+        "path": "notes/School/ECON 131/Concepts/Spot vs Forward Contract.md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Lecture 2 p.1\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Sterilized vs Non-Sterilized Intervention",
+        "path": "notes/School/ECON 131/Concepts/Sterilized vs Non-Sterilized Intervention.md",
+        "prerequisites": [
+          "Central Bank Balance Sheet",
+          "Exchange Rate Regimes (Peg and Managed Float)"
+        ],
+        "source": "\"ECON131 Lecture 5 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Strong Dollar Spillovers (Winners and Losers)",
+        "path": "notes/School/ECON 131/Concepts/Strong Dollar Spillovers (Winners and Losers).md",
+        "prerequisites": [
+          "Trade-Weighted Dollar Index"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.5\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Sudden Stop (Capital Flows)",
+        "path": "notes/School/ECON 131/Concepts/Sudden Stop (Capital Flows).md",
+        "prerequisites": [
+          "Financial Openness (Capital Account Openness)"
+        ],
+        "source": "\"ECON131 Lecture 1 p.20\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Term Structure of Interest Rates",
+        "path": "notes/School/ECON 131/Concepts/Term Structure of Interest Rates.md",
+        "prerequisites": [
+          "Spot Interest Rate"
+        ],
+        "source": "\"ECON131 Lecture 7 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Trade Globalization Benefits and Costs",
+        "path": "notes/School/ECON 131/Concepts/Trade Globalization Benefits and Costs.md",
+        "prerequisites": [
+          "Trade Openness"
+        ],
+        "source": "\"ECON131 Lecture 1 p.17\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Trade Openness",
+        "path": "notes/School/ECON 131/Concepts/Trade Openness.md",
+        "prerequisites": [
+          "Globalization"
+        ],
+        "source": "\"ECON131 Lecture 1 p.10\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Trade-Weighted Dollar Index",
+        "path": "notes/School/ECON 131/Concepts/Trade-Weighted Dollar Index.md",
+        "prerequisites": [
+          "Foreign Exchange Market"
+        ],
+        "source": "\"ECON131 Dollar Dominance p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Transaction Exchange Risk",
+        "path": "notes/School/ECON 131/Concepts/Transaction Exchange Risk.md",
+        "prerequisites": [
+          "Spot vs Forward Contract"
+        ],
+        "source": "\"ECON131 Lecture 3 p.2\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Triangular Arbitrage",
+        "path": "notes/School/ECON 131/Concepts/Triangular Arbitrage.md",
+        "prerequisites": [
+          "Vehicle Currency and Cross Rates"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Uncovered Interest Rate Parity (UIP)",
+        "path": "notes/School/ECON 131/Concepts/Uncovered Interest Rate Parity (UIP).md",
+        "prerequisites": [
+          "Covered Interest Rate Parity (CIP)"
+        ],
+        "source": "\"ECON131 Lecture 3 p.1-2\"",
+        "metadata_status": "stub"
+      },
+      {
+        "id": "Vehicle Currency and Cross Rates",
+        "path": "notes/School/ECON 131/Concepts/Vehicle Currency and Cross Rates.md",
+        "prerequisites": [
+          "Direct vs Indirect Quote"
+        ],
+        "source": "\"ECON131 Lecture 2 p.2\"",
+        "metadata_status": "draft"
+      },
+      {
+        "id": "Yield to Maturity (YTM)",
+        "path": "notes/School/ECON 131/Concepts/Yield to Maturity (YTM).md",
+        "prerequisites": [
+          "Bond Pricing (Coupon Bond)"
+        ],
+        "source": "\"ECON131 Lecture 7 p.1\"",
+        "metadata_status": "draft"
+      }
+    ],
+    "edges": 109,
+    "unresolved_within_concepts": [],
+    "cycles": [],
+    "topological_order": [
+      "Globalization",
+      "Trade Openness",
+      "Trade Globalization Benefits and Costs",
+      "2018 US-China Trade War (Tariff Escalation)",
+      "Foreign Exchange Market",
+      "Interest Rate Differential",
+      "Fed Policy Pivot and Dollar Appreciation Mechanism",
+      "Dollar's Outsized Financial Footprint",
+      "Exorbitant Privilege",
+      "2026 Dollar Outlook (Cyclical versus Structural Risks)",
+      "Price Level and Price Index",
+      "Direct vs Indirect Quote",
+      "Internal and External Purchasing Power",
+      "Law of One Price (LOOP)",
+      "Absolute Purchasing Power Parity",
+      "Compound Interest Rates (Discrete)",
+      "Present Value and Future Value",
+      "Bond",
+      "Discount Factor",
+      "Bond Pricing (Coupon Bond)",
+      "Yield to Maturity (YTM)",
+      "Multinational Corporation (MNC)",
+      "Internal vs External Funds",
+      "All-in-Cost (AIC)",
+      "Appreciation and Depreciation",
+      "Balance of Payments (BOP)",
+      "Current Account",
+      "Capital Account (Financial Account)",
+      "Double-Entry Accounting (BOP)",
+      "BOP Identity",
+      "Bid-Ask Spread",
+      "Big Mac Index",
+      "Bonds and Debt",
+      "Domestic vs International Bonds (Foreign Bond and Eurobond)",
+      "Brady Bond",
+      "Spot vs Forward Contract",
+      "Forward Premium and Discount",
+      "Covered Interest Rate Parity (CIP)",
+      "Uncovered Interest Rate Parity (UIP)",
+      "Carry Trade",
+      "International Reserves",
+      "Central Bank Balance Sheet",
+      "Currency of Denomination (Debt)",
+      "Transaction Exchange Risk",
+      "Centralized vs Decentralized Debt Denomination",
+      "Consol (Perpetuity)",
+      "Spot Interest Rate",
+      "Country Spread",
+      "Covered Interest Arbitrage",
+      "Trade-Weighted Dollar Index",
+      "Currency Appreciation and Quote Direction",
+      "Default Probability from Spreads",
+      "Devaluation and Trade",
+      "Flight to Safety (Safe Haven Demand)",
+      "Dollar Smile Theory",
+      "Dutch Disease Argument (Cost of Exorbitant Privilege)",
+      "ECON 131",
+      "Exchange Rate Regimes (Peg and Managed Float)",
+      "European Debt Crisis (2010s)",
+      "Exchange Rates",
+      "Term Structure of Interest Rates",
+      "Expectations Hypothesis",
+      "Strong Dollar Spillovers (Winners and Losers)",
+      "Exporting Inflation Channel (USD Commodity Pricing)",
+      "Financial Openness (Capital Account Openness)",
+      "Sudden Stop (Capital Flows)",
+      "Financial Globalization Benefits and Costs",
+      "Inflation Rate",
+      "Fisher Equation",
+      "Forward Hedge vs Money Market Hedge",
+      "Gross National Income (GNI)",
+      "Lack of Credible Dollar Alternatives",
+      "Latin American Debt Crisis (1980s)",
+      "Long Bond Interest Rate Risk",
+      "MNC Foreign Market Entry Modes",
+      "Net Foreign Assets (NFA)",
+      "Nominal vs Effective Rate",
+      "Real Effective Exchange Rate (REER)",
+      "Real Exchange Rate",
+      "Relative Purchasing Power Parity",
+      "Safe Haven Moat (Pillars of Dollar Dominance)",
+      "Saving-Investment Identity (S - I = CA)",
+      "Sterilized vs Non-Sterilized Intervention",
+      "Vehicle Currency and Cross Rates",
+      "Triangular Arbitrage"
+    ],
+    "provenance": "literal frontmatter prerequisites scraped from repository"
+  },
+  "problem_set_links": [
+    {
+      "problem": "PS1 Q1",
+      "prerequisites": [
+        "L2.4",
+        "L2.5"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS1 Q2",
+      "prerequisites": [
+        "L2.7",
+        "L2.8"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS1 Q3",
+      "prerequisites": [
+        "L3.3",
+        "L3.9"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS2 Q1",
+      "prerequisites": [
+        "L3.6",
+        "L3.8"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS2 Q2",
+      "prerequisites": [
+        "L4.4"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS3 Q1",
+      "prerequisites": [
+        "L7.4",
+        "L7.5",
+        "L7.7"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS3 Q2",
+      "prerequisites": [
+        "L5.8",
+        "L3.4"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "supporting only; primary lecture attribution unverified"
+    },
+    {
+      "problem": "PS4 Q1",
+      "prerequisites": [
+        "L9.2",
+        "L9.3",
+        "L9.4"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS4 Q2",
+      "prerequisites": [
+        "L10.4",
+        "L10.5"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS4 Q3",
+      "prerequisites": [
+        "L10.6",
+        "L11.1"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS5 Q1",
+      "prerequisites": [
+        "L8.4"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS5 Q2",
+      "prerequisites": [
+        "L11.4",
+        "L11.5",
+        "L11.1"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS6 Q1",
+      "prerequisites": [
+        "L13.1",
+        "L13.3"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS6 Q2",
+      "prerequisites": [
+        "L14.4"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    },
+    {
+      "problem": "PS6 Q3",
+      "prerequisites": [
+        "L15.1",
+        "L15.3"
+      ],
+      "source": "L00 MD - Problem Set Lecture Map.md plus inferred atomic target mapping",
+      "qualification": "proposed atomic links, not official assessment mapping"
+    }
+  ]
+}

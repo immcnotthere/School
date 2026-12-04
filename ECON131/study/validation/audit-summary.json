@@ -1,0 +1,217 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "scope": "All 212 paths inventoried; content read for all 28 lecture Markdown copies, all 85 concept-directory notes, and 14 supporting course files. No exhaustive PDF/textbook/exam/remaining-file content review.",
+  "stats": {
+    "lecture_count": 14,
+    "lecture_files_read": 28,
+    "topic_count": 109,
+    "numbered_actions": 268,
+    "source_quote_units": 109,
+    "page_marker_units": 65,
+    "verification_cue_units": 25,
+    "wikilink_or_markdown_link_units": 9,
+    "duplicate_id_lectures": 0,
+    "mirror_numbered_mismatches": [
+      2,
+      9
+    ],
+    "concept_notes": 85,
+    "actual_concept_notes": 81,
+    "concepts_with_source": 81,
+    "concepts_with_prereqs": 79,
+    "concept_edges": 109,
+    "progress_rows": 81,
+    "rep_rows": 2,
+    "problem_set_questions": 15,
+    "proposed_lecture_edges": 145
+  },
+  "top_dependency_hubs": [
+    {
+      "id": "L3.2",
+      "title": "Time value and rate matching",
+      "downstream": 40
+    },
+    {
+      "id": "L2.1",
+      "title": "FX market structure",
+      "downstream": 39
+    },
+    {
+      "id": "L2.3",
+      "title": "Exchange rates and direct/indirect quotes",
+      "downstream": 37
+    },
+    {
+      "id": "L7.1",
+      "title": "Compound interest",
+      "downstream": 21
+    },
+    {
+      "id": "L2.4",
+      "title": "Appreciation, depreciation, devaluation and trade",
+      "downstream": 20
+    },
+    {
+      "id": "L7.2",
+      "title": "Nominal versus effective interest",
+      "downstream": 20
+    },
+    {
+      "id": "L7.3",
+      "title": "Present and future value",
+      "downstream": 19
+    },
+    {
+      "id": "L2.5",
+      "title": "Percentage change and inverse quotes",
+      "downstream": 17
+    },
+    {
+      "id": "L1.2.1",
+      "title": "Multinational corporations",
+      "downstream": 16
+    },
+    {
+      "id": "L7.4",
+      "title": "Bond cash flows and discount factors",
+      "downstream": 15
+    },
+    {
+      "id": "L13.1",
+      "title": "Option contract and exercise style",
+      "downstream": 13
+    },
+    {
+      "id": "L7.5",
+      "title": "Bond price",
+      "downstream": 11
+    }
+  ],
+  "repair_queue": [
+    {
+      "priority": 1,
+      "requirements": [
+        "9.8",
+        "2.6"
+      ],
+      "scope": [
+        "L2",
+        "L9"
+      ],
+      "status": "fail",
+      "evidence": {
+        "L2": {
+          "primary_only": [
+            "**L2.6.3** Historical figures/dates in these class notes are not independently verified; use the lecture for exam framing and verify event claims before citing them. Correction (2026-12-03 review, general knowledge): the second trade war began in 2025, not April 2024.",
+            "**L2.8.3** **Calculate** profit $V_T-V_0$ and return $V_T/V_0-1$. **Check** the reverse loop and account for bid/ask and fees. The class-note example has inconsistent quote labels (handout: €1.2/£, €0.8/\\$, \\$2/£; return 33.3%, not 33.4%), so use the checked PS1 solution below.",
+            "### L2.10 — Bid-ask spreads",
+            "**L2.10.1** **Choose** the rate: the firm sells USD for CHF, so the bank buys the base currency at the bid, 1.2 CHF/USD.",
+            "**L2.10.2** **Compute** $150/1.2=\\$125$. **Spread** $100(1.5-1.2)/1.35\\approx22.2\\%$.",
+            "### L2.11 — Real effective exchange rate (REER)",
+            "**L2.11.1** **Weight** each bilateral change by trade share and add: $0.6(+20\\%)+0.4(-30\\%)=0\\%$."
+          ],
+          "mirror_only": [
+            "**L2.6.3** Historical figures/dates in these class notes are not independently verified; use the lecture for exam framing and verify event claims before citing them.",
+            "**L2.8.3** **Calculate** profit $V_T-V_0$ and return $V_T/V_0-1$. **Check** the reverse loop and account for bid/ask and fees. The class-note example has inconsistent quote labels, so use the checked PS1 solution below."
+          ]
+        },
+        "L9": {
+          "primary_only": [
+            "**L9.4.1** **Model** (PS4 official key form) constant conditional default probability, zero recovery, discounting at US spot rates: $31.96=\\sum_{t=2}^{10}7(1-p)^t/(1+s_t)^t$, which gives $p\\approx6.34\\%$.",
+            "**L9.4.2** **Distinguish** model-implied probability from observed default frequency. The one-period shortcut $p=1-(1+y_{US})/(1+y_s)$ is only an approximation ($5.9\\%$ here)."
+          ],
+          "mirror_only": [
+            "**L9.4.1** **Model** simplified one-period zero-recovery relation $(1-p)(1+y_s)=1+y_{US}$; solve $p=1-(1+y_{US})/(1+y_s)$.",
+            "**L9.4.2** **Distinguish** model-implied probability from observed default frequency. For dated cash flows, constant conditional default probability and zero recovery, a separate model uses $PV=\\sum CF_t(1-p)^t/(1+s_t)^t$."
+          ]
+        }
+      },
+      "reason": "Numbered primary and mirror sections differ, so canonical synchronization is not established.",
+      "repair": "Reconcile changes, designate primary copy, synchronize only after inspecting user-authored additions. Do not overwrite automatically."
+    },
+    {
+      "priority": 2,
+      "requirements": [
+        "1.1",
+        "1.2",
+        "1.5",
+        "1.8"
+      ],
+      "scope": [
+        "L1–L5",
+        "L14–L15"
+      ],
+      "status": "unknown",
+      "reason": "Earlier notes rely partly on existing transcriptions; L14/15 original PDFs were inspected in conversation but binary originals are not in repository snapshot. Page markers are not source fidelity proof.",
+      "repair": "Compare every source passage to original PDFs and attach page-level references; preserve figure and source errors."
+    },
+    {
+      "priority": 3,
+      "requirements": [
+        "6.1.1",
+        "6.1.2",
+        "6.2.4",
+        "9.3",
+        "9.4"
+      ],
+      "scope": "all topics",
+      "status": "unknown",
+      "reason": "Existing lecture-level links are not equivalent to atomic prerequisite edges; newly inferred graph is a proposed DAG.",
+      "repair": "Review graph and link each prerequisite atom, equation, example and exercise in the lecture Markdown."
+    },
+    {
+      "priority": 4,
+      "requirements": [
+        "3.1.1",
+        "3.2.1",
+        "3.2.3",
+        "3.3.4",
+        "4.1.3",
+        "4.3.3",
+        "7.2.2"
+      ],
+      "scope": "mathematical topics",
+      "status": "unknown",
+      "reason": "Study lines often supply formulas and procedures but explicit complete symbol-type-domain/unit inventories are not guaranteed.",
+      "repair": "Create one structured object record per symbol/equation, including role, type, domain, input/output and validity."
+    },
+    {
+      "priority": 5,
+      "requirements": [
+        "8.1.1",
+        "8.1.3",
+        "8.4.1",
+        "8.4.4"
+      ],
+      "scope": "worked mathematical problems",
+      "status": "unknown",
+      "reason": "Verification cues extracted, but actual independent numeric and semantic verification not run corpus-wide.",
+      "repair": "Recompute worked results, test boundaries and dimensions; distinguish mathematical proof from plausibility."
+    },
+    {
+      "priority": 6,
+      "requirements": [
+        "9.5",
+        "9.6"
+      ],
+      "scope": "PS1–PS6",
+      "status": "unknown",
+      "reason": "15 question-level links in map; proposed atomic targets now recorded. Assignment tracker currently only lists PS2.",
+      "repair": "Extend generated assignment tracker using all source problem sets; avoid editing generated files directly."
+    },
+    {
+      "priority": 7,
+      "requirements": [
+        "10"
+      ],
+      "scope": "all learner abilities",
+      "status": "unknown",
+      "reason": "Historical reps exist, but do not prove present independent mastery; no new learner test performed.",
+      "repair": "Record closed-book recognition, execution, permutation, transfer and delayed retest with timestamps and evidence."
+    }
+  ],
+  "mastery_status": "unknown; document structure does not establish current learner mastery",
+  "audit_status": "structural first pass; semantic requirement evaluations mostly unknown",
+  "status_note": "ID uniqueness within pinned revision is verified structurally; cross-revision stability is not verified. Source-quote presence and action cues are not proof of fidelity or comprehension.",
+  "next": "Apply per-unit semantic validation and record evidence; no note content modified by this crawl."
+}

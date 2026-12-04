@@ -1,0 +1,187 @@
+# Mathematical exegesis and hermeneutics — printable Boolean requirements
+
+Generated from `schema.json`, version 1.0.0. For each applicable leaf, answer pass/fail only with evidence; otherwise unknown/blocked. Mark not_applicable only with reason.
+
+- 1 Are all applicable requirements for source preservation satisfied? 
+  - 1.1 Has original wording been preserved? [ ]
+  - 1.2 Has original mathematical notation been preserved? [ ]
+  - 1.3 Has original enumeration been preserved? [ ]
+  - 1.4 Has original organizational hierarchy been preserved? [ ]
+  - 1.5 Have figures, tables and diagrams been accounted for? [ ]
+  - 1.6 Is supplementary information distinguishable from source? [ ]
+  - 1.7 Are suspected source errors explicitly identified? [ ]
+  - 1.8 Can each interpretation be traced to its source? [ ]
+- 2 Are all applicable requirements for atomization satisfied? 
+  - 2.1 Has each independent assertion been identified? [ ]
+  - 2.2 Has each definition been isolated? [ ]
+  - 2.3 Has each mathematical relationship been isolated? [ ]
+  - 2.4 Has each mathematical operation been isolated? [ ]
+  - 2.5 Has each assumption been isolated? [ ]
+  - 2.6 Has each unit a unique hierarchical ID? [ ]
+  - 2.7 Can each unit be studied independently of unrelated information? [ ]
+  - 2.8 Is further decomposition unnecessary for the intended level? [ ]
+- 3 Are all applicable requirements for mathematical exegesis satisfied? 
+  - 3.1 Are all applicable requirements in subgroup 3.1 satisfied? 
+    - 3.1.1 Has every symbol been identified? [ ]
+    - 3.1.2 Has each symbol's mathematical object been identified? [ ]
+    - 3.1.3 Are objects distinguished from their representations? [ ]
+    - 3.1.4 Have compound expressions been decomposed? [ ]
+  - 3.2 Are all applicable requirements in subgroup 3.2 satisfied? 
+    - 3.2.1 Is mathematical type identified? [ ]
+    - 3.2.2 Is dimensionality identified? [ ]
+    - 3.2.3 Is domain identified? [ ]
+    - 3.2.4 Are permissible values identified? [ ]
+    - 3.2.5 Are constraints identified? [ ]
+  - 3.3 Are all applicable requirements in subgroup 3.3 satisfied? 
+    - 3.3.1 Are independent and dependent variables distinguished? [ ]
+    - 3.3.2 Are variables distinguished from constants? [ ]
+    - 3.3.3 Are parameters distinguished from variables? [ ]
+    - 3.3.4 Are known and unknown quantities distinguished? [ ]
+    - 3.3.5 Are given and derived quantities distinguished? [ ]
+  - 3.4 Are all applicable requirements in subgroup 3.4 satisfied? 
+    - 3.4.1 Is each operator identified? [ ]
+    - 3.4.2 Are operands identified? [ ]
+    - 3.4.3 Is execution order understood? [ ]
+    - 3.4.4 Is mathematical effect understood? [ ]
+    - 3.4.5 Is resulting mathematical object understood? [ ]
+  - 3.5 Are all applicable requirements in subgroup 3.5 satisfied? 
+    - 3.5.1 Is expression's classification identified? [ ]
+    - 3.5.2 Is the relationship established understood? [ ]
+    - 3.5.3 Are validity conditions identified? [ ]
+    - 3.5.4 Can it be distinguished from similar expressions? [ ]
+- 4 Are all applicable requirements for mathematical hermeneutics satisfied? 
+  - 4.1 Are all applicable requirements in subgroup 4.1 satisfied? 
+    - 4.1.1 Is what each object represents identified? [ ]
+    - 4.1.2 Is each contextual role identified? [ ]
+    - 4.1.3 Are units identified where applicable? [ ]
+    - 4.1.4 Is real-world referent identified where applicable? [ ]
+    - 4.1.5 Are intrinsic properties distinct from assigned meaning? [ ]
+  - 4.2 Are all applicable requirements in subgroup 4.2 satisfied? 
+    - 4.2.1 Can the equation be expressed in ordinary language? [ ]
+    - 4.2.2 Is significance of each term understood? [ ]
+    - 4.2.3 Is reason for each operation understood? [ ]
+    - 4.2.4 Is meaning of resulting quantity understood? [ ]
+    - 4.2.5 Are mathematical relationships distinct from causal claims? [ ]
+  - 4.3 Are all applicable requirements in subgroup 4.3 satisfied? 
+    - 4.3.1 Are modeling assumptions understood? [ ]
+    - 4.3.2 Are identities distinguished from empirical relationships? [ ]
+    - 4.3.3 Are exact relationships distinguished from approximations? [ ]
+    - 4.3.4 Are failure circumstances understood? [ ]
+- 5 Are all applicable requirements for formalization and translation satisfied? 
+  - 5.1 Are all applicable requirements in subgroup 5.1 satisfied? 
+    - 5.1.1 Can relevant quantities be extracted from language? [ ]
+    - 5.1.2 Can appropriate notation be assigned? [ ]
+    - 5.1.3 Can linguistic relationships be encoded as operations? [ ]
+    - 5.1.4 Can implicit constraints be identified? [ ]
+    - 5.1.5 Can requested quantity be represented mathematically? [ ]
+    - 5.1.6 Can complete mathematical problem be constructed? [ ]
+  - 5.2 Are all applicable requirements in subgroup 5.2 satisfied? 
+    - 5.2.1 Can each term be verbalized? [ ]
+    - 5.2.2 Can relation be expressed without notation? [ ]
+    - 5.2.3 Can result be interpreted contextually? [ ]
+    - 5.2.4 Does reverse translation preserve meaning? [ ]
+- 6 Are all applicable requirements for dependency decomposition satisfied? 
+  - 6.1 Are all applicable requirements in subgroup 6.1 satisfied? 
+    - 6.1.1 Are prerequisite definitions identified? [ ]
+    - 6.1.2 Are prerequisite mathematical relationships identified? [ ]
+    - 6.1.3 Are prerequisite contextual interpretations identified? [ ]
+  - 6.2 Are all applicable requirements in subgroup 6.2 satisfied? 
+    - 6.2.1 Are prerequisite calculations identified? [ ]
+    - 6.2.2 Are intermediate quantities identified? [ ]
+    - 6.2.3 Are required inputs for each intermediate identified? [ ]
+    - 6.2.4 Is order of dependency established? [ ]
+    - 6.2.5 Can each intermediate be traced to inputs? [ ]
+  - 6.3 Are all applicable requirements in subgroup 6.3 satisfied? 
+    - 6.3.1 Can conceptual and procedural deficiency be distinguished? [ ]
+    - 6.3.2 Can translation and algebraic deficiency be distinguished? [ ]
+    - 6.3.3 Can method-selection and execution deficiency be distinguished? [ ]
+    - 6.3.4 Can smallest missing prerequisite be identified? [ ]
+    - 6.3.5 Can prerequisite be remediated independently? [ ]
+- 7 Are all applicable requirements for operationalization satisfied? 
+  - 7.1 Are all applicable requirements in subgroup 7.1 satisfied? 
+    - 7.1.1 Are structural distinguishing properties identified? [ ]
+    - 7.1.2 Are contextual distinguishing properties identified? [ ]
+    - 7.1.3 Can similar problem types be distinguished? [ ]
+  - 7.2 Are all applicable requirements in subgroup 7.2 satisfied? 
+    - 7.2.1 Is requested output identified? [ ]
+    - 7.2.2 Is output mathematical type identified? [ ]
+    - 7.2.3 Are output units identified? [ ]
+    - 7.2.4 Are output constraints identified? [ ]
+  - 7.3 Are all applicable requirements in subgroup 7.3 satisfied? 
+    - 7.3.1 Is governing equation or procedure identified? [ ]
+    - 7.3.2 Is originating lecture or knowledge unit identified? [ ]
+    - 7.3.3 Is reason for applicability understood? [ ]
+    - 7.3.4 Are required inputs available or derivable? [ ]
+    - 7.3.5 Can inapplicable methods be distinguished? [ ]
+  - 7.4 Are all applicable requirements in subgroup 7.4 satisfied? 
+    - 7.4.1 Can given information be extracted? [ ]
+    - 7.4.2 Can units be normalized? [ ]
+    - 7.4.3 Can equation be constructed? [ ]
+    - 7.4.4 Can unknown be isolated? [ ]
+    - 7.4.5 Can intermediate quantities be calculated? [ ]
+    - 7.4.6 Can known quantities be substituted? [ ]
+    - 7.4.7 Can final calculation be performed? [ ]
+    - 7.4.8 Can result be expressed in required form? [ ]
+  - 7.5 Are all applicable requirements in subgroup 7.5 satisfied? 
+    - 7.5.1 Is each operation associated with actionable verb? [ ]
+    - 7.5.2 Is each action sufficiently particularized? [ ]
+    - 7.5.3 Can each action be practiced independently? [ ]
+    - 7.5.4 Does highlighting communicate student ability? [ ]
+- 8 Are all applicable requirements for verification satisfied? 
+  - 8.1 Are all applicable requirements in subgroup 8.1 satisfied? 
+    - 8.1.1 Does substitution satisfy original equation? [ ]
+    - 8.1.2 Are algebraic transformations valid? [ ]
+    - 8.1.3 Is arithmetic correct? [ ]
+    - 8.1.4 Are mathematical constraints satisfied? [ ]
+  - 8.2 Are all applicable requirements in subgroup 8.2 satisfied? 
+    - 8.2.1 Are input units compatible? [ ]
+    - 8.2.2 Do units cancel appropriately? [ ]
+    - 8.2.3 Does output have expected dimensions? [ ]
+  - 8.3 Are all applicable requirements in subgroup 8.3 satisfied? 
+    - 8.3.1 Does result answer original question? [ ]
+    - 8.3.2 Is sign contextually meaningful? [ ]
+    - 8.3.3 Is magnitude contextually reasonable? [ ]
+    - 8.3.4 Is interpretation consistent with assumptions? [ ]
+  - 8.4 Are all applicable requirements in subgroup 8.4 satisfied? 
+    - 8.4.1 Can alternative method verify result? [ ]
+    - 8.4.2 Can relationship be tested at limits? [ ]
+    - 8.4.3 Can discrepancies between methods be explained? [ ]
+    - 8.4.4 Is what each verification establishes explained? [ ]
+- 9 Are all applicable requirements for knowledge organization satisfied? 
+  - 9.1 Does each unit have a stable identifier? [ ]
+  - 9.2 Does each source quotation immediately precede interpretation? [ ]
+  - 9.3 Are prerequisite units linked? [ ]
+  - 9.4 Are relevant equations linked? [ ]
+  - 9.5 Are worked problems linked? [ ]
+  - 9.6 Are practice problems linked? [ ]
+  - 9.7 Are misconceptions and corrections documented? [ ]
+  - 9.8 Is unnecessary duplication avoided? [ ]
+  - 9.9 Can humans and machines understand material? [ ]
+- 10 Are all applicable requirements for mastery satisfied? 
+  - 10.1 Are all applicable requirements in subgroup 10.1 satisfied? 
+    - 10.1.1 Can object be recognized? [ ]
+    - 10.1.2 Can it be defined without assistance? [ ]
+    - 10.1.3 Can constituent parts be identified? [ ]
+  - 10.2 Are all applicable requirements in subgroup 10.2 satisfied? 
+    - 10.2.1 Can canonical equation be recalled? [ ]
+    - 10.2.2 Can givens be substituted correctly? [ ]
+    - 10.2.3 Can canonical problem be solved independently? [ ]
+  - 10.3 Are all applicable requirements in subgroup 10.3 satisfied? 
+    - 10.3.1 Can different variable be isolated? [ ]
+    - 10.3.2 Can alternative notation be recognized? [ ]
+    - 10.3.3 Can equivalent representations be recognized? [ ]
+    - 10.3.4 Can changes in assumptions be accommodated? [ ]
+  - 10.4 Are all applicable requirements in subgroup 10.4 satisfied? 
+    - 10.4.1 Can multiple knowledge units be combined? [ ]
+    - 10.4.2 Can intermediate objectives be independently established? [ ]
+    - 10.4.3 Can multistep solution be independently constructed? [ ]
+  - 10.5 Are all applicable requirements in subgroup 10.5 satisfied? 
+    - 10.5.1 Can unfamiliar problem be classified without prompting? [ ]
+    - 10.5.2 Can necessary knowledge be independently retrieved? [ ]
+    - 10.5.3 Can appropriate solution method be constructed? [ ]
+    - 10.5.4 Can result be independently verified? [ ]
+  - 10.6 Are all applicable requirements in subgroup 10.6 satisfied? 
+    - 10.6.1 Can ability be reproduced after delay? [ ]
+    - 10.6.2 Can it be reproduced without reviewing original? [ ]
+    - 10.6.3 Have confusion or failure been recorded? [ ]
+    - 10.6.4 Have deficiencies been retested? [ ]
