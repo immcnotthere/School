@@ -1,0 +1,319 @@
+{
+  "source_revision": "361b5e9108a1a18c2daacc6b0d6613c903c1e865",
+  "notes": [
+    {
+      "path": "notes/School/ECON 131/Concepts/Lack of Credible Dollar Alternatives.md",
+      "blob": "67a6e1cf240fa9e44eb8c7ff85068742b803a9b2",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.10\"",
+      "prerequisites": [
+        "Dollar's Outsized Financial Footprint"
+      ],
+      "body_first_paragraph": "No other currency or asset (euro, renminbi, gold, or smaller currencies) currently offers the scale, liquidity, and openness needed to replace the dollar.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Lack of Credible Dollar Alternatives]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Dollar's Outsized Financial Footprint",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Latin American Debt Crisis (1980s).md",
+      "blob": "0f611cc1addc3798ab6434e33a5cf0d158cef174",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 9 p.1\"",
+      "prerequisites": [
+        "Brady Bond"
+      ],
+      "body_first_paragraph": "The episode that produced Brady bonds. Handout lists only the heading; add what she says in class.\nLecture: [[ECON 131 Lecture 9 - Debt crises]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Brady Bond",
+        "ECON 131 Lecture 9 - Debt crises"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Law of One Price (LOOP).md",
+      "blob": "32bf98630006985b64452e176264b33b0d9e6310",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.1\"",
+      "prerequisites": [
+        "Foreign Exchange Market",
+        "Direct vs Indirect Quote"
+      ],
+      "body_first_paragraph": "In a currency, the same good sells for the same price everywhere. Violations: tariffs and quotas, transaction costs, noncompetitive markets, sticky prices.\n$P(\\text{home}) = S \\times P(\\text{foreign})$ for one good, $S$ in home per foreign.",
+      "equation_candidates": [
+        {
+          "line": 17,
+          "text": "$P(\\text{home}) = S \\times P(\\text{foreign})$ for one good, $S$ in home per foreign."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Foreign Exchange Market",
+        "Direct vs Indirect Quote",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Long Bond Interest Rate Risk.md",
+      "blob": "983e92b2b9288b40a2373658e6a008c1bf5344c4",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.2\"",
+      "prerequisites": [
+        "Bond Pricing (Coupon Bond)"
+      ],
+      "body_first_paragraph": "Long-maturity bond prices move more when the discount rate changes, because more cash flow sits far out. A third reason the term structure slopes up.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Bond Pricing (Coupon Bond)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/MNC Foreign Market Entry Modes.md",
+      "blob": "6463d5da28328387e51687936a1a1c95b6fce05a",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.15\"",
+      "prerequisites": [
+        "Multinational Corporation (MNC)"
+      ],
+      "body_first_paragraph": "The six ways an MNC enters a foreign market: exporting/importing, licensing, franchising, joint venture, FDI, and greenfield investment.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#MNC Foreign Market Entry Modes]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "Multinational Corporation (MNC)",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Multinational Corporation (MNC).md",
+      "blob": "203c69d62f18b6c5c83266dfb807ccf409691a1e",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 1 p.15\"",
+      "prerequisites": [
+        "Globalization"
+      ],
+      "body_first_paragraph": "A firm with a parent company in its home country and operating subsidiaries, branches, or affiliates abroad.\nCards: [[ECON 131 Cards - ECON131 Lecture 1#Multinational Corporation (MNC)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Globalization",
+        "ECON 131 Cards - ECON131 Lecture 1"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Net Foreign Assets (NFA).md",
+      "blob": "110c8203d9c57fc7d1da1012f00017ab96f850dd",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 5 p.1\"",
+      "prerequisites": [
+        "Capital Account (Financial Account)"
+      ],
+      "body_first_paragraph": "Assets a country owns abroad minus domestic assets owned by foreigners.\nLecture: [[ECON 131 Lecture 5 - Balance of Payments]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Capital Account (Financial Account)",
+        "ECON 131 Lecture 5 - Balance of Payments"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Nominal vs Effective Rate.md",
+      "blob": "89ebda611a92c0c7c5829b12f23825026f4b2e0a",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Compound Interest Rates (Discrete)"
+      ],
+      "body_first_paragraph": "Stated rate $i$ compounded $n$ times a year gives the effective rate $r=(1+i/n)^n-1$. The per-period rate for an effective annual $r$ is $(1+r)^{1/n}-1$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "Stated rate $i$ compounded $n$ times a year gives the effective rate $r=(1+i/n)^n-1$. The per-period rate for an effective annual $r$ is $(1+r)^{1/n}-1$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Compound Interest Rates (Discrete)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Present Value and Future Value.md",
+      "blob": "03f424c29a6704dc152f302e95c57ce7517297ec",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 7 p.1\"",
+      "prerequisites": [
+        "Compound Interest Rates (Discrete)"
+      ],
+      "body_first_paragraph": "$FV=PV(1+r)^n$, $PV=FV/(1+r)^n$.\nLecture: [[ECON 131 Lecture 7 - Bonds and the term structure]]",
+      "equation_candidates": [
+        {
+          "line": 14,
+          "text": "$FV=PV(1+r)^n$, $PV=FV/(1+r)^n$."
+        }
+      ],
+      "wikilinks": [
+        "Bonds and Debt",
+        "Compound Interest Rates (Discrete)",
+        "ECON 131 Lecture 7 - Bonds and the term structure"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Price Level and Price Index.md",
+      "blob": "ad01b254de3383382383449476681aedfda3bd7d",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.1\"",
+      "prerequisites": [],
+      "body_first_paragraph": "Price level $P(t)=\\sum_i w_i P(t,i)$, the weighted average price of the consumption bundle. Price index $PI(t+k)=P(t+k)/P(t)$ against a base year.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 12,
+          "text": "Price level $P(t)=\\sum_i w_i P(t,i)$, the weighted average price of the consumption bundle. Price index $PI(t+k)=P(t+k)/P(t)$ against a base year."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Real Effective Exchange Rate (REER).md",
+      "blob": "a0c254b593e4d31fe3c636c20c9a12fd5f9d4d93",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 2 p.2\"",
+      "prerequisites": [
+        "Appreciation and Depreciation"
+      ],
+      "body_first_paragraph": "Trade-weighted average of a currency's bilateral changes against a basket of partners.\nCards: [[ECON 131 Cards - ECON131 Lecture 2#Real Effective Exchange Rate (REER)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Appreciation and Depreciation",
+        "ECON 131 Cards - ECON131 Lecture 2"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Real Exchange Rate.md",
+      "blob": "78126a2bb6323d88b920814e3954e517edd1da72",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.2\"",
+      "prerequisites": [
+        "Absolute Purchasing Power Parity",
+        "Price Level and Price Index"
+      ],
+      "body_first_paragraph": "$RS(\\$/€)=\\dfrac{S(\\$/€)\\,P(€)}{P(\\$)}$. Equals 1 when absolute PPP holds. A change in it is a real appreciation or depreciation.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 15,
+          "text": "$RS(\\$/€)=\\dfrac{S(\\$/€)\\,P(€)}{P(\\$)}$. Equals 1 when absolute PPP holds. A change in it is a real appreciation or depreciation."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Absolute Purchasing Power Parity",
+        "Price Level and Price Index",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Relative Purchasing Power Parity.md",
+      "blob": "3943dbe558c4234b28e5874e600e5f8b9f9009ac",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Lecture 4 p.2\"",
+      "prerequisites": [
+        "Absolute Purchasing Power Parity",
+        "Inflation Rate",
+        "Appreciation and Depreciation"
+      ],
+      "body_first_paragraph": "The percentage change in the exchange rate offsets the inflation differential: $1+s=\\dfrac{1+\\pi(\\$)}{1+\\pi(€)}$, so $s\\approx\\pi(\\$)-\\pi(€)$.\nLecture: [[ECON 131 Lecture 4 - Purchasing Power Parity]]",
+      "equation_candidates": [
+        {
+          "line": 16,
+          "text": "The percentage change in the exchange rate offsets the inflation differential: $1+s=\\dfrac{1+\\pi(\\$)}{1+\\pi(€)}$, so $s\\approx\\pi(\\$)-\\pi(€)$."
+        }
+      ],
+      "wikilinks": [
+        "Exchange Rates",
+        "Absolute Purchasing Power Parity",
+        "Inflation Rate",
+        "Appreciation and Depreciation",
+        "ECON 131 Lecture 4 - Purchasing Power Parity"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    },
+    {
+      "path": "notes/School/ECON 131/Concepts/Safe Haven Moat (Pillars of Dollar Dominance).md",
+      "blob": "e0fb8ba66e530bd9b0ef4fbc964110bca83508f2",
+      "type": "concept",
+      "status": "draft",
+      "mastery_metadata": "0",
+      "source": "\"ECON131 Dollar Dominance p.9\"",
+      "prerequisites": [
+        "Dollar's Outsized Financial Footprint"
+      ],
+      "body_first_paragraph": "The dollar's dominance rests on unmatched US Treasury market depth and high institutional quality.\nCards: [[ECON 131 Cards - ECON131 Dollar Dominance#Safe Haven Moat (Pillars of Dollar Dominance)]]",
+      "equation_candidates": [],
+      "wikilinks": [
+        "Exchange Rates",
+        "Dollar's Outsized Financial Footprint",
+        "ECON 131 Cards - ECON131 Dollar Dominance"
+      ],
+      "review_status": "unknown",
+      "note": "Extracted metadata and evidence only; no semantic or learner pass inferred."
+    }
+  ]
+}
