@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Click-to-rep page for study records (*/study/*.yaml). Logs events back into the record.
+
+No YAML library: records keep one step/term per line, and events are written as one JSON object per line.
+shortcut: reads only that line layout; switch to a YAML library if records get hand-reformatted.
+"""
+import datetime as dt, html, json, pathlib, re, subprocess, sys, webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, quote
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PORT = 8777
+
+
+def records():
+    return {str(p.relative_to(ROOT)): p for p in sorted(ROOT.glob("*/study/*.yaml"))
+            if "\nevents:" in p.read_text() and "\nsteps:" in p.read_text()}
+
+
+def section(text, key):
+    m = re.search(rf"^{key}:[^\n]*\n((?:[ \t][^\n]*\n|\n)*)", text, re.M)
+    return m[1] if m else ""
+
+
+def parse(text):
+    q = re.search(r"verbatim: >-\n((?:    .*\n)+)", text)
+    steps = [(i, d.strip('"'), re.findall(r"\w+", n)) for i, d, n in
+             re.findall(r'- \{id: (\w+), do: (".*?"|[^,]*), needs: \[(.*?)\]\}', section(text, "steps"))]
+    events = [json.loads(l[4:]) for l in re.findall(r"^  - \{.*$", section(text, "events"), re.M)]
+    return " ".join(q[1].split()) if q else "", steps, section(text, "terms"), events
+
+
+def summary(events):
+    open_ev, status, last, retest = [], "untested", None, None
+    for e in events:
+        if e["event_type"] == "hang_up":
+            open_ev.append(e)
+            status, last = "struggling", e["occurred_at"]
+        else:
+            status, retest = e["outcome"], e["retest_due"]
+            if status == "solved_cold":
+                open_ev = []
+    uniq = lambda xs: sorted(set(x for x in xs if x))
+    return {"status": status, "open_steps": uniq(e["step_id"] for e in open_ev),
+            "open_checkpoints": uniq(c for e in open_ev for c in e["checkpoint_ids"]),
+            "last_struggled_at": last, "retest_due": retest}
+
+
+def log(path, **new):
+    text = path.read_text()
+    events = parse(text)[3]
+    keys = re.findall(r"^  (\w+):", section(text, "event_template"), re.M)
+    stem = re.search(r"^  id: (\S+)", section(text, "meta"), re.M)[1].replace("-Q", "Q")
+    event = {k: None for k in keys} | {"checkpoint_ids": [], "prerequisite_ids": [], "downstream_ids": [],
+                                       "cognitive_nodes": [], "observed_errors": [], "observed_strengths": []}
+    event |= new | {"event_id": f"{stem}-E{len(events) + 1:03}"}
+    events.append(event)
+    block = "events:\n" + "".join(f"  - {json.dumps(e)}\n" for e in events) + "\n"
+    head = "struggle:                 # computed from `events` by bin/rep\n" + "".join(
+        f"  {k}: {json.dumps(v)}\n" for k, v in summary(events).items()) + "\n"
+    text, a = re.subn(r"^events:[^\n]*\n(?:  [^\n]*\n|\n)*", lambda _: block, text, flags=re.M)
+    text, b = re.subn(r"^struggle:[^\n]*\n(?:  [^\n]*\n|\n)*", lambda _: head, text, flags=re.M)
+    assert a == b == 1, "record layout changed; nothing written"
+    path.write_text(text)
+
+
+def push(path):
+    msg = f"rep: {path.relative_to(ROOT)}"
+    subprocess.Popen(["sh", "-c", 'git add -- "$1" && git commit -qm "$2" -- "$1" && git pull -q --rebase --autostash && git push -q',
+                      "sh", str(path), msg], cwd=ROOT)
+
+
+PAGE = """<!doctype html><meta charset=utf-8><title>Rep</title><style>
+body{font:18px/1.5 system-ui;max-width:42rem;margin:2rem auto;padding:0 1rem;color-scheme:light dark}
+button{font:inherit;padding:.4rem .8rem;margin:.2rem}textarea{width:100%;font:inherit}pre{white-space:pre-wrap}</style>"""
+
+
+def view(name, q):
+    esc = html.escape
+    _, steps, terms, events = parse((ROOT / name).read_text())
+    question = parse((ROOT / name).read_text())[0]
+    mode, start = q.get("mode", ""), q.get("start", "")
+    out = f"<a href=/>all records</a><h2>{esc(name)}</h2><p>Status: <b>{esc(summary(events)['status'])}</b> · {len(events)} events</p>"
+    if mode not in ("rep", "learn"):
+        return out + "".join(f"<form action=/go><input type=hidden name=f value='{esc(name)}'><button name=mode value={m}>{t}</button></form>"
+                             for m, t in (("rep", "Start rep (cold)"), ("learn", "Start learning")))
+    out += f"<p>{esc(question)}</p><form method=post>" + "".join(
+        f"<input type=hidden name={k} value='{esc(v)}'>" for k, v in (("f", name), ("mode", mode), ("start", start)))
+    if mode == "learn":
+        out += f"<details open><summary>Words</summary><pre>{esc(terms)}</pre></details>"
+    out += "<p>What happened, in your words (optional)<textarea name=note rows=3></textarea></p><p>Stuck at:<br>"
+    for sid, do, _ in steps:   # cold reps hide the step text: it gives away the method
+        out += f"<button name=stuck value={sid}>{sid}{' · ' + esc(do) if mode == 'learn' else ''}</button><br>"
+    out += "<button name=stuck value=unsure>not sure where</button></p><p>Finish:<br>"
+    for v, t in (("solved_cold", "Solved cold"), ("solved_with_help", "Solved with help"), ("not_solved", "Not solved")):
+        if not (mode == "learn" and v == "solved_cold"):
+            out += f"<button name=done value={v}>{t}</button>"
+    return out + "</p></form>"
+
+
+class H(BaseHTTPRequestHandler):
+    def send(self, code, body="", **headers):
+        self.send_response(code)
+        for k, v in headers.items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body.encode())
+
+    def local(self):
+        ok = self.headers.get("Host") == f"127.0.0.1:{PORT}"
+        origin = self.headers.get("Origin")
+        return ok and origin in (None, "null", f"http://127.0.0.1:{PORT}")
+
+    def do_GET(self):
+        if not self.local():
+            return self.send(403)
+        path, _, query = self.path.partition("?")
+        q = {k: v[0] for k, v in parse_qs(query).items()}
+        if path == "/go":
+            now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+            return self.send(303, Location=f"/?f={quote(q['f'])}&mode={q['mode']}&start={quote(now)}")
+        if q.get("f") in records():
+            body = view(q["f"], q)
+        else:
+            body = "<h2>Study records</h2>" + "".join(
+                f"<p><a href='/?f={quote(n)}'>{html.escape(n)}</a> · {summary(parse(p.read_text())[3])['status']}</p>"
+                for n, p in records().items())
+        self.send(200, PAGE + body, **{"Content-Type": "text/html; charset=utf-8"})
+
+    def do_POST(self):
+        q = {k: v[0] for k, v in parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode()).items()}
+        # a form post must carry our own Origin, so other websites cannot write records
+        if not self.local() or self.headers.get("Origin") != f"http://127.0.0.1:{PORT}" or q.get("f") not in records():
+            return self.send(403)
+        path = records()[q["f"]]
+        now = dt.datetime.now().astimezone()
+        start = dt.datetime.fromisoformat(q["start"])
+        steps = {s[0]: s[2] for s in parse(path.read_text())[1]}
+        new = dict(logged_at=now.isoformat(timespec="seconds"), occurred_at=now.isoformat(timespec="seconds"),
+                   timestamp_basis="button_click", duration_seconds=max(0, int((now - start).total_seconds())),
+                   topic=q["f"], response=q.get("note") or None, evidence_scope=q["mode"], step_id=None)
+        if "stuck" in q:
+            sid = q["stuck"] if q["stuck"] in steps else None
+            log(path, **(new | {"step_id": sid}), event_type="hang_up", checkpoint_ids=steps.get(sid, []))
+            where = f"/?f={quote(q['f'])}&mode={q['mode']}&start={quote(q['start'])}"
+        else:
+            done = q["done"]
+            retest = None if done == "solved_cold" else str(now.date() + dt.timedelta(days=1))
+            log(path, **new, event_type="attempt", outcome=done, retest_due=retest,
+                assistance="learning mode" if q["mode"] == "learn" else None)
+            push(path)
+            where = f"/?f={quote(q['f'])}"
+        self.send(303, Location=where)
+
+    def log_message(self, *a):
+        pass
+
+
+if __name__ == "__main__":
+    url = f"http://127.0.0.1:{PORT}/"
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    except OSError:                      # already running: just open it
+        webbrowser.open(url)
+        sys.exit()
+    if "--no-open" not in sys.argv:
+        webbrowser.open(url)
+    server.serve_forever()
