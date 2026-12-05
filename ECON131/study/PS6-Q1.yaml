@@ -1,0 +1,106 @@
+# ECON131 PS6 Q1. QUERY `struggle` FIRST. Event keys = AM20/study/LEARNING_EVENT_SCHEMA.md v1.
+# Unknown = null. Events are append-only. Never add a struggle nobody observed.
+
+struggle:                 # summary of `events`; update on every new event
+  status: untested        # untested | struggling | solved_with_help | solved_cold
+  open_steps: []          # step ids
+  open_checkpoints: []    # O01.. ids
+  last_struggled_at: null # ISO 8601
+  retest_due: null
+
+events: []                # empty = no attempt recorded, NOT "no difficulty"
+
+event_template:           # copy into `events`
+  event_id: ECON131-PS6Q1-E001
+  event_type: attempt     # attempt | hang_up | retest
+  logged_at: null
+  occurred_at: null
+  timestamp_basis: null
+  duration_seconds: null
+  topic: PS6 Q1 put spread
+  step_id: null           # added to v1: where it broke (S1..S7)
+  need_id: null           # added to v1: n-number from `brain school stuck`
+  checkpoint_ids: []
+  prerequisite_ids: []
+  downstream_ids: []
+  prompt: null
+  response: null          # verbatim
+  assistance: null
+  outcome: null
+  evidence_scope: null
+  cognitive_nodes: []
+  diagnosis_status: null
+  observed_errors: []
+  failure_mechanism: null
+  observed_strengths: []
+  insight: null
+  remediation: null
+  retest_due: null
+  retest_result: null
+  mastery_change: null
+  prior_event_id: null
+  supersedes_event_id: null
+
+meta:
+  id: ECON131-PS6-Q1
+  course: ECON131
+  lecture: 13
+  assignment_dated: 2026-12-03
+  exam_at: 2026-12-08T08:30:00-08:00
+  points_whole_set: 2
+  official_key: false
+  source: ECON131/files/homework/ECON131 Problem Set 06.pdf
+  lecture_source: ECON131/study/lecture-13-options.md   # Lessons 1-2
+
+question:
+  verbatim: >-
+    Suppose that you buy a six-month put option on stock Y with an exercise price of
+    $150 and sell a six-month put option on Y with an exercise price of $50. Draw a
+    position diagram showing the payoffs when the options expire.
+  given:
+    - {leg: A, side: long, type: put, strike: 150, maturity_months: 6}
+    - {leg: B, side: short, type: put, strike: 50, maturity_months: 6}
+  not_given: [premiums, stock price, interest rate, stock position]
+  wanted: payoff diagram at expiration (not profit)
+
+terms:                    # every word and symbol
+  put: right, not obligation, to SELL at K
+  long: bought it; you get the payoff
+  short: sold it; you pay the payoff (flip sign)
+  K: exercise (strike) price
+  S_T: price of stock Y at expiration
+  payoff: value at expiration, premium ignored
+  profit: payoff minus premium cost (not asked)
+  position diagram: x = S_T, y = payoff
+  "max(a, b)": the bigger of a and b
+
+checkpoints:
+  O01: {name: option / put / strike / maturity, needs: [], from: L13 register}
+  O03: {name: terminal payoff with max, needs: [O01, P1], from: L13 register}
+  O04: {name: long vs short, position diagram, needs: [O03, P2], from: L13 register}
+  P1: {name: "max() and piecewise cases", needs: [], from: added here}
+  P2: {name: signed numbers, subtracting a bracket, needs: [], from: added here}
+
+steps:
+  - {id: S1, do: name both legs (side, type, K), needs: [O01]}
+  - {id: S2, do: "long 150 put = max(150 - S_T, 0)", needs: [O03, P1]}
+  - {id: S3, do: "short 50 put = -max(50 - S_T, 0)", needs: [O04, P2]}
+  - {id: S4, do: add S2 + S3, needs: [O04]}
+  - {id: S5, do: split cases at 50 and 150, needs: [P1, P2]}
+  - {id: S6, do: plot the knots and join, needs: [O04]}
+  - {id: S7, do: "label axes; say payoff, not profit", needs: [O03]}
+
+solution:                 # SPOILER: attempt closed-book first. Not an official key.
+  name: bear put spread
+  formula: "max(150 - S_T, 0) - max(50 - S_T, 0)"
+  cases:
+    - {when: "S_T <= 50", payoff: "100"}
+    - {when: "50 < S_T < 150", payoff: "150 - S_T"}
+    - {when: "S_T >= 150", payoff: "0"}
+  knots: [[0, 100], [50, 100], [150, 0]]   # flat at 0 to the right
+  check_points: {0: 100, 50: 100, 100: 50, 150: 0, 200: 0}
+
+traps:                    # likely, from L13 error log; NOT observed struggles
+  - put = sell, call = buy
+  - short leg keeps a minus sign
+  - premiums not given, so no profit diagram
