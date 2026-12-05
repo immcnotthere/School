@@ -7,12 +7,8 @@ Answers inside are study notes, not an official key. “Slide” lines are quote
 > [!question]- Financial instrument
 > **What is it?** A contract that has money value and can create a claim to receive or a duty to pay money. *(not slide text)*
 >
-> *Plain meaning (not slide text):* a contract that is worth money.
->
 > > [!question]- Derivative security
 > > **What is it?** A financial instrument whose value comes from the price of some other asset. *(not slide text)*
-> >
-> > *Plain meaning (not slide text):* its value comes from some other asset's price.
 > >
 > > > [!question]- Option
 > > > **What is it?** A contract giving its owner the right, not the duty, to buy or sell an asset at a set price on or before a set date.
