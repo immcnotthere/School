@@ -77,12 +77,12 @@ terms:                    # every word and symbol
 checkpoints:
   O01: {name: option / put / strike / maturity, needs: [], from: L13 register}
   O03: {name: terminal payoff with max, needs: [O01, P1], from: L13 register}
-  O04: {name: long vs short, position diagram, needs: [O03, P2], from: L13 register}
+  O04: {name: "long vs short, position diagram", needs: [O03, P2], from: L13 register}
   P1: {name: "max() and piecewise cases", needs: [], from: added here}
-  P2: {name: signed numbers, subtracting a bracket, needs: [], from: added here}
+  P2: {name: "signed numbers, subtracting a bracket", needs: [], from: added here}
 
 steps:
-  - {id: S1, do: name both legs (side, type, K), needs: [O01]}
+  - {id: S1, do: "name both legs (side, type, K)", needs: [O01]}
   - {id: S2, do: "long 150 put = max(150 - S_T, 0)", needs: [O03, P1]}
   - {id: S3, do: "short 50 put = -max(50 - S_T, 0)", needs: [O04, P2]}
   - {id: S4, do: add S2 + S3, needs: [O04]}
