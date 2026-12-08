@@ -69,7 +69,7 @@ Newton's second law $F = ma$ involves acceleration $a = y''$ — so most physica
 
 ## Solution Space
 
-For the [[Homogeneous Linear ODE]] $y'' + p(t)y' + q(t)y = 0$, the set of all solutions forms a **[[School/Archive/AM 20/Concepts/Vector Space]]** of dimension **2** — spanned by a [[Fundamental Set of Solutions]] $\{y_1, y_2\}$:
+For the [[Homogeneous Linear ODE]] $y'' + p(t)y' + q(t)y = 0$, the set of all solutions forms a **[[School/AM 20/Concepts/Vector Space]]** of dimension **2** — spanned by a [[Fundamental Set of Solutions]] $\{y_1, y_2\}$:
 
 $$y_h = c_1 y_1 + c_2 y_2$$
 
@@ -115,7 +115,7 @@ $$y_h = c_1 y_1 + c_2 y_2 \quad \text{(general solution, homogeneous case)}$$
 - [[Fundamental Solutions]]
 - [[Wronskian]]
 - [[Spring-Mass-Dashpot]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 
 ## See Also
 

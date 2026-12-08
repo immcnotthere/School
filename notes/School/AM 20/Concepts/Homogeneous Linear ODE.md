@@ -48,7 +48,7 @@ Physically:
 
 ## Structure of the Solution Space
 
-By the [[Superposition Principle]], the set of all solutions of $(\star)$ on $(a,b)$ is a **[[School/Archive/AM 20/Concepts/Vector Space]]**:
+By the [[Superposition Principle]], the set of all solutions of $(\star)$ on $(a,b)$ is a **[[School/AM 20/Concepts/Vector Space]]**:
 
 1. $y = 0$ is always a solution (not empty)
 2. If $y_1, y_2$ solve $(\star)$, so does $c_1 y_1 + c_2 y_2$ for any $c_1, c_2 \in \mathbb{R}$
@@ -137,7 +137,7 @@ $$W(y_1,y_2)(t) \neq 0 \iff \{y_1, y_2\}\ \text{is a fundamental pair}$$
 - [[Fundamental Set of Solutions]]
 - [[Wronskian]]
 - [[Abels Formula|Abel's Formula]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Linear Independence]]
 - [[Initial Value Problem]]
 - [[Existence_and_Uniqueness_Theorem|Existence and Uniqueness Theorem]]

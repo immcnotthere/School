@@ -17,7 +17,7 @@ related:
   - "[[Homogeneous Linear ODE]]"
   - "[[Linear Independence]]"
   - "[[Wronskian]]"
-  - "[[School/Archive/AM 20/Concepts/Vector Space]]"
+  - "[[School/AM 20/Concepts/Vector Space]]"
 status: draft
 parent: "[[Math]]"
 domain: math
@@ -35,7 +35,7 @@ This is equivalent to saying $\{y_1, y_2\}$ is a [[Fundamental Solutions|fundame
 
 ---
 
-## The Solution Space as a [[School/Archive/AM 20/Concepts/Vector Space]]
+## The Solution Space as a [[School/AM 20/Concepts/Vector Space]]
 
 By the [[Superposition Principle]], the set of all solutions of the [[Homogeneous Linear ODE]] is a vector space. For a 2nd order equation this space has **dimension 2**.
 
@@ -93,7 +93,7 @@ This gives $W(y_1,y_2)(t_0) = \det\begin{pmatrix}1&0\\0&1\end{pmatrix} = 1 \neq 
 - [[Abels Formula|Abel's Formula]]
 - [[Linear Independence]]
 - [[Superposition Principle]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Existence_and_Uniqueness_Theorem|Existence and Uniqueness Theorem]]
 
 ## See Also

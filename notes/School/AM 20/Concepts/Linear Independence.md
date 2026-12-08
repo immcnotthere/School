@@ -14,7 +14,7 @@ type: concept
 related:
   - "[[Wronskian]]"
   - "[[Fundamental Solutions]]"
-  - "[[School/Archive/AM 20/Concepts/Vector Space]]"
+  - "[[School/AM 20/Concepts/Vector Space]]"
   - "[[Superposition Principle]]"
 status: draft
 parent: "[[Math]]"
@@ -101,7 +101,7 @@ $$W(y_1,y_2)(t_0) \neq 0 \implies \text{linearly independent (for ODE solutions)
 - [[Abels Formula|Abel's Formula]]
 - [[Fundamental Solutions]]
 - [[Fundamental Set of Solutions]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Homogeneous Linear ODE]]
 - [[Superposition Principle]]
 

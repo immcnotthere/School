@@ -22,7 +22,7 @@ related:
   - "[[Homogeneous Linear ODE]]"
   - "[[Linear ODE]]"
   - "[[Linear Operator Theory]]"
-  - "[[School/Archive/AM 20/Concepts/Vector Space]]"
+  - "[[School/AM 20/Concepts/Vector Space]]"
   - "[[Fundamental Solutions]]"
   - "[[Forcing Function]]"
   - "[[Kernel]]"
@@ -45,7 +45,7 @@ This single idea underlies ODEs, linear algebra, quantum mechanics, signal proce
 
 ## General Statement (Operator Form)
 
-Let $L$ be any [[Linear Operator Theory|linear operator]] on a [[School/Archive/AM 20/Concepts/Vector Space]] $V$. Then for any $u, v \in V$ and scalars $c_1, c_2 \in \mathbb{R}$:
+Let $L$ be any [[Linear Operator Theory|linear operator]] on a [[School/AM 20/Concepts/Vector Space]] $V$. Then for any $u, v \in V$ and scalars $c_1, c_2 \in \mathbb{R}$:
 
 $$\boxed{L[c_1 u + c_2 v] = c_1\,L[u] + c_2\,L[v]}$$
 
@@ -79,7 +79,7 @@ $$= (c_1 y_1 + c_2 y_2)'' + p(c_1 y_1 + c_2 y_2)' + q(c_1 y_1 + c_2 y_2)$$
 $$= c_1(y_1'' + py_1' + qy_1) + c_2(y_2'' + py_2' + qy_2)$$
 $$= c_1 \cdot 0 + c_2 \cdot 0 = 0 \checkmark$$
 
-### Consequence: Solution Space is a [[School/Archive/AM 20/Concepts/Vector Space]]
+### Consequence: Solution Space is a [[School/AM 20/Concepts/Vector Space]]
 
 The solution set of $(\star)$ is closed under addition and scalar multiplication, and contains $\mathbf{0}$ (since $y = 0$ always solves $(\star)$). Therefore it is a vector space — of **dimension 2** for a 2nd order equation, with basis $\{y_1, y_2\}$ ([[Fundamental Set of Solutions]]).
 
@@ -203,7 +203,7 @@ $$y_{\text{general}} = c_1y_1 + c_2y_2 + y_p \quad \text{(full nonhomogeneous so
 - [[Linear Operator Theory]]
 - [[Homogeneous Linear ODE]]
 - [[Linear ODE]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Linear Independence]]
 - [[Fundamental Solutions]]
 - [[Fundamental Set of Solutions]]

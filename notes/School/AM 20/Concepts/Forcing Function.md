@@ -81,7 +81,7 @@ $f(t)$ is the **external force** applied to the mass. Common examples:
 
 ### Homogeneous ($f = 0$)
 
-Solution space is a **[[School/Archive/AM 20/Concepts/Vector Space]]** — general solution is:
+Solution space is a **[[School/AM 20/Concepts/Vector Space]]** — general solution is:
 
 $$y_h = c_1 y_1 + c_2 y_2$$
 
@@ -185,7 +185,7 @@ $$L[\alpha y_1 + \beta y_2] = \alpha f_1 + \beta f_2 \quad \text{(superposition 
 - [[Initial Value Problem]]
 - [[Existence_and_Uniqueness_Theorem|Existence and Uniqueness Theorem]]
 - [[Continuity]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Characteristic Equation]]
 
 ## See Also

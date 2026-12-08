@@ -19,7 +19,7 @@ related:
   - "[[Linear ODE]]"
   - "[[Homogeneous Linear ODE]]"
   - "[[Superposition Principle]]"
-  - "[[School/Archive/AM 20/Concepts/Vector Space]]"
+  - "[[School/AM 20/Concepts/Vector Space]]"
   - "[[Linear Transformation]]"
   - "[[Fundamental Solutions]]"
   - "[[Forcing Function]]"
@@ -34,7 +34,7 @@ domain: math
 
 ## Definition
 
-> A **linear operator** is a map $L : V \to W$ between [[School/Archive/AM 20/Concepts/Vector Space|vector spaces]] $V$ and $W$ satisfying:
+> A **linear operator** is a map $L : V \to W$ between [[School/AM 20/Concepts/Vector Space|vector spaces]] $V$ and $W$ satisfying:
 >
 > - **Additivity:** $L[u + v] = L[u] + L[v]$
 > - **Homogeneity:** $L[cu] = c\,L[u]$ for all scalars $c$
@@ -76,7 +76,7 @@ For a linear operator $L : V \to W$:
 
 ### Key Facts
 
-- $\ker(L)$ is always a [[School/Archive/AM 20/Concepts/Vector Space|subspace]] of $V$ (the [[Homogeneous Linear ODE]] solution space)
+- $\ker(L)$ is always a [[School/AM 20/Concepts/Vector Space|subspace]] of $V$ (the [[Homogeneous Linear ODE]] solution space)
 - For a 2nd order operator, $\dim(\ker L) = 2$ — it has a 2-dimensional basis ([[Fundamental Solutions]])
 - The nonhomogeneous equation $L[y] = h$ is solvable iff $h \in \text{im}(L)$
 
@@ -217,7 +217,7 @@ $$L[\alpha y_1 + \beta y_2] = \alpha h_1 + \beta h_2 \quad \text{(superposition 
 - [[Linear ODE]]
 - [[Homogeneous Linear ODE]]
 - [[Superposition Principle]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Linear Transformation]]
 - [[Fundamental Solutions]]
 - [[Fundamental Set of Solutions]]

@@ -109,7 +109,7 @@ $$W(y_1,y_2)(t_0) \neq 0 \iff \{y_1,y_2\}\ \text{fundamental pair}$$
 - [[Linear Independence]]
 - [[Superposition Principle]]
 - [[Existence_and_Uniqueness_Theorem|Existence and Uniqueness Theorem]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 
 ## See Also
 

@@ -107,7 +107,7 @@ This reduction is fundamental — it means all ODE theory can in principle be de
 
 | Type | Condition | Solution space |
 |------|-----------|---------------|
-| [[Homogeneous Linear ODE\|Homogeneous]] | $f(t) = 0$ | [[School/Archive/AM 20/Concepts/Vector Space]] of dimension $n$ |
+| [[Homogeneous Linear ODE\|Homogeneous]] | $f(t) = 0$ | [[School/AM 20/Concepts/Vector Space]] of dimension $n$ |
 | Nonhomogeneous | $f(t) \neq 0$ | Affine: $y_h + y_p$ |
 
 ### By coefficient type
@@ -233,5 +233,5 @@ $$y_{\text{general}} = c_1y_1 + \cdots + c_ny_n + y_p \quad \text{(general solut
 - [[Spring-Mass-Dashpot]]
 - [[Forcing Function]]
 - [[Rate]]
-- [[School/Archive/AM 20/Concepts/Vector Space]]
+- [[School/AM 20/Concepts/Vector Space]]
 - [[Continuity]]
