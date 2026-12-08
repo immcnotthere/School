@@ -145,5 +145,6 @@ A01 name/acronym; A02 definition; A03 purpose; A04 recognition cue; A05 direct p
 | 109 | L15.8 | Credit default swap | L15.4, L9.4 | Source-check, define, derive if applicable, test and link |
 
 ## Status ledger
-- 2026-12-08: active plan initialized. Initial batch being authored separately. No student mastery inferred.
-- Next: verify source-backed batch for immediate exam blockers, then continue queue.
+- 2026-12-08: active plan initialized, commit d7fe80fda237676bd9d157708e50ace97271fc1a.
+- 2026-12-08: [Batch 01 — Foundations and Replication](01%20-%20Foundations%20and%20Replication.md) committed (9b20ccb0a7f2d3a7902ea8eff04f289172fd9ec7). Enriched-draft nodes: L3.2, L3.3, L7.3, L13.5, L14.2. Source sections checked; student mastery unverified. 5/109 nodes authored; independent final audit pending.
+- Next: L15.3, L8.2, L9.4, L4.6, L10.2; then continue queue, skipping already authored nodes.
