@@ -1,0 +1,6476 @@
+{
+ "ontology": {
+  "name": "AM 20 Ontology",
+  "course": "AM 20",
+  "source_of_truth": "AM 20 Ontology.toml",
+  "generated_by": "ontology_render.py",
+  "layers": [
+   "concepts",
+   "mappings",
+   "relationships",
+   "metrics",
+   "lineage",
+   "certification",
+   "routes"
+  ]
+ },
+ "units": [
+  {
+   "id": "U0",
+   "name": "Floor (algebra, calculus, complex numbers, 2x2 matrices)",
+   "rests_on": []
+  },
+  {
+   "id": "U1",
+   "name": "What an ODE is, classify, verify, model (L1, L2, L5)",
+   "rests_on": [
+    "U0"
+   ]
+  },
+  {
+   "id": "U2",
+   "name": "First-order methods, linear, separable, exact (L3, L4, L6)",
+   "rests_on": [
+    "U1"
+   ]
+  },
+  {
+   "id": "U3",
+   "name": "Second-order homogeneous, roots and the Wronskian (L7, L8, L9, L10)",
+   "rests_on": [
+    "U2"
+   ]
+  },
+  {
+   "id": "U4",
+   "name": "Second-order non-homogeneous (L11, L12)",
+   "rests_on": [
+    "U3"
+   ]
+  },
+  {
+   "id": "U5",
+   "name": "nth order linear (L13, L14)",
+   "rests_on": [
+    "U3"
+   ]
+  },
+  {
+   "id": "U6",
+   "name": "Laplace transform (L15, L16, L17)",
+   "rests_on": [
+    "U0",
+    "U4"
+   ]
+  },
+  {
+   "id": "U7",
+   "name": "Systems x'=Ax (L18, L19, L20)",
+   "rests_on": [
+    "U5",
+    "U6"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "AM20.F1",
+   "name": "Quadratic formula and the discriminant",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "The two roots of $ar^2+br+c=0$ ($a \\neq 0$). The sign of the discriminant $b^2-4ac$ decides which solution case you are in.",
+   "synonyms": [
+    "F1",
+    "Quadratic formula and the discriminant"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F2",
+   "name": "Completing the square",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Rewrite $s^2+bs+c$ as $(s+\\tfrac b2)^2+(c-\\tfrac{b^2}{4})$. Needed when a Laplace denominator has no real roots.",
+   "synonyms": [
+    "Completing the Square",
+    "Completing the square",
+    "F2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F3",
+   "name": "Complex numbers and Euler's formula",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "$i^2=-1$. A complex exponential splits into a real oscillation times a growth factor.",
+   "synonyms": [
+    "Complex numbers and Euler's formula",
+    "F3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F4",
+   "name": "Derivative rules",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Product, chain, quotient rules plus the basic table. Used to verify solutions and in reduction of order.",
+   "synonyms": [
+    "Derivative rules",
+    "F4"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F5",
+   "name": "Integration, substitution and by parts",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Antiderivatives needed for $\\int\\mu g$, separable sides, variation of parameters, and Laplace from the definition.",
+   "synonyms": [
+    "F5",
+    "Integration, substitution and by parts"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F6",
+   "name": "Partial fractions",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Split a rational function of $s$ into table-shaped pieces before inverting.",
+   "synonyms": [
+    "F6",
+    "Partial Fractions",
+    "Partial fractions"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F7",
+   "name": "2x2 matrices, determinant, inverse, eigenpairs",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "The linear algebra the systems unit runs on.",
+   "synonyms": [
+    "2x2 matrices, determinant, inverse, eigenpairs",
+    "F7"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.F8",
+   "name": "Solving for the constants (small linear systems)",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Initial conditions give one equation per constant; solve the system.",
+   "synonyms": [
+    "F8",
+    "Solving for the constants (small linear systems)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B1",
+   "name": "Differential equation; independent vs dependent variable",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "An equation containing derivatives of an unknown function. The independent variable ($t$ or $x$) is what you differentiate with respect to; the dependent variable ($y$) is the unknown function.",
+   "synonyms": [
+    "B1",
+    "Differential equation; independent vs dependent variable"
+   ],
+   "notation": "$y'=\\frac{dy}{dt}$, $y''=\\frac{d^2y}{dt^2}$."
+  },
+  {
+   "id": "AM20.B2",
+   "name": "Classify, ODE or PDE, order, linear or nonlinear",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "ODE: one independent variable. PDE: partial derivatives in two or more. Order: highest derivative present. Linear: $y$ and its derivatives appear to the first power, not multiplied together, not inside functions; coefficients depend only on $t$.",
+   "synonyms": [
+    "B2",
+    "Classify, ODE or PDE, order, linear or nonlinear"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B3",
+   "name": "Verify a solution",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "Substitute the candidate and its derivatives; the equation must reduce to an identity.",
+   "synonyms": [
+    "B3",
+    "Verify a solution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B4",
+   "name": "Direction field and equilibrium",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "A picture of slopes $f(t,y)$ for $y'=f(t,y)$. An equilibrium is a constant solution, found by setting $y'=0$.",
+   "synonyms": [
+    "B4",
+    "Direction field and equilibrium"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B5",
+   "name": "Initial value problem and general solution",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "The general solution carries arbitrary constants (one per order). An IVP adds conditions at one point ($y(t_0)$, $y'(t_0)$...) that fix them.",
+   "synonyms": [
+    "B5",
+    "Initial value problem and general solution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B6",
+   "name": "Build an ODE from a description (modeling)",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "Translate words into \"rate of change = rate in minus rate out\" or a force balance.",
+   "synonyms": [
+    "B6",
+    "Build an ODE from a description (modeling)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B7",
+   "name": "Autonomous vs non-autonomous",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "Autonomous: $t$ does not appear explicitly, $y'=f(y)$. Autonomous first-order equations are always separable. A non-autonomous equation becomes an autonomous system by promoting $t$ to an unknown: $y_1=y$, $y_2=t$, $y_2'=1$ (L5 P3).",
+   "synonyms": [
+    "Autonomous vs non-autonomous",
+    "B7"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B8",
+   "name": "Choose a first-order method",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "Router for first-order equations. Several may apply; any that applies works.",
+   "synonyms": [
+    "B8",
+    "Choose a first-order method"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B9",
+   "name": "Linearization of a nonlinear equation",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "Replace a nonlinear term by its tangent line near a point, e.g. $\\sin\\theta\\approx\\theta$ near $0$.",
+   "synonyms": [
+    "B9",
+    "Linearization of a nonlinear equation"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.O1",
+   "name": "First-order linear, integrating factor",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "Multiplying by $\\mu(t)$ turns the left side into one derivative, $(\\mu y)'$.",
+   "synonyms": [
+    "First-order linear, integrating factor",
+    "O1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.O2",
+   "name": "Interval of validity (linear first order)",
+   "kind": "theorem",
+   "unit": "U2",
+   "definition": "If $p$ and $g$ are continuous on an open interval $I$ containing $t_0$, the IVP has exactly one solution on all of $I$.",
+   "synonyms": [
+    "Interval of validity (linear first order)",
+    "O2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.O3",
+   "name": "Separable equations",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "$\\frac{dy}{dx}=\\frac{f(x)}{g(y)}$: every $y$ can go to one side, every $x$ to the other.",
+   "synonyms": [
+    "O3",
+    "Separable equations"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.O4",
+   "name": "Exact equations",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "$M\\,dx+N\\,dy=0$ is the differential of a potential $\\psi(x,y)$; solutions are level curves $\\psi=c$.",
+   "synonyms": [
+    "Exact equations",
+    "O4"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.O5",
+   "name": "Integrating factor for exactness",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "A factor $\\mu(x)$ or $\\mu(y)$ that makes a non-exact equation exact.",
+   "synonyms": [
+    "Integrating factor for exactness",
+    "O5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S1",
+   "name": "Second-order linear, canonical forms, homogeneous",
+   "kind": "concept",
+   "unit": "U3",
+   "definition": "$P(t)y''+Q(t)y'+R(t)y=G(t)$; second canonical form $y''+p(t)y'+q(t)y=g(t)$. Homogeneous when the right side is 0. Two initial conditions $y(t_0)$, $y'(t_0)$.",
+   "synonyms": [
+    "S1",
+    "Second-order linear, canonical forms, homogeneous"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S2",
+   "name": "Characteristic equation, distinct real roots",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "Guess $y=e^{rt}$ in $ay''+by'+cy=0$; $e^{rt}$ divides out leaving $ar^2+br+c=0$.",
+   "synonyms": [
+    "Characteristic equation, distinct real roots",
+    "S2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S3",
+   "name": "Existence and uniqueness (second order)",
+   "kind": "theorem",
+   "unit": "U3",
+   "definition": "If $p,q,g$ are continuous on an open interval $I$ containing $t_0$, then $y''+py'+qy=g$ with $y(t_0)=y_0$, $y'(t_0)=y_0'$ has exactly one solution on all of $I$.",
+   "synonyms": [
+    "Existence and uniqueness (second order)",
+    "S3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S4",
+   "name": "Superposition",
+   "kind": "theorem",
+   "unit": "U3",
+   "definition": "If $y_1,y_2$ solve a linear homogeneous equation, so does $c_1y_1+c_2y_2$.",
+   "synonyms": [
+    "S4",
+    "Superposition"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S5",
+   "name": "Wronskian and fundamental set",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "$W(y_1,y_2)=y_1y_2'-y_1'y_2$. Two solutions form a fundamental set (every solution is $c_1y_1+c_2y_2$) exactly when $W\\neq0$ at some point of the interval.",
+   "synonyms": [
+    "S5",
+    "Wronskian and fundamental set"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S6",
+   "name": "Abel's theorem",
+   "kind": "theorem",
+   "unit": "U3",
+   "definition": "Without solving, $W(y_1,y_2)(t)=c\\,e^{-\\int p(t)dt}$ for $y''+p(t)y'+q(t)y=0$.",
+   "synonyms": [
+    "Abel's theorem",
+    "S6"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S7",
+   "name": "Complex roots",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "Roots $\\lambda\\pm i\\mu$ give real solutions $e^{\\lambda t}\\cos\\mu t$, $e^{\\lambda t}\\sin\\mu t$ (real and imaginary parts of $e^{(\\lambda+i\\mu)t}$).",
+   "synonyms": [
+    "Complex roots",
+    "S7"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S8",
+   "name": "Repeated roots",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "One root $r$ twice: solutions $e^{rt}$ and $te^{rt}$ (second one by reduction of order).",
+   "synonyms": [
+    "Repeated roots",
+    "S8"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S9",
+   "name": "Reduction of order",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "Given one solution $y_1$ of $y''+p(t)y'+q(t)y=0$ (non-constant coefficients, no characteristic equation), find a second $y_2=v(t)y_1$.",
+   "synonyms": [
+    "Reduction of order",
+    "S9"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.N1",
+   "name": "Structure of a non-homogeneous solution",
+   "kind": "theorem",
+   "unit": "U4",
+   "definition": "General solution = homogeneous part + one particular solution: $y=c_1y_1+c_2y_2+Y(t)$, which the lecture writes $y=y_h+y_p$ (L11 Thm 1).",
+   "synonyms": [
+    "N1",
+    "Structure of a non-homogeneous solution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.N2",
+   "name": "Undetermined coefficients",
+   "kind": "method",
+   "unit": "U4",
+   "definition": "Guess $Y$ of the same shape as $g$, with unknown coefficients; works for constant coefficients and $g$ built from polynomials, exponentials, sines, cosines.",
+   "synonyms": [
+    "N2",
+    "Undetermined coefficients"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.N3",
+   "name": "Variation of parameters",
+   "kind": "method",
+   "unit": "U4",
+   "definition": "Works for any continuous $g$: replace constants by functions, $Y=u_1y_1+u_2y_2$.",
+   "synonyms": [
+    "N3",
+    "Variation Of Parameters",
+    "Variation of parameters"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.H1",
+   "name": "nth order linear theory",
+   "kind": "theorem",
+   "unit": "U5",
+   "definition": "$y^{(n)}+p_1y^{(n-1)}+\\dots+p_ny=g$. Existence and uniqueness with $n$ initial conditions; $n$ solutions with $W\\neq0$ form a fundamental set; general solution has $n$ constants. Operator form $L[y]=y^{(n)}+p_1(t)y^{(n-1)}+\\dots+p_n(t)y$; the $n\\times n$ Wronskian $W(y_1,\\dots,y_n)$ has rows $y,y',\\dots,y^{(n-1)}$. Fundamental set iff linearly independent (L13 Thm 3).",
+   "synonyms": [
+    "H1",
+    "nth order linear theory"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.H2",
+   "name": "Linear dependence of functions",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "$f_1,\\dots,f_n$ are dependent if $k_1f_1+\\dots+k_nf_n=0$ for all $t$ with not all $k_i=0$.",
+   "synonyms": [
+    "H2",
+    "Linear dependence of functions"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.H3",
+   "name": "Roots of a polynomial, rational roots and synthetic division",
+   "kind": "skill",
+   "unit": "U5",
+   "definition": "Candidates for rational roots of $a_nr^n+\\dots+a_0$ are $\\pm$(divisors of $a_0$)/(divisors of $a_n$). Test, divide out, repeat down to a quadratic.",
+   "synonyms": [
+    "H3",
+    "Roots of a polynomial, rational roots and synthetic division"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.H4",
+   "name": "nth order constant coefficients, three cases",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "Each root contributes solutions: real $r$ gives $e^{rt}$; complex pair $\\lambda\\pm i\\mu$ gives $e^{\\lambda t}\\cos\\mu t$, $e^{\\lambda t}\\sin\\mu t$; a root of multiplicity $s$ gives those times $1,t,\\dots,t^{s-1}$.",
+   "synonyms": [
+    "H4",
+    "nth order constant coefficients, three cases"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L1",
+   "name": "Laplace transform, definition and existence",
+   "kind": "concept",
+   "unit": "U6",
+   "definition": "$F(s)=\\mathcal L\\{f\\}=\\int_0^\\infty e^{-st}f(t)\\,dt$, an improper integral (a limit as $A\\to\\infty$). Exists for $s>a$ when (a) $f$ is piecewise continuous on every $[0,A]$ and (b) $|f(t)|\\le Ke^{at}$ for $t\\ge M$ (exponential order). It is the integral transform $F(s)=\\int_\\alpha^\\beta K(s,t)f(t)\\,dt$ with kernel $K(s,t)=e^{-st}$, $\\alpha=0$, $\\beta=\\infty$ (L15 Def 1-2).",
+   "synonyms": [
+    "L1",
+    "Laplace transform, definition and existence"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L2",
+   "name": "Transforms from the definition",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "Compute $\\int_0^A e^{-st}f\\,dt$, then let $A\\to\\infty$; state the $s$-range where the limit exists.",
+   "synonyms": [
+    "L2",
+    "Transforms from the definition"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L3",
+   "name": "Linearity of the transform",
+   "kind": "theorem",
+   "unit": "U6",
+   "definition": "$\\mathcal L\\{c_1f_1+c_2f_2\\}=c_1F_1+c_2F_2$; the range is the intersection of the ranges.",
+   "synonyms": [
+    "L3",
+    "Linearity of the transform"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L4",
+   "name": "Table of elementary transforms (L16 item numbers)",
+   "kind": "formula",
+   "unit": "U6",
+   "definition": "The lookup table every later lecture cites by item number.",
+   "synonyms": [
+    "L4",
+    "Table of elementary transforms (L16 item numbers)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L5",
+   "name": "Transform of a derivative",
+   "kind": "theorem",
+   "unit": "U6",
+   "definition": "Derivatives become multiplication by $s$ minus initial values; this is what turns an ODE into algebra. L16 Thm 1: if $f$ is continuous, $f'$ piecewise continuous, and $|f|\\le Ke^{at}$, then $\\mathcal L\\{f'\\}=s\\mathcal L\\{f\\}-f(0)$ for $s>a$.",
+   "synonyms": [
+    "L5",
+    "Transform of a derivative"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L6",
+   "name": "Inverse transform",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "Find $f$ with $\\mathcal L\\{f\\}=F$: break $F$ into table shapes and read backwards.",
+   "synonyms": [
+    "Inverse transform",
+    "L6"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L7",
+   "name": "Solve an IVP with the Laplace transform",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "Transform, solve for $Y(s)$ algebraically, invert. ICs enter at the start, so no constants to fit at the end.",
+   "synonyms": [
+    "L7",
+    "Solve an IVP with the Laplace transform"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L8",
+   "name": "Unit step function and piecewise functions",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "$u_c(t)=0$ for $t<c$, $1$ for $t\\ge c$. A piecewise function = first value + (jump at each switch point) times $u_c$.",
+   "synonyms": [
+    "L8",
+    "Unit step function and piecewise functions"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L9",
+   "name": "Shift in t (step times shifted function)",
+   "kind": "theorem",
+   "unit": "U6",
+   "definition": "$\\mathcal L\\{u_c(t)f(t-c)\\}=e^{-cs}F(s)$, item 13.",
+   "synonyms": [
+    "L9",
+    "Shift in t (step times shifted function)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.L10",
+   "name": "Shift in s",
+   "kind": "theorem",
+   "unit": "U6",
+   "definition": "$\\mathcal L\\{e^{ct}f(t)\\}=F(s-c)$, item 14. A denominator $(s-a)^2+b^2$ means $e^{at}$ times sine or cosine.",
+   "synonyms": [
+    "L10",
+    "Shift in s"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y1",
+   "name": "Higher-order equation to a first-order system",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "Any $n$th order equation is an $n$-dimensional first-order system.",
+   "synonyms": [
+    "Higher-order equation to a first-order system",
+    "Y1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y2",
+   "name": "Superposition and Wronskian for systems; elimination",
+   "kind": "theorem",
+   "unit": "U7",
+   "definition": "Solutions of $x'=P(t)x$ combine linearly; $n$ solutions are a fundamental set iff $W=\\det[x^{(1)}\\cdots x^{(n)}]\\neq0$. A 2x2 system can also be solved by eliminating one unknown to get a second-order equation.",
+   "synonyms": [
+    "Superposition and Wronskian for systems; elimination",
+    "Y2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y3",
+   "name": "x'=Ax by eigenvalues, real distinct",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "$x=\\xi e^{rt}$ solves $x'=Ax$ when $A\\xi=r\\xi$. If $A$ is real and symmetric, every eigenvalue is real and there is a full set of $n$ independent eigenvectors, even with repeats (L19 Thm 1).",
+   "synonyms": [
+    "Y3",
+    "x'=Ax by eigenvalues, real distinct"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y4",
+   "name": "Complex eigenvalues",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "$r=\\lambda\\pm i\\mu$. One complex solution $\\xi e^{rt}$; its real and imaginary parts are two real solutions.",
+   "synonyms": [
+    "Complex eigenvalues",
+    "Y4"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y5",
+   "name": "Repeated eigenvalue, generalized eigenvector",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "One eigenvalue $r$ with only one eigenvector $\\xi$: second solution $x^{(2)}=\\xi te^{rt}+\\eta e^{rt}$ where $(A-rI)\\eta=\\xi$.",
+   "synonyms": [
+    "Repeated eigenvalue, generalized eigenvector",
+    "Y5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y6",
+   "name": "Phase plane and classification by trace and determinant",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "Long-run picture of $x'=Ax$ from the eigenvalues. Product of eigenvalues $=\\det A$, sum $=\\operatorname{tr}A$.",
+   "synonyms": [
+    "Phase plane and classification by trace and determinant",
+    "Y6"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y7",
+   "name": "Fundamental matrix",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "$\\Psi(t)$ has a fundamental set of solutions as columns. The special one $\\Phi(t)=\\Psi(t)\\Psi(t_0)^{-1}$ has $\\Phi(t_0)=I$, and $x=\\Phi(t)x^0$ solves the IVP.",
+   "synonyms": [
+    "Fundamental matrix",
+    "Y7"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y8",
+   "name": "Matrix exponential",
+   "kind": "concept",
+   "unit": "U7",
+   "definition": "$e^{At}=\\sum_{k\\ge0}\\frac{A^kt^k}{k!}$. For $x'=Ax$, $e^{At}=\\Phi(t)$ with $\\Phi(0)=I$, so $x=e^{At}x(0)$.",
+   "synonyms": [
+    "Matrix exponential",
+    "Y8"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.Y9",
+   "name": "Non-homogeneous system by Laplace",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "$x'=Ax+g(t)$: transform each component, solve a matrix equation for $X(s)$, invert.",
+   "synonyms": [
+    "Non-homogeneous system by Laplace",
+    "Y9"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.B10",
+   "name": "Equilibria and their stability (autonomous first order)",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "For $y'=f(y)$, equilibria are the zeros of $f$. The sign of $f$ between them says which way solutions move.",
+   "synonyms": [
+    "B10",
+    "Equilibria and their stability (autonomous first order)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S10",
+   "name": "Run it backwards, equation from its solution or roots",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "Each solution $e^{rt}$ means $r$ is a root; build the characteristic polynomial from the roots and read off the equation.",
+   "synonyms": [
+    "Run it backwards, equation from its solution or roots",
+    "S10"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S11",
+   "name": "Long-run behavior and which initial data decay",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "As $t\\to\\infty$ the term with the largest real part of its root dominates. A solution decays only if every term with a root of nonnegative real part has coefficient 0.",
+   "synonyms": [
+    "Long-run behavior and which initial data decay",
+    "S11"
+   ],
+   "notation": null
+  },
+  {
+   "id": "AM20.S12",
+   "name": "Vibrations, quasi-period and resonance",
+   "kind": "method",
+   "unit": "U4",
+   "definition": "Spring $mu''+\\gamma u'+ku=F(t)$. Light damping: complex roots $\\lambda\\pm i\\mu$, quasi-period $T_d=2\\pi/\\mu$. Undamped forcing at the natural frequency, $y''+\\omega^2y=\\cos\\omega t$: resonance, the particular solution carries a factor $t$ and grows without bound.",
+   "synonyms": [
+    "S12",
+    "Vibrations, quasi-period and resonance"
+   ],
+   "notation": null
+  }
+ ],
+ "mappings": [
+  {
+   "concept": "AM20.F1",
+   "note": "Inbox/Quadratic formula and the discriminant.md",
+   "lectures": [
+    7,
+    9
+   ],
+   "lecture_statements": [
+    "L7 Def 4 characteristic equation"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P1 separable IVP, branch, interval",
+    "Exam 1 / P1 separable IVP, branch, interval"
+   ],
+   "practice": [
+    "L04P6"
+   ],
+   "related_notes": [
+    "Characteristic Equation",
+    "Square Root of a Negative Number"
+   ]
+  },
+  {
+   "concept": "AM20.F2",
+   "note": "World/STEM/Math/Completing the Square.md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L17P7",
+    "HW7 Q2",
+    "HW7 Q4"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.F3",
+   "note": "Inbox/Complex numbers and Euler's formula.md",
+   "lectures": [
+    9,
+    19
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L13P7",
+    "L14P2",
+    "HW6 Q6",
+    "HW8 Q2"
+   ],
+   "related_notes": [
+    "Euler's Formula",
+    "Complex Number Arithmetic",
+    "Division of Complex Numbers",
+    "Real and Imaginary Parts of a Complex Exponential",
+    "Conjugate Root Pairs Theorem"
+   ]
+  },
+  {
+   "concept": "AM20.F4",
+   "note": "Inbox/Derivative rules.md",
+   "lectures": [
+    1,
+    10
+   ],
+   "lecture_statements": [
+    "L1 Def 1 differential equation"
+   ],
+   "guide_items": [],
+   "practice": [
+    "HW1 Q6"
+   ],
+   "related_notes": [
+    "Basic Derivative Formulas",
+    "Recurring Derivative Products",
+    "Leibniz Notation for Higher Derivatives"
+   ]
+  },
+  {
+   "concept": "AM20.F5",
+   "note": "Inbox/Integration, substitution and by parts.md",
+   "lectures": [
+    3,
+    4,
+    12,
+    15
+   ],
+   "lecture_statements": [
+    "L4 Def 1 separable M(x)dx+N(y)dy=0",
+    "L15 Def 2 Laplace transform"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L03P5",
+    "L03P6",
+    "L03P9",
+    "HW1 Q3",
+    "HW2 Q2",
+    "HW2 Q4",
+    "HW2 Q6"
+   ],
+   "related_notes": [
+    "Basic Antiderivatives",
+    "Exponential Times Trigonometric Integrals",
+    "Improper Integrals"
+   ]
+  },
+  {
+   "concept": "AM20.F6",
+   "note": "School/AM 20/Concepts/Partial Fractions.md",
+   "lectures": [
+    16,
+    17,
+    20
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L04P8",
+    "L05P9",
+    "L05P10",
+    "L10P10",
+    "L16P5",
+    "HW7 Q1"
+   ],
+   "related_notes": [
+    "Partial Fractions"
+   ]
+  },
+  {
+   "concept": "AM20.F7",
+   "note": "Inbox/2x2 matrices, determinant, inverse, eigenpairs.md",
+   "lectures": [
+    18,
+    19,
+    20
+   ],
+   "lecture_statements": [
+    "L18 Thm 2 x = xi e^{rt}, eigenvector"
+   ],
+   "guide_items": [],
+   "practice": [],
+   "related_notes": [
+    "Inverse of a 2x2 Matrix",
+    "Eigenvalue and Eigenvector Definition",
+    "Finding Eigenvectors Procedure",
+    "Trace and Determinant Shortcut for Two by Two Matrices",
+    "Singular Matrix Equivalences",
+    "Cofactor Expansion of a Determinant"
+   ]
+  },
+  {
+   "concept": "AM20.F8",
+   "note": "Inbox/Solving for the constants (small linear systems).md",
+   "lectures": [
+    7,
+    14
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L14P7",
+    "HW4 Q1",
+    "HW5 Q3",
+    "HW5 Q5"
+   ],
+   "related_notes": [
+    "Elimination Method for Linear Systems",
+    "Solving a Linear System via Matrix Inverse"
+   ]
+  },
+  {
+   "concept": "AM20.B1",
+   "note": "Inbox/Differential equation; independent vs dependent variable.md",
+   "lectures": [
+    1
+   ],
+   "lecture_statements": [
+    "L1 Def 1 differential equation"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L01P3",
+    "HW1 Q4",
+    "HW1 Q5"
+   ],
+   "related_notes": [
+    "Differential Equation",
+    "Independent vs Dependent Variable"
+   ]
+  },
+  {
+   "concept": "AM20.B2",
+   "note": "Inbox/Classify, ODE or PDE, order, linear or nonlinear.md",
+   "lectures": [
+    2
+   ],
+   "lecture_statements": [
+    "L2 Def 1-2 ODE vs PDE",
+    "L2 Def 3 order",
+    "L2 Def 4-5 linear vs nonlinear"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L01P3",
+    "L02P1",
+    "L02P2",
+    "L02P3",
+    "L02P4",
+    "L02P5",
+    "L02P6",
+    "L02P7",
+    "L02P8",
+    "L02P9",
+    "L02P10",
+    "HW1 Q4",
+    "HW1 Q5"
+   ],
+   "related_notes": [
+    "Order of a Differential Equation",
+    "Linear ODE",
+    "ODE",
+    "Partial Differential Equation (PDE)",
+    "Order and Variables of an ODE",
+    "Scalar vs System of Differential Equations"
+   ]
+  },
+  {
+   "concept": "AM20.B3",
+   "note": "Inbox/Verify a solution.md",
+   "lectures": [
+    1,
+    8,
+    10
+   ],
+   "lecture_statements": [
+    "L1 Def 1 differential equation"
+   ],
+   "guide_items": [
+    "Exam 2 / P3 reduction of order from y1 = t^2"
+   ],
+   "practice": [
+    "L01P1",
+    "L01P2",
+    "L01P11",
+    "L02P8",
+    "L08P5",
+    "L08P7",
+    "HW1 Q6",
+    "HW2 Q1",
+    "HW2 Q2",
+    "HW2 Q3",
+    "HW2 Q4",
+    "HW4 Q6",
+    "HW4 Q8"
+   ],
+   "related_notes": [
+    "Verifying a Solution to an ODE"
+   ]
+  },
+  {
+   "concept": "AM20.B4",
+   "note": "Inbox/Direction field and equilibrium.md",
+   "lectures": [
+    1
+   ],
+   "lecture_statements": [
+    "L1 Def 2 direction field"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L01P4",
+    "L01P5",
+    "L01P6",
+    "L01P15"
+   ],
+   "related_notes": [
+    "Terminal Velocity",
+    "Semistable Equilibrium"
+   ]
+  },
+  {
+   "concept": "AM20.B5",
+   "note": "Inbox/Initial value problem and general solution.md",
+   "lectures": [
+    1,
+    3,
+    7
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L01P2",
+    "HW1 Q1"
+   ],
+   "related_notes": [
+    "Initial Value Problem",
+    "General Solution"
+   ]
+  },
+  {
+   "concept": "AM20.B6",
+   "note": "Inbox/Build an ODE from a description (modeling).md",
+   "lectures": [
+    1,
+    5
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L01P4",
+    "L01P8",
+    "L01P10",
+    "L01P11",
+    "L01P12",
+    "L01P13",
+    "L01P14",
+    "L01P16",
+    "L02P5",
+    "L03P8",
+    "L04P7",
+    "L05P4",
+    "L05P5",
+    "L05P6",
+    "L05P8",
+    "L05P9",
+    "HW1 Q2",
+    "HW2 Q9"
+   ],
+   "related_notes": [
+    "Rate Balance (Inflow Minus Outflow)",
+    "Terminal Velocity",
+    "Torricelli's Law",
+    "Logistic-Growth",
+    "Escape Velocity",
+    "AM 20 Modeling Practice - Build Your Own ODE"
+   ]
+  },
+  {
+   "concept": "AM20.B7",
+   "note": "Inbox/Autonomous vs non-autonomous.md",
+   "lectures": [
+    5
+   ],
+   "lecture_statements": [
+    "L5 Def 1-2 autonomous vs non-autonomous"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L02P1",
+    "L05P1",
+    "L05P3"
+   ],
+   "related_notes": [
+    "Autonomous vs Non-Autonomous ODE",
+    "Time-Invariant vs Time-Varying"
+   ]
+  },
+  {
+   "concept": "AM20.B8",
+   "note": "Inbox/Choose a first-order method.md",
+   "lectures": [
+    5
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "HW2 Q9"
+   ],
+   "related_notes": [
+    "Recognizing Which Solution Method Applies"
+   ]
+  },
+  {
+   "concept": "AM20.B9",
+   "note": "Inbox/Linearization of a nonlinear equation.md",
+   "lectures": [
+    2
+   ],
+   "lecture_statements": [
+    "L2 Def 4-5 linear vs nonlinear"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L02P7"
+   ],
+   "related_notes": [
+    "Linearization"
+   ]
+  },
+  {
+   "concept": "AM20.O1",
+   "note": "Inbox/First-order linear, integrating factor.md",
+   "lectures": [
+    3
+   ],
+   "lecture_statements": [
+    "L3 Def 1 canonical first-order linear"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P2 integrating factor, then the same equation as exact",
+    "Exam 1 / P2 canonical form, integrating factor, interval, limit at 0"
+   ],
+   "practice": [
+    "L01P7",
+    "L01P8",
+    "L01P13",
+    "L01P14",
+    "L01P16",
+    "L03P1",
+    "L03P2",
+    "L03P3",
+    "L03P4",
+    "L03P5",
+    "L03P6",
+    "L03P7",
+    "L03P8",
+    "L03P9",
+    "L03P10",
+    "L05P4",
+    "L05P5",
+    "L05P6",
+    "L05P8",
+    "HW1 Q1",
+    "HW1 Q3",
+    "HW2 Q1",
+    "HW2 Q2",
+    "HW2 Q3",
+    "HW2 Q4",
+    "HW2 Q5",
+    "HW2 Q9"
+   ],
+   "related_notes": [
+    "Integrating-Factor",
+    "Canonical Form of a First-Order Linear ODE",
+    "Linear ODE"
+   ]
+  },
+  {
+   "concept": "AM20.O2",
+   "note": "Inbox/Interval of validity (linear first order).md",
+   "lectures": [
+    3,
+    8
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Exam 1 / P2 canonical form, integrating factor, interval, limit at 0"
+   ],
+   "practice": [
+    "L03P10",
+    "L05P8",
+    "HW3 Q1",
+    "HW3 Q2"
+   ],
+   "related_notes": [
+    "Interval of Validity (First-Order Linear ODE)",
+    "Existence and Uniqueness",
+    "Discontinuous Coefficients"
+   ]
+  },
+  {
+   "concept": "AM20.O3",
+   "note": "Inbox/Separable equations.md",
+   "lectures": [
+    4
+   ],
+   "lecture_statements": [
+    "L4 Def 1 separable M(x)dx+N(y)dy=0",
+    "L4 Def 2 implicit vs explicit, integral curve"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P1 separable IVP, branch, interval",
+    "Exam 1 / P1 separable IVP, branch, interval"
+   ],
+   "practice": [
+    "L01P7",
+    "L01P10",
+    "L04P1",
+    "L04P2",
+    "L04P3",
+    "L04P4",
+    "L04P5",
+    "L04P6",
+    "L04P7",
+    "L04P8",
+    "L04P9",
+    "L04P10",
+    "L05P9",
+    "L05P10",
+    "HW1 Q2",
+    "HW2 Q6",
+    "HW2 Q7",
+    "HW2 Q8"
+   ],
+   "related_notes": [
+    "Separable Equation",
+    "Separation of Variables",
+    "Interval of Validity (Separable Equation)",
+    "Interval of Existence (Nonlinear ODE)"
+   ]
+  },
+  {
+   "concept": "AM20.O4",
+   "note": "Inbox/Exact equations.md",
+   "lectures": [
+    6
+   ],
+   "lecture_statements": [
+    "L6 Def 1 exact",
+    "L6 Thm 1 exact iff M_y = N_x"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P2 integrating factor, then the same equation as exact",
+    "Exam 1 / P3 exact equation, psi, slope at a point"
+   ],
+   "practice": [
+    "L06P1",
+    "L06P2",
+    "L06P3",
+    "L06P4",
+    "L06P5",
+    "L06P6",
+    "L06P7",
+    "HW3 Q3",
+    "HW3 Q4",
+    "HW3 Q5",
+    "HW3 Q6"
+   ],
+   "related_notes": [
+    "Exact Equation",
+    "Partial Derivatives"
+   ]
+  },
+  {
+   "concept": "AM20.O5",
+   "note": "Inbox/Integrating factor for exactness.md",
+   "lectures": [
+    6
+   ],
+   "lecture_statements": [
+    "L6 Def 1 exact"
+   ],
+   "guide_items": [
+    "Exam 1 / P4 not exact, mu(x), solve"
+   ],
+   "practice": [
+    "L06P8",
+    "L06P9",
+    "L06P10",
+    "HW3 Q6",
+    "HW3 Q7",
+    "HW3 Q8"
+   ],
+   "related_notes": [
+    "Exact Equation",
+    "Integrating-Factor"
+   ]
+  },
+  {
+   "concept": "AM20.S1",
+   "note": "Inbox/Second-order linear, canonical forms, homogeneous.md",
+   "lectures": [
+    7
+   ],
+   "lecture_statements": [
+    "L7 Def 1-2 canonical forms of 2nd order",
+    "L7 Def 3 homogeneous"
+   ],
+   "guide_items": [],
+   "practice": [],
+   "related_notes": [
+    "Second Order ODE",
+    "Homogeneous Linear ODE",
+    "Constant Coefficient ODE"
+   ]
+  },
+  {
+   "concept": "AM20.S2",
+   "note": "Inbox/Characteristic equation, distinct real roots.md",
+   "lectures": [
+    7
+   ],
+   "lecture_statements": [
+    "L7 Def 3 homogeneous",
+    "L7 Def 4 characteristic equation"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P3 distinct real roots, limit, where y' = 0",
+    "Exam 1 / P5 distinct real roots, where y' = 0, minimum, limit"
+   ],
+   "practice": [
+    "L07P1",
+    "L07P2",
+    "L07P3",
+    "L07P4",
+    "L07P6",
+    "L07P7",
+    "L07P8",
+    "L07P9",
+    "L07P10",
+    "HW1 Q7",
+    "HW4 Q1",
+    "HW4 Q2",
+    "HW4 Q3",
+    "HW5 Q1"
+   ],
+   "related_notes": [
+    "Characteristic Equation",
+    "Constant-Coefficient Linear ODE General Solution"
+   ]
+  },
+  {
+   "concept": "AM20.S3",
+   "note": "Inbox/Existence and uniqueness (second order).md",
+   "lectures": [
+    8
+   ],
+   "lecture_statements": [
+    "L8 Thm 1 existence and uniqueness"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L08P3",
+    "L08P4",
+    "L08P10",
+    "HW4 Q5"
+   ],
+   "related_notes": [
+    "Existence and Uniqueness"
+   ]
+  },
+  {
+   "concept": "AM20.S4",
+   "note": "Inbox/Superposition.md",
+   "lectures": [
+    7,
+    8,
+    18
+   ],
+   "lecture_statements": [
+    "L7 Def 3 homogeneous",
+    "L7 Thm 1 / L8 Thm 2 superposition",
+    "L18 Thm 1 / Cor 1 system superposition"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L02P9",
+    "L11P6",
+    "HW4 Q6"
+   ],
+   "related_notes": [
+    "Superposition Principle",
+    "Linear Operator Theory"
+   ]
+  },
+  {
+   "concept": "AM20.S5",
+   "note": "Inbox/Wronskian and fundamental set.md",
+   "lectures": [
+    8
+   ],
+   "lecture_statements": [
+    "L8 Def 1 Wronskian",
+    "L8 Thm 3 / Def 2 fundamental set"
+   ],
+   "guide_items": [
+    "Exam 2 / P1 third order, factor with r = 1, Wronskian at 0, constants",
+    "Exam 2 / P2 complex roots, Wronskian, Abel's form",
+    "Exam 2 / P3 reduction of order from y1 = t^2",
+    "Exam 2 / P4 undetermined coefficients, then variation of parameters reproduces it"
+   ],
+   "practice": [
+    "L08P1",
+    "L08P2",
+    "L08P5",
+    "L08P7",
+    "L08P8",
+    "L08P10",
+    "L09P7",
+    "L13P2",
+    "L13P4",
+    "L13P8",
+    "L13P9",
+    "L13P10",
+    "HW4 Q4",
+    "HW4 Q7",
+    "HW4 Q8",
+    "HW5 Q1"
+   ],
+   "related_notes": [
+    "Wronskian",
+    "Fundamental Set of Solutions",
+    "Fundamental Solutions",
+    "Linear Independence"
+   ]
+  },
+  {
+   "concept": "AM20.S6",
+   "note": "Inbox/Abel's theorem.md",
+   "lectures": [
+    8
+   ],
+   "lecture_statements": [
+    "L8 Def 1 Wronskian",
+    "L8 Thm 4 Abel"
+   ],
+   "guide_items": [
+    "Exam 2 / P2 complex roots, Wronskian, Abel's form"
+   ],
+   "practice": [
+    "L08P6",
+    "L08P7",
+    "L08P9",
+    "L10P7"
+   ],
+   "related_notes": [
+    "Abels Formula"
+   ]
+  },
+  {
+   "concept": "AM20.S7",
+   "note": "Inbox/Complex roots.md",
+   "lectures": [
+    9
+   ],
+   "lecture_statements": [
+    "L9 Thm 1 real and imaginary parts"
+   ],
+   "guide_items": [
+    "Exam 2 / P2 complex roots, Wronskian, Abel's form"
+   ],
+   "practice": [
+    "L09P1",
+    "L09P2",
+    "L09P4",
+    "L09P7",
+    "L09P9",
+    "L09P10",
+    "HW5 Q2",
+    "HW5 Q3"
+   ],
+   "related_notes": [
+    "Euler's Formula",
+    "Real and Imaginary Parts of a Complex Exponential",
+    "Amplitude-Phase Form of a Sinusoid",
+    "Spring Mass Dashpot"
+   ]
+  },
+  {
+   "concept": "AM20.S8",
+   "note": "Inbox/Repeated roots.md",
+   "lectures": [
+    9
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L09P3",
+    "L09P5",
+    "L09P6",
+    "HW4 Q8",
+    "HW5 Q7"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.S9",
+   "note": "Inbox/Reduction of order.md",
+   "lectures": [
+    10
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Exam 2 / P3 reduction of order from y1 = t^2"
+   ],
+   "practice": [
+    "L10P1",
+    "L10P2",
+    "L10P3",
+    "L10P4",
+    "L10P5",
+    "L10P6",
+    "L10P7",
+    "L10P8",
+    "L10P9",
+    "L10P10"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.N1",
+   "note": "Inbox/Structure of a non-homogeneous solution.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Thm 1 y = y_h + y_p"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L11P7",
+    "HW5 Q4",
+    "HW5 Q5"
+   ],
+   "related_notes": [
+    "Forcing Function",
+    "General Solution"
+   ]
+  },
+  {
+   "concept": "AM20.N2",
+   "note": "Inbox/Undetermined coefficients.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Exam 2 / P4 undetermined coefficients, then variation of parameters reproduces it"
+   ],
+   "practice": [
+    "L11P1",
+    "L11P2",
+    "L11P3",
+    "L11P4",
+    "L11P5",
+    "L11P6",
+    "L11P7",
+    "L11P8",
+    "L11P9",
+    "L11P10",
+    "L12P1",
+    "HW5 Q4",
+    "HW5 Q5"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.N3",
+   "note": "World/STEM/Math/Variation Of Parameters.md",
+   "lectures": [
+    12
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Exam 2 / P4 undetermined coefficients, then variation of parameters reproduces it"
+   ],
+   "practice": [
+    "L12P1",
+    "L12P2",
+    "L12P3",
+    "L12P4",
+    "L12P5",
+    "L12P6",
+    "L12P7",
+    "L12P8",
+    "L12P9",
+    "L12P10",
+    "HW5 Q6",
+    "HW5 Q7"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.H1",
+   "note": "Inbox/nth order linear theory.md",
+   "lectures": [
+    13
+   ],
+   "lecture_statements": [
+    "L13 Def 1 nth order linear L[y]",
+    "L13 Thm 1 nth order existence",
+    "L13 Def 2 nth Wronskian",
+    "L13 Def 3-4 linear (in)dependence"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L13P1",
+    "L13P4",
+    "L13P5",
+    "L13P8",
+    "HW6 Q1"
+   ],
+   "related_notes": [
+    "Fundamental Set of Solutions",
+    "Wronskian"
+   ]
+  },
+  {
+   "concept": "AM20.H2",
+   "note": "Inbox/Linear dependence of functions.md",
+   "lectures": [
+    13
+   ],
+   "lecture_statements": [
+    "L13 Def 3-4 linear (in)dependence"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L08P8",
+    "L13P2",
+    "L13P3",
+    "L13P6",
+    "L13P7",
+    "HW6 Q2"
+   ],
+   "related_notes": [
+    "Linear Independence",
+    "Vector Space"
+   ]
+  },
+  {
+   "concept": "AM20.H3",
+   "note": "Inbox/Roots of a polynomial, rational roots and synthetic division.md",
+   "lectures": [
+    14
+   ],
+   "lecture_statements": [
+    "L14 Def 1-2 characteristic polynomial Z(r)"
+   ],
+   "guide_items": [
+    "Exam 2 / P1 third order, factor with r = 1, Wronskian at 0, constants"
+   ],
+   "practice": [
+    "L14P1",
+    "L14P5",
+    "L14P10",
+    "L16P8",
+    "HW6 Q3"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.H4",
+   "note": "Inbox/nth order constant coefficients, three cases.md",
+   "lectures": [
+    14
+   ],
+   "lecture_statements": [
+    "L14 Def 1-2 characteristic polynomial Z(r)"
+   ],
+   "guide_items": [
+    "Exam 2 / P1 third order, factor with r = 1, Wronskian at 0, constants"
+   ],
+   "practice": [
+    "L14P1",
+    "L14P2",
+    "L14P3",
+    "L14P4",
+    "L14P5",
+    "L14P6",
+    "L14P7",
+    "L14P9",
+    "L14P10",
+    "HW6 Q3",
+    "HW6 Q4"
+   ],
+   "related_notes": [
+    "Characteristic Equation",
+    "Constant-Coefficient Linear ODE General Solution"
+   ]
+  },
+  {
+   "concept": "AM20.L1",
+   "note": "Inbox/Laplace transform, definition and existence.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [
+    "L15 Def 1 integral transform, kernel",
+    "L15 Def 2 Laplace transform",
+    "L15 Thm 1 existence: piecewise continuous, exponential order"
+   ],
+   "guide_items": [
+    "Exam 2 / P5 Laplace from the definition, conditions, linearity, cosh"
+   ],
+   "practice": [
+    "L15P7",
+    "HW6 Q5"
+   ],
+   "related_notes": [
+    "Improper Integrals"
+   ]
+  },
+  {
+   "concept": "AM20.L2",
+   "note": "Inbox/Transforms from the definition.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [
+    "L15 Def 2 Laplace transform",
+    "L15 Thm 1 existence: piecewise continuous, exponential order"
+   ],
+   "guide_items": [
+    "Exam 2 / P5 Laplace from the definition, conditions, linearity, cosh"
+   ],
+   "practice": [
+    "L15P1",
+    "L15P2",
+    "L15P4",
+    "L15P6",
+    "L15P8",
+    "L15P9",
+    "L15P10",
+    "L17P3",
+    "HW6 Q5",
+    "HW6 Q6"
+   ],
+   "related_notes": [
+    "Improper Integrals"
+   ]
+  },
+  {
+   "concept": "AM20.L3",
+   "note": "Inbox/Linearity of the transform.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [
+    "L15 Thm 2 linearity"
+   ],
+   "guide_items": [
+    "Exam 2 / P5 Laplace from the definition, conditions, linearity, cosh"
+   ],
+   "practice": [
+    "L15P3",
+    "L15P5",
+    "HW6 Q6"
+   ],
+   "related_notes": [
+    "Linear Operator Theory"
+   ]
+  },
+  {
+   "concept": "AM20.L4",
+   "note": "Inbox/Table of elementary transforms (L16 item numbers).md",
+   "lectures": [
+    16,
+    17
+   ],
+   "lecture_statements": [
+    "L17 Def 1 unit step",
+    "L17 Thm 1 time shift e^{-cs}F(s)",
+    "L17 Thm 2 frequency shift F(s-c)"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L15P3",
+    "HW7 Q9"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.L5",
+   "note": "Inbox/Transform of a derivative.md",
+   "lectures": [
+    16
+   ],
+   "lecture_statements": [
+    "L16 Thm 1 L{f'} = sF - f(0)",
+    "L16 Cor 1-2 L{f''}, L{f^(n)}"
+   ],
+   "guide_items": [],
+   "practice": [
+    "HW7 Q5"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.L6",
+   "note": "Inbox/Inverse transform.md",
+   "lectures": [
+    16,
+    17
+   ],
+   "lecture_statements": [
+    "L17 Thm 1 time shift e^{-cs}F(s)"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L16P5",
+    "L17P6",
+    "L17P9",
+    "HW7 Q1",
+    "HW7 Q2"
+   ],
+   "related_notes": [
+    "Partial Fractions"
+   ]
+  },
+  {
+   "concept": "AM20.L7",
+   "note": "Inbox/Solve an IVP with the Laplace transform.md",
+   "lectures": [
+    16,
+    17
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L16P1",
+    "L16P2",
+    "L16P3",
+    "L16P4",
+    "L16P6",
+    "L16P7",
+    "L16P8",
+    "L16P9",
+    "L16P10",
+    "L17P10",
+    "HW7 Q3",
+    "HW7 Q4",
+    "HW7 Q5"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.L8",
+   "note": "Inbox/Unit step function and piecewise functions.md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [
+    "L17 Def 1 unit step"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L17P1",
+    "L17P2",
+    "L17P3",
+    "HW7 Q6",
+    "HW7 Q7",
+    "HW7 Q8",
+    "HW7 Q10"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.L9",
+   "note": "Inbox/Shift in t (step times shifted function).md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [
+    "L17 Def 1 unit step",
+    "L17 Thm 1 time shift e^{-cs}F(s)"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L17P2",
+    "L17P4",
+    "L17P5",
+    "L17P6",
+    "L17P9",
+    "L17P10",
+    "HW7 Q6",
+    "HW7 Q7",
+    "HW7 Q10"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.L10",
+   "note": "Inbox/Shift in s.md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [
+    "L17 Thm 2 frequency shift F(s-c)"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L16P7",
+    "L17P7",
+    "L17P8",
+    "HW7 Q9"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.Y1",
+   "note": "Inbox/Higher-order equation to a first-order system.md",
+   "lectures": [
+    18
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L18P1",
+    "L18P2",
+    "L18P9",
+    "L20P10"
+   ],
+   "related_notes": [
+    "System of Differential Equations",
+    "Choosing the Unknown Changes the Order"
+   ]
+  },
+  {
+   "concept": "AM20.Y2",
+   "note": "Inbox/Superposition and Wronskian for systems; elimination.md",
+   "lectures": [
+    18
+   ],
+   "lecture_statements": [
+    "L18 Def 1 homogeneous system, existence",
+    "L18 Thm 1 / Cor 1 system superposition"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L18P3",
+    "L18P6"
+   ],
+   "related_notes": [
+    "Superposition Principle",
+    "Elimination Method for Linear Systems"
+   ]
+  },
+  {
+   "concept": "AM20.Y3",
+   "note": "Inbox/x'=Ax by eigenvalues, real distinct.md",
+   "lectures": [
+    18,
+    19
+   ],
+   "lecture_statements": [
+    "L18 Thm 2 x = xi e^{rt}, eigenvector",
+    "L19 Thm 1 symmetric matrices"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L18P4",
+    "L18P5",
+    "L18P8",
+    "L18P9",
+    "L18P10",
+    "L19P1",
+    "L19P2",
+    "L19P3",
+    "L19P7",
+    "HW8 Q1",
+    "HW8 Q2",
+    "HW8 Q3",
+    "HW8 Q6"
+   ],
+   "related_notes": [
+    "Three Cases for Eigenvalues and Eigenvectors",
+    "Symmetric Matrix Eigenvalues",
+    "Symmetric Matrix",
+    "Orthogonality (Vectors)",
+    "Triangular Matrix Eigenvalues"
+   ]
+  },
+  {
+   "concept": "AM20.Y4",
+   "note": "Inbox/Complex eigenvalues.md",
+   "lectures": [
+    19
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L19P4",
+    "L19P5",
+    "L19P10",
+    "HW8 Q4",
+    "HW8 Q5"
+   ],
+   "related_notes": [
+    "Three Cases for Eigenvalues and Eigenvectors",
+    "Euler's Formula"
+   ]
+  },
+  {
+   "concept": "AM20.Y5",
+   "note": "Inbox/Repeated eigenvalue, generalized eigenvector.md",
+   "lectures": [
+    19
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L19P6",
+    "L19P9",
+    "HW8 Q8"
+   ],
+   "related_notes": [
+    "Three Cases for Eigenvalues and Eigenvectors"
+   ]
+  },
+  {
+   "concept": "AM20.Y6",
+   "note": "Inbox/Phase plane and classification by trace and determinant.md",
+   "lectures": [
+    18,
+    19
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L18P4",
+    "L18P5",
+    "L18P7",
+    "L19P1",
+    "L19P4",
+    "L19P5",
+    "L19P8",
+    "HW8 Q1",
+    "HW8 Q3",
+    "HW8 Q4",
+    "HW8 Q5"
+   ],
+   "related_notes": [
+    "Trace and Determinant Shortcut for Two by Two Matrices",
+    "Bifurcation"
+   ]
+  },
+  {
+   "concept": "AM20.Y7",
+   "note": "Inbox/Fundamental matrix.md",
+   "lectures": [
+    20
+   ],
+   "lecture_statements": [
+    "L20 Def 1 fundamental matrix Psi",
+    "L20 Def 2 Phi(t0) = I"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L20P1",
+    "L20P2",
+    "L20P3",
+    "HW8 Q6",
+    "HW8 Q7"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.Y8",
+   "note": "Inbox/Matrix exponential.md",
+   "lectures": [
+    20
+   ],
+   "lecture_statements": [
+    "L20 Def 2 Phi(t0) = I",
+    "L20 Def 3 / Thm 1 matrix exponential"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L20P2",
+    "L20P4",
+    "L20P5",
+    "L20P6",
+    "L20P7",
+    "L20P8",
+    "HW8 Q7"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.Y9",
+   "note": "Inbox/Non-homogeneous system by Laplace.md",
+   "lectures": [
+    20
+   ],
+   "lecture_statements": [
+    "L20 Def 4 / Thm 2 non-homogeneous system by Laplace"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L20P9",
+    "L20P10"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.B10",
+   "note": "Inbox/Equilibria and their stability (autonomous first order).md",
+   "lectures": [
+    1,
+    5
+   ],
+   "lecture_statements": [
+    "L5 Def 1-2 autonomous vs non-autonomous"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L01P5",
+    "L01P9",
+    "L05P2",
+    "L05P7",
+    "L05P10",
+    "HW1 Q3"
+   ],
+   "related_notes": [
+    "Semistable Equilibrium",
+    "Logistic Growth with a Threshold",
+    "Critical Threshold Model",
+    "Logistic-Growth"
+   ]
+  },
+  {
+   "concept": "AM20.S10",
+   "note": "Inbox/Run it backwards, equation from its solution or roots.md",
+   "lectures": [
+    7,
+    9,
+    13,
+    14
+   ],
+   "lecture_statements": [
+    "L14 Def 1-2 characteristic polynomial Z(r)"
+   ],
+   "guide_items": [],
+   "practice": [
+    "L07P5",
+    "L09P8",
+    "L13P9",
+    "L14P8"
+   ],
+   "related_notes": [
+    "Characteristic Equation"
+   ]
+  },
+  {
+   "concept": "AM20.S11",
+   "note": "Inbox/Long-run behavior and which initial data decay.md",
+   "lectures": [
+    7,
+    9,
+    14
+   ],
+   "lecture_statements": [
+    "L9 Thm 1 real and imaginary parts"
+   ],
+   "guide_items": [
+    "Practice Exam 1 / P3 distinct real roots, limit, where y' = 0",
+    "Exam 1 / P5 distinct real roots, where y' = 0, minimum, limit"
+   ],
+   "practice": [
+    "L07P6",
+    "L07P8",
+    "L07P9",
+    "L07P10",
+    "L09P10",
+    "L14P10",
+    "HW2 Q5",
+    "HW4 Q2",
+    "HW4 Q3",
+    "HW5 Q1",
+    "HW5 Q2"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "AM20.S12",
+   "note": "Inbox/Vibrations, quasi-period and resonance.md",
+   "lectures": [
+    9,
+    11,
+    16
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "L09P9",
+    "L11P10",
+    "L16P10"
+   ],
+   "related_notes": [
+    "Spring Mass Dashpot",
+    "Amplitude-Phase Form of a Sinusoid"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "from": "AM20.F3",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.F6",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.F7",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.B1",
+   "type": "rests_on",
+   "to": "AM20.F4"
+  },
+  {
+   "from": "AM20.B2",
+   "type": "rests_on",
+   "to": "AM20.B1"
+  },
+  {
+   "from": "AM20.B3",
+   "type": "rests_on",
+   "to": "AM20.F4"
+  },
+  {
+   "from": "AM20.B3",
+   "type": "rests_on",
+   "to": "AM20.B1"
+  },
+  {
+   "from": "AM20.B4",
+   "type": "rests_on",
+   "to": "AM20.B1"
+  },
+  {
+   "from": "AM20.B5",
+   "type": "rests_on",
+   "to": "AM20.B1"
+  },
+  {
+   "from": "AM20.B5",
+   "type": "rests_on",
+   "to": "AM20.F8"
+  },
+  {
+   "from": "AM20.B6",
+   "type": "rests_on",
+   "to": "AM20.B1"
+  },
+  {
+   "from": "AM20.B6",
+   "type": "rests_on",
+   "to": "AM20.B5"
+  },
+  {
+   "from": "AM20.B7",
+   "type": "rests_on",
+   "to": "AM20.B2"
+  },
+  {
+   "from": "AM20.B8",
+   "type": "rests_on",
+   "to": "AM20.B2"
+  },
+  {
+   "from": "AM20.B9",
+   "type": "rests_on",
+   "to": "AM20.B2"
+  },
+  {
+   "from": "AM20.B9",
+   "type": "rests_on",
+   "to": "AM20.F4"
+  },
+  {
+   "from": "AM20.O1",
+   "type": "rests_on",
+   "to": "AM20.B8"
+  },
+  {
+   "from": "AM20.O1",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.O2",
+   "type": "rests_on",
+   "to": "AM20.O1"
+  },
+  {
+   "from": "AM20.O3",
+   "type": "rests_on",
+   "to": "AM20.B8"
+  },
+  {
+   "from": "AM20.O3",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.O3",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.O4",
+   "type": "rests_on",
+   "to": "AM20.B8"
+  },
+  {
+   "from": "AM20.O4",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.O5",
+   "type": "rests_on",
+   "to": "AM20.O4"
+  },
+  {
+   "from": "AM20.S1",
+   "type": "rests_on",
+   "to": "AM20.B2"
+  },
+  {
+   "from": "AM20.S1",
+   "type": "rests_on",
+   "to": "AM20.B5"
+  },
+  {
+   "from": "AM20.S2",
+   "type": "rests_on",
+   "to": "AM20.S1"
+  },
+  {
+   "from": "AM20.S2",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.S2",
+   "type": "rests_on",
+   "to": "AM20.F8"
+  },
+  {
+   "from": "AM20.S3",
+   "type": "rests_on",
+   "to": "AM20.S1"
+  },
+  {
+   "from": "AM20.S3",
+   "type": "rests_on",
+   "to": "AM20.O2"
+  },
+  {
+   "from": "AM20.S4",
+   "type": "rests_on",
+   "to": "AM20.S1"
+  },
+  {
+   "from": "AM20.S5",
+   "type": "rests_on",
+   "to": "AM20.S4"
+  },
+  {
+   "from": "AM20.S5",
+   "type": "rests_on",
+   "to": "AM20.F7"
+  },
+  {
+   "from": "AM20.S5",
+   "type": "rests_on",
+   "to": "AM20.F4"
+  },
+  {
+   "from": "AM20.S6",
+   "type": "rests_on",
+   "to": "AM20.S5"
+  },
+  {
+   "from": "AM20.S7",
+   "type": "rests_on",
+   "to": "AM20.S2"
+  },
+  {
+   "from": "AM20.S7",
+   "type": "rests_on",
+   "to": "AM20.F3"
+  },
+  {
+   "from": "AM20.S8",
+   "type": "rests_on",
+   "to": "AM20.S2"
+  },
+  {
+   "from": "AM20.S9",
+   "type": "rests_on",
+   "to": "AM20.S5"
+  },
+  {
+   "from": "AM20.S9",
+   "type": "rests_on",
+   "to": "AM20.B3"
+  },
+  {
+   "from": "AM20.S9",
+   "type": "rests_on",
+   "to": "AM20.O1"
+  },
+  {
+   "from": "AM20.S9",
+   "type": "rests_on",
+   "to": "AM20.O3"
+  },
+  {
+   "from": "AM20.N1",
+   "type": "rests_on",
+   "to": "AM20.S2"
+  },
+  {
+   "from": "AM20.N1",
+   "type": "rests_on",
+   "to": "AM20.S4"
+  },
+  {
+   "from": "AM20.N2",
+   "type": "rests_on",
+   "to": "AM20.N1"
+  },
+  {
+   "from": "AM20.N3",
+   "type": "rests_on",
+   "to": "AM20.N1"
+  },
+  {
+   "from": "AM20.N3",
+   "type": "rests_on",
+   "to": "AM20.S5"
+  },
+  {
+   "from": "AM20.N3",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.H1",
+   "type": "rests_on",
+   "to": "AM20.S3"
+  },
+  {
+   "from": "AM20.H1",
+   "type": "rests_on",
+   "to": "AM20.S5"
+  },
+  {
+   "from": "AM20.H2",
+   "type": "rests_on",
+   "to": "AM20.F8"
+  },
+  {
+   "from": "AM20.H2",
+   "type": "rests_on",
+   "to": "AM20.H1"
+  },
+  {
+   "from": "AM20.H3",
+   "type": "rests_on",
+   "to": "AM20.F1"
+  },
+  {
+   "from": "AM20.H4",
+   "type": "rests_on",
+   "to": "AM20.H1"
+  },
+  {
+   "from": "AM20.H4",
+   "type": "rests_on",
+   "to": "AM20.H3"
+  },
+  {
+   "from": "AM20.H4",
+   "type": "rests_on",
+   "to": "AM20.S7"
+  },
+  {
+   "from": "AM20.H4",
+   "type": "rests_on",
+   "to": "AM20.S8"
+  },
+  {
+   "from": "AM20.L1",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.L2",
+   "type": "rests_on",
+   "to": "AM20.L1"
+  },
+  {
+   "from": "AM20.L2",
+   "type": "rests_on",
+   "to": "AM20.F5"
+  },
+  {
+   "from": "AM20.L3",
+   "type": "rests_on",
+   "to": "AM20.L1"
+  },
+  {
+   "from": "AM20.L4",
+   "type": "rests_on",
+   "to": "AM20.L2"
+  },
+  {
+   "from": "AM20.L5",
+   "type": "rests_on",
+   "to": "AM20.L1"
+  },
+  {
+   "from": "AM20.L5",
+   "type": "rests_on",
+   "to": "AM20.L3"
+  },
+  {
+   "from": "AM20.L6",
+   "type": "rests_on",
+   "to": "AM20.L4"
+  },
+  {
+   "from": "AM20.L6",
+   "type": "rests_on",
+   "to": "AM20.F6"
+  },
+  {
+   "from": "AM20.L6",
+   "type": "rests_on",
+   "to": "AM20.F2"
+  },
+  {
+   "from": "AM20.L7",
+   "type": "rests_on",
+   "to": "AM20.L5"
+  },
+  {
+   "from": "AM20.L7",
+   "type": "rests_on",
+   "to": "AM20.L6"
+  },
+  {
+   "from": "AM20.L8",
+   "type": "rests_on",
+   "to": "AM20.L1"
+  },
+  {
+   "from": "AM20.L9",
+   "type": "rests_on",
+   "to": "AM20.L8"
+  },
+  {
+   "from": "AM20.L9",
+   "type": "rests_on",
+   "to": "AM20.L4"
+  },
+  {
+   "from": "AM20.L10",
+   "type": "rests_on",
+   "to": "AM20.L4"
+  },
+  {
+   "from": "AM20.L10",
+   "type": "rests_on",
+   "to": "AM20.F2"
+  },
+  {
+   "from": "AM20.Y1",
+   "type": "rests_on",
+   "to": "AM20.S1"
+  },
+  {
+   "from": "AM20.Y1",
+   "type": "rests_on",
+   "to": "AM20.F7"
+  },
+  {
+   "from": "AM20.Y2",
+   "type": "rests_on",
+   "to": "AM20.S4"
+  },
+  {
+   "from": "AM20.Y2",
+   "type": "rests_on",
+   "to": "AM20.S5"
+  },
+  {
+   "from": "AM20.Y2",
+   "type": "rests_on",
+   "to": "AM20.Y1"
+  },
+  {
+   "from": "AM20.Y3",
+   "type": "rests_on",
+   "to": "AM20.F7"
+  },
+  {
+   "from": "AM20.Y3",
+   "type": "rests_on",
+   "to": "AM20.Y2"
+  },
+  {
+   "from": "AM20.Y4",
+   "type": "rests_on",
+   "to": "AM20.Y3"
+  },
+  {
+   "from": "AM20.Y4",
+   "type": "rests_on",
+   "to": "AM20.F3"
+  },
+  {
+   "from": "AM20.Y5",
+   "type": "rests_on",
+   "to": "AM20.Y3"
+  },
+  {
+   "from": "AM20.Y5",
+   "type": "rests_on",
+   "to": "AM20.S8"
+  },
+  {
+   "from": "AM20.Y6",
+   "type": "rests_on",
+   "to": "AM20.Y3"
+  },
+  {
+   "from": "AM20.Y6",
+   "type": "rests_on",
+   "to": "AM20.Y4"
+  },
+  {
+   "from": "AM20.Y6",
+   "type": "rests_on",
+   "to": "AM20.Y5"
+  },
+  {
+   "from": "AM20.Y7",
+   "type": "rests_on",
+   "to": "AM20.Y3"
+  },
+  {
+   "from": "AM20.Y7",
+   "type": "rests_on",
+   "to": "AM20.F7"
+  },
+  {
+   "from": "AM20.Y8",
+   "type": "rests_on",
+   "to": "AM20.Y7"
+  },
+  {
+   "from": "AM20.Y9",
+   "type": "rests_on",
+   "to": "AM20.Y8"
+  },
+  {
+   "from": "AM20.Y9",
+   "type": "rests_on",
+   "to": "AM20.L7"
+  },
+  {
+   "from": "AM20.Y9",
+   "type": "rests_on",
+   "to": "AM20.F7"
+  },
+  {
+   "from": "AM20.B10",
+   "type": "rests_on",
+   "to": "AM20.B4"
+  },
+  {
+   "from": "AM20.B10",
+   "type": "rests_on",
+   "to": "AM20.B7"
+  },
+  {
+   "from": "AM20.S10",
+   "type": "rests_on",
+   "to": "AM20.S2"
+  },
+  {
+   "from": "AM20.S10",
+   "type": "rests_on",
+   "to": "AM20.S7"
+  },
+  {
+   "from": "AM20.S10",
+   "type": "rests_on",
+   "to": "AM20.S8"
+  },
+  {
+   "from": "AM20.S11",
+   "type": "rests_on",
+   "to": "AM20.S2"
+  },
+  {
+   "from": "AM20.S11",
+   "type": "rests_on",
+   "to": "AM20.S7"
+  },
+  {
+   "from": "AM20.S11",
+   "type": "rests_on",
+   "to": "AM20.F8"
+  },
+  {
+   "from": "AM20.S12",
+   "type": "rests_on",
+   "to": "AM20.S7"
+  },
+  {
+   "from": "AM20.S12",
+   "type": "rests_on",
+   "to": "AM20.N2"
+  },
+  {
+   "from": "AM20.N3",
+   "type": "contrasts_with",
+   "to": "AM20.N2"
+  },
+  {
+   "from": "AM20.L10",
+   "type": "contrasts_with",
+   "to": "AM20.L9"
+  },
+  {
+   "from": "AM20.F1",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F2",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F3",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F4",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F5",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F6",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F7",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.F8",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "AM20.B1",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B2",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B3",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B4",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B5",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B6",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B7",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B8",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.B9",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.O1",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "AM20.O2",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "AM20.O3",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "AM20.O4",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "AM20.O5",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "AM20.S1",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S2",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S3",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S4",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S5",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S6",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S7",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S8",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S9",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.N1",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "AM20.N2",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "AM20.N3",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "AM20.H1",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "AM20.H2",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "AM20.H3",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "AM20.H4",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "AM20.L1",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L2",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L3",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L4",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L5",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L6",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L7",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L8",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L9",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.L10",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "AM20.Y1",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y2",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y3",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y4",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y5",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y6",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y7",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y8",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.Y9",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "AM20.B10",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "AM20.S10",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S11",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "AM20.S12",
+   "type": "in_unit",
+   "to": "U4"
+  }
+ ],
+ "metrics": [
+  {
+   "concept": "AM20.F1",
+   "cue": "Any characteristic equation of degree 2, any 2x2 eigenvalue polynomial.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$r=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$. $\\;b^2-4ac>0$: two real roots. $=0$: one repeated root $r=-b/(2a)$. $<0$: complex pair $\\lambda\\pm i\\mu$ with $\\lambda=-b/(2a)$, $\\mu=\\sqrt{4ac-b^2}/(2a)$.",
+   "trap": "Lost points before. Divide the WHOLE numerator by $2a$. Keep the sign of $b$: $-b$ flips it.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.F2",
+   "cue": "Inverse Laplace with an irreducible quadratic in the denominator.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$s^2+2s+5=(s+1)^2+4$, so $a=-1$, $b=2$ in table items 9 and 10.",
+   "trap": "The shift is $s-a$: $(s+1)^2$ means $a=-1$, so the answer carries $e^{-t}$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.F3",
+   "cue": "Complex roots (L9, L14) or complex eigenvalues (L19).",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$e^{i\\theta}=\\cos\\theta+i\\sin\\theta$. $\\;e^{(\\lambda+i\\mu)t}=e^{\\lambda t}(\\cos\\mu t+i\\sin\\mu t)$. Unit circle: $\\cos0=1,\\ \\sin0=0,\\ \\cos\\tfrac\\pi2=0,\\ \\sin\\tfrac\\pi2=1,\\ \\cos\\pi=-1$. Division: multiply top and bottom by the conjugate.",
+   "trap": "At $t=0$ every $\\cos$ is 1 and every $\\sin$ is 0. That is what makes initial conditions easy; lost points on unit-circle values before.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.F4",
+   "cue": "\"Verify that ... solves\", \"compute $y'$ and $y''$\".",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$(uv)'=u'v+uv'$. $\\;(f(g(t)))'=f'(g)g'$. $\\;(e^{rt})'=re^{rt}$. $\\;(te^{rt})'=e^{rt}+rte^{rt}$.",
+   "trap": "Product rule twice for $y=vy_1$: $y''=v''y_1+2v'y_1'+vy_1''$ (the middle 2 is the usual slip).",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.F5",
+   "cue": "Any integral; by parts when a polynomial multiplies $e^{-st}$, $\\sin$, or $\\cos$.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$\\int u\\,dv=uv-\\int v\\,du$. $\\;\\int e^{at}dt=\\tfrac1a e^{at}$. $\\;\\int\\tfrac1t dt=\\ln|t|$. $\\;e^{\\ln t}=t$ for $t>0$.",
+   "trap": "Exam 2 printed only the by-parts formula. Do not drop the $+c$ in first-order problems: it is the constant the IC fixes.",
+   "formula_box": "mixed"
+  },
+  {
+   "concept": "AM20.F6",
+   "cue": "$Y(s)$ is a fraction whose denominator is not a single table entry.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Distinct linear: $\\tfrac{A}{s-a}+\\tfrac{B}{s-b}$. Repeated $(s-a)^3$: $\\tfrac{A}{s-a}+\\tfrac{B}{(s-a)^2}+\\tfrac{C}{(s-a)^3}$. Irreducible quadratic: $\\tfrac{As+B}{s^2+bs+c}$. Cover-up: $A=$ (rest of fraction) evaluated at $s=a$.",
+   "trap": "Degree of numerator must be below the denominator. Each repeated power needs its own constant.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.F7",
+   "cue": "$x'=Ax$, fundamental matrices, $(sI-A)^{-1}$.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$. $\\;A^{-1}=\\tfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$. Eigenvalues: $\\det(A-rI)=r^2-(\\operatorname{tr}A)r+\\det A=0$. Eigenvector: a nonzero solution of $(A-rI)\\xi=0$.",
+   "trap": "In the inverse swap the diagonal, negate the off-diagonal. The two rows of $A-rI$ are multiples of each other; if not, the eigenvalue is wrong.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.F8",
+   "cue": "\"Use the initial conditions to determine $c_1, c_2$\".",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Two unknowns: elimination or Cramer. Three or four: add or subtract equations to kill terms (L14 Step 6).",
+   "trap": "Differentiate the general solution BEFORE plugging in $t=0$ for $y'(0)$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.B1",
+   "cue": "Every problem; first thing to read off.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B2",
+   "cue": "\"Classify\", \"state the order\", \"is it linear\".",
+   "given": "An equation.",
+   "find": "ODE or PDE, its order, linear or nonlinear.",
+   "steps": "1. Count independent variables. 2. Find the highest derivative. 3. Check each term for $y^2$, $yy'$, $\\sin y$, $e^y$: any of these means nonlinear.",
+   "formulas": null,
+   "trap": "$t^2y''$ is still linear (coefficient depends on $t$ only). $yy'$ is not.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B3",
+   "cue": "\"Verify that $y_1=t^2$ solves\" (Exam 2 P3a).",
+   "given": "A candidate $y(t)$ and an equation.",
+   "find": "Yes or no.",
+   "steps": "1. Compute $y'$, $y''$. 2. Substitute. 3. Simplify to $0=0$ (or both sides equal).",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B4",
+   "cue": "\"Sketch the direction field\", \"find the equilibrium\", \"terminal velocity\".",
+   "given": null,
+   "find": null,
+   "steps": "Set the right side to zero for equilibria; the sign of $y'$ above and below tells whether solutions move toward or away.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B5",
+   "cue": "\"$y(0)=...$\" next to the equation.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": "The IC point is not always $0$ (Practice P1 uses $y(2)=0$, Exam 2 P2 uses $y(1)$).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B6",
+   "cue": "A word problem with rates, tanks, temperature, drag.",
+   "given": "A tank, a cooling object, a falling body, a population.",
+   "find": "The ODE plus its initial condition.",
+   "steps": "1. Name the unknown and its units. 2. Mixing: $\\frac{dQ}{dt}=(\\text{conc in})(\\text{rate in})-\\frac{Q}{V}(\\text{rate out})$. 3. Cooling: $\\frac{du}{dt}=-k(u-T)$. 4. Falling: $m\\frac{dv}{dt}=mg-\\gamma v$ (quadratic drag: $-\\gamma v^2$). Circuit: $LQ''+RQ'+\\frac1CQ=E(t)$. Interest with deposits: $A'=rA+d$. Tank whose volume changes: $V(t)=V_0+(\\text{in}-\\text{out})t$. 5. Read off the IC. 6. Then pick a method (B8).",
+   "formulas": null,
+   "trap": "Concentration out is $Q/V$, not $Q$. Units on both sides must match.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B7",
+   "cue": "\"Is the equation autonomous?\"",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B8",
+   "cue": "Any first-order equation with no method named.",
+   "given": null,
+   "find": null,
+   "steps": "1. Can it be written $y'+p(t)y=g(t)$? Then integrating factor (O1). 2. Can $y'=f(t,y)$ factor as $X(t)Y(y)$? Then separable (O3). 3. Written $M\\,dx+N\\,dy=0$ with $M_y=N_x$? Exact (O4). 4. $M_y\\neq N_x$ but $(M_y-N_x)/N$ depends on $x$ only (or $(N_x-M_y)/M$ on $y$ only)? Integrating factor for exactness (O5).",
+   "formulas": null,
+   "trap": "A sum like $2y+4-x$ is not a product, so not separable; it is linear.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B9",
+   "cue": "\"Linearize\", pendulum, small angle.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.O1",
+   "cue": "$y$ and $y'$ appear only to the first power and the $y$ term has a function of $t$ in front: \"$ty'+2y=...$\".",
+   "given": "$y'+p(t)y=g(t)$ (maybe after dividing), possibly an IC.",
+   "find": "$y(t)$, and the interval where it is valid.",
+   "steps": "1. Canonical form: divide by the coefficient of $y'$; read off $p$, $g$. 2. $\\mu=e^{\\int p\\,dt}$ (no constant needed). 3. $(\\mu y)'=\\mu g$. 4. Integrate: $\\mu y=\\int\\mu g\\,dt+c$. 5. Divide by $\\mu$. 6. IC gives $c$. 7. Interval: largest open interval around $t_0$ where $p$ and $g$ are continuous (O2).",
+   "formulas": "$\\mu(t)=\\exp\\left(\\int p(t)\\,dt\\right)$, $\\;y=\\frac{1}{\\mu(t)}\\left[\\int\\mu(t)g(t)\\,dt+c\\right]$.",
+   "trap": "Divide by the leading coefficient FIRST ($ty'+2y$ gives $p=2/t$). $e^{2\\ln t}=t^2$, not $2t$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.O2",
+   "cue": "\"Give the interval on which the solution is valid\", \"$t>0$\".",
+   "given": null,
+   "find": null,
+   "steps": "Find where $p$ or $g$ blows up (zeros of denominators, logs of non-positives). Take the piece containing $t_0$.",
+   "formulas": null,
+   "trap": "Use $p$ and $g$ AFTER dividing into canonical form.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.O3",
+   "cue": "Right side factors into $x$ part times $y$ part; \"show that the equation is separable\".",
+   "given": "$y'=$ (function of $x$) times (function of $y$), possibly an IC.",
+   "find": "Implicit solution, then explicit $y$, the right branch, and the interval.",
+   "steps": "1. Separate: $g(y)\\,dy=f(x)\\,dx$. 2. Integrate both sides; one $+c$. 3. IC gives $c$ (implicit solution). 4. Solve for $y$ (often a quadratic in $y$: complete the square or use F1). 5. Pick the $\\pm$ branch that matches $y(x_0)$. 6. Interval: where the expression under the root is $>0$ (and $g(y)\\neq0$), containing $x_0$.",
+   "formulas": null,
+   "trap": "Branch: plug $x_0$ in and check the sign. Interval needs strictly positive under the root (derivative must exist).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.O4",
+   "cue": "Written as \"$(\\dots)dx+(\\dots)dy=0$\".",
+   "given": "$M(x,y)\\,dx+N(x,y)\\,dy=0$.",
+   "find": "$\\psi(x,y)=c$, maybe $c$ from an IC, maybe $dy/dx$ at a point.",
+   "steps": "1. Read off $M$, $N$. 2. Check $M_y=N_x$. 3. $\\psi=\\int M\\,dx+h(y)$. 4. $\\psi_y=N$ gives $h'(y)$; integrate. 5. Answer $\\psi(x,y)=c$. 6. IC gives $c$. 7. $dy/dx=-M/N$ at a point.",
+   "formulas": "Exact when $M_y=N_x$. $\\;\\psi_x=M,\\ \\psi_y=N$.",
+   "trap": "$h'(y)$ must depend on $y$ only; if an $x$ survives, there is an algebra slip or it is not exact.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.O5",
+   "cue": "\"Show that the equation is not exact\", then \"show it depends on $x$ alone\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Show $M_y\\neq N_x$. 2. Compute $(M_y-N_x)/N$; if it depends on $x$ only, $\\mu(x)=e^{\\int (M_y-N_x)/N\\,dx}$. Else try $(N_x-M_y)/M$ in $y$ only. 3. Multiply, re-check exactness. 4. Run O4.",
+   "formulas": "$\\mu(x)=\\exp\\int\\frac{M_y-N_x}{N}dx$, $\\;\\mu(y)=\\exp\\int\\frac{N_x-M_y}{M}dy$.",
+   "trap": "Order of subtraction differs between the $x$ and $y$ versions.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S1",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S2",
+   "cue": "$ay''+by'+cy=0$ with numbers for $a,b,c$ and $b^2-4ac>0$.",
+   "given": "Constant coefficients, homogeneous, two ICs.",
+   "find": "$y(t)$; often also where $y'=0$, the min/max value, the limit as $t\\to\\infty$.",
+   "steps": "1. Write $ar^2+br+c=0$. 2. Roots (F1). 3. Real distinct: $y=c_1e^{r_1t}+c_2e^{r_2t}$. 4. $y'=c_1r_1e^{r_1t}+c_2r_2e^{r_2t}$. 5. ICs give $c_1,c_2$ (F8). 6. Readings: $y'=0$ solve for $t$ with logs; long-run limit is set by the largest root with nonzero coefficient.",
+   "formulas": "$y=c_1e^{r_1t}+c_2e^{r_2t}$",
+   "trap": "If the positive-root coefficient is 0, the limit is 0, not infinity.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S3",
+   "cue": "\"Find the longest interval on which the IVP is certain to have a unique solution\".",
+   "given": null,
+   "find": null,
+   "steps": "Divide by the leading coefficient, list discontinuities of $p,q,g$, take the piece containing $t_0$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S5",
+   "cue": "\"Compute the Wronskian\", \"confirm they form a fundamental set\".",
+   "given": "Two (or three) solutions.",
+   "find": "$W$, and whether they form a fundamental set.",
+   "steps": "1. Write the matrix of functions over their derivatives. 2. Determinant. 3. Nonzero means fundamental set / linearly independent.",
+   "formulas": "$W=y_1y_2'-y_1'y_2$; for three, the 3x3 determinant of rows $y$, $y'$, $y''$.",
+   "trap": "For $e^{\\lambda t}\\cos\\mu t$ and $e^{\\lambda t}\\sin\\mu t$: $W=\\mu e^{2\\lambda t}$. For $e^{r_1t},e^{r_2t},e^{r_3t}$: $W=e^{(r_1+r_2+r_3)t}(r_2-r_1)(r_3-r_1)(r_3-r_2)$. Caveat (L8 P8): $W\\equiv0$ proves dependence only for SOLUTIONS of one equation; $t^2$ and $t|t|$ have $W=0$ yet are independent.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S6",
+   "cue": "\"Show that the Wronskian has the form Abel's theorem predicts\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Divide to get $p$. 2. $W=ce^{-\\int p}$. 3. Match against a computed $W$ to find $c$.",
+   "formulas": "$W=c\\,e^{-\\int p(t)\\,dt}$",
+   "trap": "Minus sign in the exponent. For $y''+2y'+5y=0$, $p=2$ so $W=ce^{-2t}$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S7",
+   "cue": "$b^2-4ac<0$.",
+   "given": null,
+   "find": null,
+   "steps": "1. Roots by F1, negative discriminant. 2. $y=e^{\\lambda t}(c_1\\cos\\mu t+c_2\\sin\\mu t)$. 3. $y(0)=c_1$. 4. $y'(0)=\\lambda c_1+\\mu c_2$.",
+   "formulas": "$y=e^{\\lambda t}(c_1\\cos\\mu t+c_2\\sin\\mu t)$",
+   "trap": "$\\mu$ is the coefficient of $i$, positive; do not put $i$ in the final answer.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S8",
+   "cue": "$b^2-4ac=0$.",
+   "given": null,
+   "find": null,
+   "steps": "$y=(c_1+c_2t)e^{rt}$; $y(0)=c_1$, $y'(0)=rc_1+c_2$.",
+   "formulas": "$e^{rt},\\ te^{rt}$",
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.S9",
+   "cue": "\"$y_1(t)=\\dots$ is one solution\", coefficients like $t^2y''-3ty'+4y$.",
+   "given": "An equation with $t$-dependent coefficients and one solution $y_1$.",
+   "find": "$y_2$, the general solution, $W$.",
+   "steps": "1. Verify $y_1$ (B3). 2. $y=vy_1$, $y'=v'y_1+vy_1'$, $y''=v''y_1+2v'y_1'+vy_1''$. 3. Substitute; the $v$ terms cancel because $y_1$ solves it. 4. Set $w=v'$: first-order (separable or linear) in $w$. 5. Solve for $w$, integrate for $v$ (drop constants). 6. $y_2=vy_1$. 7. Check $W\\neq0$.",
+   "formulas": "Shortcut (L10 Eq. 3): $y_2=y_1\\int\\frac{e^{-\\int p\\,dt}}{y_1^2}\\,dt$, with $p$ from the form $y''+py'+qy=0$.",
+   "trap": "If the $v$ term does not cancel, there is a derivative slip.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.N1",
+   "cue": "Right side $g(t)\\neq0$.",
+   "given": null,
+   "find": null,
+   "steps": "Solve the homogeneous equation first, then find any one $Y$, then apply ICs to the SUM.",
+   "formulas": null,
+   "trap": "Apply the ICs only after adding $Y$.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.N2",
+   "cue": "Constant coefficients and a \"nice\" right side.",
+   "given": "$ay''+by'+cy=g(t)$, $g$ polynomial / $e^{\\alpha t}$ / $\\cos\\beta t$, $\\sin\\beta t$ or products.",
+   "find": "$Y$, then the full solution.",
+   "steps": "1. Homogeneous roots. 2. Shape: polynomial deg $n$ gives $A_nt^n+\\dots+A_0$; $e^{\\alpha t}$ gives $Ae^{\\alpha t}$; $\\cos\\beta t$ or $\\sin\\beta t$ gives $A\\cos\\beta t+B\\sin\\beta t$. 3. If any term of the guess solves the homogeneous equation, multiply by $t^k$ (smallest $k$ that fixes it). 4. Substitute, match coefficients. 5. Add to homogeneous, ICs.",
+   "formulas": "$Y=t^k e^{\\alpha t}P(t)$ or $t^k e^{\\alpha t}(a\\cos\\beta t+b\\sin\\beta t)$, $k$ smallest so no term solves the homogeneous equation.",
+   "trap": "Forgetting the $t^k$ when $\\alpha$ is a characteristic root. Guess both $\\cos$ and $\\sin$ even if $g$ has only one.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.N3",
+   "cue": "$g$ like $\\tan t$, $\\sec t$, $1/t$, $e^t/t$; or \"use variation of parameters\".",
+   "given": "$y''+p(t)y'+q(t)y=g(t)$ and homogeneous $y_1,y_2$.",
+   "find": "$Y$.",
+   "steps": "1. Leading coefficient must be 1 (divide; $g$ changes). 2. $W=y_1y_2'-y_1'y_2$. 3. $u_1'=-y_2g/W$, $u_2'=y_1g/W$. 4. Integrate (constants not needed). 5. $Y=u_1y_1+u_2y_2$.",
+   "formulas": "$u_1'=-\\frac{y_2g}{W}$, $u_2'=\\frac{y_1g}{W}$, $Y=u_1y_1+u_2y_2$.",
+   "trap": "Divide by the coefficient of $y''$ first ($t^2y''-2ty'+2y=t^3$ gives $g=t$). The minus sign sits on $u_1'$. For $y''+y=g$ with zero ICs it collapses to the convolution $y=\\int_0^t\\sin(t-s)g(s)\\,ds$ (L12 P9).",
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.H1",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.H2",
+   "cue": "\"Determine whether the functions are linearly independent\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Set the combination to zero. 2. Group by powers of $t$. 3. Each coefficient $=0$. 4. Only $k=0$: independent; a nonzero solution: dependent (give the $k$s). Or: $W\\neq0$ somewhere means independent.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.H3",
+   "cue": "Cubic or quartic characteristic polynomial; exam hint \"$r=1$ is a root\".",
+   "given": null,
+   "find": null,
+   "steps": "1. List candidates. 2. Plug in until one gives 0. 3. Synthetic division. 4. Repeat or factor the quadratic. Grouping also works: $r^3-r^2+r-1=r^2(r-1)+(r-1)=(r-1)(r^2+1)$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.H4",
+   "cue": "$y^{(3)}$ or $y^{(4)}$ with constant coefficients.",
+   "given": null,
+   "find": null,
+   "steps": "1. Characteristic polynomial. 2. Factor completely (H3). 3. Write one solution per root count. 4. Differentiate up to order $n-1$. 5. ICs at $t=0$ give an $n\\times n$ system. 6. Optional: Wronskian at 0 nonzero confirms a fundamental set.",
+   "formulas": null,
+   "trap": "$r^4+1=0$ has four complex roots $\\frac{\\pm1\\pm i}{\\sqrt2}$. $r^2+1$ factor gives $\\cos t$, $\\sin t$ ($\\lambda=0$).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L1",
+   "cue": "\"State the definition and the two conditions\" (Exam 2 P5a).",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": "Definition was given in the box; the two conditions were not.",
+   "formula_box": "mixed"
+  },
+  {
+   "concept": "AM20.L2",
+   "cue": "\"Starting from the definition, show that...\".",
+   "given": null,
+   "find": null,
+   "steps": "$e^{at}$: combine to $e^{(a-s)t}$, integrate, limit is 0 when $s>a$, giving $\\frac1{s-a}$. $\\;t$: by parts $u=t$, $dv=e^{-st}dt$, using $te^{-st}\\to0$, giving $\\frac1{s^2}$, $s>0$. $\\;t^n$: recursion $\\mathcal L\\{t^n\\}=\\frac ns\\mathcal L\\{t^{n-1}\\}$. $\\;\\sin at$: by parts twice and solve for the integral. $\\;\\cosh at=\\frac{e^{at}+e^{-at}}2$.",
+   "formulas": "$\\mathcal L\\{t\\,f(t)\\}=-F'(s)$ (L15 P10). Piecewise $f$: split $\\int_0^\\infty$ at each jump. Exponential order: exhibit $K,a$ with $|f|\\le Ke^{at}$ ($t^2\\le 2e^{t}$ works); $e^{t^2}$ has no such bound.",
+   "trap": "Always state the range ($s>a$, $s>0$, $s>|a|$ for cosh/sinh).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L3",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "AM20.L4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "1: $1\\to\\frac1s$ ($s>0$). 2: $e^{at}\\to\\frac1{s-a}$ ($s>a$). 3: $t^n\\to\\frac{n!}{s^{n+1}}$. 5: $\\sin at\\to\\frac a{s^2+a^2}$. 6: $\\cos at\\to\\frac s{s^2+a^2}$. 7: $\\sinh at\\to\\frac a{s^2-a^2}$ ($s>|a|$). 8: $\\cosh at\\to\\frac s{s^2-a^2}$. 9: $e^{at}\\sin bt\\to\\frac b{(s-a)^2+b^2}$. 10: $e^{at}\\cos bt\\to\\frac{s-a}{(s-a)^2+b^2}$. 11: $t^ne^{at}\\to\\frac{n!}{(s-a)^{n+1}}$. 12: $u_c(t)\\to\\frac{e^{-cs}}s$. 13: $u_c(t)f(t-c)\\to e^{-cs}F(s)$. 14: $e^{ct}f(t)\\to F(s-c)$.",
+   "trap": "Exam 2 printed only items 1, 5, 6. Memorize 2, 3, 9-14.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.L5",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$\\mathcal L\\{y'\\}=sY-y(0)$, $\\;\\mathcal L\\{y''\\}=s^2Y-sy(0)-y'(0)$, $\\;\\mathcal L\\{y^{(n)}\\}=s^nY-s^{n-1}y(0)-\\dots-y^{(n-1)}(0)$.",
+   "trap": null,
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "AM20.L6",
+   "cue": "\"Find $\\mathcal L^{-1}\\{\\dots\\}$\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Partial fractions (F6). 2. Irreducible quadratic: complete the square (F2), split numerator into $(s-a)$ part and constant part. 3. Match items 2, 3, 5, 6, 9-11. 4. Factor $e^{-cs}$ means step shift (L9).",
+   "formulas": null,
+   "trap": "Fix constants: $\\frac{1}{s^2+4}=\\frac12\\cdot\\frac2{s^2+4}\\to\\frac12\\sin2t$.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L7",
+   "cue": "\"Use the Laplace transform to solve\", step-function forcing, ICs at 0.",
+   "given": "Linear constant-coefficient IVP with ICs at $t=0$, possibly discontinuous forcing.",
+   "find": "$y(t)$.",
+   "steps": "1. Transform each term (L5, table). 2. Insert ICs. 3. Collect $Y(s)$: $Y=\\frac{\\text{IC terms}+G(s)}{as^2+bs+c}$. 4. Partial fractions. 5. Invert term by term.",
+   "formulas": null,
+   "trap": "The denominator is the characteristic polynomial; its roots must match what S2/S7 would give.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L8",
+   "cue": "A function given by cases on $t$.",
+   "given": null,
+   "find": null,
+   "steps": "1. List switch points and values. 2. $f=f_0+(f_1-f_0)u_{c_1}+(f_2-f_1)u_{c_2}+\\dots$. 3. $u_0=1$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L9",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "Forward: write the term as $g(t)u_c$, rewrite $g(t)=f(t-c)$ (substitute $t=\\tau+c$), transform $f$, multiply by $e^{-cs}$. Inverse: strip $e^{-cs}$, invert the rest to $f(t)$, answer $u_c(t)f(t-c)$, then write piecewise.",
+   "formulas": null,
+   "trap": "You must shift the argument: $u_\\pi(t)\\sin t=-u_\\pi(t)\\sin(t-\\pi)$.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.L10",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y1",
+   "cue": "\"Write as a system of first-order equations\".",
+   "given": null,
+   "find": null,
+   "steps": "1. $x_1=y$, $x_2=y'$, ..., $x_n=y^{(n-1)}$. 2. $x_1'=x_2$, ..., $x_{n-1}'=x_n$. 3. Solve the original for $y^{(n)}$ to get $x_n'$. 4. Matrix form $x'=Ax$ (+ $g$).",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y3",
+   "cue": "$x'=Ax$, eigenvalues real and different. Symmetric $A$: always real eigenvalues, orthogonal eigenvectors.",
+   "given": "Constant matrix $A$, maybe $x(0)$.",
+   "find": "General solution, constants, phase-plane type.",
+   "steps": "1. $\\det(A-rI)=0$. 2. For each $r$, solve $(A-rI)\\xi=0$. 3. $x=c_1\\xi^{(1)}e^{r_1t}+c_2\\xi^{(2)}e^{r_2t}$. 4. $x(0)=c_1\\xi^{(1)}+c_2\\xi^{(2)}$, solve. 5. Check $W\\neq0$.",
+   "formulas": null,
+   "trap": "Opposite signs: saddle. Same sign: node (both negative stable).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y4",
+   "cue": "Discriminant of $r^2-(\\operatorname{tr}A)r+\\det A$ is negative. Your Todoist cue: real $A$, complex conjugate eigenvalues.",
+   "given": null,
+   "find": null,
+   "steps": "1. Eigenvalues. 2. Eigenvector for $\\lambda+i\\mu$: $\\xi=a+ib$. 3. Expand $(a+ib)e^{\\lambda t}(\\cos\\mu t+i\\sin\\mu t)$. 4. $u=e^{\\lambda t}(a\\cos\\mu t-b\\sin\\mu t)$, $v=e^{\\lambda t}(a\\sin\\mu t+b\\cos\\mu t)$. 5. $x=c_1u+c_2v$.",
+   "formulas": null,
+   "trap": "$\\lambda<0$ spiral in (stable), $\\lambda>0$ spiral out, $\\lambda=0$ center.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y5",
+   "cue": "$(\\operatorname{tr}A)^2=4\\det A$.",
+   "given": null,
+   "find": null,
+   "steps": "1. $r$ double. 2. $\\xi$ from $(A-rI)\\xi=0$. 3. Solve $(A-rI)\\eta=\\xi$ (one free entry, set it to 0). 4. $x=c_1\\xi e^{rt}+c_2(\\xi te^{rt}+\\eta e^{rt})$.",
+   "formulas": null,
+   "trap": "Not $\\xi te^{rt}$ alone (the scalar analogy fails without $\\eta$).",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y6",
+   "cue": "\"Describe the behavior\", \"for which $\\alpha$...\", L19 phase-plane diagnostic.",
+   "given": null,
+   "find": null,
+   "steps": "$\\det A<0$: saddle. $\\det A>0$ and $(\\operatorname{tr})^2>4\\det$: node, stable if $\\operatorname{tr}<0$. $(\\operatorname{tr})^2<4\\det$: spiral (center if $\\operatorname{tr}=0$). Parameter problems: split by the sign of the discriminant.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y7",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "1. Solutions as columns of $\\Psi$. 2. $\\Psi(0)$. 3. Invert (F7). 4. $\\Phi=\\Psi\\Psi(0)^{-1}$. 5. Check $\\Phi(0)=I$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y8",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "Usually $\\Psi(t)\\Psi(0)^{-1}$ (Y7). Diagonal $A$: exponentiate the diagonal. $A=\\lambda I+N$ with $N^2=0$: $e^{At}=e^{\\lambda t}(I+Nt)$ ($\\lambda I$ and $N$ commute). Diagonalizable $A=PDP^{-1}$: $e^{At}=Pe^{Dt}P^{-1}$. Series when $A^k$ has a pattern.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.Y9",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "1. Transform. 2. $(sI-A)X=x(0)+G$. 3. Invert $sI-A$ (F7). 4. Multiply. 5. Partial fractions per component. 6. Invert. 7. Check $x(0)$.",
+   "formulas": "$sX-x(0)=AX+G$, so $X(s)=(sI-A)^{-1}[x(0)+G(s)]$.",
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.B10",
+   "cue": "\"Find every equilibrium ... classify each as stable or unstable\".",
+   "given": "$y'=f(y)$.",
+   "find": "Every equilibrium and whether it is stable, unstable or semistable.",
+   "steps": "1. Solve $f(y)=0$. 2. Mark them on a line. 3. Test the sign of $f$ in each interval (plug a number in). 4. Arrows toward from both sides: stable; away on both: unstable; mixed: semistable.",
+   "formulas": null,
+   "trap": "Use the sign of $f(y)$, not of $y$.",
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S10",
+   "cue": "\"Find an equation whose general solution is ...\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Read the roots: $e^{3t}\\to3$; $e^{-2t}\\cos3t\\to-2\\pm3i$; $t e^{rt}\\to r$ twice; $1,t\\to0$ twice. 2. Multiply factors: $(r-3)(r+1)$; complex pair gives $(r+2)^2+9$. 3. Expand and replace $r^k$ by $y^{(k)}$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S11",
+   "cue": "\"Determine for which $\\alpha$ the solution tends to zero\", \"describe the behavior as $t\\to\\infty$\".",
+   "given": null,
+   "find": null,
+   "steps": "1. General solution. 2. Constants in terms of the ICs ($\\alpha$, $\\beta$). 3. Set the coefficients of the growing terms to 0 and solve for the IC. 4. For a parameter $a$: decay for all solutions exactly when every root has negative real part.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "AM20.S12",
+   "cue": "Spring, damping, \"quasi-period\", forcing frequency equal to the natural one.",
+   "given": null,
+   "find": null,
+   "steps": "Quasi-period: roots (F1), $T_d=2\\pi/\\mu$. Resonance: guess $t(A\\cos\\omega t+B\\sin\\omega t)$ (N2 with $k=1$), or Laplace (L7). Answer for $y''+9y=12\\cos3t$, zero ICs: $y=2t\\sin3t$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  }
+ ],
+ "lineage": [
+  {
+   "concept": "AM20.F1",
+   "source": "Review 01; Exam 1/Practice Exam 1 formula box",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F2",
+   "source": "L17 section 17.5",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F3",
+   "source": "Review 01",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F4",
+   "source": "Review 06",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F5",
+   "source": "Review 07",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F6",
+   "source": "L16 sections 16.3-16.5",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F7",
+   "source": "Review 03, 04, 05",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.F8",
+   "source": "Review 04",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B1",
+   "source": "L1 sections 1.1, 1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B2",
+   "source": "L2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B3",
+   "source": "L1, L10",
+   "seen_on": "Exam 2 P3(a)"
+  },
+  {
+   "concept": "AM20.B4",
+   "source": "L1 section 1.4",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B5",
+   "source": "L1, L3, L7",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B6",
+   "source": "L1 section 1.2, L5 sections 5.1-5.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B7",
+   "source": "L5 section 5.4",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B8",
+   "source": "L5 section 5.5",
+   "seen_on": "L5 Example 8 (falling object, population, $y'=2y+4-x$)"
+  },
+  {
+   "concept": "AM20.B9",
+   "source": "L2 section 2.5",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.O1",
+   "source": "L3",
+   "seen_on": "Exam 1 P2, Practice Exam 1 P2"
+  },
+  {
+   "concept": "AM20.O2",
+   "source": "L3, L8 Theorem 1",
+   "seen_on": "Exam 1 P2(e)"
+  },
+  {
+   "concept": "AM20.O3",
+   "source": "L4",
+   "seen_on": "Exam 1 P1, Practice Exam 1 P1"
+  },
+  {
+   "concept": "AM20.O4",
+   "source": "L6",
+   "seen_on": "Exam 1 P3, Practice Exam 1 P2(d,e)"
+  },
+  {
+   "concept": "AM20.O5",
+   "source": "L6",
+   "seen_on": "Exam 1 P4"
+  },
+  {
+   "concept": "AM20.S1",
+   "source": "L7 sections 7.1-7.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S2",
+   "source": "L7 section 7.4",
+   "seen_on": "Exam 1 P5, Practice Exam 1 P3"
+  },
+  {
+   "concept": "AM20.S3",
+   "source": "L8 Theorem 1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S4",
+   "source": "L7 Theorem 1, L8 Theorem 2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S5",
+   "source": "L8 section 8.3",
+   "seen_on": "Exam 2 P1(d), P2(d), P3(e), P4(d)"
+  },
+  {
+   "concept": "AM20.S6",
+   "source": "L8 section 8.4",
+   "seen_on": "Exam 2 P2(e)"
+  },
+  {
+   "concept": "AM20.S7",
+   "source": "L9 section 9.1",
+   "seen_on": "Exam 2 P2"
+  },
+  {
+   "concept": "AM20.S8",
+   "source": "L9 section 9.2-9.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S9",
+   "source": "L10",
+   "seen_on": "Exam 2 P3"
+  },
+  {
+   "concept": "AM20.N1",
+   "source": "L11 Theorem 1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.N2",
+   "source": "L11 section 11.2",
+   "seen_on": "Exam 2 P4(b)"
+  },
+  {
+   "concept": "AM20.N3",
+   "source": "L12",
+   "seen_on": "Exam 2 P4(d,e)"
+  },
+  {
+   "concept": "AM20.H1",
+   "source": "L13 sections 13.1-13.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.H2",
+   "source": "L13 section 13.3-13.4",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.H3",
+   "source": "L14 section 14.2",
+   "seen_on": "Exam 2 P1(b)"
+  },
+  {
+   "concept": "AM20.H4",
+   "source": "L14",
+   "seen_on": "Exam 2 P1"
+  },
+  {
+   "concept": "AM20.L1",
+   "source": "L15 sections 15.1-15.2",
+   "seen_on": "Exam 2 P5(a)"
+  },
+  {
+   "concept": "AM20.L2",
+   "source": "L15 examples",
+   "seen_on": "Exam 2 P5(b,c,e)"
+  },
+  {
+   "concept": "AM20.L3",
+   "source": "L15 Theorem 2",
+   "seen_on": "Exam 2 P5(d)"
+  },
+  {
+   "concept": "AM20.L4",
+   "source": "L16 section 16.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L5",
+   "source": "L16 Theorem 1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L6",
+   "source": "L16 section 16.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L7",
+   "source": "L16 Steps 1-6",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L8",
+   "source": "L17 sections 17.1-17.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L9",
+   "source": "L17 Theorem 1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.L10",
+   "source": "L17 Theorem 2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y1",
+   "source": "L18 section 18.1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y2",
+   "source": "L18 section 18.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y3",
+   "source": "L18 section 18.3, L19 section 19.1",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y4",
+   "source": "L19 section 19.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y5",
+   "source": "L19 section 19.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y6",
+   "source": "L18 section 18.4, L19 examples",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y7",
+   "source": "L20 sections 20.1-20.2",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y8",
+   "source": "L20 section 20.3",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.Y9",
+   "source": "L20 section 20.4",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.B10",
+   "source": "L1 P5, P9; L5 P2, P7, P10",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S10",
+   "source": "L7 P5, L9 P8, L13 P9, L14 P8",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S11",
+   "source": "L7 P6, P8, P10; L9 P10; L14 P10",
+   "seen_on": null
+  },
+  {
+   "concept": "AM20.S12",
+   "source": "L9 P9, L11 P10, L16 P10",
+   "seen_on": null
+  }
+ ],
+ "certification": [
+  {
+   "concept": "AM20.F1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.F7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": false
+   }
+  },
+  {
+   "concept": "AM20.F8",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B8",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B9",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.O1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.O2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.O3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.O4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.O5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": false
+   }
+  },
+  {
+   "concept": "AM20.S2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S8",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S9",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.N1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.N2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.N3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.H1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.H2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.H3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.H4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L8",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L9",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.L10",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y8",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.Y9",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.B10",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S10",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S11",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "AM20.S12",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  }
+ ],
+ "routes": [
+  {
+   "cue": "$y'=f(x)/g(y)$ or $y'$ = ($x$ part)($y$ part)",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  {
+   "cue": "$y'+p(t)y=g(t)$, or $ty'+2y=\\dots$ (first power of $y$, function of $t$ in front)",
+   "go": [
+    "AM20.O1",
+    "AM20.O2"
+   ]
+  },
+  {
+   "cue": "$M\\,dx+N\\,dy=0$",
+   "go": [
+    "AM20.O4",
+    "AM20.O5"
+   ]
+  },
+  {
+   "cue": "first-order equation, no method named",
+   "go": [
+    "AM20.B8"
+   ]
+  },
+  {
+   "cue": "word problem: tank, concentration, cooling, drag, population",
+   "go": [
+    "AM20.B6",
+    "AM20.B8"
+   ]
+  },
+  {
+   "cue": "\"classify\", \"order\", \"linear?\"",
+   "go": [
+    "AM20.B2",
+    "AM20.B7"
+   ]
+  },
+  {
+   "cue": "$ay''+by'+cy=0$, numbers for $a,b,c$",
+   "go": [
+    "AM20.S2",
+    "AM20.S7",
+    "AM20.S8"
+   ]
+  },
+  {
+   "cue": "\"$y_1=\\dots$ is a solution\", coefficients depend on $t$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  {
+   "cue": "\"Wronskian\", \"fundamental set\", \"linearly independent\"",
+   "go": [
+    "AM20.S5",
+    "AM20.S6",
+    "AM20.H2"
+   ]
+  },
+  {
+   "cue": "\"interval where a unique solution is certain\"",
+   "go": [
+    "AM20.O2",
+    "AM20.S3",
+    "AM20.H1"
+   ]
+  },
+  {
+   "cue": "$ay''+by'+cy=g(t)$, $g$ polynomial / exponential / sine / cosine",
+   "go": [
+    "AM20.N1",
+    "AM20.N2"
+   ]
+  },
+  {
+   "cue": "right side like $\\sec t$, $\\tan t$, $1/t$; or \"variation of parameters\"",
+   "go": [
+    "AM20.N1",
+    "AM20.N3"
+   ]
+  },
+  {
+   "cue": "$y^{(3)}$ or higher, constant coefficients",
+   "go": [
+    "AM20.H3",
+    "AM20.H4"
+   ]
+  },
+  {
+   "cue": "\"from the definition\", \"$\\mathcal L\\{\\cdot\\}$\"",
+   "go": [
+    "AM20.L1",
+    "AM20.L2",
+    "AM20.L3"
+   ]
+  },
+  {
+   "cue": "\"use the Laplace transform to solve\", ICs at 0",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  {
+   "cue": "\"$\\mathcal L^{-1}$\", a fraction in $s$",
+   "go": [
+    "AM20.L6",
+    "AM20.F6",
+    "AM20.F2"
+   ]
+  },
+  {
+   "cue": "piecewise forcing, $u_c(t)$, $e^{-cs}$",
+   "go": [
+    "AM20.L8",
+    "AM20.L9"
+   ]
+  },
+  {
+   "cue": "$(s-a)^2+b^2$ in a denominator",
+   "go": [
+    "AM20.L10",
+    "AM20.F2"
+   ]
+  },
+  {
+   "cue": "\"write as a first-order system\"",
+   "go": [
+    "AM20.Y1"
+   ]
+  },
+  {
+   "cue": "$x'=Ax$",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y4",
+    "AM20.Y5",
+    "AM20.Y6"
+   ]
+  },
+  {
+   "cue": "\"fundamental matrix\", $\\Phi$, $e^{At}$",
+   "go": [
+    "AM20.Y7",
+    "AM20.Y8"
+   ]
+  },
+  {
+   "cue": "$x'=Ax+g(t)$",
+   "go": [
+    "AM20.Y9"
+   ]
+  },
+  {
+   "cue": "$y'=f(y)$, \"equilibrium\", \"stable\"",
+   "go": [
+    "AM20.B10"
+   ]
+  },
+  {
+   "cue": "\"find an equation whose general solution is\"",
+   "go": [
+    "AM20.S10"
+   ]
+  },
+  {
+   "cue": "\"for which $\\alpha$ does the solution tend to 0\", \"behavior as $t\\to\\infty$\"",
+   "go": [
+    "AM20.S11"
+   ]
+  },
+  {
+   "cue": "spring, damping, quasi-period, resonance",
+   "go": [
+    "AM20.S12"
+   ]
+  }
+ ],
+ "practice": {
+  "L01P1": {
+   "given": "Show $y=4e^{5t}$ satisfies $y'=5y$",
+   "go": [
+    "AM20.B3"
+   ]
+  },
+  "L01P2": {
+   "given": "Show $y=3e^{-2t}+1$ solves $y'=-2y+2$, $y(0)=4$",
+   "go": [
+    "AM20.B3",
+    "AM20.B5"
+   ]
+  },
+  "L01P3": {
+   "given": "Name independent and dependent variable and order of three equations",
+   "go": [
+    "AM20.B1",
+    "AM20.B2"
+   ]
+  },
+  "L01P4": {
+   "given": "$m=4$, $\\gamma=2$, $g=9.8$: write the ODE for $v$ and find terminal velocity without solving",
+   "go": [
+    "AM20.B6",
+    "AM20.B4"
+   ]
+  },
+  "L01P5": {
+   "given": "$y'=y-2$: slopes at $y=0..4$, equilibrium, toward or away",
+   "go": [
+    "AM20.B4",
+    "AM20.B10"
+   ]
+  },
+  "L01P6": {
+   "given": "$y'=t-y$: slopes on a 3x3 grid, where the slope is 0",
+   "go": [
+    "AM20.B4"
+   ]
+  },
+  "L01P7": {
+   "given": "Solve $v'=9.8-0.5v$, $v(0)=0$, compute $v(4)$",
+   "go": [
+    "AM20.O3",
+    "AM20.O1"
+   ]
+  },
+  "L01P8": {
+   "given": "$p'=0.3p-60$, $p(0)=100$: solve, behavior, when $p=0$",
+   "go": [
+    "AM20.O1",
+    "AM20.B6"
+   ]
+  },
+  "L01P9": {
+   "given": "$y'=y(3-y)$: equilibria, signs, stability",
+   "go": [
+    "AM20.B10"
+   ]
+  },
+  "L01P10": {
+   "given": "Dropped from 100 m: distance $x(t)$, time to ground, impact speed",
+   "go": [
+    "AM20.B6",
+    "AM20.O3"
+   ]
+  },
+  "L01P11": {
+   "given": "Verify $v=\\frac{mg}{\\gamma}(1-e^{-\\gamma t/m})$ solves $mv'=mg-\\gamma v$, $v(0)=0$",
+   "go": [
+    "AM20.B3",
+    "AM20.B6"
+   ]
+  },
+  "L01P12": {
+   "given": "Measured $v=30(1-e^{-t/3})$, $m=6$: find $\\gamma$ and $g$",
+   "go": [
+    "AM20.B6"
+   ]
+  },
+  "L01P13": {
+   "given": "Object thrown up at 10 m/s with drag: $v(t)$, top of flight",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L01P14": {
+   "given": "Attendance model $p'=\\frac12p-100$: smallest $p_0$ for growth to 150",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L01P15": {
+   "given": "$y'=\\frac{x-y}{1+x^2}$: curve where the slope is 1",
+   "go": [
+    "AM20.B4"
+   ]
+  },
+  "L01P16": {
+   "given": "Released 300 m up with $v(0)=49$: $v(t)$, landing time",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L02P1": {
+   "given": "Classify $y''+3y'+2y=e^t$ four ways, time-varying?",
+   "go": [
+    "AM20.B2",
+    "AM20.B7"
+   ]
+  },
+  "L02P2": {
+   "given": "Classify the heat equation $T_t=\\kappa T_{xx}$",
+   "go": [
+    "AM20.B2"
+   ]
+  },
+  "L02P3": {
+   "given": "State the order of four equations (powers vs derivatives)",
+   "go": [
+    "AM20.B2"
+   ]
+  },
+  "L02P4": {
+   "given": "Linear or nonlinear, name the offending term ($\\sin y$, $y^2$, $yy''$)",
+   "go": [
+    "AM20.B2"
+   ]
+  },
+  "L02P5": {
+   "given": "RLC circuit $L=1$, $R=3$, $C=\\frac12$, $E=\\cos t$: write the ODE and classify",
+   "go": [
+    "AM20.B6",
+    "AM20.B2"
+   ]
+  },
+  "L02P6": {
+   "given": "Classify the Lotka-Volterra system",
+   "go": [
+    "AM20.B2"
+   ]
+  },
+  "L02P7": {
+   "given": "Pendulum $\\theta''+\\frac gL\\sin\\theta=0$: why nonlinear, linearize",
+   "go": [
+    "AM20.B9",
+    "AM20.B2"
+   ]
+  },
+  "L02P8": {
+   "given": "Show $u=\\sin(x-2t)$ solves $u_t+2u_x=0$",
+   "go": [
+    "AM20.B3",
+    "AM20.B2"
+   ]
+  },
+  "L02P9": {
+   "given": "Sums of solutions: linear $y''-y=0$ vs a nonlinear equation",
+   "go": [
+    "AM20.S4",
+    "AM20.B2"
+   ]
+  },
+  "L02P10": {
+   "given": "For which $n$ is $y''+t^ny=0$ / $y''+y^n=0$ linear",
+   "go": [
+    "AM20.B2"
+   ]
+  },
+  "L03P1": {
+   "given": "$y'+3y=0$, $y(0)=5$",
+   "go": [
+    "AM20.O1"
+   ]
+  },
+  "L03P2": {
+   "given": "$y'+2y=6$, $y(0)=1$, behavior as $t\\to\\infty$",
+   "go": [
+    "AM20.O1"
+   ]
+  },
+  "L03P3": {
+   "given": "General solution of $y'-y=e^{2t}$",
+   "go": [
+    "AM20.O1"
+   ]
+  },
+  "L03P4": {
+   "given": "$y'+\\frac2ty=t^2$, $t>0$",
+   "go": [
+    "AM20.O1"
+   ]
+  },
+  "L03P5": {
+   "given": "$ty'+2y=\\sin t$, $t>0$",
+   "go": [
+    "AM20.O1",
+    "AM20.F5"
+   ]
+  },
+  "L03P6": {
+   "given": "$y'+(\\tan t)y=\\sin2t$, $y(0)=1$",
+   "go": [
+    "AM20.O1",
+    "AM20.F5"
+   ]
+  },
+  "L03P7": {
+   "given": "$y'-2ty=t$, $y(0)=0$",
+   "go": [
+    "AM20.O1"
+   ]
+  },
+  "L03P8": {
+   "given": "Tank 200 gal, 10 lb salt, inflow 0.5 lb/gal at 4 gal/min",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L03P9": {
+   "given": "$y'+\\frac12y=3+2\\cos2t$, $y(0)=0$",
+   "go": [
+    "AM20.O1",
+    "AM20.F5"
+   ]
+  },
+  "L03P10": {
+   "given": "$y'+\\frac1{t-2}y=3$, $y(1)=1$: interval without solving, then solve",
+   "go": [
+    "AM20.O2",
+    "AM20.O1"
+   ]
+  },
+  "L04P1": {
+   "given": "Separable IVP with $y(0)=2$, interval of validity",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P2": {
+   "given": "$y'=3x^2y$, $y(0)=5$",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P3": {
+   "given": "Separable with $\\frac1{1+x^2}$, $y(0)=1$, interval",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P4": {
+   "given": "$y'=e^{x-y}$, $y(0)=\\ln2$",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P5": {
+   "given": "Separable with $3y^2$ in the denominator, $y(1)=2$",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P6": {
+   "given": "$y'=\\frac{3x^2+6x+1}{2(y-1)}$, $y(-1)=-1$: implicit, explicit, interval",
+   "go": [
+    "AM20.O3",
+    "AM20.F1"
+   ]
+  },
+  "L04P7": {
+   "given": "Coffee 180 F in 70 F room, 150 F after 10 min",
+   "go": [
+    "AM20.B6",
+    "AM20.O3"
+   ]
+  },
+  "L04P8": {
+   "given": "Logistic $P'=0.1P(1-P/1000)$, $P(0)=100$",
+   "go": [
+    "AM20.O3",
+    "AM20.F6"
+   ]
+  },
+  "L04P9": {
+   "given": "$y'=y^2\\cos x$, $y(0)=1$, interval",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L04P10": {
+   "given": "$y'=\\frac{x-e^{-x}}{y+e^y}$: implicit only, slope at a point",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "L05P1": {
+   "given": "Autonomous or not, four equations",
+   "go": [
+    "AM20.B7"
+   ]
+  },
+  "L05P2": {
+   "given": "$y'=y^2-4$: equilibria and stability",
+   "go": [
+    "AM20.B10"
+   ]
+  },
+  "L05P3": {
+   "given": "Turn $y'=ty+1$ into an autonomous system",
+   "go": [
+    "AM20.B7"
+   ]
+  },
+  "L05P4": {
+   "given": "500 gal pure water, brine 2 lb/gal at 5 gal/min in and out",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L05P5": {
+   "given": "Account at 5% with 1200 per year deposits",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L05P6": {
+   "given": "Drug infused at 100 mg/hr, eliminated at $k=0.2$",
+   "go": [
+    "AM20.B6",
+    "AM20.O1"
+   ]
+  },
+  "L05P7": {
+   "given": "$y'=y(y-1)(y-3)$: equilibria and stability",
+   "go": [
+    "AM20.B10"
+   ]
+  },
+  "L05P8": {
+   "given": "Tank 100 gal, 20 lb, in 3 gal/min, out 2 gal/min (volume changes)",
+   "go": [
+    "AM20.B6",
+    "AM20.O1",
+    "AM20.O2"
+   ]
+  },
+  "L05P9": {
+   "given": "Quadratic drag $v'=9.8-0.1v^2$, $v(0)=0$",
+   "go": [
+    "AM20.B6",
+    "AM20.O3",
+    "AM20.F6"
+   ]
+  },
+  "L05P10": {
+   "given": "Solve $y'=y^2-4$, $y(0)=0$; time to reach $-1.9$",
+   "go": [
+    "AM20.O3",
+    "AM20.F6",
+    "AM20.B10"
+   ]
+  },
+  "L06P1": {
+   "given": "Test three equations for exactness",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P2": {
+   "given": "$(2x+3y)dx+(3x-4y)dy=0$",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P3": {
+   "given": "$2xy\\,dx+(x^2+3y^2)dy=0$",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P4": {
+   "given": "Show $x^2y^3+x^4y=c$ is an implicit solution",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P5": {
+   "given": "$(\\cos y+y\\cos x)dx+(\\sin x-x\\sin y)dy=0$",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P6": {
+   "given": "$(3x^2+4xy)dx+(2x^2+2y)dy=0$, $y(0)=3$",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P7": {
+   "given": "Find $b$ making the equation exact, then solve",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "L06P8": {
+   "given": "$y\\,dx+2x\\,dy=0$, $x>0$ (not exact)",
+   "go": [
+    "AM20.O5"
+   ]
+  },
+  "L06P9": {
+   "given": "$y\\,dx+(2x-ye^y)dy=0$",
+   "go": [
+    "AM20.O5"
+   ]
+  },
+  "L06P10": {
+   "given": "$(y^2+2xy)dx-x^2dy=0$, $y(1)=1$, interval",
+   "go": [
+    "AM20.O5"
+   ]
+  },
+  "L07P1": {
+   "given": "$y''-5y'+6y=0$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "L07P2": {
+   "given": "$y''-4y=0$, $y(0)=3$, $y'(0)=2$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "L07P3": {
+   "given": "$2y''+5y'-3y=0$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "L07P4": {
+   "given": "$y''+y'-6y=0$, $y(0)=1$, $y'(0)=-8$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "L07P5": {
+   "given": "Equation whose general solution is $c_1e^{3t}+c_2e^{-t}$",
+   "go": [
+    "AM20.S10"
+   ]
+  },
+  "L07P6": {
+   "given": "$y''-3y'+2y=0$, $y(0)=\\alpha$, $y'(0)=\\beta$: when does $y\\to0$",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "L07P7": {
+   "given": "$4y''-4y'-3y=0$, $y(0)=1$, $y'(0)=2$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "L07P8": {
+   "given": "$y''-y'-2y=0$, $y(0)=\\alpha$, $y'(0)=2$: $\\alpha$ for decay",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "L07P9": {
+   "given": "Distinct-real-roots IVP with a reading of the solution",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "L07P10": {
+   "given": "$y''-2ay'+(a^2-1)y=0$: for which $a$ do all solutions decay",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "L08P1": {
+   "given": "$W(e^{2t},e^{5t})$, fundamental set?",
+   "go": [
+    "AM20.S5"
+   ]
+  },
+  "L08P2": {
+   "given": "$W(t,t^2)$ and $W(\\cos t,\\sin t)$, where nonzero",
+   "go": [
+    "AM20.S5"
+   ]
+  },
+  "L08P3": {
+   "given": "$(t-1)y''+3ty'+4y=\\sin t$, $y(-2)=2$: largest interval",
+   "go": [
+    "AM20.S3"
+   ]
+  },
+  "L08P4": {
+   "given": "$(t^2-4)y''+ty'+(\\ln t)y=0$, ICs at 1: largest interval",
+   "go": [
+    "AM20.S3"
+   ]
+  },
+  "L08P5": {
+   "given": "Verify $e^t$, $te^t$ solve $y''-2y'+y=0$, fundamental set, IVP",
+   "go": [
+    "AM20.B3",
+    "AM20.S5"
+   ]
+  },
+  "L08P6": {
+   "given": "Abel for $y''+\\frac1ty'+y=0$",
+   "go": [
+    "AM20.S6"
+   ]
+  },
+  "L08P7": {
+   "given": "$t$, $t\\ln t$ solve $t^2y''-ty'+y=0$: $W$, check by Abel",
+   "go": [
+    "AM20.B3",
+    "AM20.S5",
+    "AM20.S6"
+   ]
+  },
+  "L08P8": {
+   "given": "$t^2$ and $t|t|$: $W\\equiv0$ yet independent",
+   "go": [
+    "AM20.S5",
+    "AM20.H2"
+   ]
+  },
+  "L08P9": {
+   "given": "$t^2y''+ty'+(t^2-1)y=0$, $W(1)=2$: find $W(4)$",
+   "go": [
+    "AM20.S6"
+   ]
+  },
+  "L08P10": {
+   "given": "$t$, $t^2$ solve $y''+py'+qy=0$: find $p,q$, intervals",
+   "go": [
+    "AM20.S5",
+    "AM20.S3"
+   ]
+  },
+  "L09P1": {
+   "given": "$y''+4y=0$",
+   "go": [
+    "AM20.S7"
+   ]
+  },
+  "L09P2": {
+   "given": "$y''+2y'+5y=0$",
+   "go": [
+    "AM20.S7"
+   ]
+  },
+  "L09P3": {
+   "given": "$y''+6y'+9y=0$",
+   "go": [
+    "AM20.S8"
+   ]
+  },
+  "L09P4": {
+   "given": "$y''-4y'+13y=0$, $y(0)=1$, $y'(0)=0$",
+   "go": [
+    "AM20.S7"
+   ]
+  },
+  "L09P5": {
+   "given": "$y''-6y'+9y=0$, $y(0)=2$, $y'(0)=5$",
+   "go": [
+    "AM20.S8"
+   ]
+  },
+  "L09P6": {
+   "given": "$9y''+6y'+y=0$",
+   "go": [
+    "AM20.S8"
+   ]
+  },
+  "L09P7": {
+   "given": "$W(e^{\\alpha t}\\cos\\beta t,\\ e^{\\alpha t}\\sin\\beta t)$",
+   "go": [
+    "AM20.S5",
+    "AM20.S7"
+   ]
+  },
+  "L09P8": {
+   "given": "Equation whose solution is $e^{-2t}(c_1\\cos3t+c_2\\sin3t)$",
+   "go": [
+    "AM20.S10"
+   ]
+  },
+  "L09P9": {
+   "given": "Spring $u''+\\frac14u'+2u=0$, $u(0)=2$: $u(t)$, quasi-period",
+   "go": [
+    "AM20.S7",
+    "AM20.S12"
+   ]
+  },
+  "L09P10": {
+   "given": "$y''+2ay'+(a^2+b^2)y=0$: solve, first zero",
+   "go": [
+    "AM20.S7",
+    "AM20.S11"
+   ]
+  },
+  "L10P1": {
+   "given": "$y_1=e^{2t}$ solves $y''-4y'+4y=0$: second solution",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P2": {
+   "given": "$y_1=t$ solves $t^2y''+2ty'-2y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P3": {
+   "given": "$y_1=t^2$ solves $t^2y''-3ty'+4y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P4": {
+   "given": "$y_1=t^{-1}$ solves $t^2y''+3ty'+y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P5": {
+   "given": "$y_1=e^t$ solves $ty''-(1+t)y'+y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P6": {
+   "given": "$y_1=e^t$ solves $(t+1)y''-(t+2)y'+y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P7": {
+   "given": "Derive $y_2=y_1\\int e^{-\\int p}/y_1^2\\,dt$",
+   "go": [
+    "AM20.S9",
+    "AM20.S6"
+   ]
+  },
+  "L10P8": {
+   "given": "Use the formula: $y_1=\\cos2t$ for $y''+4y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P9": {
+   "given": "Use the formula: $y_1=t$ for $y''-\\frac2ty'+\\frac2{t^2}y=0$",
+   "go": [
+    "AM20.S9"
+   ]
+  },
+  "L10P10": {
+   "given": "$y_1=t$ solves $(1-t^2)y''-2ty'+2y=0$",
+   "go": [
+    "AM20.S9",
+    "AM20.F6"
+   ]
+  },
+  "L11P1": {
+   "given": "$y''-y'-2y=4t$",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P2": {
+   "given": "$y''+4y=3e^{2t}$",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P3": {
+   "given": "$y''-3y'+2y=2\\sin t$",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P4": {
+   "given": "$y''-2y'+y=e^t$ (double root, so $t^2$)",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P5": {
+   "given": "$y''+y=4te^t$",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P6": {
+   "given": "$y''-4y'+4y=e^{2t}+t$ (split the forcing)",
+   "go": [
+    "AM20.N2",
+    "AM20.S4"
+   ]
+  },
+  "L11P7": {
+   "given": "$y''+y'-2y=2t$, $y(0)=0$, $y'(0)=1$",
+   "go": [
+    "AM20.N2",
+    "AM20.N1"
+   ]
+  },
+  "L11P8": {
+   "given": "$y''+2y'+5y=e^{-t}\\cos2t$ ($k=1$)",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P9": {
+   "given": "Forms of $Y$ only for $y''-4y=g$, five forcings",
+   "go": [
+    "AM20.N2"
+   ]
+  },
+  "L11P10": {
+   "given": "$y''+9y=12\\cos3t$, zero ICs: resonance",
+   "go": [
+    "AM20.N2",
+    "AM20.S12"
+   ]
+  },
+  "L12P1": {
+   "given": "$y''-5y'+6y=2e^t$ by VoP, check by UC",
+   "go": [
+    "AM20.N3",
+    "AM20.N2"
+   ]
+  },
+  "L12P2": {
+   "given": "$y''+y=\\sec t$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P3": {
+   "given": "$y''+y=\\csc t$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P4": {
+   "given": "$y''-2y'+y=\\frac{e^t}{t}$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P5": {
+   "given": "$y''+2y'+y=\\frac{e^{-t}}{t^2}$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P6": {
+   "given": "$y''-3y'-4y=2e^{-t}$ by VoP",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P7": {
+   "given": "$t^2y''-2ty'+2y=t^3$, $y_1=t$, $y_2=t^2$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P8": {
+   "given": "$t^2y''+3ty'+y=\\frac1t$, $y_1=t^{-1}$, $y_2=t^{-1}\\ln t$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P9": {
+   "given": "$y''+y=g$, zero ICs: show $y=\\int_0^t\\sin(t-s)g(s)ds$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L12P10": {
+   "given": "$(1-t)y''+ty'-y=2(t-1)^2e^{-t}$, $y_1=e^t$, $y_2=t$",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "L13P1": {
+   "given": "Fifth order: how many ICs, general solution",
+   "go": [
+    "AM20.H1"
+   ]
+  },
+  "L13P2": {
+   "given": "$1,t,t^2,t^3$ independent two ways",
+   "go": [
+    "AM20.H2",
+    "AM20.S5"
+   ]
+  },
+  "L13P3": {
+   "given": "$2$, $3t$, $5t-6$: dependent? relation",
+   "go": [
+    "AM20.H2"
+   ]
+  },
+  "L13P4": {
+   "given": "$W(e^t,e^{2t},e^{3t})$",
+   "go": [
+    "AM20.S5",
+    "AM20.H1"
+   ]
+  },
+  "L13P5": {
+   "given": "Third-order IVP at $t=2$ with $\\ln|t|$: largest interval",
+   "go": [
+    "AM20.H1"
+   ]
+  },
+  "L13P6": {
+   "given": "$t$, $t^2$, $4t-3t^2$: dependent? relation",
+   "go": [
+    "AM20.H2"
+   ]
+  },
+  "L13P7": {
+   "given": "$\\sin t$, $\\cos t$, $\\sin(t+\\pi/4)$",
+   "go": [
+    "AM20.H2",
+    "AM20.F3"
+   ]
+  },
+  "L13P8": {
+   "given": "$e^t,e^{-t},\\cosh t$ for $y^{(3)}-y'=0$: fundamental set?",
+   "go": [
+    "AM20.H1",
+    "AM20.S5"
+   ]
+  },
+  "L13P9": {
+   "given": "$W(1,\\cos t,\\sin t)$, a third-order equation they solve",
+   "go": [
+    "AM20.S5",
+    "AM20.S10"
+   ]
+  },
+  "L13P10": {
+   "given": "$W(e^{r_1t},e^{r_2t},e^{r_3t})$ formula",
+   "go": [
+    "AM20.S5"
+   ]
+  },
+  "L14P1": {
+   "given": "$y^{(3)}-6y''+11y'-6y=0$",
+   "go": [
+    "AM20.H3",
+    "AM20.H4"
+   ]
+  },
+  "L14P2": {
+   "given": "$y^{(3)}-y=0$ (cube roots of 1)",
+   "go": [
+    "AM20.H4",
+    "AM20.F3"
+   ]
+  },
+  "L14P3": {
+   "given": "$y^{(4)}-16y=0$",
+   "go": [
+    "AM20.H4"
+   ]
+  },
+  "L14P4": {
+   "given": "$y^{(3)}+3y''+3y'+y=0$ (triple root)",
+   "go": [
+    "AM20.H4"
+   ]
+  },
+  "L14P5": {
+   "given": "$y^{(4)}-2y^{(3)}-13y''+14y'+24y=0$",
+   "go": [
+    "AM20.H3",
+    "AM20.H4"
+   ]
+  },
+  "L14P6": {
+   "given": "$y^{(4)}-8y''+16y=0$",
+   "go": [
+    "AM20.H4"
+   ]
+  },
+  "L14P7": {
+   "given": "$y^{(3)}-y''-y'+y=0$, three ICs",
+   "go": [
+    "AM20.H4",
+    "AM20.F8"
+   ]
+  },
+  "L14P8": {
+   "given": "Equation with roots $0,0,2\\pm i$",
+   "go": [
+    "AM20.S10"
+   ]
+  },
+  "L14P9": {
+   "given": "$y^{(6)}+12y^{(4)}+48y''+64y=0$",
+   "go": [
+    "AM20.H4"
+   ]
+  },
+  "L14P10": {
+   "given": "$y^{(4)}-y^{(3)}+y''+9y'-10y=0$, behavior",
+   "go": [
+    "AM20.H3",
+    "AM20.H4",
+    "AM20.S11"
+   ]
+  },
+  "L15P1": {
+   "given": "$\\mathcal L\\{5\\}$ from the definition",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P2": {
+   "given": "$\\mathcal L\\{e^{-3t}\\}$ from the definition, range",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P3": {
+   "given": "$\\mathcal L\\{3e^{2t}-4\\sin5t\\}$, range",
+   "go": [
+    "AM20.L3",
+    "AM20.L4"
+   ]
+  },
+  "L15P4": {
+   "given": "$\\mathcal L\\{t^3\\}$ by the recursion",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P5": {
+   "given": "$\\mathcal L\\{\\sinh at\\}$, $\\mathcal L\\{\\cosh at\\}$ by linearity",
+   "go": [
+    "AM20.L3"
+   ]
+  },
+  "L15P6": {
+   "given": "$\\mathcal L\\{te^{3t}\\}$ from the definition",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P7": {
+   "given": "$t^2$ is of exponential order, $e^{t^2}$ is not",
+   "go": [
+    "AM20.L1"
+   ]
+  },
+  "L15P8": {
+   "given": "$f=t$ on $[0,1)$, 0 after",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P9": {
+   "given": "$f=t$ on $[0,2)$, 2 after",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L15P10": {
+   "given": "Show $\\mathcal L\\{tf\\}=-F'(s)$; use it for $t\\sin at$",
+   "go": [
+    "AM20.L2"
+   ]
+  },
+  "L16P1": {
+   "given": "$y'+3y=0$, $y(0)=2$ by Laplace",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P2": {
+   "given": "$y''-y=0$, $y(0)=1$, $y'(0)=0$",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P3": {
+   "given": "$y''+4y=0$, $y(0)=2$, $y'(0)=0$",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P4": {
+   "given": "$y''-3y'+2y=0$, $y(0)=1$, $y'(0)=0$",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P5": {
+   "given": "$\\mathcal L^{-1}\\{\\frac{2s-3}{s^2-4}\\}$ two ways",
+   "go": [
+    "AM20.L6",
+    "AM20.F6"
+   ]
+  },
+  "L16P6": {
+   "given": "$y''+y=2$, zero ICs",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P7": {
+   "given": "$y''+2y'+5y=0$, $y(0)=2$, $y'(0)=-1$",
+   "go": [
+    "AM20.L7",
+    "AM20.L10"
+   ]
+  },
+  "L16P8": {
+   "given": "$y^{(3)}-y''+y'-y=0$, three ICs, by Laplace",
+   "go": [
+    "AM20.L7",
+    "AM20.H3"
+   ]
+  },
+  "L16P9": {
+   "given": "$y''+4y'+4y=t^2e^{-2t}$, zero ICs",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "L16P10": {
+   "given": "$y''+y=\\cos t$, zero ICs: $Y(s)$, invert, behavior",
+   "go": [
+    "AM20.L7",
+    "AM20.S12"
+   ]
+  },
+  "L17P1": {
+   "given": "$u_2(t)-u_5(t)$ as a piecewise function",
+   "go": [
+    "AM20.L8"
+   ]
+  },
+  "L17P2": {
+   "given": "Pulse 4 on $[3,6)$ with steps, then transform",
+   "go": [
+    "AM20.L8",
+    "AM20.L9"
+   ]
+  },
+  "L17P3": {
+   "given": "$\\mathcal L\\{u_4\\}$ from the definition",
+   "go": [
+    "AM20.L2",
+    "AM20.L8"
+   ]
+  },
+  "L17P4": {
+   "given": "$\\mathcal L\\{(t-3)^2u_3(t)\\}$",
+   "go": [
+    "AM20.L9"
+   ]
+  },
+  "L17P5": {
+   "given": "$f=0$ before $\\pi$, $\\sin t$ after",
+   "go": [
+    "AM20.L9"
+   ]
+  },
+  "L17P6": {
+   "given": "An inverse with $e^{-cs}$ over $s-3$",
+   "go": [
+    "AM20.L9",
+    "AM20.L6"
+   ]
+  },
+  "L17P7": {
+   "given": "$\\mathcal L^{-1}\\{\\frac{s-1}{s^2-2s+5}\\}$, $\\mathcal L^{-1}\\{\\frac1{s^2+4s+8}\\}$",
+   "go": [
+    "AM20.L10",
+    "AM20.F2"
+   ]
+  },
+  "L17P8": {
+   "given": "$\\mathcal L^{-1}$ with $(s+1)^2+9$",
+   "go": [
+    "AM20.L10"
+   ]
+  },
+  "L17P9": {
+   "given": "$\\mathcal L^{-1}$ of $e^{-cs}/s^2$ as a piecewise function",
+   "go": [
+    "AM20.L9",
+    "AM20.L6"
+   ]
+  },
+  "L17P10": {
+   "given": "$y''+4y=u_\\pi(t)$, zero ICs",
+   "go": [
+    "AM20.L7",
+    "AM20.L9"
+   ]
+  },
+  "L18P1": {
+   "given": "$y''+3y'+2y=0$ to a system",
+   "go": [
+    "AM20.Y1"
+   ]
+  },
+  "L18P2": {
+   "given": "$y^{(3)}-2y''+y'-5y=0$ to a system",
+   "go": [
+    "AM20.Y1"
+   ]
+  },
+  "L18P3": {
+   "given": "System to one second-order equation for $x_1$",
+   "go": [
+    "AM20.Y2"
+   ]
+  },
+  "L18P4": {
+   "given": "$A=\\begin{pmatrix}3&-2\\\\2&-2\\end{pmatrix}$: solution, classify",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y6"
+   ]
+  },
+  "L18P5": {
+   "given": "$A=\\begin{pmatrix}1&1\\\\4&-2\\end{pmatrix}$: solution, classify",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y6"
+   ]
+  },
+  "L18P6": {
+   "given": "Verify two vector solutions, Wronskian",
+   "go": [
+    "AM20.Y2"
+   ]
+  },
+  "L18P7": {
+   "given": "Classify the origin for four matrices without solving",
+   "go": [
+    "AM20.Y6"
+   ]
+  },
+  "L18P8": {
+   "given": "$A=\\begin{pmatrix}1&1\\\\4&1\\end{pmatrix}$, $x(0)=(2,3)$",
+   "go": [
+    "AM20.Y3"
+   ]
+  },
+  "L18P9": {
+   "given": "$u''+5u'+6u=0$ as a system, solve by eigenvalues, compare",
+   "go": [
+    "AM20.Y1",
+    "AM20.Y3"
+   ]
+  },
+  "L18P10": {
+   "given": "A 3x3 system",
+   "go": [
+    "AM20.Y3"
+   ]
+  },
+  "L19P1": {
+   "given": "$A=\\begin{pmatrix}5&-1\\\\3&1\\end{pmatrix}$",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y6"
+   ]
+  },
+  "L19P2": {
+   "given": "$A=\\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}$, eigenvectors orthogonal",
+   "go": [
+    "AM20.Y3"
+   ]
+  },
+  "L19P3": {
+   "given": "$A=2I$",
+   "go": [
+    "AM20.Y3"
+   ]
+  },
+  "L19P4": {
+   "given": "$A=\\begin{pmatrix}2&-5\\\\1&-2\\end{pmatrix}$: center",
+   "go": [
+    "AM20.Y4",
+    "AM20.Y6"
+   ]
+  },
+  "L19P5": {
+   "given": "$A=\\begin{pmatrix}-1&-4\\\\1&-1\\end{pmatrix}$: spiral",
+   "go": [
+    "AM20.Y4",
+    "AM20.Y6"
+   ]
+  },
+  "L19P6": {
+   "given": "$A=\\begin{pmatrix}3&-4\\\\1&-1\\end{pmatrix}$: repeated eigenvalue",
+   "go": [
+    "AM20.Y5"
+   ]
+  },
+  "L19P7": {
+   "given": "3x3 matrix of all ones",
+   "go": [
+    "AM20.Y3"
+   ]
+  },
+  "L19P8": {
+   "given": "$\\begin{pmatrix}-1&\\alpha\\\\-1&-1\\end{pmatrix}$ as $\\alpha$ varies",
+   "go": [
+    "AM20.Y6"
+   ]
+  },
+  "L19P9": {
+   "given": "$A=\\begin{pmatrix}1&-4\\\\4&-7\\end{pmatrix}$, $x(0)=(3,2)$",
+   "go": [
+    "AM20.Y5"
+   ]
+  },
+  "L19P10": {
+   "given": "3x3 with a complex pair",
+   "go": [
+    "AM20.Y4"
+   ]
+  },
+  "L20P1": {
+   "given": "Fundamental matrix $\\Psi$ for $\\begin{pmatrix}5&-1\\\\3&1\\end{pmatrix}$",
+   "go": [
+    "AM20.Y7"
+   ]
+  },
+  "L20P2": {
+   "given": "$\\Phi(t)$ with $\\Phi(0)=I$",
+   "go": [
+    "AM20.Y7",
+    "AM20.Y8"
+   ]
+  },
+  "L20P3": {
+   "given": "Solve with $x(0)=(1,2)$ via $\\Phi$",
+   "go": [
+    "AM20.Y7"
+   ]
+  },
+  "L20P4": {
+   "given": "$e^{At}$ from the series, diagonal $A$",
+   "go": [
+    "AM20.Y8"
+   ]
+  },
+  "L20P5": {
+   "given": "$e^{At}$ from the series, nilpotent $A$",
+   "go": [
+    "AM20.Y8"
+   ]
+  },
+  "L20P6": {
+   "given": "$A=2I+N$: $e^{At}$, then solve",
+   "go": [
+    "AM20.Y8"
+   ]
+  },
+  "L20P7": {
+   "given": "$e^{At}$ for another 2x2",
+   "go": [
+    "AM20.Y8"
+   ]
+  },
+  "L20P8": {
+   "given": "$e^{At}$ by diagonalization",
+   "go": [
+    "AM20.Y8"
+   ]
+  },
+  "L20P9": {
+   "given": "$x'=\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}x+\\begin{pmatrix}1\\\\0\\end{pmatrix}$, $x(0)=0$, by Laplace",
+   "go": [
+    "AM20.Y9"
+   ]
+  },
+  "L20P10": {
+   "given": "$x'=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}x+\\begin{pmatrix}0\\\\e^{-t}\\end{pmatrix}$, as a scalar equation",
+   "go": [
+    "AM20.Y9",
+    "AM20.Y1"
+   ]
+  },
+  "HW1 Q1": {
+   "given": "$\\frac{dp}{dt}=\\frac12p-a$, $p(0)=200$, $p(3)=50$: find $a$, then the solution",
+   "go": [
+    "AM20.O1",
+    "AM20.B5"
+   ]
+  },
+  "HW1 Q2": {
+   "given": "$p'=rp$, population doubles in 30 days: find $r$",
+   "go": [
+    "AM20.O3",
+    "AM20.B6"
+   ]
+  },
+  "HW1 Q3": {
+   "given": "Falling object $v'=9.8-v/5$, $v(0)=0$: time to 95% of the limiting velocity, distance fallen",
+   "go": [
+    "AM20.O1",
+    "AM20.B10",
+    "AM20.F5"
+   ]
+  },
+  "HW1 Q4": {
+   "given": "$(1+y^2)y''+ty'+y=e^t$: variables, order, linear or not, make it linear",
+   "go": [
+    "AM20.B1",
+    "AM20.B2"
+   ]
+  },
+  "HW1 Q5": {
+   "given": "$(y^{(3)})^2+\\sin(t+y)=\\ln t$: same four parts",
+   "go": [
+    "AM20.B1",
+    "AM20.B2"
+   ]
+  },
+  "HW1 Q6": {
+   "given": "Verify $t^{-2}$ and $t^{-2}\\ln t$ solve $t^2y''+5ty'+4y=0$",
+   "go": [
+    "AM20.B3",
+    "AM20.F4"
+   ]
+  },
+  "HW1 Q7": {
+   "given": "Values of $r$ for which $y''+y'-6y=0$ has solutions $e^{rt}$",
+   "go": [
+    "AM20.S2"
+   ]
+  },
+  "HW2 Q1": {
+   "given": "$y'-4y=5e^t$, $y(0)=2$: solve, check, $\\lim y$",
+   "go": [
+    "AM20.O1",
+    "AM20.B3"
+   ]
+  },
+  "HW2 Q2": {
+   "given": "$2y'-y=5\\sin2t$, $y(0)=1$: solve, check, $\\lim y$",
+   "go": [
+    "AM20.O1",
+    "AM20.F5",
+    "AM20.B3"
+   ]
+  },
+  "HW2 Q3": {
+   "given": "$y'-y=4te^t$, $y(0)=1$: solve, check, $\\lim y$",
+   "go": [
+    "AM20.O1",
+    "AM20.B3"
+   ]
+  },
+  "HW2 Q4": {
+   "given": "$ty'+(t+1)y=t$, $y(\\ln2)=1$: solve, check, $\\lim y$",
+   "go": [
+    "AM20.O1",
+    "AM20.F5",
+    "AM20.B3"
+   ]
+  },
+  "HW2 Q5": {
+   "given": "$y'-\\frac54y=5t+4e^t$, $y(0)=y_0$: which $y_0$ send $y\\to\\pm\\infty$",
+   "go": [
+    "AM20.O1",
+    "AM20.S11"
+   ]
+  },
+  "HW2 Q6": {
+   "given": "Implicit solution of $y'=\\cos^2x\\cos^22y$",
+   "go": [
+    "AM20.O3",
+    "AM20.F5"
+   ]
+  },
+  "HW2 Q7": {
+   "given": "$y'=(1-2t)y^2$, $y(0)=-\\frac16$: explicit solution, valid interval",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "HW2 Q8": {
+   "given": "$y'=\\frac{x(x^2+1)}{4y^3}$, $y(0)=-\\frac1{\\sqrt2}$: explicit solution, valid interval",
+   "go": [
+    "AM20.O3"
+   ]
+  },
+  "HW2 Q9": {
+   "given": "Salt tank, 10 min of brine then 10 min of fresh water: salt at the end",
+   "go": [
+    "AM20.B6",
+    "AM20.B8",
+    "AM20.O1"
+   ]
+  },
+  "HW3 Q1": {
+   "given": "$(t+2)y'+(\\ln t)y=4t$, $y(1)=2$: interval of existence, no solving",
+   "go": [
+    "AM20.O2"
+   ]
+  },
+  "HW3 Q2": {
+   "given": "$y'+(\\tan t)y=\\sin t$, $y(\\pi)=0$: interval of existence",
+   "go": [
+    "AM20.O2"
+   ]
+  },
+  "HW3 Q3": {
+   "given": "$(2x+3)+(2y-2)y'=0$: exact? solve",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "HW3 Q4": {
+   "given": "$(2xy^2+2y)+(2x^2y+2x)y'=0$: exact? solve",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "HW3 Q5": {
+   "given": "$(ax+by)\\,dx+(bx+ay)\\,dy=0$: general solution",
+   "go": [
+    "AM20.O4"
+   ]
+  },
+  "HW3 Q6": {
+   "given": "$(x+2)\\sin y+(x\\cos y)y'=0$ becomes exact with $\\mu=xe^x$",
+   "go": [
+    "AM20.O5",
+    "AM20.O4"
+   ]
+  },
+  "HW3 Q7": {
+   "given": "$(3x^2y+2xy+y^3)+(x^2+y^2)y'=0$: find $\\mu$, solve",
+   "go": [
+    "AM20.O5"
+   ]
+  },
+  "HW3 Q8": {
+   "given": "$y+(2xy-e^{-2y})y'=0$: find $\\mu$, solve",
+   "go": [
+    "AM20.O5"
+   ]
+  },
+  "HW4 Q1": {
+   "given": "$2y''-3y'+y=0$, $y(0)=2$, $y'(0)=\\frac12$: solve, maximum value, zero",
+   "go": [
+    "AM20.S2",
+    "AM20.F8"
+   ]
+  },
+  "HW4 Q2": {
+   "given": "$4y''-y=0$, $y(0)=2$, $y'(0)=\\beta$: $\\beta$ so that $y\\to0$",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "HW4 Q3": {
+   "given": "$y''-(2\\alpha-1)y'+\\alpha(\\alpha-1)y=0$: $\\alpha$ for decay, $\\alpha$ for all unbounded",
+   "go": [
+    "AM20.S2",
+    "AM20.S11"
+   ]
+  },
+  "HW4 Q4": {
+   "given": "$W(e^{-2t},te^{-2t})$ and $W(e^t\\sin t,e^t\\cos t)$",
+   "go": [
+    "AM20.S5"
+   ]
+  },
+  "HW4 Q5": {
+   "given": "Longest interval for $ty''+3y=t$ and $t(t-4)y''+3ty'+4y=2$",
+   "go": [
+    "AM20.S3"
+   ]
+  },
+  "HW4 Q6": {
+   "given": "Verify $t^2$, $t^{-1}$ solve $t^2y''-2y=0$, then $c_1t^2+c_2t^{-1}$ does too",
+   "go": [
+    "AM20.B3",
+    "AM20.S4"
+   ]
+  },
+  "HW4 Q7": {
+   "given": "$W(f,g)=t\\cos t-\\sin t$; $W(f+3g,f-g)$",
+   "go": [
+    "AM20.S5"
+   ]
+  },
+  "HW4 Q8": {
+   "given": "$e^t$, $te^t$ solve $y''-2y'+y=0$: fundamental set?",
+   "go": [
+    "AM20.B3",
+    "AM20.S5",
+    "AM20.S8"
+   ]
+  },
+  "HW5 Q1": {
+   "given": "$y''-10y'-11y=0$, $y(0)=1+\\alpha$, $y'(0)=-1$: fundamental set, $\\alpha$ for decay",
+   "go": [
+    "AM20.S2",
+    "AM20.S5",
+    "AM20.S11"
+   ]
+  },
+  "HW5 Q2": {
+   "given": "$y''-2y'+5y=0$, conditions at $\\pi/2$: solve, behavior",
+   "go": [
+    "AM20.S7",
+    "AM20.S11"
+   ]
+  },
+  "HW5 Q3": {
+   "given": "$9y''+6y'+82y=0$, $y(0)=-1$, $y'(0)=2$",
+   "go": [
+    "AM20.S7",
+    "AM20.F8"
+   ]
+  },
+  "HW5 Q4": {
+   "given": "Undetermined coefficients: $y''+y'-6y=12e^{3t}+12e^{-2t}$",
+   "go": [
+    "AM20.N2",
+    "AM20.N1"
+   ]
+  },
+  "HW5 Q5": {
+   "given": "Undetermined coefficients: $y''+4y=t^2+3e^t$, $y(0)=0$, $y'(0)=2$",
+   "go": [
+    "AM20.N2",
+    "AM20.N1",
+    "AM20.F8"
+   ]
+  },
+  "HW5 Q6": {
+   "given": "Q5 again by variation of parameters; check they agree",
+   "go": [
+    "AM20.N3"
+   ]
+  },
+  "HW5 Q7": {
+   "given": "Variation of parameters: $y''+4y'+4y=t^{-2}e^{-2t}$",
+   "go": [
+    "AM20.N3",
+    "AM20.S8"
+   ]
+  },
+  "HW6 Q1": {
+   "given": "$t(t-1)y^{(4)}+e^ty''+4t^2y=0$: canonical form, interval",
+   "go": [
+    "AM20.H1"
+   ]
+  },
+  "HW6 Q2": {
+   "given": "Four polynomials: dependent or independent from the definition, give the relation",
+   "go": [
+    "AM20.H2"
+   ]
+  },
+  "HW6 Q3": {
+   "given": "$2y^{(3)}-4y''-2y'+4y=0$: general solution",
+   "go": [
+    "AM20.H4",
+    "AM20.H3"
+   ]
+  },
+  "HW6 Q4": {
+   "given": "$y^{(6)}-y''=0$: general solution",
+   "go": [
+    "AM20.H4"
+   ]
+  },
+  "HW6 Q5": {
+   "given": "$\\mathcal L\\{\\cos bt\\}$ from the definition",
+   "go": [
+    "AM20.L2",
+    "AM20.L1"
+   ]
+  },
+  "HW6 Q6": {
+   "given": "$\\mathcal L\\{\\frac{e^{ibt}+e^{-ibt}}2\\}$ by linearity, then Euler to match Q5",
+   "go": [
+    "AM20.L3",
+    "AM20.L2",
+    "AM20.F3"
+   ]
+  },
+  "HW7 Q1": {
+   "given": "$\\mathcal L^{-1}\\{\\frac2{s^2+3s-4}\\}$",
+   "go": [
+    "AM20.L6",
+    "AM20.F6"
+   ]
+  },
+  "HW7 Q2": {
+   "given": "$\\mathcal L^{-1}\\{\\frac{2s+2}{s^2+2s+5}\\}$",
+   "go": [
+    "AM20.L6",
+    "AM20.F2"
+   ]
+  },
+  "HW7 Q3": {
+   "given": "Laplace: $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$",
+   "go": [
+    "AM20.L7"
+   ]
+  },
+  "HW7 Q4": {
+   "given": "Laplace: $y''-2y'+2y=0$, $y(0)=0$, $y'(0)=1$",
+   "go": [
+    "AM20.L7",
+    "AM20.F2"
+   ]
+  },
+  "HW7 Q5": {
+   "given": "Laplace: $y^{(4)}-4y=0$ with four initial values",
+   "go": [
+    "AM20.L7",
+    "AM20.L5"
+   ]
+  },
+  "HW7 Q6": {
+   "given": "$f=(t-2)^2$ for $t\\ge2$: step form and transform",
+   "go": [
+    "AM20.L8",
+    "AM20.L9"
+   ]
+  },
+  "HW7 Q7": {
+   "given": "$f=t-\\pi$ on $[\\pi,2\\pi)$, else 0: step form and transform",
+   "go": [
+    "AM20.L8",
+    "AM20.L9"
+   ]
+  },
+  "HW7 Q8": {
+   "given": "$\\mathcal L\\{u_1+2u_3-6u_4\\}$",
+   "go": [
+    "AM20.L8"
+   ]
+  },
+  "HW7 Q9": {
+   "given": "$\\mathcal L^{-1}\\{\\frac{3!}{(s-2)^4}\\}$",
+   "go": [
+    "AM20.L10",
+    "AM20.L4"
+   ]
+  },
+  "HW7 Q10": {
+   "given": "$\\mathcal L^{-1}\\{\\frac{e^{-s}+e^{-2s}-e^{-3s}-e^{-4s}}s\\}$",
+   "go": [
+    "AM20.L9",
+    "AM20.L8"
+   ]
+  },
+  "HW8 Q1": {
+   "given": "$x'=\\begin{pmatrix}1&-2\\\\3&-4\\end{pmatrix}x$: general solution, classify the origin",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y6"
+   ]
+  },
+  "HW8 Q2": {
+   "given": "$x'=\\begin{pmatrix}1&i\\\\-i&1\\end{pmatrix}x$: general solution",
+   "go": [
+    "AM20.Y3",
+    "AM20.F3"
+   ]
+  },
+  "HW8 Q3": {
+   "given": "$x'=\\begin{pmatrix}5&-1\\\\3&1\\end{pmatrix}x$, $x(0)=(2,-1)$: behavior as $t\\to\\infty$",
+   "go": [
+    "AM20.Y3",
+    "AM20.Y6"
+   ]
+  },
+  "HW8 Q4": {
+   "given": "$x'=\\begin{pmatrix}-1&-4\\\\1&-1\\end{pmatrix}x$: real solution, classify",
+   "go": [
+    "AM20.Y4",
+    "AM20.Y6"
+   ]
+  },
+  "HW8 Q5": {
+   "given": "$x'=\\begin{pmatrix}-3&2\\\\-1&-1\\end{pmatrix}x$, $x(0)=(1,-2)$: real solution, behavior",
+   "go": [
+    "AM20.Y4",
+    "AM20.Y6"
+   ]
+  },
+  "HW8 Q6": {
+   "given": "$A=\\begin{pmatrix}2&-1\\\\3&-2\\end{pmatrix}$: fundamental matrix $\\Psi$, then $\\Phi$ with $\\Phi(0)=I$",
+   "go": [
+    "AM20.Y7",
+    "AM20.Y3"
+   ]
+  },
+  "HW8 Q7": {
+   "given": "$e^{At}$ and $e^A$ for the same $A$",
+   "go": [
+    "AM20.Y8",
+    "AM20.Y7"
+   ]
+  },
+  "HW8 Q8": {
+   "given": "$x'=\\begin{pmatrix}1&-4\\\\4&-7\\end{pmatrix}x$, $x(0)=(3,2)$",
+   "go": [
+    "AM20.Y5"
+   ]
+  }
+ }
+}

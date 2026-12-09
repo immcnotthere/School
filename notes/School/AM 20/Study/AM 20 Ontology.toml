@@ -1,0 +1,1431 @@
+# AM 20 ontology (Differential Equations, Fall 2026)
+# Shape follows NVIDIA auto-ontology: each term carries
+#   concept (means, notation) / mapping (lectures, exam) / relationship (rests_on, contrasts)
+#   metric (cue, given, find, how, formulas) / lineage (source) / certification (certified).
+# [[route]] rows are the check_answerable layer: what the problem shows you -> which term.
+# Render: python3 System/scripts/ontology_render.py "School/AM 20/Study/AM 20 Ontology.toml"
+# box = "given" means the exam formula box printed it (Exam 1/2); "memorize" means it was not printed.
+
+course = "AM 20"
+title = "AM 20 Ontology"
+parent = "AM20"
+lectures = 20
+exam_shape = '''
+Every exam so far: 5 problems x 10 points, each problem = one method run end to end in 5 parts (2 points each).
+Typical part order: (a) classify / put in canonical form, (b) the method's key object (mu, characteristic roots, psi, Y form, transform),
+(c) general solution, (d) constants from the initial conditions, (e) a check or reading (interval, limit, Wronskian, min value).
+A formula box is printed at the top. Final: Wed 12-09 08:00-11:00, closed book, cumulative. Exam 3 (practice final, 12-03) is not on disk.
+'''
+
+# ---------------------------------------------------------------- units
+[[unit]]
+id = "U0"
+name = "Floor (algebra, calculus, complex numbers, 2x2 matrices)"
+rests_on = []
+[[unit]]
+id = "U1"
+name = "What an ODE is, classify, verify, model (L1, L2, L5)"
+rests_on = ["U0"]
+[[unit]]
+id = "U2"
+name = "First-order methods, linear, separable, exact (L3, L4, L6)"
+rests_on = ["U1"]
+[[unit]]
+id = "U3"
+name = "Second-order homogeneous, roots and the Wronskian (L7, L8, L9, L10)"
+rests_on = ["U2"]
+[[unit]]
+id = "U4"
+name = "Second-order non-homogeneous (L11, L12)"
+rests_on = ["U3"]
+[[unit]]
+id = "U5"
+name = "nth order linear (L13, L14)"
+rests_on = ["U3"]
+[[unit]]
+id = "U6"
+name = "Laplace transform (L15, L16, L17)"
+rests_on = ["U0", "U4"]
+[[unit]]
+id = "U7"
+name = "Systems x'=Ax (L18, L19, L20)"
+rests_on = ["U5", "U6"]
+
+# ---------------------------------------------------------------- U0 floor
+[[term]]
+id = "F1"
+unit = "U0"
+name = "Quadratic formula and the discriminant"
+kind = "skill"
+lectures = [7, 9]
+means = '''The two roots of $ar^2+br+c=0$ ($a \neq 0$). The sign of the discriminant $b^2-4ac$ decides which solution case you are in.'''
+formulas = '''$r=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. $\;b^2-4ac>0$: two real roots. $=0$: one repeated root $r=-b/(2a)$. $<0$: complex pair $\lambda\pm i\mu$ with $\lambda=-b/(2a)$, $\mu=\sqrt{4ac-b^2}/(2a)$.'''
+box = "given"
+cue = '''Any characteristic equation of degree 2, any 2x2 eigenvalue polynomial.'''
+trap = '''Lost points before. Divide the WHOLE numerator by $2a$. Keep the sign of $b$: $-b$ flips it.'''
+rests_on = []
+vault = ["Characteristic Equation", "Square Root of a Negative Number"]
+source = "Review 01; Exam 1/Practice Exam 1 formula box"
+certified = false
+
+[[term]]
+id = "F2"
+unit = "U0"
+name = "Completing the square"
+kind = "skill"
+lectures = [17]
+means = '''Rewrite $s^2+bs+c$ as $(s+\tfrac b2)^2+(c-\tfrac{b^2}{4})$. Needed when a Laplace denominator has no real roots.'''
+formulas = '''$s^2+2s+5=(s+1)^2+4$, so $a=-1$, $b=2$ in table items 9 and 10.'''
+box = "memorize"
+cue = '''Inverse Laplace with an irreducible quadratic in the denominator.'''
+trap = '''The shift is $s-a$: $(s+1)^2$ means $a=-1$, so the answer carries $e^{-t}$.'''
+rests_on = []
+vault = []
+source = "L17 section 17.5"
+certified = false
+
+[[term]]
+id = "F3"
+unit = "U0"
+name = "Complex numbers and Euler's formula"
+kind = "skill"
+lectures = [9, 19]
+means = '''$i^2=-1$. A complex exponential splits into a real oscillation times a growth factor.'''
+formulas = '''$e^{i\theta}=\cos\theta+i\sin\theta$. $\;e^{(\lambda+i\mu)t}=e^{\lambda t}(\cos\mu t+i\sin\mu t)$. Unit circle: $\cos0=1,\ \sin0=0,\ \cos\tfrac\pi2=0,\ \sin\tfrac\pi2=1,\ \cos\pi=-1$. Division: multiply top and bottom by the conjugate.'''
+box = "memorize"
+cue = '''Complex roots (L9, L14) or complex eigenvalues (L19).'''
+trap = '''At $t=0$ every $\cos$ is 1 and every $\sin$ is 0. That is what makes initial conditions easy; lost points on unit-circle values before.'''
+rests_on = ["F1"]
+vault = ["Euler's Formula", "Complex Number Arithmetic", "Division of Complex Numbers", "Real and Imaginary Parts of a Complex Exponential", "Conjugate Root Pairs Theorem"]
+source = "Review 01"
+certified = false
+
+[[term]]
+id = "F4"
+unit = "U0"
+name = "Derivative rules"
+kind = "skill"
+lectures = [1, 10]
+means = '''Product, chain, quotient rules plus the basic table. Used to verify solutions and in reduction of order.'''
+formulas = '''$(uv)'=u'v+uv'$. $\;(f(g(t)))'=f'(g)g'$. $\;(e^{rt})'=re^{rt}$. $\;(te^{rt})'=e^{rt}+rte^{rt}$.'''
+box = "memorize"
+cue = '''"Verify that ... solves", "compute $y'$ and $y''$".'''
+trap = '''Product rule twice for $y=vy_1$: $y''=v''y_1+2v'y_1'+vy_1''$ (the middle 2 is the usual slip).'''
+rests_on = []
+vault = ["Basic Derivative Formulas", "Recurring Derivative Products", "Leibniz Notation for Higher Derivatives"]
+source = "Review 06"
+certified = false
+
+[[term]]
+id = "F5"
+unit = "U0"
+name = "Integration, substitution and by parts"
+kind = "skill"
+lectures = [3, 4, 12, 15]
+means = '''Antiderivatives needed for $\int\mu g$, separable sides, variation of parameters, and Laplace from the definition.'''
+formulas = '''$\int u\,dv=uv-\int v\,du$. $\;\int e^{at}dt=\tfrac1a e^{at}$. $\;\int\tfrac1t dt=\ln|t|$. $\;e^{\ln t}=t$ for $t>0$.'''
+box = "mixed"
+cue = '''Any integral; by parts when a polynomial multiplies $e^{-st}$, $\sin$, or $\cos$.'''
+trap = '''Exam 2 printed only the by-parts formula. Do not drop the $+c$ in first-order problems: it is the constant the IC fixes.'''
+rests_on = []
+vault = ["Basic Antiderivatives", "Exponential Times Trigonometric Integrals", "Improper Integrals"]
+source = "Review 07"
+certified = false
+
+[[term]]
+id = "F6"
+unit = "U0"
+name = "Partial fractions"
+kind = "skill"
+lectures = [16, 17, 20]
+means = '''Split a rational function of $s$ into table-shaped pieces before inverting.'''
+formulas = '''Distinct linear: $\tfrac{A}{s-a}+\tfrac{B}{s-b}$. Repeated $(s-a)^3$: $\tfrac{A}{s-a}+\tfrac{B}{(s-a)^2}+\tfrac{C}{(s-a)^3}$. Irreducible quadratic: $\tfrac{As+B}{s^2+bs+c}$. Cover-up: $A=$ (rest of fraction) evaluated at $s=a$.'''
+box = "memorize"
+cue = '''$Y(s)$ is a fraction whose denominator is not a single table entry.'''
+trap = '''Degree of numerator must be below the denominator. Each repeated power needs its own constant.'''
+rests_on = ["F1"]
+vault = ["Partial Fractions"]
+source = "L16 sections 16.3-16.5"
+certified = false
+
+[[term]]
+id = "F7"
+unit = "U0"
+name = "2x2 matrices, determinant, inverse, eigenpairs"
+kind = "skill"
+lectures = [18, 19, 20]
+means = '''The linear algebra the systems unit runs on.'''
+formulas = '''$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$. $\;A^{-1}=\tfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$. Eigenvalues: $\det(A-rI)=r^2-(\operatorname{tr}A)r+\det A=0$. Eigenvector: a nonzero solution of $(A-rI)\xi=0$.'''
+box = "memorize"
+cue = '''$x'=Ax$, fundamental matrices, $(sI-A)^{-1}$.'''
+trap = '''In the inverse swap the diagonal, negate the off-diagonal. The two rows of $A-rI$ are multiples of each other; if not, the eigenvalue is wrong.'''
+rests_on = ["F1"]
+vault = ["Inverse of a 2x2 Matrix", "Eigenvalue and Eigenvector Definition", "Finding Eigenvectors Procedure", "Trace and Determinant Shortcut for Two by Two Matrices", "Singular Matrix Equivalences", "Cofactor Expansion of a Determinant"]
+source = "Review 03, 04, 05"
+certified = false
+
+[[term]]
+id = "F8"
+unit = "U0"
+name = "Solving for the constants (small linear systems)"
+kind = "skill"
+lectures = [7, 14]
+means = '''Initial conditions give one equation per constant; solve the system.'''
+formulas = '''Two unknowns: elimination or Cramer. Three or four: add or subtract equations to kill terms (L14 Step 6).'''
+box = "memorize"
+cue = '''"Use the initial conditions to determine $c_1, c_2$".'''
+trap = '''Differentiate the general solution BEFORE plugging in $t=0$ for $y'(0)$.'''
+rests_on = []
+vault = ["Elimination Method for Linear Systems", "Solving a Linear System via Matrix Inverse"]
+source = "Review 04"
+certified = false
+
+# ---------------------------------------------------------------- U1 basics
+[[term]]
+id = "B1"
+unit = "U1"
+name = "Differential equation; independent vs dependent variable"
+kind = "concept"
+lectures = [1]
+means = '''An equation containing derivatives of an unknown function. The independent variable ($t$ or $x$) is what you differentiate with respect to; the dependent variable ($y$) is the unknown function.'''
+notation = '''$y'=\frac{dy}{dt}$, $y''=\frac{d^2y}{dt^2}$.'''
+cue = '''Every problem; first thing to read off.'''
+rests_on = ["F4"]
+vault = ["Differential Equation", "Independent vs Dependent Variable"]
+source = "L1 sections 1.1, 1.3"
+certified = false
+
+[[term]]
+id = "B2"
+unit = "U1"
+name = "Classify, ODE or PDE, order, linear or nonlinear"
+kind = "method"
+lectures = [2]
+means = '''ODE: one independent variable. PDE: partial derivatives in two or more. Order: highest derivative present. Linear: $y$ and its derivatives appear to the first power, not multiplied together, not inside functions; coefficients depend only on $t$.'''
+given = '''An equation.'''
+find = '''ODE or PDE, its order, linear or nonlinear.'''
+how = '''1. Count independent variables. 2. Find the highest derivative. 3. Check each term for $y^2$, $yy'$, $\sin y$, $e^y$: any of these means nonlinear.'''
+cue = '''"Classify", "state the order", "is it linear".'''
+trap = '''$t^2y''$ is still linear (coefficient depends on $t$ only). $yy'$ is not.'''
+rests_on = ["B1"]
+vault = ["Order of a Differential Equation", "Linear ODE", "ODE", "Partial Differential Equation (PDE)", "Order and Variables of an ODE", "Scalar vs System of Differential Equations"]
+source = "L2"
+certified = false
+
+[[term]]
+id = "B3"
+unit = "U1"
+name = "Verify a solution"
+kind = "method"
+lectures = [1, 8, 10]
+means = '''Substitute the candidate and its derivatives; the equation must reduce to an identity.'''
+given = '''A candidate $y(t)$ and an equation.'''
+find = '''Yes or no.'''
+how = '''1. Compute $y'$, $y''$. 2. Substitute. 3. Simplify to $0=0$ (or both sides equal).'''
+cue = '''"Verify that $y_1=t^2$ solves" (Exam 2 P3a).'''
+rests_on = ["F4", "B1"]
+vault = ["Verifying a Solution to an ODE"]
+exam = "Exam 2 P3(a)"
+source = "L1, L10"
+certified = false
+
+[[term]]
+id = "B4"
+unit = "U1"
+name = "Direction field and equilibrium"
+kind = "concept"
+lectures = [1]
+means = '''A picture of slopes $f(t,y)$ for $y'=f(t,y)$. An equilibrium is a constant solution, found by setting $y'=0$.'''
+how = '''Set the right side to zero for equilibria; the sign of $y'$ above and below tells whether solutions move toward or away.'''
+cue = '''"Sketch the direction field", "find the equilibrium", "terminal velocity".'''
+rests_on = ["B1"]
+vault = ["Terminal Velocity", "Semistable Equilibrium"]
+source = "L1 section 1.4"
+certified = false
+
+[[term]]
+id = "B5"
+unit = "U1"
+name = "Initial value problem and general solution"
+kind = "concept"
+lectures = [1, 3, 7]
+means = '''The general solution carries arbitrary constants (one per order). An IVP adds conditions at one point ($y(t_0)$, $y'(t_0)$...) that fix them.'''
+cue = '''"$y(0)=...$" next to the equation.'''
+trap = '''The IC point is not always $0$ (Practice P1 uses $y(2)=0$, Exam 2 P2 uses $y(1)$).'''
+rests_on = ["B1", "F8"]
+vault = ["Initial Value Problem", "General Solution"]
+source = "L1, L3, L7"
+certified = false
+
+[[term]]
+id = "B6"
+unit = "U1"
+name = "Build an ODE from a description (modeling)"
+kind = "method"
+lectures = [1, 5]
+means = '''Translate words into "rate of change = rate in minus rate out" or a force balance.'''
+given = '''A tank, a cooling object, a falling body, a population.'''
+find = '''The ODE plus its initial condition.'''
+how = '''1. Name the unknown and its units. 2. Mixing: $\frac{dQ}{dt}=(\text{conc in})(\text{rate in})-\frac{Q}{V}(\text{rate out})$. 3. Cooling: $\frac{du}{dt}=-k(u-T)$. 4. Falling: $m\frac{dv}{dt}=mg-\gamma v$ (quadratic drag: $-\gamma v^2$). Circuit: $LQ''+RQ'+\frac1CQ=E(t)$. Interest with deposits: $A'=rA+d$. Tank whose volume changes: $V(t)=V_0+(\text{in}-\text{out})t$. 5. Read off the IC. 6. Then pick a method (B8).'''
+cue = '''A word problem with rates, tanks, temperature, drag.'''
+trap = '''Concentration out is $Q/V$, not $Q$. Units on both sides must match.'''
+rests_on = ["B1", "B5"]
+vault = ["Rate Balance (Inflow Minus Outflow)", "Terminal Velocity", "Torricelli's Law", "Logistic-Growth", "Escape Velocity", "AM 20 Modeling Practice - Build Your Own ODE"]
+source = "L1 section 1.2, L5 sections 5.1-5.3"
+certified = false
+
+[[term]]
+id = "B7"
+unit = "U1"
+name = "Autonomous vs non-autonomous"
+kind = "concept"
+lectures = [5]
+means = '''Autonomous: $t$ does not appear explicitly, $y'=f(y)$. Autonomous first-order equations are always separable. A non-autonomous equation becomes an autonomous system by promoting $t$ to an unknown: $y_1=y$, $y_2=t$, $y_2'=1$ (L5 P3).'''
+cue = '''"Is the equation autonomous?"'''
+rests_on = ["B2"]
+contrasts = []
+vault = ["Autonomous vs Non-Autonomous ODE", "Time-Invariant vs Time-Varying"]
+source = "L5 section 5.4"
+certified = false
+
+[[term]]
+id = "B8"
+unit = "U1"
+name = "Choose a first-order method"
+kind = "method"
+lectures = [5]
+means = '''Router for first-order equations. Several may apply; any that applies works.'''
+how = '''1. Can it be written $y'+p(t)y=g(t)$? Then integrating factor (O1). 2. Can $y'=f(t,y)$ factor as $X(t)Y(y)$? Then separable (O3). 3. Written $M\,dx+N\,dy=0$ with $M_y=N_x$? Exact (O4). 4. $M_y\neq N_x$ but $(M_y-N_x)/N$ depends on $x$ only (or $(N_x-M_y)/M$ on $y$ only)? Integrating factor for exactness (O5).'''
+cue = '''Any first-order equation with no method named.'''
+trap = '''A sum like $2y+4-x$ is not a product, so not separable; it is linear.'''
+exam = "L5 Example 8 (falling object, population, $y'=2y+4-x$)"
+rests_on = ["B2"]
+vault = ["Recognizing Which Solution Method Applies"]
+source = "L5 section 5.5"
+certified = false
+
+[[term]]
+id = "B9"
+unit = "U1"
+name = "Linearization of a nonlinear equation"
+kind = "method"
+lectures = [2]
+means = '''Replace a nonlinear term by its tangent line near a point, e.g. $\sin\theta\approx\theta$ near $0$.'''
+cue = '''"Linearize", pendulum, small angle.'''
+rests_on = ["B2", "F4"]
+vault = ["Linearization"]
+source = "L2 section 2.5"
+certified = false
+
+# ---------------------------------------------------------------- U2 first order
+[[term]]
+id = "O1"
+unit = "U2"
+name = "First-order linear, integrating factor"
+kind = "method"
+lectures = [3]
+means = '''Multiplying by $\mu(t)$ turns the left side into one derivative, $(\mu y)'$.'''
+given = '''$y'+p(t)y=g(t)$ (maybe after dividing), possibly an IC.'''
+find = '''$y(t)$, and the interval where it is valid.'''
+how = '''1. Canonical form: divide by the coefficient of $y'$; read off $p$, $g$. 2. $\mu=e^{\int p\,dt}$ (no constant needed). 3. $(\mu y)'=\mu g$. 4. Integrate: $\mu y=\int\mu g\,dt+c$. 5. Divide by $\mu$. 6. IC gives $c$. 7. Interval: largest open interval around $t_0$ where $p$ and $g$ are continuous (O2).'''
+formulas = '''$\mu(t)=\exp\left(\int p(t)\,dt\right)$, $\;y=\frac{1}{\mu(t)}\left[\int\mu(t)g(t)\,dt+c\right]$.'''
+box = "given"
+cue = '''$y$ and $y'$ appear only to the first power and the $y$ term has a function of $t$ in front: "$ty'+2y=...$".'''
+trap = '''Divide by the leading coefficient FIRST ($ty'+2y$ gives $p=2/t$). $e^{2\ln t}=t^2$, not $2t$.'''
+rests_on = ["B8", "F5"]
+vault = ["Integrating-Factor", "Canonical Form of a First-Order Linear ODE", "Linear ODE"]
+exam = "Exam 1 P2, Practice Exam 1 P2"
+source = "L3"
+certified = false
+
+[[term]]
+id = "O2"
+unit = "U2"
+name = "Interval of validity (linear first order)"
+kind = "theorem"
+lectures = [3, 8]
+means = '''If $p$ and $g$ are continuous on an open interval $I$ containing $t_0$, the IVP has exactly one solution on all of $I$.'''
+how = '''Find where $p$ or $g$ blows up (zeros of denominators, logs of non-positives). Take the piece containing $t_0$.'''
+cue = '''"Give the interval on which the solution is valid", "$t>0$".'''
+trap = '''Use $p$ and $g$ AFTER dividing into canonical form.'''
+rests_on = ["O1"]
+vault = ["Interval of Validity (First-Order Linear ODE)", "Existence and Uniqueness", "Discontinuous Coefficients"]
+exam = "Exam 1 P2(e)"
+source = "L3, L8 Theorem 1"
+certified = false
+
+[[term]]
+id = "O3"
+unit = "U2"
+name = "Separable equations"
+kind = "method"
+lectures = [4]
+means = '''$\frac{dy}{dx}=\frac{f(x)}{g(y)}$: every $y$ can go to one side, every $x$ to the other.'''
+given = '''$y'=$ (function of $x$) times (function of $y$), possibly an IC.'''
+find = '''Implicit solution, then explicit $y$, the right branch, and the interval.'''
+how = '''1. Separate: $g(y)\,dy=f(x)\,dx$. 2. Integrate both sides; one $+c$. 3. IC gives $c$ (implicit solution). 4. Solve for $y$ (often a quadratic in $y$: complete the square or use F1). 5. Pick the $\pm$ branch that matches $y(x_0)$. 6. Interval: where the expression under the root is $>0$ (and $g(y)\neq0$), containing $x_0$.'''
+cue = '''Right side factors into $x$ part times $y$ part; "show that the equation is separable".'''
+trap = '''Branch: plug $x_0$ in and check the sign. Interval needs strictly positive under the root (derivative must exist).'''
+rests_on = ["B8", "F5", "F1"]
+vault = ["Separable Equation", "Separation of Variables", "Interval of Validity (Separable Equation)", "Interval of Existence (Nonlinear ODE)"]
+exam = "Exam 1 P1, Practice Exam 1 P1"
+source = "L4"
+certified = false
+
+[[term]]
+id = "O4"
+unit = "U2"
+name = "Exact equations"
+kind = "method"
+lectures = [6]
+means = '''$M\,dx+N\,dy=0$ is the differential of a potential $\psi(x,y)$; solutions are level curves $\psi=c$.'''
+given = '''$M(x,y)\,dx+N(x,y)\,dy=0$.'''
+find = '''$\psi(x,y)=c$, maybe $c$ from an IC, maybe $dy/dx$ at a point.'''
+how = '''1. Read off $M$, $N$. 2. Check $M_y=N_x$. 3. $\psi=\int M\,dx+h(y)$. 4. $\psi_y=N$ gives $h'(y)$; integrate. 5. Answer $\psi(x,y)=c$. 6. IC gives $c$. 7. $dy/dx=-M/N$ at a point.'''
+formulas = '''Exact when $M_y=N_x$. $\;\psi_x=M,\ \psi_y=N$.'''
+box = "given"
+cue = '''Written as "$(\dots)dx+(\dots)dy=0$".'''
+trap = '''$h'(y)$ must depend on $y$ only; if an $x$ survives, there is an algebra slip or it is not exact.'''
+rests_on = ["B8", "F5"]
+vault = ["Exact Equation", "Partial Derivatives"]
+exam = "Exam 1 P3, Practice Exam 1 P2(d,e)"
+source = "L6"
+certified = false
+
+[[term]]
+id = "O5"
+unit = "U2"
+name = "Integrating factor for exactness"
+kind = "method"
+lectures = [6]
+means = '''A factor $\mu(x)$ or $\mu(y)$ that makes a non-exact equation exact.'''
+how = '''1. Show $M_y\neq N_x$. 2. Compute $(M_y-N_x)/N$; if it depends on $x$ only, $\mu(x)=e^{\int (M_y-N_x)/N\,dx}$. Else try $(N_x-M_y)/M$ in $y$ only. 3. Multiply, re-check exactness. 4. Run O4.'''
+formulas = '''$\mu(x)=\exp\int\frac{M_y-N_x}{N}dx$, $\;\mu(y)=\exp\int\frac{N_x-M_y}{M}dy$.'''
+box = "given"
+cue = '''"Show that the equation is not exact", then "show it depends on $x$ alone".'''
+trap = '''Order of subtraction differs between the $x$ and $y$ versions.'''
+rests_on = ["O4"]
+vault = ["Exact Equation", "Integrating-Factor"]
+exam = "Exam 1 P4"
+source = "L6"
+certified = false
+
+# ---------------------------------------------------------------- U3 second-order homogeneous
+[[term]]
+id = "S1"
+unit = "U3"
+name = "Second-order linear, canonical forms, homogeneous"
+kind = "concept"
+lectures = [7]
+means = '''$P(t)y''+Q(t)y'+R(t)y=G(t)$; second canonical form $y''+p(t)y'+q(t)y=g(t)$. Homogeneous when the right side is 0. Two initial conditions $y(t_0)$, $y'(t_0)$.'''
+rests_on = ["B2", "B5"]
+vault = ["Second Order ODE", "Homogeneous Linear ODE", "Constant Coefficient ODE"]
+source = "L7 sections 7.1-7.2"
+certified = false
+
+[[term]]
+id = "S2"
+unit = "U3"
+name = "Characteristic equation, distinct real roots"
+kind = "method"
+lectures = [7]
+means = '''Guess $y=e^{rt}$ in $ay''+by'+cy=0$; $e^{rt}$ divides out leaving $ar^2+br+c=0$.'''
+given = '''Constant coefficients, homogeneous, two ICs.'''
+find = '''$y(t)$; often also where $y'=0$, the min/max value, the limit as $t\to\infty$.'''
+how = '''1. Write $ar^2+br+c=0$. 2. Roots (F1). 3. Real distinct: $y=c_1e^{r_1t}+c_2e^{r_2t}$. 4. $y'=c_1r_1e^{r_1t}+c_2r_2e^{r_2t}$. 5. ICs give $c_1,c_2$ (F8). 6. Readings: $y'=0$ solve for $t$ with logs; long-run limit is set by the largest root with nonzero coefficient.'''
+formulas = '''$y=c_1e^{r_1t}+c_2e^{r_2t}$'''
+box = "given"
+cue = '''$ay''+by'+cy=0$ with numbers for $a,b,c$ and $b^2-4ac>0$.'''
+trap = '''If the positive-root coefficient is 0, the limit is 0, not infinity.'''
+rests_on = ["S1", "F1", "F8"]
+vault = ["Characteristic Equation", "Constant-Coefficient Linear ODE General Solution"]
+exam = "Exam 1 P5, Practice Exam 1 P3"
+source = "L7 section 7.4"
+certified = false
+
+[[term]]
+id = "S3"
+unit = "U3"
+name = "Existence and uniqueness (second order)"
+kind = "theorem"
+lectures = [8]
+means = '''If $p,q,g$ are continuous on an open interval $I$ containing $t_0$, then $y''+py'+qy=g$ with $y(t_0)=y_0$, $y'(t_0)=y_0'$ has exactly one solution on all of $I$.'''
+how = '''Divide by the leading coefficient, list discontinuities of $p,q,g$, take the piece containing $t_0$.'''
+cue = '''"Find the longest interval on which the IVP is certain to have a unique solution".'''
+rests_on = ["S1", "O2"]
+vault = ["Existence and Uniqueness"]
+source = "L8 Theorem 1"
+certified = false
+
+[[term]]
+id = "S4"
+unit = "U3"
+name = "Superposition"
+kind = "theorem"
+lectures = [7, 8, 18]
+means = '''If $y_1,y_2$ solve a linear homogeneous equation, so does $c_1y_1+c_2y_2$.'''
+rests_on = ["S1"]
+vault = ["Superposition Principle", "Linear Operator Theory"]
+source = "L7 Theorem 1, L8 Theorem 2"
+certified = false
+
+[[term]]
+id = "S5"
+unit = "U3"
+name = "Wronskian and fundamental set"
+kind = "method"
+lectures = [8]
+means = '''$W(y_1,y_2)=y_1y_2'-y_1'y_2$. Two solutions form a fundamental set (every solution is $c_1y_1+c_2y_2$) exactly when $W\neq0$ at some point of the interval.'''
+given = '''Two (or three) solutions.'''
+find = '''$W$, and whether they form a fundamental set.'''
+how = '''1. Write the matrix of functions over their derivatives. 2. Determinant. 3. Nonzero means fundamental set / linearly independent.'''
+formulas = '''$W=y_1y_2'-y_1'y_2$; for three, the 3x3 determinant of rows $y$, $y'$, $y''$.'''
+box = "given"
+cue = '''"Compute the Wronskian", "confirm they form a fundamental set".'''
+trap = '''For $e^{\lambda t}\cos\mu t$ and $e^{\lambda t}\sin\mu t$: $W=\mu e^{2\lambda t}$. For $e^{r_1t},e^{r_2t},e^{r_3t}$: $W=e^{(r_1+r_2+r_3)t}(r_2-r_1)(r_3-r_1)(r_3-r_2)$. Caveat (L8 P8): $W\equiv0$ proves dependence only for SOLUTIONS of one equation; $t^2$ and $t|t|$ have $W=0$ yet are independent.'''
+rests_on = ["S4", "F7", "F4"]
+vault = ["Wronskian", "Fundamental Set of Solutions", "Fundamental Solutions", "Linear Independence"]
+exam = "Exam 2 P1(d), P2(d), P3(e), P4(d)"
+source = "L8 section 8.3"
+certified = false
+
+[[term]]
+id = "S6"
+unit = "U3"
+name = "Abel's theorem"
+kind = "theorem"
+lectures = [8]
+means = '''Without solving, $W(y_1,y_2)(t)=c\,e^{-\int p(t)dt}$ for $y''+p(t)y'+q(t)y=0$.'''
+how = '''1. Divide to get $p$. 2. $W=ce^{-\int p}$. 3. Match against a computed $W$ to find $c$.'''
+formulas = '''$W=c\,e^{-\int p(t)\,dt}$'''
+box = "given"
+cue = '''"Show that the Wronskian has the form Abel's theorem predicts".'''
+trap = '''Minus sign in the exponent. For $y''+2y'+5y=0$, $p=2$ so $W=ce^{-2t}$.'''
+rests_on = ["S5"]
+vault = ["Abels Formula"]
+exam = "Exam 2 P2(e)"
+source = "L8 section 8.4"
+certified = false
+
+[[term]]
+id = "S7"
+unit = "U3"
+name = "Complex roots"
+kind = "method"
+lectures = [9]
+means = '''Roots $\lambda\pm i\mu$ give real solutions $e^{\lambda t}\cos\mu t$, $e^{\lambda t}\sin\mu t$ (real and imaginary parts of $e^{(\lambda+i\mu)t}$).'''
+how = '''1. Roots by F1, negative discriminant. 2. $y=e^{\lambda t}(c_1\cos\mu t+c_2\sin\mu t)$. 3. $y(0)=c_1$. 4. $y'(0)=\lambda c_1+\mu c_2$.'''
+formulas = '''$y=e^{\lambda t}(c_1\cos\mu t+c_2\sin\mu t)$'''
+box = "given"
+cue = '''$b^2-4ac<0$.'''
+trap = '''$\mu$ is the coefficient of $i$, positive; do not put $i$ in the final answer.'''
+rests_on = ["S2", "F3"]
+vault = ["Euler's Formula", "Real and Imaginary Parts of a Complex Exponential", "Amplitude-Phase Form of a Sinusoid", "Spring Mass Dashpot"]
+exam = "Exam 2 P2"
+source = "L9 section 9.1"
+certified = false
+
+[[term]]
+id = "S8"
+unit = "U3"
+name = "Repeated roots"
+kind = "method"
+lectures = [9]
+means = '''One root $r$ twice: solutions $e^{rt}$ and $te^{rt}$ (second one by reduction of order).'''
+how = '''$y=(c_1+c_2t)e^{rt}$; $y(0)=c_1$, $y'(0)=rc_1+c_2$.'''
+formulas = '''$e^{rt},\ te^{rt}$'''
+box = "given"
+cue = '''$b^2-4ac=0$.'''
+rests_on = ["S2"]
+vault = []
+source = "L9 section 9.2-9.3"
+certified = false
+
+[[term]]
+id = "S9"
+unit = "U3"
+name = "Reduction of order"
+kind = "method"
+lectures = [10]
+means = '''Given one solution $y_1$ of $y''+p(t)y'+q(t)y=0$ (non-constant coefficients, no characteristic equation), find a second $y_2=v(t)y_1$.'''
+given = '''An equation with $t$-dependent coefficients and one solution $y_1$.'''
+find = '''$y_2$, the general solution, $W$.'''
+how = '''1. Verify $y_1$ (B3). 2. $y=vy_1$, $y'=v'y_1+vy_1'$, $y''=v''y_1+2v'y_1'+vy_1''$. 3. Substitute; the $v$ terms cancel because $y_1$ solves it. 4. Set $w=v'$: first-order (separable or linear) in $w$. 5. Solve for $w$, integrate for $v$ (drop constants). 6. $y_2=vy_1$. 7. Check $W\neq0$.'''
+formulas = '''Shortcut (L10 Eq. 3): $y_2=y_1\int\frac{e^{-\int p\,dt}}{y_1^2}\,dt$, with $p$ from the form $y''+py'+qy=0$.'''
+box = "given"
+cue = '''"$y_1(t)=\dots$ is one solution", coefficients like $t^2y''-3ty'+4y$.'''
+trap = '''If the $v$ term does not cancel, there is a derivative slip.'''
+rests_on = ["S5", "B3", "O1", "O3"]
+vault = []
+exam = "Exam 2 P3"
+source = "L10"
+certified = false
+
+# ---------------------------------------------------------------- U4 non-homogeneous
+[[term]]
+id = "N1"
+unit = "U4"
+name = "Structure of a non-homogeneous solution"
+kind = "theorem"
+lectures = [11]
+means = '''General solution = homogeneous part + one particular solution: $y=c_1y_1+c_2y_2+Y(t)$, which the lecture writes $y=y_h+y_p$ (L11 Thm 1).'''
+how = '''Solve the homogeneous equation first, then find any one $Y$, then apply ICs to the SUM.'''
+cue = '''Right side $g(t)\neq0$.'''
+trap = '''Apply the ICs only after adding $Y$.'''
+rests_on = ["S2", "S4"]
+vault = ["Forcing Function", "General Solution"]
+source = "L11 Theorem 1"
+certified = false
+
+[[term]]
+id = "N2"
+unit = "U4"
+name = "Undetermined coefficients"
+kind = "method"
+lectures = [11]
+means = '''Guess $Y$ of the same shape as $g$, with unknown coefficients; works for constant coefficients and $g$ built from polynomials, exponentials, sines, cosines.'''
+given = '''$ay''+by'+cy=g(t)$, $g$ polynomial / $e^{\alpha t}$ / $\cos\beta t$, $\sin\beta t$ or products.'''
+find = '''$Y$, then the full solution.'''
+how = '''1. Homogeneous roots. 2. Shape: polynomial deg $n$ gives $A_nt^n+\dots+A_0$; $e^{\alpha t}$ gives $Ae^{\alpha t}$; $\cos\beta t$ or $\sin\beta t$ gives $A\cos\beta t+B\sin\beta t$. 3. If any term of the guess solves the homogeneous equation, multiply by $t^k$ (smallest $k$ that fixes it). 4. Substitute, match coefficients. 5. Add to homogeneous, ICs.'''
+formulas = '''$Y=t^k e^{\alpha t}P(t)$ or $t^k e^{\alpha t}(a\cos\beta t+b\sin\beta t)$, $k$ smallest so no term solves the homogeneous equation.'''
+box = "given"
+cue = '''Constant coefficients and a "nice" right side.'''
+trap = '''Forgetting the $t^k$ when $\alpha$ is a characteristic root. Guess both $\cos$ and $\sin$ even if $g$ has only one.'''
+rests_on = ["N1"]
+vault = []
+exam = "Exam 2 P4(b)"
+source = "L11 section 11.2"
+certified = false
+
+[[term]]
+id = "N3"
+unit = "U4"
+name = "Variation of parameters"
+kind = "method"
+lectures = [12]
+means = '''Works for any continuous $g$: replace constants by functions, $Y=u_1y_1+u_2y_2$.'''
+given = '''$y''+p(t)y'+q(t)y=g(t)$ and homogeneous $y_1,y_2$.'''
+find = '''$Y$.'''
+how = '''1. Leading coefficient must be 1 (divide; $g$ changes). 2. $W=y_1y_2'-y_1'y_2$. 3. $u_1'=-y_2g/W$, $u_2'=y_1g/W$. 4. Integrate (constants not needed). 5. $Y=u_1y_1+u_2y_2$.'''
+formulas = '''$u_1'=-\frac{y_2g}{W}$, $u_2'=\frac{y_1g}{W}$, $Y=u_1y_1+u_2y_2$.'''
+box = "given"
+cue = '''$g$ like $\tan t$, $\sec t$, $1/t$, $e^t/t$; or "use variation of parameters".'''
+trap = '''Divide by the coefficient of $y''$ first ($t^2y''-2ty'+2y=t^3$ gives $g=t$). The minus sign sits on $u_1'$. For $y''+y=g$ with zero ICs it collapses to the convolution $y=\int_0^t\sin(t-s)g(s)\,ds$ (L12 P9).'''
+rests_on = ["N1", "S5", "F5"]
+contrasts = ["N2"]
+vault = []
+exam = "Exam 2 P4(d,e)"
+source = "L12"
+certified = false
+
+# ---------------------------------------------------------------- U5 nth order
+[[term]]
+id = "H1"
+unit = "U5"
+name = "nth order linear theory"
+kind = "theorem"
+lectures = [13]
+means = '''$y^{(n)}+p_1y^{(n-1)}+\dots+p_ny=g$. Existence and uniqueness with $n$ initial conditions; $n$ solutions with $W\neq0$ form a fundamental set; general solution has $n$ constants. Operator form $L[y]=y^{(n)}+p_1(t)y^{(n-1)}+\dots+p_n(t)y$; the $n\times n$ Wronskian $W(y_1,\dots,y_n)$ has rows $y,y',\dots,y^{(n-1)}$. Fundamental set iff linearly independent (L13 Thm 3).'''
+rests_on = ["S3", "S5"]
+vault = ["Fundamental Set of Solutions", "Wronskian"]
+source = "L13 sections 13.1-13.2"
+certified = false
+
+[[term]]
+id = "H2"
+unit = "U5"
+name = "Linear dependence of functions"
+kind = "method"
+lectures = [13]
+means = '''$f_1,\dots,f_n$ are dependent if $k_1f_1+\dots+k_nf_n=0$ for all $t$ with not all $k_i=0$.'''
+how = '''1. Set the combination to zero. 2. Group by powers of $t$. 3. Each coefficient $=0$. 4. Only $k=0$: independent; a nonzero solution: dependent (give the $k$s). Or: $W\neq0$ somewhere means independent.'''
+cue = '''"Determine whether the functions are linearly independent".'''
+rests_on = ["F8", "H1"]
+vault = ["Linear Independence", "Vector Space"]
+source = "L13 section 13.3-13.4"
+certified = false
+
+[[term]]
+id = "H3"
+unit = "U5"
+name = "Roots of a polynomial, rational roots and synthetic division"
+kind = "skill"
+lectures = [14]
+means = '''Candidates for rational roots of $a_nr^n+\dots+a_0$ are $\pm$(divisors of $a_0$)/(divisors of $a_n$). Test, divide out, repeat down to a quadratic.'''
+how = '''1. List candidates. 2. Plug in until one gives 0. 3. Synthetic division. 4. Repeat or factor the quadratic. Grouping also works: $r^3-r^2+r-1=r^2(r-1)+(r-1)=(r-1)(r^2+1)$.'''
+cue = '''Cubic or quartic characteristic polynomial; exam hint "$r=1$ is a root".'''
+rests_on = ["F1"]
+vault = []
+exam = "Exam 2 P1(b)"
+source = "L14 section 14.2"
+certified = false
+
+[[term]]
+id = "H4"
+unit = "U5"
+name = "nth order constant coefficients, three cases"
+kind = "method"
+lectures = [14]
+means = '''Each root contributes solutions: real $r$ gives $e^{rt}$; complex pair $\lambda\pm i\mu$ gives $e^{\lambda t}\cos\mu t$, $e^{\lambda t}\sin\mu t$; a root of multiplicity $s$ gives those times $1,t,\dots,t^{s-1}$.'''
+how = '''1. Characteristic polynomial. 2. Factor completely (H3). 3. Write one solution per root count. 4. Differentiate up to order $n-1$. 5. ICs at $t=0$ give an $n\times n$ system. 6. Optional: Wronskian at 0 nonzero confirms a fundamental set.'''
+cue = '''$y^{(3)}$ or $y^{(4)}$ with constant coefficients.'''
+trap = '''$r^4+1=0$ has four complex roots $\frac{\pm1\pm i}{\sqrt2}$. $r^2+1$ factor gives $\cos t$, $\sin t$ ($\lambda=0$).'''
+rests_on = ["H1", "H3", "S7", "S8"]
+vault = ["Characteristic Equation", "Constant-Coefficient Linear ODE General Solution"]
+exam = "Exam 2 P1"
+source = "L14"
+certified = false
+
+# ---------------------------------------------------------------- U6 Laplace
+[[term]]
+id = "L1"
+unit = "U6"
+name = "Laplace transform, definition and existence"
+kind = "concept"
+lectures = [15]
+means = '''$F(s)=\mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt$, an improper integral (a limit as $A\to\infty$). Exists for $s>a$ when (a) $f$ is piecewise continuous on every $[0,A]$ and (b) $|f(t)|\le Ke^{at}$ for $t\ge M$ (exponential order). It is the integral transform $F(s)=\int_\alpha^\beta K(s,t)f(t)\,dt$ with kernel $K(s,t)=e^{-st}$, $\alpha=0$, $\beta=\infty$ (L15 Def 1-2).'''
+box = "mixed"
+cue = '''"State the definition and the two conditions" (Exam 2 P5a).'''
+trap = '''Definition was given in the box; the two conditions were not.'''
+rests_on = ["F5"]
+vault = ["Improper Integrals"]
+exam = "Exam 2 P5(a)"
+source = "L15 sections 15.1-15.2"
+certified = false
+
+[[term]]
+id = "L2"
+unit = "U6"
+name = "Transforms from the definition"
+kind = "method"
+lectures = [15]
+means = '''Compute $\int_0^A e^{-st}f\,dt$, then let $A\to\infty$; state the $s$-range where the limit exists.'''
+how = '''$e^{at}$: combine to $e^{(a-s)t}$, integrate, limit is 0 when $s>a$, giving $\frac1{s-a}$. $\;t$: by parts $u=t$, $dv=e^{-st}dt$, using $te^{-st}\to0$, giving $\frac1{s^2}$, $s>0$. $\;t^n$: recursion $\mathcal L\{t^n\}=\frac ns\mathcal L\{t^{n-1}\}$. $\;\sin at$: by parts twice and solve for the integral. $\;\cosh at=\frac{e^{at}+e^{-at}}2$.'''
+formulas = '''$\mathcal L\{t\,f(t)\}=-F'(s)$ (L15 P10). Piecewise $f$: split $\int_0^\infty$ at each jump. Exponential order: exhibit $K,a$ with $|f|\le Ke^{at}$ ($t^2\le 2e^{t}$ works); $e^{t^2}$ has no such bound.'''
+cue = '''"Starting from the definition, show that...".'''
+trap = '''Always state the range ($s>a$, $s>0$, $s>|a|$ for cosh/sinh).'''
+rests_on = ["L1", "F5"]
+vault = ["Improper Integrals"]
+exam = "Exam 2 P5(b,c,e)"
+source = "L15 examples"
+certified = false
+
+[[term]]
+id = "L3"
+unit = "U6"
+name = "Linearity of the transform"
+kind = "theorem"
+lectures = [15]
+means = '''$\mathcal L\{c_1f_1+c_2f_2\}=c_1F_1+c_2F_2$; the range is the intersection of the ranges.'''
+box = "given"
+rests_on = ["L1"]
+vault = ["Linear Operator Theory"]
+exam = "Exam 2 P5(d)"
+source = "L15 Theorem 2"
+certified = false
+
+[[term]]
+id = "L4"
+unit = "U6"
+name = "Table of elementary transforms (L16 item numbers)"
+kind = "formula"
+lectures = [16, 17]
+means = '''The lookup table every later lecture cites by item number.'''
+formulas = '''1: $1\to\frac1s$ ($s>0$). 2: $e^{at}\to\frac1{s-a}$ ($s>a$). 3: $t^n\to\frac{n!}{s^{n+1}}$. 5: $\sin at\to\frac a{s^2+a^2}$. 6: $\cos at\to\frac s{s^2+a^2}$. 7: $\sinh at\to\frac a{s^2-a^2}$ ($s>|a|$). 8: $\cosh at\to\frac s{s^2-a^2}$. 9: $e^{at}\sin bt\to\frac b{(s-a)^2+b^2}$. 10: $e^{at}\cos bt\to\frac{s-a}{(s-a)^2+b^2}$. 11: $t^ne^{at}\to\frac{n!}{(s-a)^{n+1}}$. 12: $u_c(t)\to\frac{e^{-cs}}s$. 13: $u_c(t)f(t-c)\to e^{-cs}F(s)$. 14: $e^{ct}f(t)\to F(s-c)$.'''
+box = "memorize"
+trap = '''Exam 2 printed only items 1, 5, 6. Memorize 2, 3, 9-14.'''
+rests_on = ["L2"]
+vault = []
+source = "L16 section 16.2"
+certified = false
+
+[[term]]
+id = "L5"
+unit = "U6"
+name = "Transform of a derivative"
+kind = "theorem"
+lectures = [16]
+means = '''Derivatives become multiplication by $s$ minus initial values; this is what turns an ODE into algebra. L16 Thm 1: if $f$ is continuous, $f'$ piecewise continuous, and $|f|\le Ke^{at}$, then $\mathcal L\{f'\}=s\mathcal L\{f\}-f(0)$ for $s>a$.'''
+formulas = '''$\mathcal L\{y'\}=sY-y(0)$, $\;\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)$, $\;\mathcal L\{y^{(n)}\}=s^nY-s^{n-1}y(0)-\dots-y^{(n-1)}(0)$.'''
+box = "memorize"
+rests_on = ["L1", "L3"]
+vault = []
+source = "L16 Theorem 1"
+certified = false
+
+[[term]]
+id = "L6"
+unit = "U6"
+name = "Inverse transform"
+kind = "method"
+lectures = [16, 17]
+means = '''Find $f$ with $\mathcal L\{f\}=F$: break $F$ into table shapes and read backwards.'''
+how = '''1. Partial fractions (F6). 2. Irreducible quadratic: complete the square (F2), split numerator into $(s-a)$ part and constant part. 3. Match items 2, 3, 5, 6, 9-11. 4. Factor $e^{-cs}$ means step shift (L9).'''
+cue = '''"Find $\mathcal L^{-1}\{\dots\}$".'''
+trap = '''Fix constants: $\frac{1}{s^2+4}=\frac12\cdot\frac2{s^2+4}\to\frac12\sin2t$.'''
+rests_on = ["L4", "F6", "F2"]
+vault = ["Partial Fractions"]
+source = "L16 section 16.3"
+certified = false
+
+[[term]]
+id = "L7"
+unit = "U6"
+name = "Solve an IVP with the Laplace transform"
+kind = "method"
+lectures = [16, 17]
+means = '''Transform, solve for $Y(s)$ algebraically, invert. ICs enter at the start, so no constants to fit at the end.'''
+given = '''Linear constant-coefficient IVP with ICs at $t=0$, possibly discontinuous forcing.'''
+find = '''$y(t)$.'''
+how = '''1. Transform each term (L5, table). 2. Insert ICs. 3. Collect $Y(s)$: $Y=\frac{\text{IC terms}+G(s)}{as^2+bs+c}$. 4. Partial fractions. 5. Invert term by term.'''
+cue = '''"Use the Laplace transform to solve", step-function forcing, ICs at 0.'''
+trap = '''The denominator is the characteristic polynomial; its roots must match what S2/S7 would give.'''
+rests_on = ["L5", "L6"]
+vault = []
+source = "L16 Steps 1-6"
+certified = false
+
+[[term]]
+id = "L8"
+unit = "U6"
+name = "Unit step function and piecewise functions"
+kind = "method"
+lectures = [17]
+means = '''$u_c(t)=0$ for $t<c$, $1$ for $t\ge c$. A piecewise function = first value + (jump at each switch point) times $u_c$.'''
+how = '''1. List switch points and values. 2. $f=f_0+(f_1-f_0)u_{c_1}+(f_2-f_1)u_{c_2}+\dots$. 3. $u_0=1$.'''
+cue = '''A function given by cases on $t$.'''
+rests_on = ["L1"]
+vault = []
+source = "L17 sections 17.1-17.2"
+certified = false
+
+[[term]]
+id = "L9"
+unit = "U6"
+name = "Shift in t (step times shifted function)"
+kind = "theorem"
+lectures = [17]
+means = '''$\mathcal L\{u_c(t)f(t-c)\}=e^{-cs}F(s)$, item 13.'''
+how = '''Forward: write the term as $g(t)u_c$, rewrite $g(t)=f(t-c)$ (substitute $t=\tau+c$), transform $f$, multiply by $e^{-cs}$. Inverse: strip $e^{-cs}$, invert the rest to $f(t)$, answer $u_c(t)f(t-c)$, then write piecewise.'''
+trap = '''You must shift the argument: $u_\pi(t)\sin t=-u_\pi(t)\sin(t-\pi)$.'''
+rests_on = ["L8", "L4"]
+vault = []
+source = "L17 Theorem 1"
+certified = false
+
+[[term]]
+id = "L10"
+unit = "U6"
+name = "Shift in s"
+kind = "theorem"
+lectures = [17]
+means = '''$\mathcal L\{e^{ct}f(t)\}=F(s-c)$, item 14. A denominator $(s-a)^2+b^2$ means $e^{at}$ times sine or cosine.'''
+rests_on = ["L4", "F2"]
+contrasts = ["L9"]
+vault = []
+source = "L17 Theorem 2"
+certified = false
+
+# ---------------------------------------------------------------- U7 systems
+[[term]]
+id = "Y1"
+unit = "U7"
+name = "Higher-order equation to a first-order system"
+kind = "method"
+lectures = [18]
+means = '''Any $n$th order equation is an $n$-dimensional first-order system.'''
+how = '''1. $x_1=y$, $x_2=y'$, ..., $x_n=y^{(n-1)}$. 2. $x_1'=x_2$, ..., $x_{n-1}'=x_n$. 3. Solve the original for $y^{(n)}$ to get $x_n'$. 4. Matrix form $x'=Ax$ (+ $g$).'''
+cue = '''"Write as a system of first-order equations".'''
+rests_on = ["S1", "F7"]
+vault = ["System of Differential Equations", "Choosing the Unknown Changes the Order"]
+source = "L18 section 18.1"
+certified = false
+
+[[term]]
+id = "Y2"
+unit = "U7"
+name = "Superposition and Wronskian for systems; elimination"
+kind = "theorem"
+lectures = [18]
+means = '''Solutions of $x'=P(t)x$ combine linearly; $n$ solutions are a fundamental set iff $W=\det[x^{(1)}\cdots x^{(n)}]\neq0$. A 2x2 system can also be solved by eliminating one unknown to get a second-order equation.'''
+rests_on = ["S4", "S5", "Y1"]
+vault = ["Superposition Principle", "Elimination Method for Linear Systems"]
+source = "L18 section 18.2"
+certified = false
+
+[[term]]
+id = "Y3"
+unit = "U7"
+name = "x'=Ax by eigenvalues, real distinct"
+kind = "method"
+lectures = [18, 19]
+means = '''$x=\xi e^{rt}$ solves $x'=Ax$ when $A\xi=r\xi$. If $A$ is real and symmetric, every eigenvalue is real and there is a full set of $n$ independent eigenvectors, even with repeats (L19 Thm 1).'''
+given = '''Constant matrix $A$, maybe $x(0)$.'''
+find = '''General solution, constants, phase-plane type.'''
+how = '''1. $\det(A-rI)=0$. 2. For each $r$, solve $(A-rI)\xi=0$. 3. $x=c_1\xi^{(1)}e^{r_1t}+c_2\xi^{(2)}e^{r_2t}$. 4. $x(0)=c_1\xi^{(1)}+c_2\xi^{(2)}$, solve. 5. Check $W\neq0$.'''
+cue = '''$x'=Ax$, eigenvalues real and different. Symmetric $A$: always real eigenvalues, orthogonal eigenvectors.'''
+trap = '''Opposite signs: saddle. Same sign: node (both negative stable).'''
+rests_on = ["F7", "Y2"]
+vault = ["Three Cases for Eigenvalues and Eigenvectors", "Symmetric Matrix Eigenvalues", "Symmetric Matrix", "Orthogonality (Vectors)", "Triangular Matrix Eigenvalues"]
+source = "L18 section 18.3, L19 section 19.1"
+certified = false
+
+[[term]]
+id = "Y4"
+unit = "U7"
+name = "Complex eigenvalues"
+kind = "method"
+lectures = [19]
+means = '''$r=\lambda\pm i\mu$. One complex solution $\xi e^{rt}$; its real and imaginary parts are two real solutions.'''
+how = '''1. Eigenvalues. 2. Eigenvector for $\lambda+i\mu$: $\xi=a+ib$. 3. Expand $(a+ib)e^{\lambda t}(\cos\mu t+i\sin\mu t)$. 4. $u=e^{\lambda t}(a\cos\mu t-b\sin\mu t)$, $v=e^{\lambda t}(a\sin\mu t+b\cos\mu t)$. 5. $x=c_1u+c_2v$.'''
+cue = '''Discriminant of $r^2-(\operatorname{tr}A)r+\det A$ is negative. Your Todoist cue: real $A$, complex conjugate eigenvalues.'''
+trap = '''$\lambda<0$ spiral in (stable), $\lambda>0$ spiral out, $\lambda=0$ center.'''
+rests_on = ["Y3", "F3"]
+vault = ["Three Cases for Eigenvalues and Eigenvectors", "Euler's Formula"]
+source = "L19 section 19.2"
+certified = false
+
+[[term]]
+id = "Y5"
+unit = "U7"
+name = "Repeated eigenvalue, generalized eigenvector"
+kind = "method"
+lectures = [19]
+means = '''One eigenvalue $r$ with only one eigenvector $\xi$: second solution $x^{(2)}=\xi te^{rt}+\eta e^{rt}$ where $(A-rI)\eta=\xi$.'''
+how = '''1. $r$ double. 2. $\xi$ from $(A-rI)\xi=0$. 3. Solve $(A-rI)\eta=\xi$ (one free entry, set it to 0). 4. $x=c_1\xi e^{rt}+c_2(\xi te^{rt}+\eta e^{rt})$.'''
+cue = '''$(\operatorname{tr}A)^2=4\det A$.'''
+trap = '''Not $\xi te^{rt}$ alone (the scalar analogy fails without $\eta$).'''
+rests_on = ["Y3", "S8"]
+vault = ["Three Cases for Eigenvalues and Eigenvectors"]
+source = "L19 section 19.3"
+certified = false
+
+[[term]]
+id = "Y6"
+unit = "U7"
+name = "Phase plane and classification by trace and determinant"
+kind = "method"
+lectures = [18, 19]
+means = '''Long-run picture of $x'=Ax$ from the eigenvalues. Product of eigenvalues $=\det A$, sum $=\operatorname{tr}A$.'''
+how = '''$\det A<0$: saddle. $\det A>0$ and $(\operatorname{tr})^2>4\det$: node, stable if $\operatorname{tr}<0$. $(\operatorname{tr})^2<4\det$: spiral (center if $\operatorname{tr}=0$). Parameter problems: split by the sign of the discriminant.'''
+cue = '''"Describe the behavior", "for which $\alpha$...", L19 phase-plane diagnostic.'''
+rests_on = ["Y3", "Y4", "Y5"]
+vault = ["Trace and Determinant Shortcut for Two by Two Matrices", "Bifurcation"]
+source = "L18 section 18.4, L19 examples"
+certified = false
+
+[[term]]
+id = "Y7"
+unit = "U7"
+name = "Fundamental matrix"
+kind = "method"
+lectures = [20]
+means = '''$\Psi(t)$ has a fundamental set of solutions as columns. The special one $\Phi(t)=\Psi(t)\Psi(t_0)^{-1}$ has $\Phi(t_0)=I$, and $x=\Phi(t)x^0$ solves the IVP.'''
+how = '''1. Solutions as columns of $\Psi$. 2. $\Psi(0)$. 3. Invert (F7). 4. $\Phi=\Psi\Psi(0)^{-1}$. 5. Check $\Phi(0)=I$.'''
+rests_on = ["Y3", "F7"]
+vault = []
+source = "L20 sections 20.1-20.2"
+certified = false
+
+[[term]]
+id = "Y8"
+unit = "U7"
+name = "Matrix exponential"
+kind = "concept"
+lectures = [20]
+means = '''$e^{At}=\sum_{k\ge0}\frac{A^kt^k}{k!}$. For $x'=Ax$, $e^{At}=\Phi(t)$ with $\Phi(0)=I$, so $x=e^{At}x(0)$.'''
+how = '''Usually $\Psi(t)\Psi(0)^{-1}$ (Y7). Diagonal $A$: exponentiate the diagonal. $A=\lambda I+N$ with $N^2=0$: $e^{At}=e^{\lambda t}(I+Nt)$ ($\lambda I$ and $N$ commute). Diagonalizable $A=PDP^{-1}$: $e^{At}=Pe^{Dt}P^{-1}$. Series when $A^k$ has a pattern.'''
+rests_on = ["Y7"]
+vault = []
+source = "L20 section 20.3"
+certified = false
+
+[[term]]
+id = "Y9"
+unit = "U7"
+name = "Non-homogeneous system by Laplace"
+kind = "method"
+lectures = [20]
+means = '''$x'=Ax+g(t)$: transform each component, solve a matrix equation for $X(s)$, invert.'''
+formulas = '''$sX-x(0)=AX+G$, so $X(s)=(sI-A)^{-1}[x(0)+G(s)]$.'''
+how = '''1. Transform. 2. $(sI-A)X=x(0)+G$. 3. Invert $sI-A$ (F7). 4. Multiply. 5. Partial fractions per component. 6. Invert. 7. Check $x(0)$.'''
+rests_on = ["Y8", "L7", "F7"]
+vault = []
+source = "L20 section 20.4"
+certified = false
+
+# ---------------------------------------------------------------- terms added from the practice sets
+[[term]]
+id = "B10"
+unit = "U1"
+name = "Equilibria and their stability (autonomous first order)"
+kind = "method"
+lectures = [1, 5]
+means = '''For $y'=f(y)$, equilibria are the zeros of $f$. The sign of $f$ between them says which way solutions move.'''
+given = '''$y'=f(y)$.'''
+find = '''Every equilibrium and whether it is stable, unstable or semistable.'''
+how = '''1. Solve $f(y)=0$. 2. Mark them on a line. 3. Test the sign of $f$ in each interval (plug a number in). 4. Arrows toward from both sides: stable; away on both: unstable; mixed: semistable.'''
+cue = '''"Find every equilibrium ... classify each as stable or unstable".'''
+trap = '''Use the sign of $f(y)$, not of $y$.'''
+rests_on = ["B4", "B7"]
+vault = ["Semistable Equilibrium", "Logistic Growth with a Threshold", "Critical Threshold Model", "Logistic-Growth"]
+source = "L1 P5, P9; L5 P2, P7, P10"
+certified = false
+
+[[term]]
+id = "S10"
+unit = "U3"
+name = "Run it backwards, equation from its solution or roots"
+kind = "method"
+lectures = [7, 9, 13, 14]
+means = '''Each solution $e^{rt}$ means $r$ is a root; build the characteristic polynomial from the roots and read off the equation.'''
+how = '''1. Read the roots: $e^{3t}\to3$; $e^{-2t}\cos3t\to-2\pm3i$; $t e^{rt}\to r$ twice; $1,t\to0$ twice. 2. Multiply factors: $(r-3)(r+1)$; complex pair gives $(r+2)^2+9$. 3. Expand and replace $r^k$ by $y^{(k)}$.'''
+cue = '''"Find an equation whose general solution is ...".'''
+rests_on = ["S2", "S7", "S8"]
+vault = ["Characteristic Equation"]
+source = "L7 P5, L9 P8, L13 P9, L14 P8"
+certified = false
+
+[[term]]
+id = "S11"
+unit = "U3"
+name = "Long-run behavior and which initial data decay"
+kind = "method"
+lectures = [7, 9, 14]
+means = '''As $t\to\infty$ the term with the largest real part of its root dominates. A solution decays only if every term with a root of nonnegative real part has coefficient 0.'''
+how = '''1. General solution. 2. Constants in terms of the ICs ($\alpha$, $\beta$). 3. Set the coefficients of the growing terms to 0 and solve for the IC. 4. For a parameter $a$: decay for all solutions exactly when every root has negative real part.'''
+cue = '''"Determine for which $\alpha$ the solution tends to zero", "describe the behavior as $t\to\infty$".'''
+rests_on = ["S2", "S7", "F8"]
+vault = []
+source = "L7 P6, P8, P10; L9 P10; L14 P10"
+certified = false
+
+[[term]]
+id = "S12"
+unit = "U4"
+name = "Vibrations, quasi-period and resonance"
+kind = "method"
+lectures = [9, 11, 16]
+means = '''Spring $mu''+\gamma u'+ku=F(t)$. Light damping: complex roots $\lambda\pm i\mu$, quasi-period $T_d=2\pi/\mu$. Undamped forcing at the natural frequency, $y''+\omega^2y=\cos\omega t$: resonance, the particular solution carries a factor $t$ and grows without bound.'''
+how = '''Quasi-period: roots (F1), $T_d=2\pi/\mu$. Resonance: guess $t(A\cos\omega t+B\sin\omega t)$ (N2 with $k=1$), or Laplace (L7). Answer for $y''+9y=12\cos3t$, zero ICs: $y=2t\sin3t$.'''
+cue = '''Spring, damping, "quasi-period", forcing frequency equal to the natural one.'''
+rests_on = ["S7", "N2"]
+vault = ["Spring Mass Dashpot", "Amplitude-Phase Form of a Sinusoid"]
+source = "L9 P9, L11 P10, L16 P10"
+certified = false
+
+# ---------------------------------------------------------------- router (check_answerable)
+[[route]]
+see = '''$y'=f(x)/g(y)$ or $y'$ = ($x$ part)($y$ part)'''
+go = ["O3"]
+[[route]]
+see = '''$y'+p(t)y=g(t)$, or $ty'+2y=\dots$ (first power of $y$, function of $t$ in front)'''
+go = ["O1", "O2"]
+[[route]]
+see = '''$M\,dx+N\,dy=0$'''
+go = ["O4", "O5"]
+[[route]]
+see = '''first-order equation, no method named'''
+go = ["B8"]
+[[route]]
+see = '''word problem: tank, concentration, cooling, drag, population'''
+go = ["B6", "B8"]
+[[route]]
+see = '''"classify", "order", "linear?"'''
+go = ["B2", "B7"]
+[[route]]
+see = '''$ay''+by'+cy=0$, numbers for $a,b,c$'''
+go = ["S2", "S7", "S8"]
+[[route]]
+see = '''"$y_1=\dots$ is a solution", coefficients depend on $t$'''
+go = ["S9"]
+[[route]]
+see = '''"Wronskian", "fundamental set", "linearly independent"'''
+go = ["S5", "S6", "H2"]
+[[route]]
+see = '''"interval where a unique solution is certain"'''
+go = ["O2", "S3", "H1"]
+[[route]]
+see = '''$ay''+by'+cy=g(t)$, $g$ polynomial / exponential / sine / cosine'''
+go = ["N1", "N2"]
+[[route]]
+see = '''right side like $\sec t$, $\tan t$, $1/t$; or "variation of parameters"'''
+go = ["N1", "N3"]
+[[route]]
+see = '''$y^{(3)}$ or higher, constant coefficients'''
+go = ["H3", "H4"]
+[[route]]
+see = '''"from the definition", "$\mathcal L\{\cdot\}$"'''
+go = ["L1", "L2", "L3"]
+[[route]]
+see = '''"use the Laplace transform to solve", ICs at 0'''
+go = ["L7"]
+[[route]]
+see = '''"$\mathcal L^{-1}$", a fraction in $s$'''
+go = ["L6", "F6", "F2"]
+[[route]]
+see = '''piecewise forcing, $u_c(t)$, $e^{-cs}$'''
+go = ["L8", "L9"]
+[[route]]
+see = '''$(s-a)^2+b^2$ in a denominator'''
+go = ["L10", "F2"]
+[[route]]
+see = '''"write as a first-order system"'''
+go = ["Y1"]
+[[route]]
+see = '''$x'=Ax$'''
+go = ["Y3", "Y4", "Y5", "Y6"]
+[[route]]
+see = '''"fundamental matrix", $\Phi$, $e^{At}$'''
+go = ["Y7", "Y8"]
+[[route]]
+see = '''$x'=Ax+g(t)$'''
+go = ["Y9"]
+[[route]]
+see = '''$y'=f(y)$, "equilibrium", "stable"'''
+go = ["B10"]
+[[route]]
+see = '''"find an equation whose general solution is"'''
+go = ["S10"]
+[[route]]
+see = '''"for which $\alpha$ does the solution tend to 0", "behavior as $t\to\infty$"'''
+go = ["S11"]
+[[route]]
+see = '''spring, damping, quasi-period, resonance'''
+go = ["S12"]
+
+# ---------------------------------------------------------------- practice sets (the given specifics)
+# One row per problem in "AM20 Lecture NN - practice problems.pdf": what you are handed, and the term(s) that solve it.
+[practice]
+L01P1 = {g = '''Show $y=4e^{5t}$ satisfies $y'=5y$''', go = ["B3"]}
+L01P2 = {g = '''Show $y=3e^{-2t}+1$ solves $y'=-2y+2$, $y(0)=4$''', go = ["B3", "B5"]}
+L01P3 = {g = '''Name independent and dependent variable and order of three equations''', go = ["B1", "B2"]}
+L01P4 = {g = '''$m=4$, $\gamma=2$, $g=9.8$: write the ODE for $v$ and find terminal velocity without solving''', go = ["B6", "B4"]}
+L01P5 = {g = '''$y'=y-2$: slopes at $y=0..4$, equilibrium, toward or away''', go = ["B4", "B10"]}
+L01P6 = {g = '''$y'=t-y$: slopes on a 3x3 grid, where the slope is 0''', go = ["B4"]}
+L01P7 = {g = '''Solve $v'=9.8-0.5v$, $v(0)=0$, compute $v(4)$''', go = ["O3", "O1"]}
+L01P8 = {g = '''$p'=0.3p-60$, $p(0)=100$: solve, behavior, when $p=0$''', go = ["O1", "B6"]}
+L01P9 = {g = '''$y'=y(3-y)$: equilibria, signs, stability''', go = ["B10"]}
+L01P10 = {g = '''Dropped from 100 m: distance $x(t)$, time to ground, impact speed''', go = ["B6", "O3"]}
+L01P11 = {g = '''Verify $v=\frac{mg}{\gamma}(1-e^{-\gamma t/m})$ solves $mv'=mg-\gamma v$, $v(0)=0$''', go = ["B3", "B6"]}
+L01P12 = {g = '''Measured $v=30(1-e^{-t/3})$, $m=6$: find $\gamma$ and $g$''', go = ["B6"]}
+L01P13 = {g = '''Object thrown up at 10 m/s with drag: $v(t)$, top of flight''', go = ["B6", "O1"]}
+L01P14 = {g = '''Attendance model $p'=\frac12p-100$: smallest $p_0$ for growth to 150''', go = ["B6", "O1"]}
+L01P15 = {g = '''$y'=\frac{x-y}{1+x^2}$: curve where the slope is 1''', go = ["B4"]}
+L01P16 = {g = '''Released 300 m up with $v(0)=49$: $v(t)$, landing time''', go = ["B6", "O1"]}
+L02P1 = {g = '''Classify $y''+3y'+2y=e^t$ four ways, time-varying?''', go = ["B2", "B7"]}
+L02P2 = {g = '''Classify the heat equation $T_t=\kappa T_{xx}$''', go = ["B2"]}
+L02P3 = {g = '''State the order of four equations (powers vs derivatives)''', go = ["B2"]}
+L02P4 = {g = '''Linear or nonlinear, name the offending term ($\sin y$, $y^2$, $yy''$)''', go = ["B2"]}
+L02P5 = {g = '''RLC circuit $L=1$, $R=3$, $C=\frac12$, $E=\cos t$: write the ODE and classify''', go = ["B6", "B2"]}
+L02P6 = {g = '''Classify the Lotka-Volterra system''', go = ["B2"]}
+L02P7 = {g = '''Pendulum $\theta''+\frac gL\sin\theta=0$: why nonlinear, linearize''', go = ["B9", "B2"]}
+L02P8 = {g = '''Show $u=\sin(x-2t)$ solves $u_t+2u_x=0$''', go = ["B3", "B2"]}
+L02P9 = {g = '''Sums of solutions: linear $y''-y=0$ vs a nonlinear equation''', go = ["S4", "B2"]}
+L02P10 = {g = '''For which $n$ is $y''+t^ny=0$ / $y''+y^n=0$ linear''', go = ["B2"]}
+L03P1 = {g = '''$y'+3y=0$, $y(0)=5$''', go = ["O1"]}
+L03P2 = {g = '''$y'+2y=6$, $y(0)=1$, behavior as $t\to\infty$''', go = ["O1"]}
+L03P3 = {g = '''General solution of $y'-y=e^{2t}$''', go = ["O1"]}
+L03P4 = {g = '''$y'+\frac2ty=t^2$, $t>0$''', go = ["O1"]}
+L03P5 = {g = '''$ty'+2y=\sin t$, $t>0$''', go = ["O1", "F5"]}
+L03P6 = {g = '''$y'+(\tan t)y=\sin2t$, $y(0)=1$''', go = ["O1", "F5"]}
+L03P7 = {g = '''$y'-2ty=t$, $y(0)=0$''', go = ["O1"]}
+L03P8 = {g = '''Tank 200 gal, 10 lb salt, inflow 0.5 lb/gal at 4 gal/min''', go = ["B6", "O1"]}
+L03P9 = {g = '''$y'+\frac12y=3+2\cos2t$, $y(0)=0$''', go = ["O1", "F5"]}
+L03P10 = {g = '''$y'+\frac1{t-2}y=3$, $y(1)=1$: interval without solving, then solve''', go = ["O2", "O1"]}
+L04P1 = {g = '''Separable IVP with $y(0)=2$, interval of validity''', go = ["O3"]}
+L04P2 = {g = '''$y'=3x^2y$, $y(0)=5$''', go = ["O3"]}
+L04P3 = {g = '''Separable with $\frac1{1+x^2}$, $y(0)=1$, interval''', go = ["O3"]}
+L04P4 = {g = '''$y'=e^{x-y}$, $y(0)=\ln2$''', go = ["O3"]}
+L04P5 = {g = '''Separable with $3y^2$ in the denominator, $y(1)=2$''', go = ["O3"]}
+L04P6 = {g = '''$y'=\frac{3x^2+6x+1}{2(y-1)}$, $y(-1)=-1$: implicit, explicit, interval''', go = ["O3", "F1"]}
+L04P7 = {g = '''Coffee 180 F in 70 F room, 150 F after 10 min''', go = ["B6", "O3"]}
+L04P8 = {g = '''Logistic $P'=0.1P(1-P/1000)$, $P(0)=100$''', go = ["O3", "F6"]}
+L04P9 = {g = '''$y'=y^2\cos x$, $y(0)=1$, interval''', go = ["O3"]}
+L04P10 = {g = '''$y'=\frac{x-e^{-x}}{y+e^y}$: implicit only, slope at a point''', go = ["O3"]}
+L05P1 = {g = '''Autonomous or not, four equations''', go = ["B7"]}
+L05P2 = {g = '''$y'=y^2-4$: equilibria and stability''', go = ["B10"]}
+L05P3 = {g = '''Turn $y'=ty+1$ into an autonomous system''', go = ["B7"]}
+L05P4 = {g = '''500 gal pure water, brine 2 lb/gal at 5 gal/min in and out''', go = ["B6", "O1"]}
+L05P5 = {g = '''Account at 5% with 1200 per year deposits''', go = ["B6", "O1"]}
+L05P6 = {g = '''Drug infused at 100 mg/hr, eliminated at $k=0.2$''', go = ["B6", "O1"]}
+L05P7 = {g = '''$y'=y(y-1)(y-3)$: equilibria and stability''', go = ["B10"]}
+L05P8 = {g = '''Tank 100 gal, 20 lb, in 3 gal/min, out 2 gal/min (volume changes)''', go = ["B6", "O1", "O2"]}
+L05P9 = {g = '''Quadratic drag $v'=9.8-0.1v^2$, $v(0)=0$''', go = ["B6", "O3", "F6"]}
+L05P10 = {g = '''Solve $y'=y^2-4$, $y(0)=0$; time to reach $-1.9$''', go = ["O3", "F6", "B10"]}
+L06P1 = {g = '''Test three equations for exactness''', go = ["O4"]}
+L06P2 = {g = '''$(2x+3y)dx+(3x-4y)dy=0$''', go = ["O4"]}
+L06P3 = {g = '''$2xy\,dx+(x^2+3y^2)dy=0$''', go = ["O4"]}
+L06P4 = {g = '''Show $x^2y^3+x^4y=c$ is an implicit solution''', go = ["O4"]}
+L06P5 = {g = '''$(\cos y+y\cos x)dx+(\sin x-x\sin y)dy=0$''', go = ["O4"]}
+L06P6 = {g = '''$(3x^2+4xy)dx+(2x^2+2y)dy=0$, $y(0)=3$''', go = ["O4"]}
+L06P7 = {g = '''Find $b$ making the equation exact, then solve''', go = ["O4"]}
+L06P8 = {g = '''$y\,dx+2x\,dy=0$, $x>0$ (not exact)''', go = ["O5"]}
+L06P9 = {g = '''$y\,dx+(2x-ye^y)dy=0$''', go = ["O5"]}
+L06P10 = {g = '''$(y^2+2xy)dx-x^2dy=0$, $y(1)=1$, interval''', go = ["O5"]}
+L07P1 = {g = '''$y''-5y'+6y=0$''', go = ["S2"]}
+L07P2 = {g = '''$y''-4y=0$, $y(0)=3$, $y'(0)=2$''', go = ["S2"]}
+L07P3 = {g = '''$2y''+5y'-3y=0$''', go = ["S2"]}
+L07P4 = {g = '''$y''+y'-6y=0$, $y(0)=1$, $y'(0)=-8$''', go = ["S2"]}
+L07P5 = {g = '''Equation whose general solution is $c_1e^{3t}+c_2e^{-t}$''', go = ["S10"]}
+L07P6 = {g = '''$y''-3y'+2y=0$, $y(0)=\alpha$, $y'(0)=\beta$: when does $y\to0$''', go = ["S2", "S11"]}
+L07P7 = {g = '''$4y''-4y'-3y=0$, $y(0)=1$, $y'(0)=2$''', go = ["S2"]}
+L07P8 = {g = '''$y''-y'-2y=0$, $y(0)=\alpha$, $y'(0)=2$: $\alpha$ for decay''', go = ["S2", "S11"]}
+L07P9 = {g = '''Distinct-real-roots IVP with a reading of the solution''', go = ["S2", "S11"]}
+L07P10 = {g = '''$y''-2ay'+(a^2-1)y=0$: for which $a$ do all solutions decay''', go = ["S2", "S11"]}
+L08P1 = {g = '''$W(e^{2t},e^{5t})$, fundamental set?''', go = ["S5"]}
+L08P2 = {g = '''$W(t,t^2)$ and $W(\cos t,\sin t)$, where nonzero''', go = ["S5"]}
+L08P3 = {g = '''$(t-1)y''+3ty'+4y=\sin t$, $y(-2)=2$: largest interval''', go = ["S3"]}
+L08P4 = {g = '''$(t^2-4)y''+ty'+(\ln t)y=0$, ICs at 1: largest interval''', go = ["S3"]}
+L08P5 = {g = '''Verify $e^t$, $te^t$ solve $y''-2y'+y=0$, fundamental set, IVP''', go = ["B3", "S5"]}
+L08P6 = {g = '''Abel for $y''+\frac1ty'+y=0$''', go = ["S6"]}
+L08P7 = {g = '''$t$, $t\ln t$ solve $t^2y''-ty'+y=0$: $W$, check by Abel''', go = ["B3", "S5", "S6"]}
+L08P8 = {g = '''$t^2$ and $t|t|$: $W\equiv0$ yet independent''', go = ["S5", "H2"]}
+L08P9 = {g = '''$t^2y''+ty'+(t^2-1)y=0$, $W(1)=2$: find $W(4)$''', go = ["S6"]}
+L08P10 = {g = '''$t$, $t^2$ solve $y''+py'+qy=0$: find $p,q$, intervals''', go = ["S5", "S3"]}
+L09P1 = {g = '''$y''+4y=0$''', go = ["S7"]}
+L09P2 = {g = '''$y''+2y'+5y=0$''', go = ["S7"]}
+L09P3 = {g = '''$y''+6y'+9y=0$''', go = ["S8"]}
+L09P4 = {g = '''$y''-4y'+13y=0$, $y(0)=1$, $y'(0)=0$''', go = ["S7"]}
+L09P5 = {g = '''$y''-6y'+9y=0$, $y(0)=2$, $y'(0)=5$''', go = ["S8"]}
+L09P6 = {g = '''$9y''+6y'+y=0$''', go = ["S8"]}
+L09P7 = {g = '''$W(e^{\alpha t}\cos\beta t,\ e^{\alpha t}\sin\beta t)$''', go = ["S5", "S7"]}
+L09P8 = {g = '''Equation whose solution is $e^{-2t}(c_1\cos3t+c_2\sin3t)$''', go = ["S10"]}
+L09P9 = {g = '''Spring $u''+\frac14u'+2u=0$, $u(0)=2$: $u(t)$, quasi-period''', go = ["S7", "S12"]}
+L09P10 = {g = '''$y''+2ay'+(a^2+b^2)y=0$: solve, first zero''', go = ["S7", "S11"]}
+L10P1 = {g = '''$y_1=e^{2t}$ solves $y''-4y'+4y=0$: second solution''', go = ["S9"]}
+L10P2 = {g = '''$y_1=t$ solves $t^2y''+2ty'-2y=0$''', go = ["S9"]}
+L10P3 = {g = '''$y_1=t^2$ solves $t^2y''-3ty'+4y=0$''', go = ["S9"]}
+L10P4 = {g = '''$y_1=t^{-1}$ solves $t^2y''+3ty'+y=0$''', go = ["S9"]}
+L10P5 = {g = '''$y_1=e^t$ solves $ty''-(1+t)y'+y=0$''', go = ["S9"]}
+L10P6 = {g = '''$y_1=e^t$ solves $(t+1)y''-(t+2)y'+y=0$''', go = ["S9"]}
+L10P7 = {g = '''Derive $y_2=y_1\int e^{-\int p}/y_1^2\,dt$''', go = ["S9", "S6"]}
+L10P8 = {g = '''Use the formula: $y_1=\cos2t$ for $y''+4y=0$''', go = ["S9"]}
+L10P9 = {g = '''Use the formula: $y_1=t$ for $y''-\frac2ty'+\frac2{t^2}y=0$''', go = ["S9"]}
+L10P10 = {g = '''$y_1=t$ solves $(1-t^2)y''-2ty'+2y=0$''', go = ["S9", "F6"]}
+L11P1 = {g = '''$y''-y'-2y=4t$''', go = ["N2"]}
+L11P2 = {g = '''$y''+4y=3e^{2t}$''', go = ["N2"]}
+L11P3 = {g = '''$y''-3y'+2y=2\sin t$''', go = ["N2"]}
+L11P4 = {g = '''$y''-2y'+y=e^t$ (double root, so $t^2$)''', go = ["N2"]}
+L11P5 = {g = '''$y''+y=4te^t$''', go = ["N2"]}
+L11P6 = {g = '''$y''-4y'+4y=e^{2t}+t$ (split the forcing)''', go = ["N2", "S4"]}
+L11P7 = {g = '''$y''+y'-2y=2t$, $y(0)=0$, $y'(0)=1$''', go = ["N2", "N1"]}
+L11P8 = {g = '''$y''+2y'+5y=e^{-t}\cos2t$ ($k=1$)''', go = ["N2"]}
+L11P9 = {g = '''Forms of $Y$ only for $y''-4y=g$, five forcings''', go = ["N2"]}
+L11P10 = {g = '''$y''+9y=12\cos3t$, zero ICs: resonance''', go = ["N2", "S12"]}
+L12P1 = {g = '''$y''-5y'+6y=2e^t$ by VoP, check by UC''', go = ["N3", "N2"]}
+L12P2 = {g = '''$y''+y=\sec t$''', go = ["N3"]}
+L12P3 = {g = '''$y''+y=\csc t$''', go = ["N3"]}
+L12P4 = {g = '''$y''-2y'+y=\frac{e^t}{t}$''', go = ["N3"]}
+L12P5 = {g = '''$y''+2y'+y=\frac{e^{-t}}{t^2}$''', go = ["N3"]}
+L12P6 = {g = '''$y''-3y'-4y=2e^{-t}$ by VoP''', go = ["N3"]}
+L12P7 = {g = '''$t^2y''-2ty'+2y=t^3$, $y_1=t$, $y_2=t^2$''', go = ["N3"]}
+L12P8 = {g = '''$t^2y''+3ty'+y=\frac1t$, $y_1=t^{-1}$, $y_2=t^{-1}\ln t$''', go = ["N3"]}
+L12P9 = {g = '''$y''+y=g$, zero ICs: show $y=\int_0^t\sin(t-s)g(s)ds$''', go = ["N3"]}
+L12P10 = {g = '''$(1-t)y''+ty'-y=2(t-1)^2e^{-t}$, $y_1=e^t$, $y_2=t$''', go = ["N3"]}
+L13P1 = {g = '''Fifth order: how many ICs, general solution''', go = ["H1"]}
+L13P2 = {g = '''$1,t,t^2,t^3$ independent two ways''', go = ["H2", "S5"]}
+L13P3 = {g = '''$2$, $3t$, $5t-6$: dependent? relation''', go = ["H2"]}
+L13P4 = {g = '''$W(e^t,e^{2t},e^{3t})$''', go = ["S5", "H1"]}
+L13P5 = {g = '''Third-order IVP at $t=2$ with $\ln|t|$: largest interval''', go = ["H1"]}
+L13P6 = {g = '''$t$, $t^2$, $4t-3t^2$: dependent? relation''', go = ["H2"]}
+L13P7 = {g = '''$\sin t$, $\cos t$, $\sin(t+\pi/4)$''', go = ["H2", "F3"]}
+L13P8 = {g = '''$e^t,e^{-t},\cosh t$ for $y^{(3)}-y'=0$: fundamental set?''', go = ["H1", "S5"]}
+L13P9 = {g = '''$W(1,\cos t,\sin t)$, a third-order equation they solve''', go = ["S5", "S10"]}
+L13P10 = {g = '''$W(e^{r_1t},e^{r_2t},e^{r_3t})$ formula''', go = ["S5"]}
+L14P1 = {g = '''$y^{(3)}-6y''+11y'-6y=0$''', go = ["H3", "H4"]}
+L14P2 = {g = '''$y^{(3)}-y=0$ (cube roots of 1)''', go = ["H4", "F3"]}
+L14P3 = {g = '''$y^{(4)}-16y=0$''', go = ["H4"]}
+L14P4 = {g = '''$y^{(3)}+3y''+3y'+y=0$ (triple root)''', go = ["H4"]}
+L14P5 = {g = '''$y^{(4)}-2y^{(3)}-13y''+14y'+24y=0$''', go = ["H3", "H4"]}
+L14P6 = {g = '''$y^{(4)}-8y''+16y=0$''', go = ["H4"]}
+L14P7 = {g = '''$y^{(3)}-y''-y'+y=0$, three ICs''', go = ["H4", "F8"]}
+L14P8 = {g = '''Equation with roots $0,0,2\pm i$''', go = ["S10"]}
+L14P9 = {g = '''$y^{(6)}+12y^{(4)}+48y''+64y=0$''', go = ["H4"]}
+L14P10 = {g = '''$y^{(4)}-y^{(3)}+y''+9y'-10y=0$, behavior''', go = ["H3", "H4", "S11"]}
+L15P1 = {g = '''$\mathcal L\{5\}$ from the definition''', go = ["L2"]}
+L15P2 = {g = '''$\mathcal L\{e^{-3t}\}$ from the definition, range''', go = ["L2"]}
+L15P3 = {g = '''$\mathcal L\{3e^{2t}-4\sin5t\}$, range''', go = ["L3", "L4"]}
+L15P4 = {g = '''$\mathcal L\{t^3\}$ by the recursion''', go = ["L2"]}
+L15P5 = {g = '''$\mathcal L\{\sinh at\}$, $\mathcal L\{\cosh at\}$ by linearity''', go = ["L3"]}
+L15P6 = {g = '''$\mathcal L\{te^{3t}\}$ from the definition''', go = ["L2"]}
+L15P7 = {g = '''$t^2$ is of exponential order, $e^{t^2}$ is not''', go = ["L1"]}
+L15P8 = {g = '''$f=t$ on $[0,1)$, 0 after''', go = ["L2"]}
+L15P9 = {g = '''$f=t$ on $[0,2)$, 2 after''', go = ["L2"]}
+L15P10 = {g = '''Show $\mathcal L\{tf\}=-F'(s)$; use it for $t\sin at$''', go = ["L2"]}
+L16P1 = {g = '''$y'+3y=0$, $y(0)=2$ by Laplace''', go = ["L7"]}
+L16P2 = {g = '''$y''-y=0$, $y(0)=1$, $y'(0)=0$''', go = ["L7"]}
+L16P3 = {g = '''$y''+4y=0$, $y(0)=2$, $y'(0)=0$''', go = ["L7"]}
+L16P4 = {g = '''$y''-3y'+2y=0$, $y(0)=1$, $y'(0)=0$''', go = ["L7"]}
+L16P5 = {g = '''$\mathcal L^{-1}\{\frac{2s-3}{s^2-4}\}$ two ways''', go = ["L6", "F6"]}
+L16P6 = {g = '''$y''+y=2$, zero ICs''', go = ["L7"]}
+L16P7 = {g = '''$y''+2y'+5y=0$, $y(0)=2$, $y'(0)=-1$''', go = ["L7", "L10"]}
+L16P8 = {g = '''$y^{(3)}-y''+y'-y=0$, three ICs, by Laplace''', go = ["L7", "H3"]}
+L16P9 = {g = '''$y''+4y'+4y=t^2e^{-2t}$, zero ICs''', go = ["L7"]}
+L16P10 = {g = '''$y''+y=\cos t$, zero ICs: $Y(s)$, invert, behavior''', go = ["L7", "S12"]}
+L17P1 = {g = '''$u_2(t)-u_5(t)$ as a piecewise function''', go = ["L8"]}
+L17P2 = {g = '''Pulse 4 on $[3,6)$ with steps, then transform''', go = ["L8", "L9"]}
+L17P3 = {g = '''$\mathcal L\{u_4\}$ from the definition''', go = ["L2", "L8"]}
+L17P4 = {g = '''$\mathcal L\{(t-3)^2u_3(t)\}$''', go = ["L9"]}
+L17P5 = {g = '''$f=0$ before $\pi$, $\sin t$ after''', go = ["L9"]}
+L17P6 = {g = '''An inverse with $e^{-cs}$ over $s-3$''', go = ["L9", "L6"]}
+L17P7 = {g = '''$\mathcal L^{-1}\{\frac{s-1}{s^2-2s+5}\}$, $\mathcal L^{-1}\{\frac1{s^2+4s+8}\}$''', go = ["L10", "F2"]}
+L17P8 = {g = '''$\mathcal L^{-1}$ with $(s+1)^2+9$''', go = ["L10"]}
+L17P9 = {g = '''$\mathcal L^{-1}$ of $e^{-cs}/s^2$ as a piecewise function''', go = ["L9", "L6"]}
+L17P10 = {g = '''$y''+4y=u_\pi(t)$, zero ICs''', go = ["L7", "L9"]}
+L18P1 = {g = '''$y''+3y'+2y=0$ to a system''', go = ["Y1"]}
+L18P2 = {g = '''$y^{(3)}-2y''+y'-5y=0$ to a system''', go = ["Y1"]}
+L18P3 = {g = '''System to one second-order equation for $x_1$''', go = ["Y2"]}
+L18P4 = {g = '''$A=\begin{pmatrix}3&-2\\2&-2\end{pmatrix}$: solution, classify''', go = ["Y3", "Y6"]}
+L18P5 = {g = '''$A=\begin{pmatrix}1&1\\4&-2\end{pmatrix}$: solution, classify''', go = ["Y3", "Y6"]}
+L18P6 = {g = '''Verify two vector solutions, Wronskian''', go = ["Y2"]}
+L18P7 = {g = '''Classify the origin for four matrices without solving''', go = ["Y6"]}
+L18P8 = {g = '''$A=\begin{pmatrix}1&1\\4&1\end{pmatrix}$, $x(0)=(2,3)$''', go = ["Y3"]}
+L18P9 = {g = '''$u''+5u'+6u=0$ as a system, solve by eigenvalues, compare''', go = ["Y1", "Y3"]}
+L18P10 = {g = '''A 3x3 system''', go = ["Y3"]}
+L19P1 = {g = '''$A=\begin{pmatrix}5&-1\\3&1\end{pmatrix}$''', go = ["Y3", "Y6"]}
+L19P2 = {g = '''$A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$, eigenvectors orthogonal''', go = ["Y3"]}
+L19P3 = {g = '''$A=2I$''', go = ["Y3"]}
+L19P4 = {g = '''$A=\begin{pmatrix}2&-5\\1&-2\end{pmatrix}$: center''', go = ["Y4", "Y6"]}
+L19P5 = {g = '''$A=\begin{pmatrix}-1&-4\\1&-1\end{pmatrix}$: spiral''', go = ["Y4", "Y6"]}
+L19P6 = {g = '''$A=\begin{pmatrix}3&-4\\1&-1\end{pmatrix}$: repeated eigenvalue''', go = ["Y5"]}
+L19P7 = {g = '''3x3 matrix of all ones''', go = ["Y3"]}
+L19P8 = {g = '''$\begin{pmatrix}-1&\alpha\\-1&-1\end{pmatrix}$ as $\alpha$ varies''', go = ["Y6"]}
+L19P9 = {g = '''$A=\begin{pmatrix}1&-4\\4&-7\end{pmatrix}$, $x(0)=(3,2)$''', go = ["Y5"]}
+L19P10 = {g = '''3x3 with a complex pair''', go = ["Y4"]}
+L20P1 = {g = '''Fundamental matrix $\Psi$ for $\begin{pmatrix}5&-1\\3&1\end{pmatrix}$''', go = ["Y7"]}
+L20P2 = {g = '''$\Phi(t)$ with $\Phi(0)=I$''', go = ["Y7", "Y8"]}
+L20P3 = {g = '''Solve with $x(0)=(1,2)$ via $\Phi$''', go = ["Y7"]}
+L20P4 = {g = '''$e^{At}$ from the series, diagonal $A$''', go = ["Y8"]}
+L20P5 = {g = '''$e^{At}$ from the series, nilpotent $A$''', go = ["Y8"]}
+L20P6 = {g = '''$A=2I+N$: $e^{At}$, then solve''', go = ["Y8"]}
+L20P7 = {g = '''$e^{At}$ for another 2x2''', go = ["Y8"]}
+L20P8 = {g = '''$e^{At}$ by diagonalization''', go = ["Y8"]}
+L20P9 = {g = '''$x'=\begin{pmatrix}-2&1\\1&-2\end{pmatrix}x+\begin{pmatrix}1\\0\end{pmatrix}$, $x(0)=0$, by Laplace''', go = ["Y9"]}
+L20P10 = {g = '''$x'=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}x+\begin{pmatrix}0\\e^{-t}\end{pmatrix}$, as a scalar equation''', go = ["Y9", "Y1"]}
+
+"HW1 Q1" = {g = '''$\frac{dp}{dt}=\frac12p-a$, $p(0)=200$, $p(3)=50$: find $a$, then the solution''', go = ["O1", "B5"]}
+"HW1 Q2" = {g = '''$p'=rp$, population doubles in 30 days: find $r$''', go = ["O3", "B6"]}
+"HW1 Q3" = {g = '''Falling object $v'=9.8-v/5$, $v(0)=0$: time to 95% of the limiting velocity, distance fallen''', go = ["O1", "B10", "F5"]}
+"HW1 Q4" = {g = '''$(1+y^2)y''+ty'+y=e^t$: variables, order, linear or not, make it linear''', go = ["B1", "B2"]}
+"HW1 Q5" = {g = '''$(y^{(3)})^2+\sin(t+y)=\ln t$: same four parts''', go = ["B1", "B2"]}
+"HW1 Q6" = {g = '''Verify $t^{-2}$ and $t^{-2}\ln t$ solve $t^2y''+5ty'+4y=0$''', go = ["B3", "F4"]}
+"HW1 Q7" = {g = '''Values of $r$ for which $y''+y'-6y=0$ has solutions $e^{rt}$''', go = ["S2"]}
+"HW2 Q1" = {g = '''$y'-4y=5e^t$, $y(0)=2$: solve, check, $\lim y$''', go = ["O1", "B3"]}
+"HW2 Q2" = {g = '''$2y'-y=5\sin2t$, $y(0)=1$: solve, check, $\lim y$''', go = ["O1", "F5", "B3"]}
+"HW2 Q3" = {g = '''$y'-y=4te^t$, $y(0)=1$: solve, check, $\lim y$''', go = ["O1", "B3"]}
+"HW2 Q4" = {g = '''$ty'+(t+1)y=t$, $y(\ln2)=1$: solve, check, $\lim y$''', go = ["O1", "F5", "B3"]}
+"HW2 Q5" = {g = '''$y'-\frac54y=5t+4e^t$, $y(0)=y_0$: which $y_0$ send $y\to\pm\infty$''', go = ["O1", "S11"]}
+"HW2 Q6" = {g = '''Implicit solution of $y'=\cos^2x\cos^22y$''', go = ["O3", "F5"]}
+"HW2 Q7" = {g = '''$y'=(1-2t)y^2$, $y(0)=-\frac16$: explicit solution, valid interval''', go = ["O3"]}
+"HW2 Q8" = {g = '''$y'=\frac{x(x^2+1)}{4y^3}$, $y(0)=-\frac1{\sqrt2}$: explicit solution, valid interval''', go = ["O3"]}
+"HW2 Q9" = {g = '''Salt tank, 10 min of brine then 10 min of fresh water: salt at the end''', go = ["B6", "B8", "O1"]}
+"HW3 Q1" = {g = '''$(t+2)y'+(\ln t)y=4t$, $y(1)=2$: interval of existence, no solving''', go = ["O2"]}
+"HW3 Q2" = {g = '''$y'+(\tan t)y=\sin t$, $y(\pi)=0$: interval of existence''', go = ["O2"]}
+"HW3 Q3" = {g = '''$(2x+3)+(2y-2)y'=0$: exact? solve''', go = ["O4"]}
+"HW3 Q4" = {g = '''$(2xy^2+2y)+(2x^2y+2x)y'=0$: exact? solve''', go = ["O4"]}
+"HW3 Q5" = {g = '''$(ax+by)\,dx+(bx+ay)\,dy=0$: general solution''', go = ["O4"]}
+"HW3 Q6" = {g = '''$(x+2)\sin y+(x\cos y)y'=0$ becomes exact with $\mu=xe^x$''', go = ["O5", "O4"]}
+"HW3 Q7" = {g = '''$(3x^2y+2xy+y^3)+(x^2+y^2)y'=0$: find $\mu$, solve''', go = ["O5"]}
+"HW3 Q8" = {g = '''$y+(2xy-e^{-2y})y'=0$: find $\mu$, solve''', go = ["O5"]}
+"HW4 Q1" = {g = '''$2y''-3y'+y=0$, $y(0)=2$, $y'(0)=\frac12$: solve, maximum value, zero''', go = ["S2", "F8"]}
+"HW4 Q2" = {g = '''$4y''-y=0$, $y(0)=2$, $y'(0)=\beta$: $\beta$ so that $y\to0$''', go = ["S2", "S11"]}
+"HW4 Q3" = {g = '''$y''-(2\alpha-1)y'+\alpha(\alpha-1)y=0$: $\alpha$ for decay, $\alpha$ for all unbounded''', go = ["S2", "S11"]}
+"HW4 Q4" = {g = '''$W(e^{-2t},te^{-2t})$ and $W(e^t\sin t,e^t\cos t)$''', go = ["S5"]}
+"HW4 Q5" = {g = '''Longest interval for $ty''+3y=t$ and $t(t-4)y''+3ty'+4y=2$''', go = ["S3"]}
+"HW4 Q6" = {g = '''Verify $t^2$, $t^{-1}$ solve $t^2y''-2y=0$, then $c_1t^2+c_2t^{-1}$ does too''', go = ["B3", "S4"]}
+"HW4 Q7" = {g = '''$W(f,g)=t\cos t-\sin t$; $W(f+3g,f-g)$''', go = ["S5"]}
+"HW4 Q8" = {g = '''$e^t$, $te^t$ solve $y''-2y'+y=0$: fundamental set?''', go = ["B3", "S5", "S8"]}
+"HW5 Q1" = {g = '''$y''-10y'-11y=0$, $y(0)=1+\alpha$, $y'(0)=-1$: fundamental set, $\alpha$ for decay''', go = ["S2", "S5", "S11"]}
+"HW5 Q2" = {g = '''$y''-2y'+5y=0$, conditions at $\pi/2$: solve, behavior''', go = ["S7", "S11"]}
+"HW5 Q3" = {g = '''$9y''+6y'+82y=0$, $y(0)=-1$, $y'(0)=2$''', go = ["S7", "F8"]}
+"HW5 Q4" = {g = '''Undetermined coefficients: $y''+y'-6y=12e^{3t}+12e^{-2t}$''', go = ["N2", "N1"]}
+"HW5 Q5" = {g = '''Undetermined coefficients: $y''+4y=t^2+3e^t$, $y(0)=0$, $y'(0)=2$''', go = ["N2", "N1", "F8"]}
+"HW5 Q6" = {g = '''Q5 again by variation of parameters; check they agree''', go = ["N3"]}
+"HW5 Q7" = {g = '''Variation of parameters: $y''+4y'+4y=t^{-2}e^{-2t}$''', go = ["N3", "S8"]}
+"HW6 Q1" = {g = '''$t(t-1)y^{(4)}+e^ty''+4t^2y=0$: canonical form, interval''', go = ["H1"]}
+"HW6 Q2" = {g = '''Four polynomials: dependent or independent from the definition, give the relation''', go = ["H2"]}
+"HW6 Q3" = {g = '''$2y^{(3)}-4y''-2y'+4y=0$: general solution''', go = ["H4", "H3"]}
+"HW6 Q4" = {g = '''$y^{(6)}-y''=0$: general solution''', go = ["H4"]}
+"HW6 Q5" = {g = '''$\mathcal L\{\cos bt\}$ from the definition''', go = ["L2", "L1"]}
+"HW6 Q6" = {g = '''$\mathcal L\{\frac{e^{ibt}+e^{-ibt}}2\}$ by linearity, then Euler to match Q5''', go = ["L3", "L2", "F3"]}
+"HW7 Q1" = {g = '''$\mathcal L^{-1}\{\frac2{s^2+3s-4}\}$''', go = ["L6", "F6"]}
+"HW7 Q2" = {g = '''$\mathcal L^{-1}\{\frac{2s+2}{s^2+2s+5}\}$''', go = ["L6", "F2"]}
+"HW7 Q3" = {g = '''Laplace: $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$''', go = ["L7"]}
+"HW7 Q4" = {g = '''Laplace: $y''-2y'+2y=0$, $y(0)=0$, $y'(0)=1$''', go = ["L7", "F2"]}
+"HW7 Q5" = {g = '''Laplace: $y^{(4)}-4y=0$ with four initial values''', go = ["L7", "L5"]}
+"HW7 Q6" = {g = '''$f=(t-2)^2$ for $t\ge2$: step form and transform''', go = ["L8", "L9"]}
+"HW7 Q7" = {g = '''$f=t-\pi$ on $[\pi,2\pi)$, else 0: step form and transform''', go = ["L8", "L9"]}
+"HW7 Q8" = {g = '''$\mathcal L\{u_1+2u_3-6u_4\}$''', go = ["L8"]}
+"HW7 Q9" = {g = '''$\mathcal L^{-1}\{\frac{3!}{(s-2)^4}\}$''', go = ["L10", "L4"]}
+"HW7 Q10" = {g = '''$\mathcal L^{-1}\{\frac{e^{-s}+e^{-2s}-e^{-3s}-e^{-4s}}s\}$''', go = ["L9", "L8"]}
+"HW8 Q1" = {g = '''$x'=\begin{pmatrix}1&-2\\3&-4\end{pmatrix}x$: general solution, classify the origin''', go = ["Y3", "Y6"]}
+"HW8 Q2" = {g = '''$x'=\begin{pmatrix}1&i\\-i&1\end{pmatrix}x$: general solution''', go = ["Y3", "F3"]}
+"HW8 Q3" = {g = '''$x'=\begin{pmatrix}5&-1\\3&1\end{pmatrix}x$, $x(0)=(2,-1)$: behavior as $t\to\infty$''', go = ["Y3", "Y6"]}
+"HW8 Q4" = {g = '''$x'=\begin{pmatrix}-1&-4\\1&-1\end{pmatrix}x$: real solution, classify''', go = ["Y4", "Y6"]}
+"HW8 Q5" = {g = '''$x'=\begin{pmatrix}-3&2\\-1&-1\end{pmatrix}x$, $x(0)=(1,-2)$: real solution, behavior''', go = ["Y4", "Y6"]}
+"HW8 Q6" = {g = '''$A=\begin{pmatrix}2&-1\\3&-2\end{pmatrix}$: fundamental matrix $\Psi$, then $\Phi$ with $\Phi(0)=I$''', go = ["Y7", "Y3"]}
+"HW8 Q7" = {g = '''$e^{At}$ and $e^A$ for the same $A$''', go = ["Y8", "Y7"]}
+"HW8 Q8" = {g = '''$x'=\begin{pmatrix}1&-4\\4&-7\end{pmatrix}x$, $x(0)=(3,2)$''', go = ["Y5"]}
+
+# ---------------------------------------------------------------- exams on record: every problem -> the term(s) it tests
+[guide]
+"Practice Exam 1 / P1 separable IVP, branch, interval" = ["O3", "F1"]
+"Practice Exam 1 / P2 integrating factor, then the same equation as exact" = ["O1", "O4"]
+"Practice Exam 1 / P3 distinct real roots, limit, where y' = 0" = ["S2", "S11"]
+"Exam 1 / P1 separable IVP, branch, interval" = ["O3", "F1"]
+"Exam 1 / P2 canonical form, integrating factor, interval, limit at 0" = ["O1", "O2"]
+"Exam 1 / P3 exact equation, psi, slope at a point" = ["O4"]
+"Exam 1 / P4 not exact, mu(x), solve" = ["O5"]
+"Exam 1 / P5 distinct real roots, where y' = 0, minimum, limit" = ["S2", "S11"]
+"Exam 2 / P1 third order, factor with r = 1, Wronskian at 0, constants" = ["H3", "H4", "S5"]
+"Exam 2 / P2 complex roots, Wronskian, Abel's form" = ["S7", "S5", "S6"]
+"Exam 2 / P3 reduction of order from y1 = t^2" = ["S9", "B3", "S5"]
+"Exam 2 / P4 undetermined coefficients, then variation of parameters reproduces it" = ["N2", "N3", "S5"]
+"Exam 2 / P5 Laplace from the definition, conditions, linearity, cosh" = ["L1", "L2", "L3"]
+
+# ---------------------------------------------------------------- lecture statements: every definition/theorem -> the term that states it
+[statements]
+"L1 Def 1 differential equation" = ["F4", "B1", "B3"]
+"L1 Def 2 direction field" = ["B4"]
+"L2 Def 1-2 ODE vs PDE" = ["B2"]
+"L2 Def 3 order" = ["B2"]
+"L2 Def 4-5 linear vs nonlinear" = ["B2", "B9"]
+"L3 Def 1 canonical first-order linear" = ["O1"]
+"L4 Def 1 separable M(x)dx+N(y)dy=0" = ["F5", "O3"]
+"L4 Def 2 implicit vs explicit, integral curve" = ["O3"]
+"L5 Def 1-2 autonomous vs non-autonomous" = ["B7", "B10"]
+"L6 Def 1 exact" = ["O4", "O5"]
+"L6 Thm 1 exact iff M_y = N_x" = ["O4"]
+"L7 Def 1-2 canonical forms of 2nd order" = ["S1"]
+"L7 Def 3 homogeneous" = ["S1", "S2", "S4"]
+"L7 Def 4 characteristic equation" = ["F1", "S2"]
+"L7 Thm 1 / L8 Thm 2 superposition" = ["S4"]
+"L8 Thm 1 existence and uniqueness" = ["S3"]
+"L8 Def 1 Wronskian" = ["S5", "S6"]
+"L8 Thm 3 / Def 2 fundamental set" = ["S5"]
+"L8 Thm 4 Abel" = ["S6"]
+"L9 Thm 1 real and imaginary parts" = ["S7", "S11"]
+"L11 Thm 1 y = y_h + y_p" = ["N1"]
+"L13 Def 1 nth order linear L[y]" = ["H1"]
+"L13 Thm 1 nth order existence" = ["H1"]
+"L13 Def 2 nth Wronskian" = ["H1"]
+"L13 Def 3-4 linear (in)dependence" = ["H1", "H2"]
+"L14 Def 1-2 characteristic polynomial Z(r)" = ["H3", "H4", "S10"]
+"L15 Def 1 integral transform, kernel" = ["L1"]
+"L15 Def 2 Laplace transform" = ["F5", "L1", "L2"]
+"L15 Thm 1 existence: piecewise continuous, exponential order" = ["L1", "L2"]
+"L15 Thm 2 linearity" = ["L3"]
+"L16 Thm 1 L{f'} = sF - f(0)" = ["L5"]
+"L16 Cor 1-2 L{f''}, L{f^(n)}" = ["L5"]
+"L17 Def 1 unit step" = ["L4", "L8", "L9"]
+"L17 Thm 1 time shift e^{-cs}F(s)" = ["L4", "L6", "L9"]
+"L17 Thm 2 frequency shift F(s-c)" = ["L4", "L10"]
+"L18 Def 1 homogeneous system, existence" = ["Y2"]
+"L18 Thm 1 / Cor 1 system superposition" = ["S4", "Y2"]
+"L18 Thm 2 x = xi e^{rt}, eigenvector" = ["F7", "Y3"]
+"L19 Thm 1 symmetric matrices" = ["Y3"]
+"L20 Def 1 fundamental matrix Psi" = ["Y7"]
+"L20 Def 2 Phi(t0) = I" = ["Y7", "Y8"]
+"L20 Def 3 / Thm 1 matrix exponential" = ["Y8"]
+"L20 Def 4 / Thm 2 non-homogeneous system by Laplace" = ["Y9"]

@@ -1,0 +1,4939 @@
+{
+ "ontology": {
+  "name": "STAT 132 Ontology",
+  "course": "STAT 132",
+  "source_of_truth": "STAT 132 Ontology.toml",
+  "generated_by": "ontology_render.py",
+  "layers": [
+   "concepts",
+   "mappings",
+   "relationships",
+   "metrics",
+   "lineage",
+   "certification",
+   "routes"
+  ]
+ },
+ "units": [
+  {
+   "id": "U0",
+   "name": "Tier C. Floor, probability and notation (L1, STAT 131 notes)",
+   "rests_on": []
+  },
+  {
+   "id": "U1",
+   "name": "Tier C. Inference framing and likelihood (L1, L2)",
+   "rests_on": [
+    "U0"
+   ]
+  },
+  {
+   "id": "U2",
+   "name": "Tier C. Bayesian estimation (L3, L4)",
+   "rests_on": [
+    "U1"
+   ]
+  },
+  {
+   "id": "U3",
+   "name": "Tier C. Maximum likelihood (L5, L6)",
+   "rests_on": [
+    "U1"
+   ]
+  },
+  {
+   "id": "U4",
+   "name": "Tier C. Sampling distributions, chi-square, t (L7 to L10)",
+   "rests_on": [
+    "U0",
+    "U3"
+   ]
+  },
+  {
+   "id": "U5",
+   "name": "Tier C. Interval estimation (L11)",
+   "rests_on": [
+    "U4",
+    "U2"
+   ]
+  },
+  {
+   "id": "U6",
+   "name": "Tier A. Unbiased estimators and MSE (L12)",
+   "rests_on": [
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "id": "U7",
+   "name": "Tier A. Hypothesis testing fundamentals (L13)",
+   "rests_on": [
+    "U4",
+    "U5"
+   ]
+  },
+  {
+   "id": "U8",
+   "name": "Tier A. Simple vs simple tests, likelihood ratio (L14)",
+   "rests_on": [
+    "U7"
+   ]
+  },
+  {
+   "id": "U9",
+   "name": "Tier A. t tests (L15, L16)",
+   "rests_on": [
+    "U7",
+    "U4"
+   ]
+  },
+  {
+   "id": "U10",
+   "name": "Tier A. Chi-square tests (L17)",
+   "rests_on": [
+    "U7",
+    "U4"
+   ]
+  },
+  {
+   "id": "U11",
+   "name": "Tier B. Bayesian hypothesis testing (L18)",
+   "rests_on": [
+    "U2",
+    "U7"
+   ]
+  },
+  {
+   "id": "U12",
+   "name": "Tier D. Homework only (DeGroot), not in any lecture",
+   "rests_on": [
+    "U2",
+    "U3",
+    "U9",
+    "U10"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "STAT132.P1",
+   "name": "Sum, product and sample notation",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "$\\sum_{i=1}^n x_i$ adds, $\\prod_{i=1}^n f(x_i)$ multiplies. $X_1,\\dots,X_n$ (capital) are random; $x_1,\\dots,x_n$ (lower case) are the observed numbers. $\\bar X=\\frac1n\\sum X_i$.",
+   "synonyms": [
+    "P1",
+    "Sum, product and sample notation"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P2",
+   "name": "Random variables, pmf, pdf, cdf",
+   "kind": "concept",
+   "unit": "U0",
+   "definition": "A random variable maps outcomes to numbers. Discrete: pmf $f(x)=P(X=x)$. Continuous: pdf $f$ with $P(a<X\\le b)=\\int_a^b f$. cdf $F(x)=P(X\\le x)$. Support = the set of $x$ where $f(x)>0$.",
+   "synonyms": [
+    "P2",
+    "Random variables, pmf, pdf, cdf"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P3",
+   "name": "Expectation and variance rules",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "Linear rules used in every bias and variance calculation.",
+   "synonyms": [
+    "Expectation and variance rules",
+    "P3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P4",
+   "name": "The distribution sheet",
+   "kind": "formula",
+   "unit": "U0",
+   "definition": "The named families. Know pmf/pdf, support, mean, variance, and which conjugate prior goes with each.",
+   "synonyms": [
+    "P4",
+    "The distribution sheet"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P5",
+   "name": "Law of large numbers and central limit theorem",
+   "kind": "theorem",
+   "unit": "U0",
+   "definition": "LLN: $\\bar X_n\\to\\mu$. CLT: $\\frac{\\bar X_n-\\mu}{\\sigma/\\sqrt n}$ is approximately $N(0,1)$ for large $n$, whatever the population.",
+   "synonyms": [
+    "Law of large numbers and central limit theorem",
+    "P5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P6",
+   "name": "Standard normal table and quantiles",
+   "kind": "skill",
+   "unit": "U0",
+   "definition": "$\\Phi(z)=P(Z\\le z)$. The $p$ quantile $z_p$ solves $\\Phi(z_p)=p$. Same idea for $t_{m,p}$ and $\\chi^2_{m,p}$ (lower-tail probability $p$).",
+   "synonyms": [
+    "P6",
+    "Standard normal table and quantiles"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.I1",
+   "name": "Population, sample, parameter, statistic, estimator",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "Population = all units; sample = the ones observed. Parameter $\\theta$ = fixed unknown number describing the population; parameter space $\\Omega$ = its possible values. Statistic = any function of the data. Estimator $\\delta(X)$ = a statistic used to guess $\\theta$ (random); estimate $\\delta(x)$ = its value on your data (a number).",
+   "synonyms": [
+    "I1",
+    "Population, sample, parameter, statistic, estimator"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.I2",
+   "name": "Frequentist vs Bayesian",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "Frequentist: $\\theta$ is fixed; probability describes data over repeated samples (MLE, confidence intervals, p-values). Bayesian: $\\theta$ gets a prior distribution, updated by the data into a posterior (Bayes estimators, credible intervals, posterior tests).",
+   "synonyms": [
+    "Frequentist vs Bayesian",
+    "I2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.I3",
+   "name": "Likelihood function",
+   "kind": "method",
+   "unit": "U1",
+   "definition": "The joint pmf/pdf of the observed data read as a function of $\\theta$: $L(\\theta)=f_n(x\\mid\\theta)=\\prod_{i=1}^n f(x_i\\mid\\theta)$ for an iid sample.",
+   "synonyms": [
+    "I3",
+    "Likelihood Function",
+    "Likelihood function"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.I4",
+   "name": "Prior distribution",
+   "kind": "concept",
+   "unit": "U1",
+   "definition": "$\\pi(\\theta)$ (the textbook writes $\\xi(\\theta)$) = what you believe about $\\theta$ before seeing data. Given as numbers, in words, or as a named family with parameters.",
+   "synonyms": [
+    "I4",
+    "Prior Distribution",
+    "Prior distribution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.B1",
+   "name": "Posterior distribution and kernel matching",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "Bayes theorem (L3 Thm 1.1): $\\pi(\\theta\\mid x_1,\\dots,x_n)=\\frac{f(x_1\\mid\\theta)\\cdots f(x_n\\mid\\theta)\\,\\pi(\\theta)}{m_n(x_1,\\dots,x_n)}\\propto L(\\theta)\\,\\pi(\\theta)$, with $m_n$ the joint marginal of the data (the textbook writes $\\xi(\\theta\\mid x)$ and $g_n(x)$): posterior is proportional to likelihood times prior.",
+   "synonyms": [
+    "B1",
+    "Posterior distribution and kernel matching"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.B2",
+   "name": "Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal)",
+   "kind": "formula",
+   "unit": "U2",
+   "definition": "Prior and posterior in the same family: just update the parameters.",
+   "synonyms": [
+    "B2",
+    "Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.B3",
+   "name": "Loss functions and Bayes estimators",
+   "kind": "method",
+   "unit": "U2",
+   "definition": "Loss $L(\\theta,a)$ = cost of guessing $a$ when the truth is $\\theta$. The Bayes estimator minimizes posterior expected loss $E[L(\\theta,a)\\mid x]$.",
+   "synonyms": [
+    "B3",
+    "Loss functions and Bayes estimators"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.M1",
+   "name": "Maximum likelihood estimator",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "$\\hat\\theta$ = the $\\theta$ that maximizes $L(\\theta)$ (the parameter value under which the observed data is most probable).",
+   "synonyms": [
+    "M1",
+    "Maximum likelihood estimator"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.M2",
+   "name": "MLE edge case, support depends on theta",
+   "kind": "method",
+   "unit": "U3",
+   "definition": "When the support depends on $\\theta$ the derivative test fails; look at the shape of $L$ directly.",
+   "synonyms": [
+    "M2",
+    "MLE edge case, support depends on theta"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.M3",
+   "name": "Invariance and consistency of the MLE",
+   "kind": "theorem",
+   "unit": "U3",
+   "definition": "Invariance: the MLE of $g(\\theta)$ is $g(\\hat\\theta)$. Consistency: $\\hat\\theta_n\\to\\theta$ in probability as $n\\to\\infty$. The MLE need not be unbiased.",
+   "synonyms": [
+    "Invariance and consistency of the MLE",
+    "M3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D1",
+   "name": "Sampling distribution",
+   "kind": "concept",
+   "unit": "U4",
+   "definition": "The distribution of a statistic (like $\\bar X$ or $\\hat\\theta$) over repeated samples. It is what makes CIs and tests possible.",
+   "synonyms": [
+    "D1",
+    "Sampling Distribution",
+    "Sampling distribution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D2",
+   "name": "Chi-square distribution",
+   "kind": "formula",
+   "unit": "U4",
+   "definition": "$\\chi^2_m$ = sum of $m$ squared independent standard normals. It is Gamma$(m/2,1/2)$. Pdf: $f(x\\mid m)=\\frac{1}{2^{m/2}\\Gamma(m/2)}x^{m/2-1}e^{-x/2}$, $x>0$.",
+   "synonyms": [
+    "Chi-Square Distribution",
+    "Chi-square distribution",
+    "D2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D3",
+   "name": "Joint distribution of the sample mean and sample variance",
+   "kind": "theorem",
+   "unit": "U4",
+   "definition": "For $X_1,\\dots,X_n$ iid $N(\\mu,\\sigma^2)$: (1) $\\bar X\\sim N(\\mu,\\sigma^2/n)$; (2) $\\frac{(n-1)S^2}{\\sigma^2}=\\frac{\\sum(X_i-\\bar X)^2}{\\sigma^2}\\sim\\chi^2_{n-1}$; (3) $\\bar X$ and $S^2$ are independent.",
+   "synonyms": [
+    "D3",
+    "Joint distribution of the sample mean and sample variance"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D4",
+   "name": "t distribution",
+   "kind": "formula",
+   "unit": "U4",
+   "definition": "$T=\\frac{Z}{\\sqrt{Y/m}}$ with $Z\\sim N(0,1)$, $Y\\sim\\chi^2_m$ independent, is $t_m$. Symmetric about 0, heavier tails than normal, approaches $N(0,1)$ as $m$ grows. Pdf: $f(x)=\\frac{\\Gamma(\\frac{m+1}2)}{\\sqrt{m\\pi}\\,\\Gamma(\\frac m2)}\\left(1+\\frac{x^2}m\\right)^{-(m+1)/2}$.",
+   "synonyms": [
+    "D4",
+    "t Distribution",
+    "t distribution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.C1",
+   "name": "Confidence interval for a normal mean",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "A random interval $(L,U)$ with $P(L<\\theta<U)=1-\\alpha$ before the data are seen.",
+   "synonyms": [
+    "C1",
+    "Confidence interval for a normal mean"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.C2",
+   "name": "Interpreting a confidence interval",
+   "kind": "concept",
+   "unit": "U5",
+   "definition": "In repeated sampling, $100(1-\\alpha)\\%$ of the intervals built this way contain $\\theta$. A computed interval either contains $\\theta$ or not; \"95% probability that $\\mu$ is in (3.1, 4.2)\" is the Bayesian (credible) reading, not the frequentist one.",
+   "synonyms": [
+    "C2",
+    "Interpreting a confidence interval"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.C3",
+   "name": "Pivotal quantity and the CI for a variance",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "A pivot is a function of data and $\\theta$ whose distribution does not depend on $\\theta$. Trap it between quantiles and solve for $\\theta$.",
+   "synonyms": [
+    "C3",
+    "Pivotal quantity and the CI for a variance"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.C4",
+   "name": "Bayesian credible interval",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "An interval with posterior probability $1-\\alpha$: $P(L<\\theta<U\\mid x)=1-\\alpha$. Equal-tail: $L$, $U$ = the $\\alpha/2$ and $1-\\alpha/2$ posterior quantiles.",
+   "synonyms": [
+    "Bayesian credible interval",
+    "C4"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.E1",
+   "name": "Unbiased estimator and bias",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "$\\delta(X)$ is unbiased for $\\theta$ if $E_\\theta[\\delta(X)]=\\theta$ for ALL $\\theta$. $\\operatorname{Bias}(\\delta)=E[\\delta(X)]-\\theta$.",
+   "synonyms": [
+    "E1",
+    "Unbiased estimator and bias"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.E2",
+   "name": "Mean squared error and the bias-variance decomposition",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "$\\operatorname{MSE}(\\delta)=E[(\\delta(X)-\\theta)^2]$ scores an estimator by both its center and its spread.",
+   "synonyms": [
+    "E2",
+    "Mean squared error and the bias-variance decomposition"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.T1",
+   "name": "Null and alternative, simple and composite, one and two-sided",
+   "kind": "concept",
+   "unit": "U7",
+   "definition": "$H_0$ = status-quo claim about $\\theta$; $H_1$ = competing claim. Simple: one value ($\\mu=0$). Composite: a range ($\\mu\\le0$). One-sided: $H_0:\\theta\\le\\theta_0$ vs $H_1:\\theta>\\theta_0$ (or reversed). Two-sided: $H_0:\\theta=\\theta_0$ vs $H_1:\\theta\\neq\\theta_0$.",
+   "synonyms": [
+    "Null and alternative, simple and composite, one and two-sided",
+    "T1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.T2",
+   "name": "Test statistic and rejection region",
+   "kind": "concept",
+   "unit": "U7",
+   "definition": "A test is \"reject $H_0$ if $T\\in R$\": $T=T(X)$ is the test statistic, $R$ the rejection (critical) region.",
+   "synonyms": [
+    "T2",
+    "Test Statistic and Rejection Region",
+    "Test statistic and rejection region"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.T3",
+   "name": "Type I and II error, power function, level and size",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "Type I: reject a true $H_0$. Type II: fail to reject a false $H_0$. Power function $\\phi(T\\mid\\theta)=P(T\\in R\\mid\\theta)$. Level $\\alpha_0$: $\\phi(T\\mid\\theta)\\le\\alpha_0$ for all $\\theta\\in\\Theta_0$. Size = $\\sup_{\\theta\\in\\Theta_0}\\phi(T\\mid\\theta)$.",
+   "synonyms": [
+    "T3",
+    "Type I and II error, power function, level and size"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.T4",
+   "name": "p-value",
+   "kind": "method",
+   "unit": "U7",
+   "definition": "The smallest level $\\alpha_0$ at which the observed $T=t$ would reject $H_0$. Equivalently, the probability under $H_0$ of a statistic at least as extreme as observed.",
+   "synonyms": [
+    "T4",
+    "p-value"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.T5",
+   "name": "Confidence intervals and tests are the same thing",
+   "kind": "theorem",
+   "unit": "U7",
+   "definition": "A level $\\alpha_0$ two-sided test of $H_0:\\theta=\\theta_0$ rejects exactly when $\\theta_0$ is outside the $1-\\alpha_0$ confidence interval.",
+   "synonyms": [
+    "Confidence intervals and tests are the same thing",
+    "T5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.N1",
+   "name": "Minimize a alpha plus b beta, likelihood ratio test",
+   "kind": "method",
+   "unit": "U8",
+   "definition": "For simple $H_0:\\theta=\\theta_0$ vs $H_1:\\theta=\\theta_1$, the test minimizing $a\\alpha+b\\beta$ rejects when the likelihood ratio favors $H_1$ enough.",
+   "synonyms": [
+    "Minimize a alpha plus b beta, likelihood ratio test",
+    "N1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.N2",
+   "name": "Most powerful test at level alpha_0 (Neyman-Pearson)",
+   "kind": "method",
+   "unit": "U8",
+   "definition": "Fix $\\alpha=\\alpha_0$; the test that minimizes $\\beta$ rejects when $\\frac{f_1(x)}{f_0(x)}>k$, with $k$ chosen so the type I error is exactly $\\alpha_0$.",
+   "synonyms": [
+    "Most powerful test at level alpha_0 (Neyman-Pearson)",
+    "N2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.R1",
+   "name": "One-sample t test",
+   "kind": "method",
+   "unit": "U9",
+   "definition": "Test a normal mean when $\\sigma$ is unknown.",
+   "synonyms": [
+    "One-sample t test",
+    "R1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.R2",
+   "name": "Bracket a p-value from the t table",
+   "kind": "method",
+   "unit": "U9",
+   "definition": "The table only lists some quantiles, so give the p-value as an interval.",
+   "synonyms": [
+    "Bracket a p-value from the t table",
+    "R2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.R3",
+   "name": "Paired t test",
+   "kind": "method",
+   "unit": "U9",
+   "definition": "Same subject measured twice: work with differences $D_i=X_i-Y_i$ and run a one-sample t test on them.",
+   "synonyms": [
+    "Paired t Test",
+    "Paired t test",
+    "R3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.R4",
+   "name": "Two-sample t test (equal variances)",
+   "kind": "method",
+   "unit": "U9",
+   "definition": "Compare means of two INDEPENDENT normal samples with a common unknown $\\sigma^2$.",
+   "synonyms": [
+    "R4",
+    "Two-sample t test (equal variances)"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.Q1",
+   "name": "Chi-square goodness-of-fit test",
+   "kind": "method",
+   "unit": "U10",
+   "definition": "Checks whether category counts could plausibly come from hypothesized probabilities $p_1^{(0)},\\dots,p_k^{(0)}$.",
+   "synonyms": [
+    "Chi-square goodness-of-fit test",
+    "Q1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.Q2",
+   "name": "Chi-square test of independence (contingency table)",
+   "kind": "method",
+   "unit": "U10",
+   "definition": "Tests whether two categorical variables are independent from an $R\\times C$ table of counts $N_{ij}$.",
+   "synonyms": [
+    "Chi-square test of independence (contingency table)",
+    "Q2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.H1",
+   "name": "Bayesian test with costs w0 and w1",
+   "kind": "method",
+   "unit": "U11",
+   "definition": "Choose the decision that minimizes posterior expected loss. $w_0$ = cost of rejecting a true $H_0$ (type I); $w_1$ = cost of accepting a false $H_0$ (type II).",
+   "synonyms": [
+    "Bayesian test with costs w0 and w1",
+    "H1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.P7",
+   "name": "Bayes' rule for events",
+   "kind": "method",
+   "unit": "U0",
+   "definition": "Turn $P(B\\mid A)$ into $P(A\\mid B)$ with the base rate: $P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c)}$. The denominator is the law of total probability.",
+   "synonyms": [
+    "Bayes' rule for events",
+    "P7"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D5",
+   "name": "Build a chi-square or t variable and read probabilities",
+   "kind": "method",
+   "unit": "U4",
+   "definition": "Rescale sums of normals until they match a named distribution, then use the table.",
+   "synonyms": [
+    "Build a chi-square or t variable and read probabilities",
+    "D5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.C5",
+   "name": "Sample size for a confidence interval",
+   "kind": "method",
+   "unit": "U5",
+   "definition": "With $\\sigma$ known the CI length is $2z_{1-\\alpha/2}\\sigma/\\sqrt n$, which does not depend on the data, so you can pick $n$ in advance.",
+   "synonyms": [
+    "C5",
+    "Sample size for a confidence interval"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.X1",
+   "name": "Normal-gamma prior (mean and precision both unknown)",
+   "kind": "method",
+   "unit": "U12",
+   "definition": "Joint conjugate prior for $(\\mu,\\tau)$ with $\\tau=1/\\sigma^2$: $\\tau\\sim$ Gamma$(\\alpha_0,\\beta_0)$, $\\mu\\mid\\tau\\sim N(\\mu_0,1/(\\lambda_0\\tau))$.",
+   "synonyms": [
+    "Normal-gamma prior (mean and precision both unknown)",
+    "X1"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.X2",
+   "name": "Improper priors and the posterior predictive",
+   "kind": "concept",
+   "unit": "U12",
+   "definition": "An improper prior (Beta(0,0), $\\xi(\\theta)\\propto1/\\theta$) does not integrate to 1 but can still give a proper posterior, and often reproduces the frequentist answer (posterior interval equals the t CI). Predictive: $f(x_{n+1}\\mid x)=\\int f(x_{n+1}\\mid\\theta)\\xi(\\theta\\mid x)d\\theta$.",
+   "synonyms": [
+    "Improper priors and the posterior predictive",
+    "X2"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.X3",
+   "name": "Numerical MLE (Newton's method, EM)",
+   "kind": "method",
+   "unit": "U12",
+   "definition": "When $\\ell'(\\theta)=0$ has no closed form. Newton: $\\theta_{k+1}=\\theta_k-\\ell'(\\theta_k)/\\ell''(\\theta_k)$. EM: alternate expected complete-data log-likelihood (E) and its maximizer (M).",
+   "synonyms": [
+    "Numerical MLE (Newton's method, EM)",
+    "X3"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.X4",
+   "name": "Welch approximation (unequal variances)",
+   "kind": "method",
+   "unit": "U12",
+   "definition": "Two-sample test without assuming equal variances: $V=\\frac{\\bar X-\\bar Y}{\\sqrt{S_X^2/m+S_Y^2/n}}$, approximately $t$ with estimated df.",
+   "synonyms": [
+    "Welch approximation (unequal variances)",
+    "X4"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.X5",
+   "name": "Likelihood ratio test for multinomial proportions",
+   "kind": "method",
+   "unit": "U12",
+   "definition": "$\\Lambda=\\frac{\\sup_{\\Omega_0}L}{\\sup_\\Omega L}$; $-2\\ln\\Lambda\\approx\\chi^2$ with the same df as the goodness-of-fit $Q$, and usually gives a similar number.",
+   "synonyms": [
+    "Likelihood Ratio Test for Multinomial Proportions",
+    "Likelihood ratio test for multinomial proportions",
+    "X5"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.D6",
+   "name": "Sample size from a sampling distribution",
+   "kind": "method",
+   "unit": "U4",
+   "definition": "Pick $n$ so an estimator is close enough to the truth: use the estimator's exact sampling distribution and solve the inequality for $n$.",
+   "synonyms": [
+    "D6",
+    "Sample size from a sampling distribution"
+   ],
+   "notation": null
+  },
+  {
+   "id": "STAT132.K1",
+   "name": "Proofs given in class",
+   "kind": "method",
+   "unit": "U6",
+   "definition": "\"Any proofs that I've given you in class you should be familiar with\" (Nov 5). The proofs the lectures contain, each in one line.",
+   "synonyms": [
+    "K1",
+    "Proofs given in class"
+   ],
+   "notation": null
+  }
+ ],
+ "mappings": [
+  {
+   "concept": "STAT132.P1",
+   "note": "Inbox/Sum, product and sample notation.md",
+   "lectures": [
+    1,
+    2
+   ],
+   "lecture_statements": [
+    "L1 Def 5.1 statistic",
+    "L2 Def 2.1 likelihood"
+   ],
+   "guide_items": [],
+   "practice": [],
+   "related_notes": [
+    "Sum and Product Notation",
+    "Sample Notation",
+    "Probability Notation"
+   ]
+  },
+  {
+   "concept": "STAT132.P2",
+   "note": "Inbox/Random variables, pmf, pdf, cdf.md",
+   "lectures": [
+    1
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [],
+   "related_notes": [
+    "PMF, PDF and CDF",
+    "Discrete vs Continuous Random Variable",
+    "Cumulative Distribution Function",
+    "Probability Mass Function",
+    "Continuous Random Variable",
+    "Discrete Random Variable",
+    "Sample Space and Events",
+    "Axioms of Probability"
+   ]
+  },
+  {
+   "concept": "STAT132.P3",
+   "note": "Inbox/Expectation and variance rules.md",
+   "lectures": [
+    1,
+    12
+   ],
+   "lecture_statements": [
+    "L12 Def 1.1-1.2 unbiased, bias"
+   ],
+   "guide_items": [],
+   "practice": [
+    "Disc1 P5"
+   ],
+   "related_notes": [
+    "Expectation and Variance"
+   ]
+  },
+  {
+   "concept": "STAT132.P4",
+   "note": "Inbox/The distribution sheet.md",
+   "lectures": [
+    1,
+    3,
+    8
+   ],
+   "lecture_statements": [
+    "L3 Def 1.2 conjugate prior",
+    "L3 Thm 1.2 Beta-Bernoulli",
+    "L3 Thm 1.3 Gamma-Poisson"
+   ],
+   "guide_items": [],
+   "practice": [
+    "HW3 P3"
+   ],
+   "related_notes": [
+    "Common Distributions",
+    "STAT 132 Distribution Sheets",
+    "Gamma Distribution",
+    "Beta Distribution",
+    "Gamma and Beta Functions",
+    "Choosing a Distribution"
+   ]
+  },
+  {
+   "concept": "STAT132.P5",
+   "note": "Inbox/Law of large numbers and central limit theorem.md",
+   "lectures": [
+    1,
+    7
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Exam Scores CLT Test",
+    "HW3 P4"
+   ],
+   "related_notes": [
+    "Central Limit Theorem",
+    "Law of Large Numbers",
+    "Normal Approximation to the Poisson Sample Mean"
+   ]
+  },
+  {
+   "concept": "STAT132.P6",
+   "note": "Inbox/Standard normal table and quantiles.md",
+   "lectures": [
+    11,
+    13,
+    14
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval"
+   ],
+   "guide_items": [],
+   "practice": [],
+   "related_notes": []
+  },
+  {
+   "concept": "STAT132.I1",
+   "note": "Inbox/Population, sample, parameter, statistic, estimator.md",
+   "lectures": [
+    1,
+    2,
+    4
+   ],
+   "lecture_statements": [
+    "L1 Def 5.1 statistic",
+    "L2 Def 1.1-1.3 population, sample, parameter",
+    "L4 Def 1.1 point estimator"
+   ],
+   "guide_items": [
+    "Midterm 1 / Basics: population, sample, parameter"
+   ],
+   "practice": [
+    "Coin Tossing, Probability vs Inference"
+   ],
+   "related_notes": [
+    "Population",
+    "Statistic (inference)",
+    "Estimator vs Estimate",
+    "Parameter Space",
+    "Statistical Model",
+    "What Is Statistical Inference",
+    "Statistical Inference",
+    "Parametric vs Nonparametric",
+    "Random Sampling",
+    "Probability vs Inference"
+   ]
+  },
+  {
+   "concept": "STAT132.I2",
+   "note": "Inbox/Frequentist vs Bayesian.md",
+   "lectures": [
+    2
+   ],
+   "lecture_statements": [
+    "L2 Def 1.4-1.5 frequentist vs Bayesian",
+    "L2 Def 2.2 prior"
+   ],
+   "guide_items": [
+    "Midterm 1 / Basics: frequentist vs Bayesian inference"
+   ],
+   "practice": [],
+   "related_notes": [
+    "Frequentist Approach",
+    "Bayesian Approach",
+    "Bayesian Inference"
+   ]
+  },
+  {
+   "concept": "STAT132.I3",
+   "note": "School/STAT 132/Concepts/Likelihood Function.md",
+   "lectures": [
+    2
+   ],
+   "lecture_statements": [
+    "L2 Def 2.1 likelihood"
+   ],
+   "guide_items": [
+    "Midterm 1 / Basics: likelihood function"
+   ],
+   "practice": [
+    "Coin Flips Likelihood",
+    "On-Time Bus Arrivals",
+    "STAT 132 HW1",
+    "Test Scores Likelihood",
+    "HW1 P3",
+    "HW1 P4",
+    "Disc1 P2"
+   ],
+   "related_notes": [
+    "Likelihood Function",
+    "Log-Likelihood",
+    "Likelihood (Bayes' Rule)"
+   ]
+  },
+  {
+   "concept": "STAT132.I4",
+   "note": "School/STAT 132/Concepts/Prior Distribution.md",
+   "lectures": [
+    2,
+    3
+   ],
+   "lecture_statements": [
+    "L2 Def 2.2 prior",
+    "L3 Thm 1.3 Gamma-Poisson"
+   ],
+   "guide_items": [
+    "Midterm 1 / Bayes: prior"
+   ],
+   "practice": [
+    "Coin Prior (Fair or Two-Headed)",
+    "Defective iPhones Uniform Prior",
+    "Lamp Lifetime Gamma Prior",
+    "STAT 132 HW1",
+    "HW1 P1",
+    "HW1 P2",
+    "HW1 P5",
+    "HW2 P2",
+    "Disc1 P1",
+    "Disc1 P3",
+    "Disc1 P4",
+    "Disc1 P5",
+    "Disc2 P3"
+   ],
+   "related_notes": [
+    "Prior Distribution",
+    "Prior Probability",
+    "Prior Given as Numbers",
+    "Prior Given in Words",
+    "Prior Not Given (Choose Equal Weights)",
+    "Prior Parameters from Mean and Variance",
+    "Improper Prior",
+    "Prior as Pretend Data"
+   ]
+  },
+  {
+   "concept": "STAT132.B1",
+   "note": "Inbox/Posterior distribution and kernel matching.md",
+   "lectures": [
+    3
+   ],
+   "lecture_statements": [
+    "L3 Def 1.1 / Thm 1.1 posterior, Bayes theorem, marginal"
+   ],
+   "guide_items": [
+    "Midterm 1 / Bayes: posterior and Bayes theorem with the marginal"
+   ],
+   "practice": [
+    "Defective Items Posterior"
+   ],
+   "related_notes": [
+    "Posterior Distribution",
+    "Bayes' Theorem for Distributions",
+    "Posterior Proportionality",
+    "Kernel of a Distribution",
+    "Naming the Curve Normalizes (Kernel Matching)",
+    "STAT 132 Kernels",
+    "Bayes Update Algorithm",
+    "Bayes' Rule"
+   ]
+  },
+  {
+   "concept": "STAT132.B2",
+   "note": "Inbox/Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal).md",
+   "lectures": [
+    3
+   ],
+   "lecture_statements": [
+    "L3 Def 1.2 conjugate prior",
+    "L3 Thm 1.2 Beta-Bernoulli",
+    "L3 Thm 1.3 Gamma-Poisson",
+    "L3 Thm 1.4 Normal-Normal"
+   ],
+   "guide_items": [
+    "Midterm 1 / Bayes: conjugacy, Beta-Bernoulli, Gamma-Poisson, Normal-Normal"
+   ],
+   "practice": [
+    "Automobile Emissions Posterior",
+    "Calorie Counts One-Sided Bayes Test",
+    "Calorie Difference Posterior",
+    "Coin Flip Posterior",
+    "Defective Items Beta Posterior",
+    "Defective Items Posterior",
+    "Device Charging Time",
+    "Evening Bicycle Repairs",
+    "Fluorescent Lamp Posterior",
+    "Reusable Container Participation",
+    "Store Arrivals Posterior",
+    "HW2 P1",
+    "HW2 P2",
+    "HW2 P3",
+    "HW2 P4",
+    "Disc2 P1",
+    "Disc2 P2",
+    "Disc2 P3",
+    "Disc2 P4",
+    "Disc2 P5"
+   ],
+   "related_notes": [
+    "Conjugate Prior",
+    "Beta-Bernoulli Update",
+    "Gamma-Poisson Update",
+    "Gamma-Exponential Update",
+    "Normal-Normal Update",
+    "Posterior Mean as a Weighted Average",
+    "Sequential Bayesian Updating",
+    "Prior Influence and Sample Size"
+   ]
+  },
+  {
+   "concept": "STAT132.B3",
+   "note": "Inbox/Loss functions and Bayes estimators.md",
+   "lectures": [
+    4
+   ],
+   "lecture_statements": [
+    "L4 Def 1.1 point estimator",
+    "L4 Def 1.2 loss function",
+    "L4 Def 1.3 Bayes estimator",
+    "L4 Def 1.4-1.5 squared and absolute error loss",
+    "L4 Thm 2.1-2.2 posterior mean, posterior median"
+   ],
+   "guide_items": [
+    "Midterm 1 / Bayes: loss, posterior expected loss, Bayes estimator",
+    "Midterm 1 / Bayes: squared error gives the mean, absolute error the median"
+   ],
+   "practice": [
+    "Bernoulli Bayes Estimate",
+    "Mean Time to Failure Estimate",
+    "HW2 P2",
+    "HW2 P4",
+    "Disc2 P5"
+   ],
+   "related_notes": [
+    "Loss Function",
+    "Squared Error Loss",
+    "Absolute Error Loss",
+    "Bayes Estimator",
+    "Decision Theory"
+   ]
+  },
+  {
+   "concept": "STAT132.M1",
+   "note": "Inbox/Maximum likelihood estimator.md",
+   "lectures": [
+    5
+   ],
+   "lecture_statements": [
+    "L5 Def 1.1 MLE argmax"
+   ],
+   "guide_items": [
+    "Midterm 1 / MLE: definition and the five-step procedure with edge cases"
+   ],
+   "practice": [
+    "Disease Test MLE",
+    "MLE for Exponential Lifetimes",
+    "MLE of Variance of a Normal Distribution",
+    "On-Time Bus Arrivals",
+    "HW2 P5",
+    "HW2 P6",
+    "Disc3 P1",
+    "Disc3 P2",
+    "Disc3 P4",
+    "Disc3 P5",
+    "Disc4 P4"
+   ],
+   "related_notes": [
+    "MLE for Bernoulli Sample",
+    "MLE for Normal Distribution",
+    "Log-Likelihood",
+    "MLE vs Most Likely Parameter Value",
+    "MLE Independence from Sampling Plan",
+    "Existence and Uniqueness of the MLE"
+   ]
+  },
+  {
+   "concept": "STAT132.M2",
+   "note": "Inbox/MLE edge case, support depends on theta.md",
+   "lectures": [
+    5,
+    6
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Midterm 1 / MLE: definition and the five-step procedure with edge cases",
+    "Midterm 2 / Sampling distributions, including those of MLEs"
+   ],
+   "practice": [
+    "Sampling Distribution of the Uniform Upper-Bound MLE",
+    "Disc7 P4",
+    "Disc8 P2",
+    "Disc3 P3",
+    "Disc4 P1",
+    "L7 Ex1.3"
+   ],
+   "related_notes": [
+    "MLE for Uniform Distribution",
+    "Distribution of the Sample Maximum"
+   ]
+  },
+  {
+   "concept": "STAT132.M3",
+   "note": "Inbox/Invariance and consistency of the MLE.md",
+   "lectures": [
+    6
+   ],
+   "lecture_statements": [
+    "L6 Thm 1.1 invariance",
+    "L6 Thm 1.2 consistency"
+   ],
+   "guide_items": [
+    "Midterm 1 / MLE: invariance, consistency"
+   ],
+   "practice": [
+    "Disc3 P4",
+    "Disc3 P5"
+   ],
+   "related_notes": [
+    "Invariance Property of MLEs",
+    "Consistency of the MLE",
+    "Consistent Estimator",
+    "Asymptotic Normality of the MLE",
+    "Estimating a Function of the Parameter"
+   ]
+  },
+  {
+   "concept": "STAT132.D1",
+   "note": "School/STAT 132/Concepts/Sampling Distribution.md",
+   "lectures": [
+    7
+   ],
+   "lecture_statements": [
+    "L7 Def 1.1 sampling distribution"
+   ],
+   "guide_items": [
+    "Midterm 2 / Sampling distributions, including those of MLEs"
+   ],
+   "practice": [
+    "Sampling Distribution of Relapse Proportion (Clinical Trial)",
+    "Sampling Distribution of the Posterior Mean vs the MLE (Electronic Components)",
+    "Sampling Distribution of the Uniform Upper-Bound MLE",
+    "Disc4 P4",
+    "L7 Ex1.1",
+    "L7 Ex1.2",
+    "L7 Ex1.3"
+   ],
+   "related_notes": [
+    "Sampling Distribution"
+   ]
+  },
+  {
+   "concept": "STAT132.D2",
+   "note": "School/STAT 132/Concepts/Chi-Square Distribution.md",
+   "lectures": [
+    8
+   ],
+   "lecture_statements": [
+    "L8 Def 1.1 chi-square pdf",
+    "L8 Thm 1.1 cX is Gamma",
+    "L8 Thm 1.2 Z^2 is chi-square 1"
+   ],
+   "guide_items": [
+    "Midterm 2 / Chi-square: pdf, mean, variance, additivity, Z squared, sum of squares",
+    "Midterm 2 / Chi-square: cX is Gamma, using the chi-square table"
+   ],
+   "practice": [
+    "MLE of Variance of a Normal Distribution",
+    "HW3 P1",
+    "HW3 P2",
+    "HW3 P3",
+    "HW3 P4",
+    "Disc5 P1",
+    "Disc5 P2",
+    "Disc5 P4",
+    "Quiz1 (Oct 22)"
+   ],
+   "related_notes": [
+    "Chi-Square Distribution",
+    "Square of a Standard Normal Is Chi-Square",
+    "Sum of Squares of iid Standard Normal Is Chi-Square",
+    "Chi-Square Additivity",
+    "Chi-Square Distribution Mean Variance and MGF"
+   ]
+  },
+  {
+   "concept": "STAT132.D3",
+   "note": "Inbox/Joint distribution of the sample mean and sample variance.md",
+   "lectures": [
+    9
+   ],
+   "lecture_statements": [
+    "L9 Thm 1.1 Xbar, S^2, independent"
+   ],
+   "guide_items": [
+    "Midterm 2 / Sample mean normal, sample variance chi-square, independent"
+   ],
+   "practice": [
+    "Acid Concentration in Cheese",
+    "Chi-Square Quantile for Sample Variance",
+    "Sample Size for Mean and SD Precision",
+    "HW3 P1",
+    "HW4 P4",
+    "Disc5 P4",
+    "L8 Ex2.1",
+    "L8 Ex2.3",
+    "L9 proofs",
+    "Quiz2 (Oct 29)"
+   ],
+   "related_notes": [
+    "Independence of Sample Mean and Sample Variance",
+    "Sample Variance Chi-Square Distribution",
+    "Sample Mean and Sample Variance",
+    "Orthogonal Transformation of iid Standard Normals"
+   ]
+  },
+  {
+   "concept": "STAT132.D4",
+   "note": "School/STAT 132/Concepts/t Distribution.md",
+   "lectures": [
+    10
+   ],
+   "lecture_statements": [
+    "L10 Def 1.1 t = Z / sqrt(Y/m)",
+    "L10 Thm 1.1 t pdf",
+    "L10 Thm 2.1 root n (Xbar-mu)/S is t"
+   ],
+   "guide_items": [
+    "Midterm 2 / t: definition, symmetry, mean, variance, limit, pdf, table",
+    "Midterm 2 / t: root n (Xbar minus mu) over S is t with n-1 df"
+   ],
+   "practice": [
+    "Derivation of the t Distribution PDF",
+    "Rain from Seeded Clouds, t Quantile",
+    "L10 Ex3.1-3.4"
+   ],
+   "related_notes": [
+    "t Distribution",
+    "t Distribution of the Sample Mean",
+    "t Distribution PDF",
+    "Moments of the t Distribution"
+   ]
+  },
+  {
+   "concept": "STAT132.C1",
+   "note": "Inbox/Confidence interval for a normal mean.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval",
+    "L11 Thm 2.1 known sigma z interval",
+    "L11 Thm 2.2 unknown sigma t interval"
+   ],
+   "guide_items": [
+    "Midterm 2 / CI: definition; normal mean with known and unknown sigma"
+   ],
+   "practice": [
+    "Acid Concentration in Cheese Confidence Interval",
+    "Rain from Seeded Clouds Confidence Interval",
+    "HW4 P3",
+    "HW4 P4",
+    "Disc6 P2",
+    "L11 Ex2.1",
+    "L11 Ex2.2",
+    "Quiz2 (Oct 29)"
+   ],
+   "related_notes": [
+    "Confidence Interval for the Mean of a Normal Distribution",
+    "Confidence Interval",
+    "Confidence Intervals",
+    "One-Sided Confidence Intervals",
+    "Point Estimate vs Interval Estimate"
+   ]
+  },
+  {
+   "concept": "STAT132.C2",
+   "note": "Inbox/Interpreting a confidence interval.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval",
+    "L11 Def 5.1 Bayesian credible interval"
+   ],
+   "guide_items": [
+    "Midterm 2 / CI: long-run frequency interpretation"
+   ],
+   "practice": [
+    "Uniform Interval Length One Confidence Interval",
+    "L11 section 3"
+   ],
+   "related_notes": [
+    "Interpretation of Confidence Intervals",
+    "Confidence Intervals Can Ignore Extra Information"
+   ]
+  },
+  {
+   "concept": "STAT132.C3",
+   "note": "Inbox/Pivotal quantity and the CI for a variance.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval",
+    "L11 Def 4.1 pivotal quantity"
+   ],
+   "guide_items": [
+    "Midterm 2 / CI: other parameters (variance), pivotal quantities"
+   ],
+   "practice": [
+    "Electronic Components Upper Confidence Limit",
+    "Pivotal Quantity for the Exponential MLE",
+    "HW4 P5",
+    "Disc6 P4",
+    "L11 Ex4.1-4.2"
+   ],
+   "related_notes": [
+    "Pivotal Quantity",
+    "Confidence Interval from a Pivotal",
+    "Pivotal Quantity (Preview)"
+   ]
+  },
+  {
+   "concept": "STAT132.C4",
+   "note": "Inbox/Bayesian credible interval.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval",
+    "L11 Def 5.1 Bayesian credible interval"
+   ],
+   "guide_items": [],
+   "practice": [
+    "Improper Prior for Seeded Cloud Rainfall",
+    "Nursing Homes in New Mexico Posterior Interval"
+   ],
+   "related_notes": [
+    "Posterior Interval for the Mean (Normal-Gamma)"
+   ]
+  },
+  {
+   "concept": "STAT132.E1",
+   "note": "Inbox/Unbiased estimator and bias.md",
+   "lectures": [
+    12
+   ],
+   "lecture_statements": [
+    "L12 Def 1.1-1.2 unbiased, bias"
+   ],
+   "guide_items": [
+    "Final / Unbiased estimator, bias"
+   ],
+   "practice": [
+    "Poisson Combined Unbiased Estimator",
+    "Disc7 P1",
+    "Disc7 P2",
+    "Disc7 P3",
+    "Disc7 P4"
+   ],
+   "related_notes": [
+    "Unbiased Estimator",
+    "Unbiased Estimation of the Mean",
+    "Unbiased Estimator of the Variance",
+    "Limitations of Unbiased Estimation"
+   ]
+  },
+  {
+   "concept": "STAT132.E2",
+   "note": "Inbox/Mean squared error and the bias-variance decomposition.md",
+   "lectures": [
+    12
+   ],
+   "lecture_statements": [
+    "L12 Def 1.1-1.2 unbiased, bias",
+    "L12 Def 2.1 / Thm 2.1 MSE decomposition"
+   ],
+   "guide_items": [
+    "Final / MSE and its decomposition"
+   ],
+   "practice": [
+    "Electronic Components Bias and MSE Comparison",
+    "Disc7 P3"
+   ],
+   "related_notes": [
+    "Mean Squared Error (MSE)",
+    "MSE Bias-Variance Decomposition",
+    "Minimum MSE Estimator of the Normal Variance"
+   ]
+  },
+  {
+   "concept": "STAT132.T1",
+   "note": "Inbox/Null and alternative, simple and composite, one and two-sided.md",
+   "lectures": [
+    13
+   ],
+   "lecture_statements": [
+    "L13 Def 2.1 null and alternative, Theta_0",
+    "L13 Def 2.2 simple vs composite",
+    "L13 Def 2.3 one-sided vs two-sided"
+   ],
+   "guide_items": [
+    "Final / Null and alternative, simple and composite, one and two-sided"
+   ],
+   "practice": [
+    "Egyptian Skulls",
+    "Lengths of Fibers One-Sided vs Two-Sided",
+    "Testing a Mean, Fruit Weight"
+   ],
+   "related_notes": [
+    "Hypothesis Testing",
+    "Null and Alternative Hypotheses",
+    "Simple and Composite Hypotheses",
+    "One-Sided and Two-Sided Hypotheses"
+   ]
+  },
+  {
+   "concept": "STAT132.T2",
+   "note": "School/STAT 132/Concepts/Test Statistic and Rejection Region.md",
+   "lectures": [
+    13
+   ],
+   "lecture_statements": [
+    "L13 Def 3.1 test statistic, rejection region"
+   ],
+   "guide_items": [
+    "Final / Test statistic, rejection region"
+   ],
+   "practice": [],
+   "related_notes": [
+    "Test Statistic and Rejection Region",
+    "Critical Region"
+   ]
+  },
+  {
+   "concept": "STAT132.T3",
+   "note": "Inbox/Type I and II error, power function, level and size.md",
+   "lectures": [
+    13,
+    14
+   ],
+   "lecture_statements": [
+    "L13 Def 2.1 null and alternative, Theta_0",
+    "L13 Def 2.2 simple vs composite",
+    "L13 Def 4.1 power function phi(Tgiventheta)",
+    "L13 Def 4.2 level alpha"
+   ],
+   "guide_items": [
+    "Final / Type I and II error, power function, level"
+   ],
+   "practice": [
+    "Bernoulli Test Rejection Threshold",
+    "Exam Scores CLT Test",
+    "Z Test for Normal Mean (Known Variance)",
+    "HW5 P1",
+    "HW5 P4",
+    "Disc8 P1",
+    "Disc8 P2",
+    "Disc8 P3",
+    "Disc8 P4"
+   ],
+   "related_notes": [
+    "Type I and Type II Error",
+    "Power Function",
+    "Level and Size of a Test"
+   ]
+  },
+  {
+   "concept": "STAT132.T4",
+   "note": "World/STEM/Math/Statistics/p-value.md",
+   "lectures": [
+    13,
+    15
+   ],
+   "lecture_statements": [
+    "L13 Def 2.3 one-sided vs two-sided",
+    "L13 Def 4.2 level alpha",
+    "L13 Def 5.1 p-value"
+   ],
+   "guide_items": [
+    "Final / p-value"
+   ],
+   "practice": [
+    "Fair Coin Eight Heads Check"
+   ],
+   "related_notes": [
+    "p-values for t Tests"
+   ]
+  },
+  {
+   "concept": "STAT132.T5",
+   "note": "Inbox/Confidence intervals and tests are the same thing.md",
+   "lectures": [
+    13
+   ],
+   "lecture_statements": [
+    "L13 Def 2.1 null and alternative, Theta_0",
+    "L13 Def 2.3 one-sided vs two-sided",
+    "L13 Def 4.2 level alpha"
+   ],
+   "guide_items": [],
+   "practice": [
+    "Z Test for Normal Mean (Known Variance)"
+   ],
+   "related_notes": [
+    "Confidence Set"
+   ]
+  },
+  {
+   "concept": "STAT132.N1",
+   "note": "Inbox/Minimize a alpha plus b beta, likelihood ratio test.md",
+   "lectures": [
+    14
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Final / Minimize a alpha + b beta: likelihood ratio above a over b"
+   ],
+   "practice": [
+    "HW5 P2"
+   ],
+   "related_notes": [
+    "Likelihood Ratio Test"
+   ]
+  },
+  {
+   "concept": "STAT132.N2",
+   "note": "Inbox/Most powerful test at level alpha_0 (Neyman-Pearson).md",
+   "lectures": [
+    14
+   ],
+   "lecture_statements": [
+    "L14 Thm 3.2 Neyman-Pearson"
+   ],
+   "guide_items": [
+    "Final / Most powerful level alpha_0 test"
+   ],
+   "practice": [
+    "Bernoulli Test Rejection Threshold",
+    "Disc8 P5"
+   ],
+   "related_notes": [
+    "Likelihood Ratio Test"
+   ]
+  },
+  {
+   "concept": "STAT132.R1",
+   "note": "Inbox/One-sample t test.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Final / One-sample t test, one and two-sided rejection regions"
+   ],
+   "practice": [
+    "Egyptian Skulls Two-Sided t Test",
+    "Nursing Homes t Test",
+    "Pesticide Residue Bayes t Test",
+    "HW5 P3",
+    "Disc9 P1",
+    "Disc9 P2"
+   ],
+   "related_notes": [
+    "One-Sided t Test",
+    "Two-Sided t Test",
+    "t Test as a Likelihood Ratio Test",
+    "Power of the t Test"
+   ]
+  },
+  {
+   "concept": "STAT132.R2",
+   "note": "Inbox/Bracket a p-value from the t table.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Final / One-sample t test, one and two-sided rejection regions"
+   ],
+   "practice": [],
+   "related_notes": [
+    "p-values for t Tests"
+   ]
+  },
+  {
+   "concept": "STAT132.R3",
+   "note": "School/STAT 132/Concepts/Paired t Test.md",
+   "lectures": [
+    15
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Final / Paired t test on differences"
+   ],
+   "practice": [
+    "Crash Test Dummies Paired t Test"
+   ],
+   "related_notes": [
+    "Paired t Test"
+   ]
+  },
+  {
+   "concept": "STAT132.R4",
+   "note": "Inbox/Two-sample t test (equal variances).md",
+   "lectures": [
+    16
+   ],
+   "lecture_statements": [
+    "L16 Thm 2.1 two-sample U"
+   ],
+   "guide_items": [
+    "Final / Two-sample t test, statistic U with m+n-2 df"
+   ],
+   "practice": [
+    "Comparing Copper Ores Two-Sided t Test",
+    "Lengths of Fibers One-Sided vs Two-Sided",
+    "Rain from Seeded Clouds Two-Sample t Test",
+    "Roman Pottery One-Sided t Test",
+    "HW5 P5",
+    "Disc9 P3"
+   ],
+   "related_notes": [
+    "Two-Sample t Test",
+    "Two-Sample t Statistic",
+    "p-values for Two-Sample t Tests",
+    "Power of Two-Sample t Test",
+    "Welch's t Approximation",
+    "Behrens-Fisher Problem"
+   ]
+  },
+  {
+   "concept": "STAT132.Q1",
+   "note": "Inbox/Chi-square goodness-of-fit test.md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [
+    "L17 Thm 2.1 chi-square goodness of fit"
+   ],
+   "guide_items": [
+    "Final / Chi-square goodness of fit, expected counts, k-1 df"
+   ],
+   "practice": [
+    "Ball Bearings Normal Fit",
+    "Blood Types Chi-Square Test",
+    "Blood Types Likelihood Ratio Test",
+    "Montana Outlook Poll",
+    "Testing a Proportion via Chi-Square"
+   ],
+   "related_notes": [
+    "Chi-Square Test of Goodness-of-Fit",
+    "Chi-Square Goodness-of-Fit Statistic",
+    "Continuous Distribution Goodness-of-Fit"
+   ]
+  },
+  {
+   "concept": "STAT132.Q2",
+   "note": "Inbox/Chi-square test of independence (contingency table).md",
+   "lectures": [
+    17
+   ],
+   "lecture_statements": [
+    "L17 Thm 3.1 independence, (R-1)(C-1)"
+   ],
+   "guide_items": [
+    "Final / Contingency table independence, (R-1)(C-1) df"
+   ],
+   "practice": [],
+   "related_notes": [
+    "Chi-Square Test of Goodness-of-Fit"
+   ]
+  },
+  {
+   "concept": "STAT132.H1",
+   "note": "Inbox/Bayesian test with costs w0 and w1.md",
+   "lectures": [
+    18
+   ],
+   "lecture_statements": [
+    "L18 Thm 2.1 Bayesian 2x2 cost rule"
+   ],
+   "guide_items": [],
+   "practice": [
+    "Calorie Counts One-Sided Bayes Test",
+    "Service Times Simple Bayes Test"
+   ],
+   "related_notes": [
+    "Bayes Test Procedure",
+    "Bayes Test via Posterior Probability",
+    "Bayes One-Sided Test",
+    "Posterior Odds Equal Prior Odds Times Likelihood Ratio",
+    "Posterior Probability"
+   ]
+  },
+  {
+   "concept": "STAT132.P7",
+   "note": "Inbox/Bayes' rule for events.md",
+   "lectures": [
+    1
+   ],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Defective Items, Two Machines",
+    "Plagiarism Screening Tool"
+   ],
+   "related_notes": [
+    "Bayes' Rule",
+    "Evidence (Bayes' Rule)"
+   ]
+  },
+  {
+   "concept": "STAT132.D5",
+   "note": "Inbox/Build a chi-square or t variable and read probabilities.md",
+   "lectures": [
+    8,
+    9,
+    10
+   ],
+   "lecture_statements": [],
+   "guide_items": [
+    "Midterm 2 / Chi-square: cX is Gamma, using the chi-square table"
+   ],
+   "practice": [
+    "Acid Concentration in Cheese",
+    "Chi-Square Quantile for Sample Variance",
+    "Sample Size for Mean and SD Precision",
+    "HW3 P5",
+    "HW4 P1",
+    "Disc5 P2",
+    "Disc5 P3",
+    "Disc5 P5",
+    "Disc6 P1",
+    "L8 Ex2.1",
+    "L8 Ex2.2",
+    "L10 Ex3.1-3.4"
+   ],
+   "related_notes": [
+    "Sum of Squares of iid Standard Normal Is Chi-Square",
+    "Sample Variance Chi-Square Distribution"
+   ]
+  },
+  {
+   "concept": "STAT132.C5",
+   "note": "Inbox/Sample size for a confidence interval.md",
+   "lectures": [
+    11
+   ],
+   "lecture_statements": [
+    "L11 Def 1.1 confidence interval",
+    "L11 Thm 2.1 known sigma z interval"
+   ],
+   "guide_items": [],
+   "practice": [
+    "HW4 P2",
+    "Disc6 P3"
+   ],
+   "related_notes": []
+  },
+  {
+   "concept": "STAT132.X1",
+   "note": "Inbox/Normal-gamma prior (mean and precision both unknown).md",
+   "lectures": [],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Acid Concentration in Cheese Posterior",
+    "Nursing Homes in New Mexico Posterior Interval",
+    "Roman Pottery Two-Sided Posterior Interval"
+   ],
+   "related_notes": [
+    "Normal-Gamma Family of Distributions",
+    "Normal-Gamma Posterior Update",
+    "Marginal Distribution of the Mean (Normal-Gamma)",
+    "Mean and Variance of the Normal-Gamma Marginal Mean",
+    "Precision of a Normal Distribution"
+   ]
+  },
+  {
+   "concept": "STAT132.X2",
+   "note": "Inbox/Improper priors and the posterior predictive.md",
+   "lectures": [],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Bernoulli Bayes Estimate",
+    "Improper Prior for Seeded Cloud Rainfall",
+    "Next Lamp Lifetime Prediction",
+    "Pesticide Residue Bayes t Test",
+    "Prussian Army Horsekick Deaths"
+   ],
+   "related_notes": [
+    "Improper Prior",
+    "Improper Priors Yield Confidence Intervals",
+    "Improper Prior for a Normal Mean and Precision",
+    "Posterior Predictive Distribution",
+    "Bayes Tests as t Tests"
+   ]
+  },
+  {
+   "concept": "STAT132.X3",
+   "note": "Inbox/Numerical MLE (Newton's method, EM).md",
+   "lectures": [],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "EM Algorithm for a Mixture of Two Normals",
+    "EM Algorithm for Heights and Weights (Missing Data)",
+    "Newton's Method for Gamma Shape MLE"
+   ],
+   "related_notes": [
+    "Newton's Method",
+    "EM Algorithm"
+   ]
+  },
+  {
+   "concept": "STAT132.X4",
+   "note": "Inbox/Welch approximation (unequal variances).md",
+   "lectures": [],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Comparing Copper Ores Welch Approximation"
+   ],
+   "related_notes": [
+    "Welch's t Approximation",
+    "Behrens-Fisher Problem"
+   ]
+  },
+  {
+   "concept": "STAT132.X5",
+   "note": "School/STAT 132/Concepts/Likelihood Ratio Test for Multinomial Proportions.md",
+   "lectures": [],
+   "lecture_statements": [],
+   "guide_items": [],
+   "practice": [
+    "Blood Types Likelihood Ratio Test"
+   ],
+   "related_notes": [
+    "Likelihood Ratio Test for Multinomial Proportions",
+    "Likelihood Ratio Test"
+   ]
+  },
+  {
+   "concept": "STAT132.D6",
+   "note": "Inbox/Sample size from a sampling distribution.md",
+   "lectures": [
+    7
+   ],
+   "lecture_statements": [
+    "L7 Def 1.1 sampling distribution"
+   ],
+   "guide_items": [
+    "Midterm 2 / Sampling distributions, including those of MLEs"
+   ],
+   "practice": [
+    "Disc4 P1",
+    "Disc4 P2",
+    "Disc4 P3",
+    "Disc4 P5"
+   ],
+   "related_notes": [
+    "Sampling Distribution",
+    "Distribution of the Sample Maximum"
+   ]
+  },
+  {
+   "concept": "STAT132.K1",
+   "note": "Inbox/Proofs given in class.md",
+   "lectures": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    18
+   ],
+   "lecture_statements": [
+    "L9 Thm 1.1 Xbar, S^2, independent",
+    "L9 Thm 1.2 sum (Z_i - Zbar)^2 is chi-square n-1",
+    "L10 Def 1.1 t = Z / sqrt(Y/m)",
+    "L10 Thm 2.1 root n (Xbar-mu)/S is t",
+    "L11 Def 1.1 confidence interval",
+    "L11 Def 4.1 pivotal quantity",
+    "L12 Def 1.1-1.2 unbiased, bias",
+    "L12 Def 2.1 / Thm 2.1 MSE decomposition",
+    "L14 Thm 3.1 minimize a alpha + b beta",
+    "L18 Thm 2.1 Bayesian 2x2 cost rule"
+   ],
+   "guide_items": [
+    "Midterm 2 / Sample mean normal, sample variance chi-square, independent",
+    "Midterm 2 / t: root n (Xbar minus mu) over S is t with n-1 df"
+   ],
+   "practice": [],
+   "related_notes": [
+    "Orthogonal Transformation of iid Standard Normals",
+    "Orthogonal Transformation Preserves Squared Length",
+    "Derivation of the t Distribution PDF"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "from": "STAT132.P2",
+   "type": "rests_on",
+   "to": "STAT132.P1"
+  },
+  {
+   "from": "STAT132.P3",
+   "type": "rests_on",
+   "to": "STAT132.P2"
+  },
+  {
+   "from": "STAT132.P4",
+   "type": "rests_on",
+   "to": "STAT132.P2"
+  },
+  {
+   "from": "STAT132.P4",
+   "type": "rests_on",
+   "to": "STAT132.P3"
+  },
+  {
+   "from": "STAT132.P5",
+   "type": "rests_on",
+   "to": "STAT132.P3"
+  },
+  {
+   "from": "STAT132.P6",
+   "type": "rests_on",
+   "to": "STAT132.P2"
+  },
+  {
+   "from": "STAT132.I1",
+   "type": "rests_on",
+   "to": "STAT132.P1"
+  },
+  {
+   "from": "STAT132.I2",
+   "type": "rests_on",
+   "to": "STAT132.I1"
+  },
+  {
+   "from": "STAT132.I3",
+   "type": "rests_on",
+   "to": "STAT132.P1"
+  },
+  {
+   "from": "STAT132.I3",
+   "type": "rests_on",
+   "to": "STAT132.P4"
+  },
+  {
+   "from": "STAT132.I3",
+   "type": "rests_on",
+   "to": "STAT132.I1"
+  },
+  {
+   "from": "STAT132.I4",
+   "type": "rests_on",
+   "to": "STAT132.I2"
+  },
+  {
+   "from": "STAT132.I4",
+   "type": "rests_on",
+   "to": "STAT132.P4"
+  },
+  {
+   "from": "STAT132.B1",
+   "type": "rests_on",
+   "to": "STAT132.I3"
+  },
+  {
+   "from": "STAT132.B1",
+   "type": "rests_on",
+   "to": "STAT132.I4"
+  },
+  {
+   "from": "STAT132.B2",
+   "type": "rests_on",
+   "to": "STAT132.B1"
+  },
+  {
+   "from": "STAT132.B3",
+   "type": "rests_on",
+   "to": "STAT132.B2"
+  },
+  {
+   "from": "STAT132.B3",
+   "type": "rests_on",
+   "to": "STAT132.P3"
+  },
+  {
+   "from": "STAT132.M1",
+   "type": "rests_on",
+   "to": "STAT132.I3"
+  },
+  {
+   "from": "STAT132.M2",
+   "type": "rests_on",
+   "to": "STAT132.M1"
+  },
+  {
+   "from": "STAT132.M3",
+   "type": "rests_on",
+   "to": "STAT132.M1"
+  },
+  {
+   "from": "STAT132.D1",
+   "type": "rests_on",
+   "to": "STAT132.P3"
+  },
+  {
+   "from": "STAT132.D1",
+   "type": "rests_on",
+   "to": "STAT132.P4"
+  },
+  {
+   "from": "STAT132.D1",
+   "type": "rests_on",
+   "to": "STAT132.P5"
+  },
+  {
+   "from": "STAT132.D2",
+   "type": "rests_on",
+   "to": "STAT132.P4"
+  },
+  {
+   "from": "STAT132.D2",
+   "type": "rests_on",
+   "to": "STAT132.D1"
+  },
+  {
+   "from": "STAT132.D3",
+   "type": "rests_on",
+   "to": "STAT132.D1"
+  },
+  {
+   "from": "STAT132.D3",
+   "type": "rests_on",
+   "to": "STAT132.D2"
+  },
+  {
+   "from": "STAT132.D4",
+   "type": "rests_on",
+   "to": "STAT132.D3"
+  },
+  {
+   "from": "STAT132.C1",
+   "type": "rests_on",
+   "to": "STAT132.D4"
+  },
+  {
+   "from": "STAT132.C1",
+   "type": "rests_on",
+   "to": "STAT132.P6"
+  },
+  {
+   "from": "STAT132.C2",
+   "type": "rests_on",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.C2",
+   "type": "rests_on",
+   "to": "STAT132.I2"
+  },
+  {
+   "from": "STAT132.C3",
+   "type": "rests_on",
+   "to": "STAT132.D3"
+  },
+  {
+   "from": "STAT132.C3",
+   "type": "rests_on",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.C4",
+   "type": "rests_on",
+   "to": "STAT132.B2"
+  },
+  {
+   "from": "STAT132.C4",
+   "type": "rests_on",
+   "to": "STAT132.C2"
+  },
+  {
+   "from": "STAT132.E1",
+   "type": "rests_on",
+   "to": "STAT132.P3"
+  },
+  {
+   "from": "STAT132.E1",
+   "type": "rests_on",
+   "to": "STAT132.I1"
+  },
+  {
+   "from": "STAT132.E1",
+   "type": "rests_on",
+   "to": "STAT132.M2"
+  },
+  {
+   "from": "STAT132.E2",
+   "type": "rests_on",
+   "to": "STAT132.E1"
+  },
+  {
+   "from": "STAT132.E2",
+   "type": "rests_on",
+   "to": "STAT132.D3"
+  },
+  {
+   "from": "STAT132.T1",
+   "type": "rests_on",
+   "to": "STAT132.I1"
+  },
+  {
+   "from": "STAT132.T2",
+   "type": "rests_on",
+   "to": "STAT132.T1"
+  },
+  {
+   "from": "STAT132.T2",
+   "type": "rests_on",
+   "to": "STAT132.D1"
+  },
+  {
+   "from": "STAT132.T3",
+   "type": "rests_on",
+   "to": "STAT132.T2"
+  },
+  {
+   "from": "STAT132.T3",
+   "type": "rests_on",
+   "to": "STAT132.P6"
+  },
+  {
+   "from": "STAT132.T4",
+   "type": "rests_on",
+   "to": "STAT132.T3"
+  },
+  {
+   "from": "STAT132.T5",
+   "type": "rests_on",
+   "to": "STAT132.T3"
+  },
+  {
+   "from": "STAT132.T5",
+   "type": "rests_on",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.N1",
+   "type": "rests_on",
+   "to": "STAT132.T3"
+  },
+  {
+   "from": "STAT132.N1",
+   "type": "rests_on",
+   "to": "STAT132.I3"
+  },
+  {
+   "from": "STAT132.N2",
+   "type": "rests_on",
+   "to": "STAT132.N1"
+  },
+  {
+   "from": "STAT132.N2",
+   "type": "rests_on",
+   "to": "STAT132.P6"
+  },
+  {
+   "from": "STAT132.R1",
+   "type": "rests_on",
+   "to": "STAT132.D4"
+  },
+  {
+   "from": "STAT132.R1",
+   "type": "rests_on",
+   "to": "STAT132.T3"
+  },
+  {
+   "from": "STAT132.R1",
+   "type": "rests_on",
+   "to": "STAT132.T4"
+  },
+  {
+   "from": "STAT132.R2",
+   "type": "rests_on",
+   "to": "STAT132.R1"
+  },
+  {
+   "from": "STAT132.R2",
+   "type": "rests_on",
+   "to": "STAT132.T4"
+  },
+  {
+   "from": "STAT132.R3",
+   "type": "rests_on",
+   "to": "STAT132.R1"
+  },
+  {
+   "from": "STAT132.R4",
+   "type": "rests_on",
+   "to": "STAT132.R1"
+  },
+  {
+   "from": "STAT132.R4",
+   "type": "rests_on",
+   "to": "STAT132.D2"
+  },
+  {
+   "from": "STAT132.Q1",
+   "type": "rests_on",
+   "to": "STAT132.D2"
+  },
+  {
+   "from": "STAT132.Q1",
+   "type": "rests_on",
+   "to": "STAT132.T4"
+  },
+  {
+   "from": "STAT132.Q2",
+   "type": "rests_on",
+   "to": "STAT132.Q1"
+  },
+  {
+   "from": "STAT132.H1",
+   "type": "rests_on",
+   "to": "STAT132.B2"
+  },
+  {
+   "from": "STAT132.H1",
+   "type": "rests_on",
+   "to": "STAT132.T1"
+  },
+  {
+   "from": "STAT132.P7",
+   "type": "rests_on",
+   "to": "STAT132.P2"
+  },
+  {
+   "from": "STAT132.D5",
+   "type": "rests_on",
+   "to": "STAT132.D2"
+  },
+  {
+   "from": "STAT132.D5",
+   "type": "rests_on",
+   "to": "STAT132.D3"
+  },
+  {
+   "from": "STAT132.D5",
+   "type": "rests_on",
+   "to": "STAT132.D4"
+  },
+  {
+   "from": "STAT132.C5",
+   "type": "rests_on",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.X1",
+   "type": "rests_on",
+   "to": "STAT132.B2"
+  },
+  {
+   "from": "STAT132.X1",
+   "type": "rests_on",
+   "to": "STAT132.D4"
+  },
+  {
+   "from": "STAT132.X2",
+   "type": "rests_on",
+   "to": "STAT132.B2"
+  },
+  {
+   "from": "STAT132.X3",
+   "type": "rests_on",
+   "to": "STAT132.M1"
+  },
+  {
+   "from": "STAT132.X4",
+   "type": "rests_on",
+   "to": "STAT132.R4"
+  },
+  {
+   "from": "STAT132.X5",
+   "type": "rests_on",
+   "to": "STAT132.Q1"
+  },
+  {
+   "from": "STAT132.X5",
+   "type": "rests_on",
+   "to": "STAT132.N1"
+  },
+  {
+   "from": "STAT132.D6",
+   "type": "rests_on",
+   "to": "STAT132.D1"
+  },
+  {
+   "from": "STAT132.D6",
+   "type": "rests_on",
+   "to": "STAT132.P6"
+  },
+  {
+   "from": "STAT132.D6",
+   "type": "rests_on",
+   "to": "STAT132.M2"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.D3"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.D4"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.E2"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.N1"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "rests_on",
+   "to": "STAT132.H1"
+  },
+  {
+   "from": "STAT132.C4",
+   "type": "contrasts_with",
+   "to": "STAT132.C1"
+  },
+  {
+   "from": "STAT132.R3",
+   "type": "contrasts_with",
+   "to": "STAT132.R4"
+  },
+  {
+   "from": "STAT132.H1",
+   "type": "contrasts_with",
+   "to": "STAT132.T4"
+  },
+  {
+   "from": "STAT132.X4",
+   "type": "contrasts_with",
+   "to": "STAT132.R4"
+  },
+  {
+   "from": "STAT132.P1",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.P2",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.P3",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.P4",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.P5",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.P6",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.I1",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "STAT132.I2",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "STAT132.I3",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "STAT132.I4",
+   "type": "in_unit",
+   "to": "U1"
+  },
+  {
+   "from": "STAT132.B1",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "STAT132.B2",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "STAT132.B3",
+   "type": "in_unit",
+   "to": "U2"
+  },
+  {
+   "from": "STAT132.M1",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "STAT132.M2",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "STAT132.M3",
+   "type": "in_unit",
+   "to": "U3"
+  },
+  {
+   "from": "STAT132.D1",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.D2",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.D3",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.D4",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.C1",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "STAT132.C2",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "STAT132.C3",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "STAT132.C4",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "STAT132.E1",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "STAT132.E2",
+   "type": "in_unit",
+   "to": "U6"
+  },
+  {
+   "from": "STAT132.T1",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "STAT132.T2",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "STAT132.T3",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "STAT132.T4",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "STAT132.T5",
+   "type": "in_unit",
+   "to": "U7"
+  },
+  {
+   "from": "STAT132.N1",
+   "type": "in_unit",
+   "to": "U8"
+  },
+  {
+   "from": "STAT132.N2",
+   "type": "in_unit",
+   "to": "U8"
+  },
+  {
+   "from": "STAT132.R1",
+   "type": "in_unit",
+   "to": "U9"
+  },
+  {
+   "from": "STAT132.R2",
+   "type": "in_unit",
+   "to": "U9"
+  },
+  {
+   "from": "STAT132.R3",
+   "type": "in_unit",
+   "to": "U9"
+  },
+  {
+   "from": "STAT132.R4",
+   "type": "in_unit",
+   "to": "U9"
+  },
+  {
+   "from": "STAT132.Q1",
+   "type": "in_unit",
+   "to": "U10"
+  },
+  {
+   "from": "STAT132.Q2",
+   "type": "in_unit",
+   "to": "U10"
+  },
+  {
+   "from": "STAT132.H1",
+   "type": "in_unit",
+   "to": "U11"
+  },
+  {
+   "from": "STAT132.P7",
+   "type": "in_unit",
+   "to": "U0"
+  },
+  {
+   "from": "STAT132.D5",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.C5",
+   "type": "in_unit",
+   "to": "U5"
+  },
+  {
+   "from": "STAT132.X1",
+   "type": "in_unit",
+   "to": "U12"
+  },
+  {
+   "from": "STAT132.X2",
+   "type": "in_unit",
+   "to": "U12"
+  },
+  {
+   "from": "STAT132.X3",
+   "type": "in_unit",
+   "to": "U12"
+  },
+  {
+   "from": "STAT132.X4",
+   "type": "in_unit",
+   "to": "U12"
+  },
+  {
+   "from": "STAT132.X5",
+   "type": "in_unit",
+   "to": "U12"
+  },
+  {
+   "from": "STAT132.D6",
+   "type": "in_unit",
+   "to": "U4"
+  },
+  {
+   "from": "STAT132.K1",
+   "type": "in_unit",
+   "to": "U6"
+  }
+ ],
+ "metrics": [
+  {
+   "concept": "STAT132.P1",
+   "cue": "Every likelihood and every test statistic.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$\\prod_{i=1}^n \\theta^{x_i}=\\theta^{\\sum x_i}$. $\\;\\prod e^{-\\theta x_i}=e^{-\\theta\\sum x_i}$. $\\;\\log\\prod=\\sum\\log$.",
+   "trap": "$\\prod_{i=1}^n c=c^n$, not $nc$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.P2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.P3",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$E[aX+b]=aE[X]+b$. $\\;\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}X$. $\\;\\operatorname{Var}X=E[X^2]-(E X)^2$. Independent: $\\operatorname{Var}(\\sum X_i)=\\sum\\operatorname{Var}X_i$. So $E\\bar X=\\mu$, $\\operatorname{Var}\\bar X=\\sigma^2/n$.",
+   "trap": "$\\operatorname{Var}(-X)=\\operatorname{Var}X$. Constants come out squared.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.P4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Bernoulli$(\\theta)$: $\\theta^x(1-\\theta)^{1-x}$, mean $\\theta$, var $\\theta(1-\\theta)$. Binomial$(n,\\theta)$: mean $n\\theta$. Poisson$(\\theta)$: $e^{-\\theta}\\theta^x/x!$, mean = var = $\\theta$. Exponential$(\\beta)$: $\\beta e^{-\\beta x}$, mean $1/\\beta$. Gamma$(\\alpha,\\beta)$: $\\frac{\\beta^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\beta x}$, mean $\\alpha/\\beta$, var $\\alpha/\\beta^2$. Beta$(\\alpha,\\beta)$: $\\propto x^{\\alpha-1}(1-x)^{\\beta-1}$ on $[0,1]$, mean $\\frac{\\alpha}{\\alpha+\\beta}$. Normal$(\\mu,\\sigma^2)$. Uniform$(0,\\theta)$: $1/\\theta$ on $[0,\\theta]$.",
+   "trap": "Gamma here uses a RATE $\\beta$ (mean $\\alpha/\\beta$). Uniform support depends on $\\theta$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.P5",
+   "cue": "\"Approximately\", \"large $n$\", non-normal data with a question about $\\bar X$.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.P6",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$z_{0.95}=1.645$, $z_{0.975}=1.96$, $z_{0.995}=2.576$. Symmetry: $z_{\\alpha}=-z_{1-\\alpha}$, $t_{m,\\alpha}=-t_{m,1-\\alpha}$. The $\\chi^2$ is not symmetric: look both tails up.",
+   "trap": "Check whether a table gives lower or upper tail before reading it. The professor gives NO separate normal table: read normal probabilities off the $t$ table's $\\infty$ row (Oct 29, Nov 5).",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.I1",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.I2",
+   "cue": "\"Prior\" in the problem means Bayesian; no prior means frequentist.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.I3",
+   "cue": "\"Write the likelihood\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Write $f(x_i\\mid\\theta)$ from the sheet. 2. Multiply over $i$. 3. Collect powers: $\\theta^{\\sum x_i}$, $e^{-\\theta\\sum x_i}$. 4. Include the support (indicator) when it depends on $\\theta$.",
+   "formulas": null,
+   "trap": "Uniform$(0,\\theta)$: $L(\\theta)=\\theta^{-n}$ only when $\\theta\\ge\\max x_i$, else 0.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.I4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "Prior given by mean and variance: solve for the family's parameters (Gamma: $\\alpha/\\beta=m$, $\\alpha/\\beta^2=v$, so $\\beta=m/v$, $\\alpha=m\\beta$; Beta: $\\frac{\\alpha}{\\alpha+\\beta}=m$ and $\\frac{m(1-m)}{\\alpha+\\beta+1}=v$). Two possible values: a two-point prior. Prior given as a pdf: its mean and variance by integration.",
+   "formulas": null,
+   "trap": "A prior is reasonable only if its support matches the parameter's: a Normal prior puts weight on negative $\\lambda$ for a Poisson mean; Uniform$[0,10]$ for an exponential rate rules out rates above 10.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.B1",
+   "cue": "\"Find the posterior distribution of $\\theta$\".",
+   "given": "A likelihood and a prior.",
+   "find": "The posterior distribution of $\\theta$.",
+   "steps": "1. Likelihood (I3). 2. Times prior. 3. Drop every factor without $\\theta$. 4. Recognize the kernel ($\\theta^{a-1}(1-\\theta)^{b-1}$ is Beta, $\\theta^{a-1}e^{-b\\theta}$ is Gamma, $e^{-(\\theta-m)^2/(2v)}$ is Normal). 5. Name it with its parameters.",
+   "formulas": null,
+   "trap": "Only drop constants in $\\theta$, never in the data step where you need the marginal $m_n(x)$ explicitly.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.B2",
+   "cue": "Prior is Beta / Gamma / Normal and the data family matches.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Bernoulli$(\\theta)$ data, Beta$(\\alpha,\\beta)$ prior: posterior Beta$(\\alpha+\\sum x_i,\\ \\beta+n-\\sum x_i)$. Poisson$(\\theta)$ data, Gamma$(\\alpha,\\beta)$ prior: Gamma$(\\alpha+\\sum x_i,\\ \\beta+n)$. Exponential$(\\theta)$ data, Gamma$(\\alpha,\\beta)$ prior: Gamma$(\\alpha+n,\\ \\beta+\\sum x_i)$. Normal$(\\theta,\\sigma^2)$ data ($\\sigma^2$ known), $N(\\mu_0,v_0^2)$ prior: $N(\\mu_1,v_1^2)$ with $\\mu_1=\\frac{\\sigma^2\\mu_0+nv_0^2\\bar x_n}{\\sigma^2+nv_0^2}$, $v_1^2=\\frac{\\sigma^2v_0^2}{\\sigma^2+nv_0^2}$.",
+   "trap": "Beta: failures are $n-\\sum x_i$. Posterior mean is a weighted average of prior mean and $\\bar x$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.B3",
+   "cue": "\"Bayes estimator under squared error loss\".",
+   "given": "A posterior and a loss.",
+   "find": "$\\delta^*(x)$.",
+   "steps": "Squared error $(\\theta-a)^2$: the posterior mean $E(\\theta\\mid X)$ (L4 Thm 2.1). Absolute error $|\\theta-a|$: the posterior median (L4 Thm 2.2). Then plug in the posterior parameters (Beta mean $\\frac{\\alpha+\\sum x}{\\alpha+\\beta+n}$, Gamma mean $\\frac{\\alpha'}{\\beta'}$).",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.M1",
+   "cue": "\"Find the MLE\".",
+   "given": "iid sample from a named family.",
+   "find": "$\\hat\\theta$ as a formula in the data.",
+   "steps": "1. $L(\\theta)$ (I3). 2. $\\ell=\\log L$. 3. $\\ell'(\\theta)=0$, solve. 4. Check it is a max ($\\ell''<0$). 5. Edge cases: does the maximum sit on the boundary of the parameter space $\\Theta$? (L5: $\\hat\\theta(X)=\\arg\\max_\\theta L(\\theta\\mid X)$.) Results: Bernoulli and Poisson $\\hat\\theta=\\bar x$; Exponential $\\hat\\beta=1/\\bar x$; Normal $\\hat\\mu=\\bar x$, $\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2$.",
+   "formulas": null,
+   "trap": "$\\hat\\sigma^2$ divides by $n$, not $n-1$.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.M2",
+   "cue": "Uniform, or any pdf whose range contains $\\theta$.",
+   "given": null,
+   "find": null,
+   "steps": "Uniform$(0,\\theta)$: $L=\\theta^{-n}$ for $\\theta\\ge\\max x_i$, decreasing, so $\\hat\\theta=\\max X_i$. $E[\\max X_i]=\\frac{n}{n+1}\\theta$, so it is biased.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.M3",
+   "cue": "\"MLE of the mean wait time $1/\\beta$\", \"MLE of $\\theta^2$\".",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.D1",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Normal data: $\\bar X\\sim N(\\mu,\\sigma^2/n)$. Bernoulli: $\\sum X_i\\sim$ Binomial$(n,\\theta)$.",
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.D2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Mean $m$, variance $2m$. $Z^2\\sim\\chi^2_1$. Independent $\\chi^2_{m_1}+\\chi^2_{m_2}\\sim\\chi^2_{m_1+m_2}$. Scaling: $X\\sim\\chi^2_m$ gives $cX\\sim$ Gamma$(\\frac m2,\\frac1{2c})$. Use the $\\chi^2$ table for probabilities and quantiles.",
+   "trap": null,
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.D3",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$S^2=\\frac1{n-1}\\sum(X_i-\\bar X)^2$. The Midterm 2 guide writes it with $\\hat\\sigma^2=\\frac1n\\sum(X_i-\\bar X)^2$: $\\frac{n\\hat\\sigma^2}{\\sigma^2}\\sim\\chi^2_{n-1}$ (same statement, since $n\\hat\\sigma^2=(n-1)S^2$).",
+   "trap": "$n-1$ degrees of freedom: one is used up by estimating $\\mu$ with $\\bar X$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.D4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "Key use: $\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t_{n-1}$ (replace unknown $\\sigma$ by $S$). Mean 0 for $m>1$ (does not exist for $m=1$); variance $\\frac m{m-2}$ for $m>2$. The table's $\\infty$ row is the standard normal.",
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.C1",
+   "cue": "\"Construct a 95% confidence interval for $\\mu$\".",
+   "given": "Normal sample, $\\bar x$, $n$, and $\\sigma$ (known) or $s$ (unknown), confidence $1-\\alpha$.",
+   "find": "The interval.",
+   "steps": "Known $\\sigma$: $\\bar x\\pm z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt n}$. Unknown $\\sigma$: $\\bar x\\pm t_{n-1,1-\\alpha/2}\\frac{s}{\\sqrt n}$.",
+   "formulas": null,
+   "trap": "$\\sigma$ known means $z$; estimated by $s$ means $t$ with $n-1$ df. Use $1-\\alpha/2$, not $1-\\alpha$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.C2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.C3",
+   "cue": "\"Confidence interval for $\\sigma^2$\" (HW4 #5).",
+   "given": null,
+   "find": null,
+   "steps": "1. Find a pivot, e.g. $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1}$. 2. $P(\\chi^2_{n-1,\\alpha/2}<\\text{pivot}<\\chi^2_{n-1,1-\\alpha/2})=1-\\alpha$. 3. Isolate $\\sigma^2$: $\\left(\\frac{(n-1)s^2}{\\chi^2_{n-1,1-\\alpha/2}},\\ \\frac{(n-1)s^2}{\\chi^2_{n-1,\\alpha/2}}\\right)$.",
+   "formulas": null,
+   "trap": "Dividing by the bigger quantile gives the LOWER endpoint.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.C4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.E1",
+   "cue": "\"Is $\\delta$ unbiased\", \"find the bias\", \"find $c$ so $c\\,\\delta$ is unbiased\".",
+   "given": "An estimator formula.",
+   "find": "Its expectation, bias, and whether it is unbiased.",
+   "steps": "1. $E[\\delta(X)]$ by linearity (P3). 2. Subtract $\\theta$. 3. Zero for every $\\theta$ means unbiased. To fix a biased one, rescale: $\\frac{n+1}{n}\\max X_i$ is unbiased for Uniform$(0,\\theta)$. Sample moments $\\frac1n\\sum X_i^k$ are unbiased for $E(X^k)$. Combining two unbiased estimators: $\\alpha T_1+(1-\\alpha)T_2$ is unbiased for every $\\alpha$; the variance is smallest at $\\alpha=\\frac{\\operatorname{Var}T_2}{\\operatorname{Var}T_1+\\operatorname{Var}T_2}$ (independent).",
+   "formulas": "$E[\\delta(X)]=\\theta\\ \\forall\\theta$; $\\operatorname{Bias}=E[\\delta(X)]-\\theta$. $\\bar X$ unbiased for $\\mu$; $S^2$ unbiased for $\\sigma^2$; $\\hat\\sigma^2=\\frac{n-1}nS^2$ has bias $-\\sigma^2/n$.",
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.E2",
+   "cue": "\"Compute the MSE\", \"which estimator is better\".",
+   "given": null,
+   "find": null,
+   "steps": "1. $\\operatorname{Var}(\\delta)$ (P3; for $S^2$ use $\\operatorname{Var}\\chi^2_{n-1}=2(n-1)$). 2. $\\operatorname{Bias}$ (E1). 3. Add $\\operatorname{Var}+\\operatorname{Bias}^2$. 4. Compare estimators: smaller MSE is better, even if biased.",
+   "formulas": "$E[(\\delta-\\theta)^2]=\\operatorname{Var}(\\delta)+\\operatorname{Bias}^2(\\delta)$.",
+   "trap": "Unbiased does not mean smallest MSE ($\\hat\\sigma^2$ beats $S^2$ in MSE for normal data).",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.T1",
+   "cue": "\"Set up the hypotheses\".",
+   "given": null,
+   "find": null,
+   "steps": "Read the claim being tested from the wording: what you want evidence FOR goes in $H_1$. Equality always sits in $H_0$.",
+   "formulas": null,
+   "trap": "\"Is the machine overfilling\" means $H_1:\\mu>\\mu_0$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.T2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.T3",
+   "cue": "\"Find the power\", \"probability of type II error\", \"find $c$ so the test has level 0.05\".",
+   "given": "A rejection rule, a distribution, a $\\theta$.",
+   "find": "$\\phi(T\\mid\\theta)$, $\\alpha$, $\\beta$, or a cutoff that achieves level $\\alpha_0$.",
+   "steps": "1. Write $R$ in terms of the statistic. 2. Under $\\theta$, standardize: $P(\\bar X>c\\mid\\mu)=1-\\Phi\\left(\\frac{c-\\mu}{\\sigma/\\sqrt n}\\right)$. 3. $\\alpha=\\phi(T\\mid\\theta_0)$; $\\beta(\\theta_1)=1-\\phi(T\\mid\\theta_1)$. 4. For a cutoff: set $\\phi(T\\mid\\theta_0)=\\alpha_0$ and solve for $c$.",
+   "formulas": null,
+   "trap": "Power is computed under the ALTERNATIVE value; level under the null. For composite $H_0:\\mu\\le\\mu_0$ the worst case is the boundary $\\mu_0$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.T4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": "Upper one-sided: $P(T\\ge t\\mid H_0)$. Lower: $P(T\\le t)$. Two-sided: $2P(T\\ge|t|)$. Reject when p-value $\\le\\alpha_0$.",
+   "formulas": null,
+   "trap": "The p-value is not $P(H_0\\text{ true})$ (that is the Bayesian posterior, L18).",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.T5",
+   "cue": "\"Use the interval to decide the test\".",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.N1",
+   "cue": "Two specific values of $\\theta$ and costs $a$, $b$ for the two errors.",
+   "given": null,
+   "find": null,
+   "steps": "1. $f_0(x)=f_n(x\\mid\\theta_0)$, $f_1(x)=f_n(x\\mid\\theta_1)$. 2. Ratio $\\frac{f_1(x)}{f_0(x)}$, simplify to a function of the sufficient summary ($\\bar x$ or $\\sum x_i$). 3. Reject when $\\frac{f_1}{f_0}>\\frac ab$ (either choice at equality). 4. Rewrite as \"$\\bar x>c$\" by taking logs.",
+   "formulas": "Reject $H_0$ if $\\frac{f_1(x)}{f_0(x)}>\\frac ab$.",
+   "trap": "When you divide by a negative number in the log step, the inequality flips (happens when $\\theta_1<\\theta_0$).",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.N2",
+   "cue": "\"Most powerful test of level 0.05\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Ratio reduces to \"reject if $\\bar x>c$\" (when $\\theta_1>\\theta_0$). 2. Choose $c$ from the null distribution: normal mean, $c=\\mu_0+z_{1-\\alpha_0}\\frac{\\sigma}{\\sqrt n}$. 3. Power $=P(\\bar X>c\\mid\\mu_1)$. Bernoulli: reject if $\\sum x_i$ large, using the Binomial null; exact $\\alpha_0$ may be unreachable (discrete).",
+   "formulas": "Reject if $\\frac{f_1(x)}{f_0(x)}>k$, $k$ such that $\\alpha=\\alpha_0$.",
+   "trap": null,
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.R1",
+   "cue": "One sample, normal, $\\sigma$ NOT given (only $s$).",
+   "given": "$n$, $\\bar x$, $s$ (with $n-1$), $\\mu_0$, $\\alpha_0$, the direction.",
+   "find": "$T$, the decision, the p-value.",
+   "steps": "1. Hypotheses (T1). 2. $T=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}$. 3. Reject: $H_1:\\mu>\\mu_0$ if $T\\ge t_{n-1,1-\\alpha_0}$; $H_1:\\mu<\\mu_0$ if $T\\le t_{n-1,\\alpha_0}$; $H_1:\\mu\\neq\\mu_0$ if $|T|\\ge t_{n-1,1-\\alpha_0/2}$. 4. Conclude in words.",
+   "formulas": "$T=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}\\sim t_{n-1}$ at $\\mu=\\mu_0$.",
+   "trap": "If $\\sigma$ IS given, it is a $z$ test (N2 / T3), not $t$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.R2",
+   "cue": "\"Find a lower and upper bound for the p-value\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Row $n-1$. 2. Find the two table values $t_{n-1,p_1}<t<t_{n-1,p_2}$. 3. One-sided: $1-p_2<\\text{p-value}<1-p_1$. 4. Two-sided: double both bounds.",
+   "formulas": null,
+   "trap": "Two-sided doubles. A negative $t$ in a lower-tailed test: use symmetry.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.R3",
+   "cue": "\"Before and after\", \"same volunteers\", \"measured under both conditions\".",
+   "given": null,
+   "find": null,
+   "steps": "1. $D_i$, $\\bar d$, $s_D$. 2. $T=\\frac{\\bar D-0}{S_D/\\sqrt n}$, $n-1$ df ($n$ = number of PAIRS). 3. Decide as in R1.",
+   "formulas": null,
+   "trap": "Not a two-sample test: the samples are not independent.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.R4",
+   "cue": "Two separate groups, two sample sizes $m$, $n$.",
+   "given": "$m$, $n$, $\\bar x$, $\\bar y$, and $SS_X$, $SS_Y$ (or the sample variances: $SS_X=(m-1)s_X^2$).",
+   "find": "$U$, decision, p-value.",
+   "steps": "1. Hypotheses on $\\mu_1-\\mu_2$. 2. $SS_X=\\sum(X_i-\\bar X)^2$, $SS_Y=\\sum(Y_j-\\bar Y)^2$. 3. $U$ below. 4. Reject: $H_1:\\mu_1>\\mu_2$ if $U\\ge t_{m+n-2,1-\\alpha_0}$; $<$: $U\\le t_{m+n-2,\\alpha_0}$; $\\neq$: $|U|\\ge t_{m+n-2,1-\\alpha_0/2}$.",
+   "formulas": "$U=\\frac{\\sqrt{m+n-2}\\,(\\bar X-\\bar Y)}{\\sqrt{\\frac1m+\\frac1n}\\sqrt{SS_X+SS_Y}}\\sim t_{m+n-2}$ when $\\mu_1=\\mu_2$.",
+   "trap": "Given $s^2$ instead of $SS$: multiply by $m-1$ / $n-1$. df is $m+n-2$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.Q1",
+   "cue": "Counts in categories, \"fair die\", \"does the data fit\".",
+   "given": "Observed counts $N_1,\\dots,N_k$ (total $n$), null probabilities, $\\alpha_0$.",
+   "find": "$Q$, decision, p-value.",
+   "steps": "1. $E_i=np_i^{(0)}$. 2. $Q=\\sum_{i=1}^k\\frac{(N_i-E_i)^2}{E_i}$. 3. Reject if $Q\\ge\\chi^2_{k-1,1-\\alpha_0}$; p-value $=1-F_{\\chi^2_{k-1}}(Q)$. 4. Check each $E_i\\ge5$. Continuous data: bin into $k$ intervals first.",
+   "formulas": "$Q=\\sum\\frac{(N_i-E_i)^2}{E_i}$, df $k-1$.",
+   "trap": "df is categories minus 1, not $n-1$. Always an upper-tail test.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.Q2",
+   "cue": "A two-way table, \"is X related to Y\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Row totals $N_{i\\cdot}$, column totals $N_{\\cdot j}$, grand total $n$. 2. $E_{ij}=\\frac{N_{i\\cdot}N_{\\cdot j}}{n}$. 3. $Q=\\sum_i\\sum_j\\frac{(N_{ij}-E_{ij})^2}{E_{ij}}$. 4. Reject if $Q\\ge\\chi^2_{(R-1)(C-1),1-\\alpha_0}$.",
+   "formulas": "$E_{ij}=\\frac{N_{i\\cdot}N_{\\cdot j}}{n}$, df $(R-1)(C-1)$.",
+   "trap": "A 2x3 table has df $1\\cdot2=2$.",
+   "formula_box": "given"
+  },
+  {
+   "concept": "STAT132.H1",
+   "cue": "A prior AND a hypothesis AND costs.",
+   "given": "Prior, data, $H_0$, the two costs.",
+   "find": "$P(H_0\\mid x)$ and the decision.",
+   "steps": "1. Posterior (B2). 2. $P_0=P(H_0\\mid x)$, e.g. $P(\\theta\\le\\theta_0\\mid x)$ from the Beta / Gamma / Normal posterior. 3. Reject $H_0$ if $P_0\\le\\frac{w_1}{w_0+w_1}$.",
+   "formulas": "Reject $H_0$ if $P(H_0\\mid x)\\le\\frac{w_1}{w_0+w_1}$.",
+   "trap": "$w_1$ goes on top. Equal costs: reject when $P_0\\le\\frac12$.",
+   "formula_box": "memorize"
+  },
+  {
+   "concept": "STAT132.P7",
+   "cue": "A test or machine with a known error rate and a base rate; \"given that it was flagged\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Name the events. 2. Prior $P(A)$, likelihoods $P(B\\mid A)$, $P(B\\mid A^c)$. 3. Total probability for $P(B)$. 4. Divide.",
+   "formulas": null,
+   "trap": "A rare $A$ keeps $P(A\\mid B)$ small even with an accurate test.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.D5",
+   "cue": "\"Find $c$ such that ... has a $\\chi^2$ / $t$ distribution\", \"$P(\\hat\\sigma^2/\\sigma^2\\le1.5)\\ge0.95$\", \"radius of the circle\".",
+   "given": null,
+   "find": null,
+   "steps": "1. Standardize: $\\frac{X_1+X_2}{\\sqrt2}\\sim N(0,1)$, $\\frac{X_1+X_2+X_3}{\\sqrt3}\\sim N(0,1)$. 2. $\\chi^2$: sum of $m$ squared standard normals, so $\\frac13[(X_1+X_2+X_3)^2+(X_4+X_5+X_6)^2]\\sim\\chi^2_2$. 3. $t$: $\\frac{N(0,1)}{\\sqrt{\\chi^2_m/m}}$, so $\\frac{(X_1+X_2)/\\sqrt2}{\\sqrt{(X_3^2+X_4^2+X_5^2)/3}}\\sim t_3$, giving $c=\\sqrt{3/2}$. 4. Sample variance events: multiply through by $n/\\sigma^2$ (or $(n-1)/\\sigma^2$) so $P(\\hat\\sigma^2\\le1.5\\sigma^2)=P(\\chi^2_{n-1}\\le1.5n)$, then scan the table for $n$.",
+   "formulas": null,
+   "trap": "Known $\\mu$: $\\sum(X_i-\\mu)^2/\\sigma^2\\sim\\chi^2_n$. Estimated by $\\bar X$: $\\chi^2_{n-1}$.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.C5",
+   "cue": "\"How many patients so the 99% CI has length at most 1\".",
+   "given": null,
+   "find": null,
+   "steps": "Set $2z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt n}\\le\\ell$ and solve: $n\\ge\\left(\\frac{2z_{1-\\alpha/2}\\sigma}{\\ell}\\right)^2$, round UP.",
+   "formulas": null,
+   "trap": "Length is the whole width (both sides), not the half-width.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.X1",
+   "cue": "Prior on BOTH the mean and the variance of normal data.",
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": "$\\mu_1=\\frac{\\lambda_0\\mu_0+n\\bar x}{\\lambda_0+n}$, $\\lambda_1=\\lambda_0+n$, $\\alpha_1=\\alpha_0+\\frac n2$, $\\beta_1=\\beta_0+\\frac12\\sum(x_i-\\bar x)^2+\\frac{n\\lambda_0(\\bar x-\\mu_0)^2}{2(\\lambda_0+n)}$. Marginal: $\\left(\\frac{\\lambda_1\\alpha_1}{\\beta_1}\\right)^{1/2}(\\mu-\\mu_1)\\sim t_{2\\alpha_1}$.",
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.X2",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.X3",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.X4",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.X5",
+   "cue": null,
+   "given": null,
+   "find": null,
+   "steps": null,
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.D6",
+   "cue": "\"How large must the sample size be to ensure that $P(\\dots)\\ge0.95$\" or \"$E|\\bar X-\\mu|^2\\le$\".",
+   "given": null,
+   "find": null,
+   "steps": "Normal mean, $\\sigma$ known: $P(|\\bar X-\\mu|\\le d)=2\\Phi(d\\sqrt n/\\sigma)-1\\ge0.95$ gives $d\\sqrt n/\\sigma\\ge1.96$. Mean squared error: $E|\\bar X-\\mu|^2=\\sigma^2/n\\le\\epsilon$ gives $n\\ge\\sigma^2/\\epsilon$; Bernoulli uses the worst case $p(1-p)\\le\\frac14$. Uniform max: $P(\\max X_i\\ge0.9\\theta)=1-0.9^n\\ge0.95$. Round $n$ UP.",
+   "formulas": null,
+   "trap": "For Bernoulli with $p$ unknown, bound $p(1-p)$ by $\\frac14$.",
+   "formula_box": null
+  },
+  {
+   "concept": "STAT132.K1",
+   "cue": "\"Show that\", \"prove\", \"derive\".",
+   "given": null,
+   "find": null,
+   "steps": "L9: $\\bar X\\sim N(\\mu,\\sigma^2/n)$ by MGFs; $(n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}$ and independence by an orthogonal transformation of the standardized sample. L10: $\\frac{\\bar X-\\mu}{S/\\sqrt n}=\\frac{Z}{\\sqrt{Y/(n-1)}}$ with $Z$, $Y$ from L9, so it is $t_{n-1}$. L11: the CI theorems by solving $P(-c<\\text{pivot}<c)=1-\\alpha$ for $\\mu$. L12: MSE $=\\operatorname{Var}+\\operatorname{Bias}^2$ by adding and subtracting $E[\\delta]$ inside the square. L14: $a\\alpha+b\\beta=b+\\int_R(af_0-bf_1)\\,dx$, which is smallest when $R$ holds exactly the $x$ with $af_0<bf_1$. L18: posterior expected loss of rejecting is $w_0P_0$, of accepting $w_1(1-P_0)$; reject when $w_0P_0\\le w_1(1-P_0)$, i.e. $P_0\\le\\frac{w_1}{w_0+w_1}$.",
+   "formulas": null,
+   "trap": null,
+   "formula_box": null
+  }
+ ],
+ "lineage": [
+  {
+   "concept": "STAT132.P1",
+   "source": "STAT 131 notes, L1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P2",
+   "source": "L1 sections 1.1-1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P3",
+   "source": "L1 section 1.4",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P4",
+   "source": "L1 section 1.5",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P5",
+   "source": "L1 section 1.6",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P6",
+   "source": "handout normal table, L11",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.I1",
+   "source": "L1 sections 2-3, L2 section 1.1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.I2",
+   "source": "L2 section 1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.I3",
+   "source": "L2 section 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.I4",
+   "source": "L2 section 2.3, L3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.B1",
+   "source": "L3 sections 1.1-1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.B2",
+   "source": "L3 Theorems 1.2-1.4 (Bernoulli, Poisson, Normal); the Exponential-Gamma row is from homework (Fluorescent Lamp), not L3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.B3",
+   "source": "L4",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.M1",
+   "source": "L5 sections 1.1-1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.M2",
+   "source": "L5 section 1.4, L6 section 1.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.M3",
+   "source": "L6",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D1",
+   "source": "L7",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D2",
+   "source": "L8",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D3",
+   "source": "L9 Theorem 1.1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D4",
+   "source": "L10",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.C1",
+   "source": "L11 Theorems 2.1, 2.2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.C2",
+   "source": "L11 section 3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.C3",
+   "source": "L11 section 4",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.C4",
+   "source": "L11 section 5",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.E1",
+   "source": "L12 section 1; Final review guide 1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.E2",
+   "source": "L12 section 2; Final review guide 1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.T1",
+   "source": "L13 section 2; Final review guide 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.T2",
+   "source": "L13 section 3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.T3",
+   "source": "L13 section 4; Final review guide 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.T4",
+   "source": "L13; Final review guide 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.T5",
+   "source": "L13 section 6",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.N1",
+   "source": "L14 section 3.1; Final review guide 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.N2",
+   "source": "L14 sections 3.2, 4; Final review guide 2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.R1",
+   "source": "L15 sections 2-4; Final review guide 3.1",
+   "seen_on": "L15 Example 3.2 (soda machine)"
+  },
+  {
+   "concept": "STAT132.R2",
+   "source": "L15 section 4.2",
+   "seen_on": "L15 Example 3.3"
+  },
+  {
+   "concept": "STAT132.R3",
+   "source": "L15 section 5; Final review guide 3.1",
+   "seen_on": "L15 sleep medication example"
+  },
+  {
+   "concept": "STAT132.R4",
+   "source": "L16; Final review guide 3.2",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.Q1",
+   "source": "L17 section 2; Final review guide 4",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.Q2",
+   "source": "L17 section 3; Final review guide 4",
+   "seen_on": "L17 Example 3.1 (curriculum vs candidate), Example 3.2 (personal finance vs income bracket)"
+  },
+  {
+   "concept": "STAT132.H1",
+   "source": "L18 Theorem 2.1, examples 3.1-3.3",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.P7",
+   "source": "L1 section 1.1",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D5",
+   "source": "L8, L9, L10",
+   "seen_on": "HW3 P1, P2, P5; HW4 P1; Disc 5 P2, P3, P5; Disc 6 P1"
+  },
+  {
+   "concept": "STAT132.C5",
+   "source": "L11 section 2.1",
+   "seen_on": "HW4 P2, Disc 6 P3"
+  },
+  {
+   "concept": "STAT132.X1",
+   "source": "DeGroot 8.6, homework",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.X2",
+   "source": "DeGroot 7.3, 8.6, 9.6, homework",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.X3",
+   "source": "DeGroot 7.6, homework",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.X4",
+   "source": "DeGroot 9.6, homework",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.X5",
+   "source": "DeGroot 9.1, homework",
+   "seen_on": null
+  },
+  {
+   "concept": "STAT132.D6",
+   "source": "L7",
+   "seen_on": "Disc 4 P1, P2, P3, P5"
+  },
+  {
+   "concept": "STAT132.K1",
+   "source": "L9 to L12, L14, L18; professor's Midterm 2 remarks (Nov 5)",
+   "seen_on": "Professor, Nov 5: proofs from class are fair game"
+  }
+ ],
+ "certification": [
+  {
+   "concept": "STAT132.P1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": false
+   }
+  },
+  {
+   "concept": "STAT132.P2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": false
+   }
+  },
+  {
+   "concept": "STAT132.P3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.P4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.P5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.P6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": false
+   }
+  },
+  {
+   "concept": "STAT132.I1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.I2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.I3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.I4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.B1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.B2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.B3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.M1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.M2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.M3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.C1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.C2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.C3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.C4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.E1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.E2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.T1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.T2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.T3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.T4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.T5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.N1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.N2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.R1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.R2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.R3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.R4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.Q1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.Q2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.H1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.P7",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.C5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.X1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.X2",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.X3",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.X4",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.X5",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": null,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.D6",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  },
+  {
+   "concept": "STAT132.K1",
+   "certified": false,
+   "checks": {
+    "lecture_statement_present": true,
+    "has_practice_or_exam": true
+   }
+  }
+ ],
+ "routes": [
+  {
+   "cue": "\"Is $\\delta$ unbiased\", \"bias\", \"find $c$ so that ... is unbiased\"",
+   "go": [
+    "STAT132.E1"
+   ]
+  },
+  {
+   "cue": "\"MSE\", \"which estimator is better\"",
+   "go": [
+    "STAT132.E2"
+   ]
+  },
+  {
+   "cue": "\"State $H_0$ and $H_1$\"",
+   "go": [
+    "STAT132.T1"
+   ]
+  },
+  {
+   "cue": "\"Power\", \"type I / type II error probability\", \"find $c$ for level $\\alpha_0$\"",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  {
+   "cue": "\"p-value\"",
+   "go": [
+    "STAT132.T4",
+    "STAT132.R2"
+   ]
+  },
+  {
+   "cue": "Two specific values $\\theta_0$, $\\theta_1$ and costs $a$, $b$",
+   "go": [
+    "STAT132.N1"
+   ]
+  },
+  {
+   "cue": "\"Most powerful test\", two simple hypotheses, fixed $\\alpha_0$",
+   "go": [
+    "STAT132.N2"
+   ]
+  },
+  {
+   "cue": "One normal sample, $\\sigma$ known, test or interval",
+   "go": [
+    "STAT132.N2",
+    "STAT132.C1"
+   ]
+  },
+  {
+   "cue": "One normal sample, only $s$ given",
+   "go": [
+    "STAT132.R1",
+    "STAT132.R2"
+   ]
+  },
+  {
+   "cue": "Before/after on the same subjects",
+   "go": [
+    "STAT132.R3"
+   ]
+  },
+  {
+   "cue": "Two independent groups, sizes $m$ and $n$",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  {
+   "cue": "Counts in $k$ categories vs claimed probabilities",
+   "go": [
+    "STAT132.Q1"
+   ]
+  },
+  {
+   "cue": "Two-way table of counts",
+   "go": [
+    "STAT132.Q2"
+   ]
+  },
+  {
+   "cue": "Prior + hypothesis + costs $w_0$, $w_1$",
+   "go": [
+    "STAT132.H1"
+   ]
+  },
+  {
+   "cue": "\"Confidence interval for $\\mu$\"",
+   "go": [
+    "STAT132.C1",
+    "STAT132.C2"
+   ]
+  },
+  {
+   "cue": "\"Confidence interval for $\\sigma^2$\"",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  {
+   "cue": "\"Credible interval\", \"posterior probability that $\\theta$ is in\"",
+   "go": [
+    "STAT132.C4"
+   ]
+  },
+  {
+   "cue": "\"Posterior distribution of $\\theta$\"",
+   "go": [
+    "STAT132.B1",
+    "STAT132.B2"
+   ]
+  },
+  {
+   "cue": "\"Bayes estimator\", \"squared / absolute error loss\"",
+   "go": [
+    "STAT132.B3"
+   ]
+  },
+  {
+   "cue": "\"Find the MLE\"",
+   "go": [
+    "STAT132.M1",
+    "STAT132.M2",
+    "STAT132.M3"
+   ]
+  },
+  {
+   "cue": "\"Distribution of $\\bar X$ / $S^2$ / $\\frac{\\bar X-\\mu}{S/\\sqrt n}$\"",
+   "go": [
+    "STAT132.D3",
+    "STAT132.D4"
+   ]
+  },
+  {
+   "cue": "Sum of squared standard normals",
+   "go": [
+    "STAT132.D2"
+   ]
+  },
+  {
+   "cue": "\"Write the likelihood\"",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  {
+   "cue": "\"Find $c$ so ... has a $\\chi^2$ / $t$ distribution\", \"smallest $n$ with $P(\\hat\\sigma^2/\\sigma^2\\le\\dots)$\"",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  {
+   "cue": "\"How large a sample so the CI has length at most ...\"",
+   "go": [
+    "STAT132.C5"
+   ]
+  },
+  {
+   "cue": "\"How large must $n$ be so that $P(|\\bar X-\\mu|\\le d)\\ge0.95$\"",
+   "go": [
+    "STAT132.D6"
+   ]
+  },
+  {
+   "cue": "Base rate plus an imperfect test or machine, \"given it was flagged\"",
+   "go": [
+    "STAT132.P7"
+   ]
+  },
+  {
+   "cue": "Prior on both $\\mu$ and $\\sigma^2$ (Tier D)",
+   "go": [
+    "STAT132.X1"
+   ]
+  },
+  {
+   "cue": "Two samples, variances NOT assumed equal (Tier D)",
+   "go": [
+    "STAT132.X4"
+   ]
+  }
+ ],
+ "practice": {
+  "Acid Concentration in Cheese Confidence Interval": {
+   "given": "90% t interval for mean lactic acid, $n=10$",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "Acid Concentration in Cheese": {
+   "given": "Rescale a mean squared deviation by $k/\\sigma^2$ to use the $\\chi^2$ table",
+   "go": [
+    "STAT132.D5",
+    "STAT132.D3"
+   ]
+  },
+  "Acid Concentration in Cheese Posterior": {
+   "given": "Normal-gamma update, $P(\\sigma>0.3\\mid x)$",
+   "go": [
+    "STAT132.X1"
+   ]
+  },
+  "Automobile Emissions Posterior": {
+   "given": "$n=46$, $\\sigma^2=0.25$, $N(2,1)$ prior: posterior mean",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Ball Bearings Normal Fit": {
+   "given": "Bin log-lifetimes into 4 equal-probability intervals, test normality",
+   "go": [
+    "STAT132.Q1"
+   ]
+  },
+  "Bernoulli Bayes Estimate": {
+   "given": "Beta(0,0) prior, 22 of 40: squared-error Bayes estimate",
+   "go": [
+    "STAT132.B3",
+    "STAT132.X2"
+   ]
+  },
+  "Bernoulli Test Rejection Threshold": {
+   "given": "Smallest integer $c$ for a Binomial test with size $\\le\\alpha_0$",
+   "go": [
+    "STAT132.T3",
+    "STAT132.N2"
+   ]
+  },
+  "Blood Types Chi-Square Test": {
+   "given": "Observed blood-type counts vs hypothesized probabilities",
+   "go": [
+    "STAT132.Q1"
+   ]
+  },
+  "Blood Types Likelihood Ratio Test": {
+   "given": "LRT statistic vs $Q$ on the same data",
+   "go": [
+    "STAT132.X5",
+    "STAT132.Q1"
+   ]
+  },
+  "Calorie Counts One-Sided Bayes Test": {
+   "given": "Posterior probability of a one-sided null, normal prior",
+   "go": [
+    "STAT132.H1",
+    "STAT132.B2"
+   ]
+  },
+  "Calorie Difference Posterior": {
+   "given": "$\\sigma^2=100$, $N(0,60)$ prior, $n=20$, $\\bar x=0.125$",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Chi-Square Quantile for Sample Variance": {
+   "given": "Scale $\\hat\\sigma^2$ by $n/\\sigma^2$ for a $\\chi^2$ quantile",
+   "go": [
+    "STAT132.D5",
+    "STAT132.D3"
+   ]
+  },
+  "Coin Flip Posterior": {
+   "given": "8 heads in 10, Beta(1,1) prior",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Coin Flips Likelihood": {
+   "given": "$L(p)$ for 8 heads in 10",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  "Coin Prior (Fair or Two-Headed)": {
+   "given": "Two-point prior for a coin",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Coin Tossing, Probability vs Inference": {
+   "given": "$P(X=6)$ for a fair coin vs estimating $p$",
+   "go": [
+    "STAT132.I1"
+   ]
+  },
+  "Comparing Copper Ores Two-Sided t Test": {
+   "given": "Two-sided two-sample t, equal variances",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  "Comparing Copper Ores Welch Approximation": {
+   "given": "Same data without equal variances",
+   "go": [
+    "STAT132.X4"
+   ]
+  },
+  "Crash Test Dummies Paired t Test": {
+   "given": "Paired head-injury measurements by seat, one-sided",
+   "go": [
+    "STAT132.R3"
+   ]
+  },
+  "Defective iPhones Uniform Prior": {
+   "given": "No information: Uniform(0,1) prior",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Defective Items Beta Posterior": {
+   "given": "Uniform prior, $y$ of $n$: Beta$(y+1,n-y+1)$",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Defective Items Posterior": {
+   "given": "Uniform prior times Bernoulli likelihood, kernel to Beta",
+   "go": [
+    "STAT132.B1",
+    "STAT132.B2"
+   ]
+  },
+  "Defective Items, Two Machines": {
+   "given": "Two machines: total probability, Bayes' rule, Binomial",
+   "go": [
+    "STAT132.P7"
+   ]
+  },
+  "Derivation of the t Distribution PDF": {
+   "given": "Jacobian transform to get the $t_m$ pdf",
+   "go": [
+    "STAT132.D4"
+   ]
+  },
+  "Device Charging Time": {
+   "given": "Normal-normal update by precision weighting",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Disease Test MLE": {
+   "given": "$\\Omega=\\{0.1,0.9\\}$: MLE by comparing two likelihoods",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "Egyptian Skulls": {
+   "given": "Which claim is $H_0$ so the worse error is type I",
+   "go": [
+    "STAT132.T1"
+   ]
+  },
+  "Egyptian Skulls Two-Sided t Test": {
+   "given": "$H_0:\\mu=140$ two-sided",
+   "go": [
+    "STAT132.R1"
+   ]
+  },
+  "Electronic Components Bias and MSE Comparison": {
+   "given": "$3/T$, $2/T$, $1/T$ for a failure rate, compare MSE",
+   "go": [
+    "STAT132.E2"
+   ]
+  },
+  "Electronic Components Upper Confidence Limit": {
+   "given": "Pivot $\\theta T\\sim$ Gamma(3,1), 98% upper limit",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  "EM Algorithm for a Mixture of Two Normals": {
+   "given": "M-step for a two-normal mixture",
+   "go": [
+    "STAT132.X3"
+   ]
+  },
+  "EM Algorithm for Heights and Weights (Missing Data)": {
+   "given": "E-step for a missing coordinate",
+   "go": [
+    "STAT132.X3"
+   ]
+  },
+  "Evening Bicycle Repairs": {
+   "given": "Gamma(8,2) prior to Gamma(33,7)",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Exam Scores CLT Test": {
+   "given": "$n=25$, $\\bar x=78$, $s^2=25$: hypotheses, statistic, $z=-2$",
+   "go": [
+    "STAT132.P5",
+    "STAT132.T3"
+   ]
+  },
+  "Fair Coin Eight Heads Check": {
+   "given": "Binomial tail for 8 heads in 10",
+   "go": [
+    "STAT132.T4"
+   ]
+  },
+  "Fluorescent Lamp Posterior": {
+   "given": "5 exponential lifetimes, Gamma(4,20000) prior",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Improper Prior for Seeded Cloud Rainfall": {
+   "given": "Improper prior gives the t interval; $P(\\mu>4\\mid x)$",
+   "go": [
+    "STAT132.X2",
+    "STAT132.C4"
+   ]
+  },
+  "Lamp Lifetime Gamma Prior": {
+   "given": "Gamma prior from a mean and sd",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Lengths of Fibers One-Sided vs Two-Sided": {
+   "given": "Same $U$, opposite decisions one- vs two-sided",
+   "go": [
+    "STAT132.R4",
+    "STAT132.T1"
+   ]
+  },
+  "Mean Time to Failure Estimate": {
+   "given": "Gamma(4,8.6) posterior: Bayes estimate of $1/\\theta$",
+   "go": [
+    "STAT132.B3"
+   ]
+  },
+  "MLE for Exponential Lifetimes": {
+   "given": "Three lifetimes summing to 6.6: $\\hat\\theta=3/6.6$",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "MLE of Variance of a Normal Distribution": {
+   "given": "Known mean: $n\\hat\\sigma_0^2/\\sigma^2\\sim\\chi^2_n$",
+   "go": [
+    "STAT132.M1",
+    "STAT132.D2"
+   ]
+  },
+  "Montana Outlook Poll": {
+   "given": "Responses uniform across three categories?",
+   "go": [
+    "STAT132.Q1"
+   ]
+  },
+  "Newton's Method for Gamma Shape MLE": {
+   "given": "One Newton step with digamma and trigamma",
+   "go": [
+    "STAT132.X3"
+   ]
+  },
+  "Next Lamp Lifetime Prediction": {
+   "given": "Predictive pdf of the sixth lifetime",
+   "go": [
+    "STAT132.X2"
+   ]
+  },
+  "Nursing Homes in New Mexico Posterior Interval": {
+   "given": "Elicit normal-gamma prior, 95% posterior interval",
+   "go": [
+    "STAT132.X1",
+    "STAT132.C4"
+   ]
+  },
+  "Nursing Homes t Test": {
+   "given": "One-sided t for in-patient days",
+   "go": [
+    "STAT132.R1"
+   ]
+  },
+  "On-Time Bus Arrivals": {
+   "given": "Binomial likelihood and its maximizer",
+   "go": [
+    "STAT132.I3",
+    "STAT132.M1"
+   ]
+  },
+  "Pesticide Residue Bayes t Test": {
+   "given": "Improper-prior Bayes test equals the t test",
+   "go": [
+    "STAT132.X2",
+    "STAT132.R1"
+   ]
+  },
+  "Pivotal Quantity for the Exponential MLE": {
+   "given": "$\\hat\\theta/\\theta$ is pivotal; probability within 10%",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  "Plagiarism Screening Tool": {
+   "given": "$P(\\text{copied}\\mid\\text{flagged})\\approx0.269$",
+   "go": [
+    "STAT132.P7"
+   ]
+  },
+  "Poisson Combined Unbiased Estimator": {
+   "given": "Linear combination of two unbiased estimators",
+   "go": [
+    "STAT132.E1"
+   ]
+  },
+  "Prussian Army Horsekick Deaths": {
+   "given": "Prior $\\theta^{-1}$, 280 counts summing to 196",
+   "go": [
+    "STAT132.X2"
+   ]
+  },
+  "Rain from Seeded Clouds Confidence Interval": {
+   "given": "95% t interval, $n=26$",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "Rain from Seeded Clouds, t Quantile": {
+   "given": "$t_{25,0.9}=1.316$ bound on $\\bar X-\\mu$",
+   "go": [
+    "STAT132.D4"
+   ]
+  },
+  "Rain from Seeded Clouds Two-Sample t Test": {
+   "given": "Seeded vs unseeded, one-sided two-sample",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  "Reusable Container Participation": {
+   "given": "Beta(5,5) to Beta(26,14)",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Roman Pottery One-Sided t Test": {
+   "given": "Two sites, unequal $m$, $n$, one-sided",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  "Roman Pottery Two-Sided Posterior Interval": {
+   "given": "Posterior probability two means are within $d$",
+   "go": [
+    "STAT132.X1"
+   ]
+  },
+  "Sample Size for Mean and SD Precision": {
+   "given": "Joint precision factors by independence of $\\bar X$ and $S^2$",
+   "go": [
+    "STAT132.D3",
+    "STAT132.D5"
+   ]
+  },
+  "Sampling Distribution of Relapse Proportion (Clinical Trial)": {
+   "given": "p.f. of a sample proportion",
+   "go": [
+    "STAT132.D1"
+   ]
+  },
+  "Sampling Distribution of the Posterior Mean vs the MLE (Electronic Components)": {
+   "given": "cdf of an estimator via the gamma cdf",
+   "go": [
+    "STAT132.D1"
+   ]
+  },
+  "Sampling Distribution of the Uniform Upper-Bound MLE": {
+   "given": "Mean and variance of $\\max X_i$",
+   "go": [
+    "STAT132.M2",
+    "STAT132.D1"
+   ]
+  },
+  "Service Times Simple Bayes Test": {
+   "given": "Two models, weighted likelihoods",
+   "go": [
+    "STAT132.H1"
+   ]
+  },
+  "STAT 132 HW1": {
+   "given": "Priors and likelihoods (HW 1)",
+   "go": [
+    "STAT132.I3",
+    "STAT132.I4"
+   ]
+  },
+  "Store Arrivals Posterior": {
+   "given": "Gamma(3,2) prior, $X=3$: Gamma(6,3)",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Testing a Mean, Fruit Weight": {
+   "given": "Set up $H_0:\\mu=100$ vs $\\mu\\neq100$",
+   "go": [
+    "STAT132.T1"
+   ]
+  },
+  "Testing a Proportion via Chi-Square": {
+   "given": "Two-category $\\chi^2$ instead of a $z$ test",
+   "go": [
+    "STAT132.Q1"
+   ]
+  },
+  "Test Scores Likelihood": {
+   "given": "Likelihood of 3 normal scores, $\\sigma=10$",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  "Uniform Interval Length One Confidence Interval": {
+   "given": "Confidence coefficient 1/2, yet some intervals surely contain $\\theta$",
+   "go": [
+    "STAT132.C2"
+   ]
+  },
+  "Z Test for Normal Mean (Known Variance)": {
+   "given": "Exact level $\\alpha_0$ two-sided $z$ test",
+   "go": [
+    "STAT132.T3",
+    "STAT132.T5"
+   ]
+  },
+  "HW3 P1": {
+   "given": "Distribution of $n(\\bar X-\\mu)^2/\\sigma^2$",
+   "go": [
+    "STAT132.D3",
+    "STAT132.D2"
+   ]
+  },
+  "HW3 P2": {
+   "given": "3 normals: $P$(distance from origin $<1$)",
+   "go": [
+    "STAT132.D2"
+   ]
+  },
+  "HW3 P3": {
+   "given": "Mean of the chi distribution $X^{1/2}$",
+   "go": [
+    "STAT132.D2",
+    "STAT132.P4"
+   ]
+  },
+  "HW3 P4": {
+   "given": "$\\chi^2_{200}$ by the CLT: $P(160<X<240)$",
+   "go": [
+    "STAT132.D2",
+    "STAT132.P5"
+   ]
+  },
+  "HW3 P5": {
+   "given": "Smallest $n$ with $P(\\hat\\sigma^2/\\sigma^2\\le1.5)\\ge0.95$",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "HW4 P1": {
+   "given": "$c$ so $\\frac{c(X_1-X_2)}{\\sqrt{X_3^2+\\dots+X_6^2}}$ is $t$, df",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "HW4 P2": {
+   "given": "$\\sigma^2=4$: patients for a 99% CI of length $\\le1$",
+   "go": [
+    "STAT132.C5"
+   ]
+  },
+  "HW4 P3": {
+   "given": "Eight values: 90, 95, 99% intervals for $\\mu$",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "HW4 P4": {
+   "given": "$E(L^2)$ for the length of a 95% t interval, $n=5$",
+   "go": [
+    "STAT132.C1",
+    "STAT132.D3"
+   ]
+  },
+  "HW4 P5": {
+   "given": "$n=15$, $S^2=0.0225$: 95% CI for $\\sigma^2$",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  "HW5 P1": {
+   "given": "Uniform$[0,\\theta]$, one $X$, $H_0:\\theta=1$ vs 2: test with $\\alpha=0$, $\\beta<1$",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  "HW5 P2": {
+   "given": "3 coin flips, $p=\\frac12$ vs $\\frac34$: minimize $\\alpha+\\beta$",
+   "go": [
+    "STAT132.N1"
+   ]
+  },
+  "HW5 P3": {
+   "given": "Toy Yoda mpg, 9 fills, claim $\\ge20$, level 0.05",
+   "go": [
+    "STAT132.R1"
+   ]
+  },
+  "HW5 P4": {
+   "given": "Three chips, reject if two match: significance level",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  "HW5 P5": {
+   "given": "Drugs A (8) vs B (6), two-sided, level 0.10",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  "Disc5 P1": {
+   "given": "Mode of $\\chi^2_m$",
+   "go": [
+    "STAT132.D2"
+   ]
+  },
+  "Disc5 P2": {
+   "given": "Smallest circle holding $(X,Y)$ with probability 0.99",
+   "go": [
+    "STAT132.D2",
+    "STAT132.D5"
+   ]
+  },
+  "Disc5 P3": {
+   "given": "$c$ so $c[(X_1+X_2+X_3)^2+(X_4+X_5+X_6)^2]$ is $\\chi^2$",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "Disc5 P4": {
+   "given": "$\\hat\\sigma^2\\sim$ Gamma$(\\frac{n-1}2,\\frac n{2\\sigma^2})$",
+   "go": [
+    "STAT132.D3",
+    "STAT132.D2"
+   ]
+  },
+  "Disc5 P5": {
+   "given": "$n=16$: $P(\\frac{\\sigma^2}2\\le\\frac1n\\sum(X_i-\\mu)^2\\le2\\sigma^2)$ and with $\\bar X$",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "Disc6 P1": {
+   "given": "$c$ so $\\frac{c(X_1+X_2)}{\\sqrt{X_3^2+X_4^2+X_5^2}}$ is $t$",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "Disc6 P2": {
+   "given": "Show $\\bar X\\pm\\Phi^{-1}(\\frac{1+\\gamma}2)\\frac\\sigma{\\sqrt n}$ is a $\\gamma$ CI",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "Disc6 P3": {
+   "given": "$n$ so a 95% CI has length $<0.01\\sigma$",
+   "go": [
+    "STAT132.C5"
+   ]
+  },
+  "Disc6 P4": {
+   "given": "Exponential mean: CI from the pivot $\\frac1\\mu\\sum X_i$",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  "Disc7 P1": {
+   "given": "Sample moment unbiased for $E(X^k)$",
+   "go": [
+    "STAT132.E1"
+   ]
+  },
+  "Disc7 P2": {
+   "given": "Unbiased estimator of $[E(X)]^2$",
+   "go": [
+    "STAT132.E1"
+   ]
+  },
+  "Disc7 P3": {
+   "given": "$\\alpha\\bar X_m+(1-\\alpha)\\bar Y_n$: unbiased when, minimum-variance $\\alpha$",
+   "go": [
+    "STAT132.E1",
+    "STAT132.E2"
+   ]
+  },
+  "Disc7 P4": {
+   "given": "Show $\\frac{n+1}nY$ is unbiased for $\\theta$",
+   "go": [
+    "STAT132.E1",
+    "STAT132.M2"
+   ]
+  },
+  "Disc8 P1": {
+   "given": "Exponential, reject if $X\\ge1$: power function, level",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  "Disc8 P2": {
+   "given": "Uniform, reject if $\\max\\le1.5$: power function, level",
+   "go": [
+    "STAT132.T3",
+    "STAT132.M2"
+   ]
+  },
+  "Disc8 P3": {
+   "given": "$n=25$, $\\sigma=1$: $c$ for $|\\bar X-\\mu_0|\\ge c$ at level 0.05",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  "Disc8 P4": {
+   "given": "Power of $\\sqrt n(\\bar X-\\mu_0)\\ge c$ increasing; $c$ for level 0.05",
+   "go": [
+    "STAT132.T3"
+   ]
+  },
+  "Disc8 P5": {
+   "given": "Exponential, $\\theta_0<\\theta_1$: most powerful level $\\alpha_0$ test",
+   "go": [
+    "STAT132.N2"
+   ]
+  },
+  "Disc9 P1": {
+   "given": "$n=9$, $\\bar X=22$, $\\sum(X_i-\\bar X)^2=72$: one- and two-sided t",
+   "go": [
+    "STAT132.R1"
+   ]
+  },
+  "Disc9 P2": {
+   "given": "$n=8$, $\\sum X_i=11.2$, $\\sum X_i^2=43.7$: two-sided t at 0.10",
+   "go": [
+    "STAT132.R1"
+   ]
+  },
+  "Disc9 P3": {
+   "given": "Drugs A vs B, one-sided two-sample at 0.10",
+   "go": [
+    "STAT132.R4"
+   ]
+  },
+  "HW1 P1": {
+   "given": "Gamma prior with given mean and variance: the pdf",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "HW1 P2": {
+   "given": "Beta prior with given mean and variance: the pdf",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "HW1 P3": {
+   "given": "60 heads in 1000: likelihood for $p$, sketch",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  "HW1 P4": {
+   "given": "Poisson household sizes, 10 homes: likelihood for $\\lambda$",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  "HW1 P5": {
+   "given": "Is a Normal(1,10) prior reasonable for a Poisson mean",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "HW2 P1": {
+   "given": "Poisson with Gamma prior: posterior mean is $\\gamma_n\\bar X+(1-\\gamma_n)\\mu_0$, $\\gamma_n\\to1$",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "HW2 P2": {
+   "given": "Exponential times, Gamma prior from mean 10.2 and variance 1, $n=10$, $\\bar x=3$: Bayes estimate",
+   "go": [
+    "STAT132.I4",
+    "STAT132.B2",
+    "STAT132.B3"
+   ]
+  },
+  "HW2 P3": {
+   "given": "Normal, $\\sigma^2=1$, $n=22$, $\\bar x=32$, posterior $N(30,\\frac1{30})$: recover the prior",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "HW2 P4": {
+   "given": "Beta(2,200) prior, 3 of 100 faulty: posterior and its mean",
+   "go": [
+    "STAT132.B2",
+    "STAT132.B3"
+   ]
+  },
+  "HW2 P5": {
+   "given": "$f(x\\mid\\theta)=\\frac1{\\theta^2}xe^{-x/\\theta}$, data 2, 3, 4: MLE",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "HW2 P6": {
+   "given": "Geometric $f(x\\mid\\theta)=(1-\\theta)^x\\theta$: MLE",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "Disc1 P1": {
+   "given": "Beta prior with mean 1/3, variance 1/45",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Disc1 P2": {
+   "given": "Exponential study times 2, 2.5, 3: likelihood, sketch",
+   "go": [
+    "STAT132.I3"
+   ]
+  },
+  "Disc1 P3": {
+   "given": "Is Uniform$[0,10]$ reasonable for an exponential rate",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Disc1 P4": {
+   "given": "$p\\in\\{0.1,0.2\\}$: a two-point prior",
+   "go": [
+    "STAT132.I4"
+   ]
+  },
+  "Disc1 P5": {
+   "given": "Prior $2(1-p)$: prior mean and variance",
+   "go": [
+    "STAT132.I4",
+    "STAT132.P3"
+   ]
+  },
+  "Disc2 P1": {
+   "given": "Beta(2,200), 3 of 100 defective: posterior",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Disc2 P2": {
+   "given": "$n=100$, $\\sigma=2$, normal prior: posterior sd $<1/5$ whatever the prior sd",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Disc2 P3": {
+   "given": "Exponential service times, Gamma prior mean 0.2 sd 1, $n=20$, $\\bar x=3.8$",
+   "go": [
+    "STAT132.I4",
+    "STAT132.B2"
+   ]
+  },
+  "Disc2 P4": {
+   "given": "Bernoulli, Beta prior with mean $\\mu_0$: posterior mean as a weighted average",
+   "go": [
+    "STAT132.B2"
+   ]
+  },
+  "Disc2 P5": {
+   "given": "Poisson defects 2, 2, 6, 0, 3 with Gamma(3,1): Bayes estimate",
+   "go": [
+    "STAT132.B2",
+    "STAT132.B3"
+   ]
+  },
+  "Disc3 P1": {
+   "given": "Normal, both unknown: MLEs of $\\mu$ and $\\sigma^2$",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "Disc3 P2": {
+   "given": "$f(x\\mid\\theta)=\\theta/x^{\\theta+1}$, $x>1$: MLE",
+   "go": [
+    "STAT132.M1"
+   ]
+  },
+  "Disc3 P3": {
+   "given": "Uniform$[\\theta_1,\\theta_2]$: MLEs are $\\min$ and $\\max$",
+   "go": [
+    "STAT132.M2"
+   ]
+  },
+  "Disc3 P4": {
+   "given": "Exponential: MLE of the median $\\ln2/\\beta$",
+   "go": [
+    "STAT132.M1",
+    "STAT132.M3"
+   ]
+  },
+  "Disc3 P5": {
+   "given": "Normal: MLE of the 0.95 quantile $\\mu+1.645\\sigma$",
+   "go": [
+    "STAT132.M1",
+    "STAT132.M3"
+   ]
+  },
+  "Disc4 P1": {
+   "given": "Uniform max: $n$ with $P(|\\max X_i-\\theta|\\le0.1\\theta)\\ge0.95$",
+   "go": [
+    "STAT132.D6",
+    "STAT132.M2"
+   ]
+  },
+  "Disc4 P2": {
+   "given": "$\\sigma^2=4$: $n$ with $E|\\bar X-\\mu|^2\\le0.1$",
+   "go": [
+    "STAT132.D6"
+   ]
+  },
+  "Disc4 P3": {
+   "given": "$\\sigma^2=4$: $n$ with $P(|\\bar X-\\mu|\\le0.1)\\ge0.95$",
+   "go": [
+    "STAT132.D6"
+   ]
+  },
+  "Disc4 P4": {
+   "given": "Exponential: cdf of the MLE $1/\\bar X$",
+   "go": [
+    "STAT132.D1",
+    "STAT132.M1"
+   ]
+  },
+  "Disc4 P5": {
+   "given": "Bernoulli: $n$ with $E|\\bar X-p|^2\\le0.01$",
+   "go": [
+    "STAT132.D6"
+   ]
+  },
+  "L7 Ex1.1": {
+   "given": "Sampling distribution of a relapse proportion",
+   "go": [
+    "STAT132.D1"
+   ]
+  },
+  "L7 Ex1.2": {
+   "given": "Normal data: distribution of $\\bar X$",
+   "go": [
+    "STAT132.D1"
+   ]
+  },
+  "L7 Ex1.3": {
+   "given": "Uniform data: distribution of the max",
+   "go": [
+    "STAT132.D1",
+    "STAT132.M2"
+   ]
+  },
+  "L8 Ex2.1": {
+   "given": "Variance estimation with the $\\chi^2$ link",
+   "go": [
+    "STAT132.D3",
+    "STAT132.D5"
+   ]
+  },
+  "L8 Ex2.2": {
+   "given": "A $\\chi^2$ probability for a variance estimate",
+   "go": [
+    "STAT132.D5"
+   ]
+  },
+  "L8 Ex2.3": {
+   "given": "Sampling distribution of the variance",
+   "go": [
+    "STAT132.D3"
+   ]
+  },
+  "L9 proofs": {
+   "given": "Distribution of $\\bar X$, of $S^2$, and their independence",
+   "go": [
+    "STAT132.D3"
+   ]
+  },
+  "L10 Ex3.1-3.4": {
+   "given": "Building and using $t$ variables",
+   "go": [
+    "STAT132.D4",
+    "STAT132.D5"
+   ]
+  },
+  "L11 Ex2.1": {
+   "given": "Rainfall, known variance: 95% CI",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "L11 Ex2.2": {
+   "given": "Rainfall, unknown variance: 95% t interval",
+   "go": [
+    "STAT132.C1"
+   ]
+  },
+  "L11 Ex4.1-4.2": {
+   "given": "CI for a variance",
+   "go": [
+    "STAT132.C3"
+   ]
+  },
+  "L11 section 3": {
+   "given": "100 simulated 95% intervals: how many contain $\\mu$",
+   "go": [
+    "STAT132.C2"
+   ]
+  },
+  "Quiz1 (Oct 22)": {
+   "given": "In-class quiz on the $\\chi^2$ distribution",
+   "go": [
+    "STAT132.D2"
+   ]
+  },
+  "Quiz2 (Oct 29)": {
+   "given": "In-class quiz, expected squared length of a t interval (as HW4 P4)",
+   "go": [
+    "STAT132.C1",
+    "STAT132.D3"
+   ]
+  }
+ }
+}

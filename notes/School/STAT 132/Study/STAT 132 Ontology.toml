@@ -1,0 +1,1180 @@
+# STAT 132 ontology (Statistical Inference, Fall 2026)
+# Same shape as AM 20 Ontology.toml (NVIDIA auto-ontology: concept, mapping, relationship,
+# metric, lineage, certification; [[route]] = check_answerable).
+# Notation follows the Final Exam Review Guide: estimator delta(X), parameter theta, power phi(T|theta), null set Theta_0,
+# level alpha_0, upper quantile t_{n-1,1-alpha_0}, S with n-1 (L15).
+# Render: python3 System/scripts/ontology_render.py "School/STAT 132/Study/STAT 132 Ontology.toml"
+# box = "given" means printed in the Final review guide (still not on the exam: you get ONE handwritten page).
+
+course = "STAT 132"
+title = "STAT 132 Ontology"
+parent = "STAT 132"
+lectures = 18
+exam_shape = '''
+Final: Wed 12-09 16:00-18:00, in person, closed book, ONE single-sided page of handwritten notes allowed.
+The Final review guide lists 4 headings: Unbiased estimators (L12), Hypothesis testing fundamentals (L13, L14), t tests (L15, L16), chi-square tests (L17).
+L18 (Bayesian testing) was lectured but is not on the guide. L1 to L11 are what the tested topics rest on (sampling distributions, chi-square, t, intervals) and nothing says the final is non-cumulative.
+Tier A = on the guide (put on your page). Tier B = lectured, not on the guide. Tier C = foundation. Tier D = came up only in DeGroot homework, never lectured (lowest priority).
+Practice: every problem note in School/STAT 132/Problems, HW 1-5, Discussions 1-9, and the lecture examples and quizzes listed in the Midterm 2 review problems are mapped to the term that solves them.
+The Discussion "notes" PDFs are the TA's handwritten work on those same worksheets, so they are covered through the worksheet rows. The Midterm 2 solutions file solves the same HW 3-4 and Discussion 4-6 problems.
+Your page: the router table below plus the formulas of Tier A terms.
+What the professor said before Midterm 2 (Nov 5), the only exam remarks on record: four questions with subparts; you get the distribution table plus the chi-square and t tables, no new pdfs; no normal table (use the t table's infinity row); any proof given in class is fair game (K1); study lecture examples first, then discussion problems, then homework.
+'''
+
+# ---------------------------------------------------------------- units
+[[unit]]
+id = "U0"
+name = "Tier C. Floor, probability and notation (L1, STAT 131 notes)"
+rests_on = []
+[[unit]]
+id = "U1"
+name = "Tier C. Inference framing and likelihood (L1, L2)"
+rests_on = ["U0"]
+[[unit]]
+id = "U2"
+name = "Tier C. Bayesian estimation (L3, L4)"
+rests_on = ["U1"]
+[[unit]]
+id = "U3"
+name = "Tier C. Maximum likelihood (L5, L6)"
+rests_on = ["U1"]
+[[unit]]
+id = "U4"
+name = "Tier C. Sampling distributions, chi-square, t (L7 to L10)"
+rests_on = ["U0", "U3"]
+[[unit]]
+id = "U5"
+name = "Tier C. Interval estimation (L11)"
+rests_on = ["U4", "U2"]
+[[unit]]
+id = "U6"
+name = "Tier A. Unbiased estimators and MSE (L12)"
+rests_on = ["U3", "U4"]
+[[unit]]
+id = "U7"
+name = "Tier A. Hypothesis testing fundamentals (L13)"
+rests_on = ["U4", "U5"]
+[[unit]]
+id = "U8"
+name = "Tier A. Simple vs simple tests, likelihood ratio (L14)"
+rests_on = ["U7"]
+[[unit]]
+id = "U9"
+name = "Tier A. t tests (L15, L16)"
+rests_on = ["U7", "U4"]
+[[unit]]
+id = "U10"
+name = "Tier A. Chi-square tests (L17)"
+rests_on = ["U7", "U4"]
+[[unit]]
+id = "U11"
+name = "Tier B. Bayesian hypothesis testing (L18)"
+rests_on = ["U2", "U7"]
+
+# ---------------------------------------------------------------- U0 floor
+[[term]]
+id = "P1"
+unit = "U0"
+name = "Sum, product and sample notation"
+kind = "skill"
+lectures = [1, 2]
+means = '''$\sum_{i=1}^n x_i$ adds, $\prod_{i=1}^n f(x_i)$ multiplies. $X_1,\dots,X_n$ (capital) are random; $x_1,\dots,x_n$ (lower case) are the observed numbers. $\bar X=\frac1n\sum X_i$.'''
+formulas = '''$\prod_{i=1}^n \theta^{x_i}=\theta^{\sum x_i}$. $\;\prod e^{-\theta x_i}=e^{-\theta\sum x_i}$. $\;\log\prod=\sum\log$.'''
+box = "memorize"
+cue = '''Every likelihood and every test statistic.'''
+trap = '''$\prod_{i=1}^n c=c^n$, not $nc$.'''
+rests_on = []
+vault = ["Sum and Product Notation", "Sample Notation", "Probability Notation"]
+source = "STAT 131 notes, L1"
+certified = false
+
+[[term]]
+id = "P2"
+unit = "U0"
+name = "Random variables, pmf, pdf, cdf"
+kind = "concept"
+lectures = [1]
+means = '''A random variable maps outcomes to numbers. Discrete: pmf $f(x)=P(X=x)$. Continuous: pdf $f$ with $P(a<X\le b)=\int_a^b f$. cdf $F(x)=P(X\le x)$. Support = the set of $x$ where $f(x)>0$.'''
+rests_on = ["P1"]
+vault = ["PMF, PDF and CDF", "Discrete vs Continuous Random Variable", "Cumulative Distribution Function", "Probability Mass Function", "Continuous Random Variable", "Discrete Random Variable", "Sample Space and Events", "Axioms of Probability"]
+source = "L1 sections 1.1-1.3"
+certified = false
+
+[[term]]
+id = "P3"
+unit = "U0"
+name = "Expectation and variance rules"
+kind = "skill"
+lectures = [1, 12]
+means = '''Linear rules used in every bias and variance calculation.'''
+formulas = '''$E[aX+b]=aE[X]+b$. $\;\operatorname{Var}(aX+b)=a^2\operatorname{Var}X$. $\;\operatorname{Var}X=E[X^2]-(E X)^2$. Independent: $\operatorname{Var}(\sum X_i)=\sum\operatorname{Var}X_i$. So $E\bar X=\mu$, $\operatorname{Var}\bar X=\sigma^2/n$.'''
+box = "memorize"
+trap = '''$\operatorname{Var}(-X)=\operatorname{Var}X$. Constants come out squared.'''
+rests_on = ["P2"]
+vault = ["Expectation and Variance"]
+source = "L1 section 1.4"
+certified = false
+
+[[term]]
+id = "P4"
+unit = "U0"
+name = "The distribution sheet"
+kind = "formula"
+lectures = [1, 3, 8]
+means = '''The named families. Know pmf/pdf, support, mean, variance, and which conjugate prior goes with each.'''
+formulas = '''Bernoulli$(\theta)$: $\theta^x(1-\theta)^{1-x}$, mean $\theta$, var $\theta(1-\theta)$. Binomial$(n,\theta)$: mean $n\theta$. Poisson$(\theta)$: $e^{-\theta}\theta^x/x!$, mean = var = $\theta$. Exponential$(\beta)$: $\beta e^{-\beta x}$, mean $1/\beta$. Gamma$(\alpha,\beta)$: $\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}$, mean $\alpha/\beta$, var $\alpha/\beta^2$. Beta$(\alpha,\beta)$: $\propto x^{\alpha-1}(1-x)^{\beta-1}$ on $[0,1]$, mean $\frac{\alpha}{\alpha+\beta}$. Normal$(\mu,\sigma^2)$. Uniform$(0,\theta)$: $1/\theta$ on $[0,\theta]$.'''
+box = "memorize"
+trap = '''Gamma here uses a RATE $\beta$ (mean $\alpha/\beta$). Uniform support depends on $\theta$.'''
+rests_on = ["P2", "P3"]
+vault = ["Common Distributions", "STAT 132 Distribution Sheets", "Gamma Distribution", "Beta Distribution", "Gamma and Beta Functions", "Choosing a Distribution"]
+source = "L1 section 1.5"
+certified = false
+
+[[term]]
+id = "P5"
+unit = "U0"
+name = "Law of large numbers and central limit theorem"
+kind = "theorem"
+lectures = [1, 7]
+means = '''LLN: $\bar X_n\to\mu$. CLT: $\frac{\bar X_n-\mu}{\sigma/\sqrt n}$ is approximately $N(0,1)$ for large $n$, whatever the population.'''
+cue = '''"Approximately", "large $n$", non-normal data with a question about $\bar X$.'''
+rests_on = ["P3"]
+vault = ["Central Limit Theorem", "Law of Large Numbers", "Normal Approximation to the Poisson Sample Mean"]
+source = "L1 section 1.6"
+certified = false
+
+[[term]]
+id = "P6"
+unit = "U0"
+name = "Standard normal table and quantiles"
+kind = "skill"
+lectures = [11, 13, 14]
+means = '''$\Phi(z)=P(Z\le z)$. The $p$ quantile $z_p$ solves $\Phi(z_p)=p$. Same idea for $t_{m,p}$ and $\chi^2_{m,p}$ (lower-tail probability $p$).'''
+formulas = '''$z_{0.95}=1.645$, $z_{0.975}=1.96$, $z_{0.995}=2.576$. Symmetry: $z_{\alpha}=-z_{1-\alpha}$, $t_{m,\alpha}=-t_{m,1-\alpha}$. The $\chi^2$ is not symmetric: look both tails up.'''
+box = "memorize"
+trap = '''Check whether a table gives lower or upper tail before reading it. The professor gives NO separate normal table: read normal probabilities off the $t$ table's $\infty$ row (Oct 29, Nov 5).'''
+rests_on = ["P2"]
+vault = []
+source = "handout normal table, L11"
+certified = false
+
+# ---------------------------------------------------------------- U1 framing
+[[term]]
+id = "I1"
+unit = "U1"
+name = "Population, sample, parameter, statistic, estimator"
+kind = "concept"
+lectures = [1, 2, 4]
+means = '''Population = all units; sample = the ones observed. Parameter $\theta$ = fixed unknown number describing the population; parameter space $\Omega$ = its possible values. Statistic = any function of the data. Estimator $\delta(X)$ = a statistic used to guess $\theta$ (random); estimate $\delta(x)$ = its value on your data (a number).'''
+rests_on = ["P1"]
+vault = ["Population", "Statistic (inference)", "Estimator vs Estimate", "Parameter Space", "Statistical Model", "What Is Statistical Inference", "Statistical Inference", "Parametric vs Nonparametric", "Random Sampling", "Probability vs Inference"]
+source = "L1 sections 2-3, L2 section 1.1"
+certified = false
+
+[[term]]
+id = "I2"
+unit = "U1"
+name = "Frequentist vs Bayesian"
+kind = "concept"
+lectures = [2]
+means = '''Frequentist: $\theta$ is fixed; probability describes data over repeated samples (MLE, confidence intervals, p-values). Bayesian: $\theta$ gets a prior distribution, updated by the data into a posterior (Bayes estimators, credible intervals, posterior tests).'''
+cue = '''"Prior" in the problem means Bayesian; no prior means frequentist.'''
+rests_on = ["I1"]
+vault = ["Frequentist Approach", "Bayesian Approach", "Bayesian Inference"]
+source = "L2 section 1.3"
+certified = false
+
+[[term]]
+id = "I3"
+unit = "U1"
+name = "Likelihood function"
+kind = "method"
+lectures = [2]
+means = '''The joint pmf/pdf of the observed data read as a function of $\theta$: $L(\theta)=f_n(x\mid\theta)=\prod_{i=1}^n f(x_i\mid\theta)$ for an iid sample.'''
+how = '''1. Write $f(x_i\mid\theta)$ from the sheet. 2. Multiply over $i$. 3. Collect powers: $\theta^{\sum x_i}$, $e^{-\theta\sum x_i}$. 4. Include the support (indicator) when it depends on $\theta$.'''
+cue = '''"Write the likelihood".'''
+trap = '''Uniform$(0,\theta)$: $L(\theta)=\theta^{-n}$ only when $\theta\ge\max x_i$, else 0.'''
+rests_on = ["P1", "P4", "I1"]
+vault = ["Likelihood Function", "Log-Likelihood", "Likelihood (Bayes' Rule)"]
+source = "L2 section 2"
+certified = false
+
+[[term]]
+id = "I4"
+unit = "U1"
+name = "Prior distribution"
+kind = "concept"
+lectures = [2, 3]
+means = '''$\pi(\theta)$ (the textbook writes $\xi(\theta)$) = what you believe about $\theta$ before seeing data. Given as numbers, in words, or as a named family with parameters.'''
+how = '''Prior given by mean and variance: solve for the family's parameters (Gamma: $\alpha/\beta=m$, $\alpha/\beta^2=v$, so $\beta=m/v$, $\alpha=m\beta$; Beta: $\frac{\alpha}{\alpha+\beta}=m$ and $\frac{m(1-m)}{\alpha+\beta+1}=v$). Two possible values: a two-point prior. Prior given as a pdf: its mean and variance by integration.'''
+trap = '''A prior is reasonable only if its support matches the parameter's: a Normal prior puts weight on negative $\lambda$ for a Poisson mean; Uniform$[0,10]$ for an exponential rate rules out rates above 10.'''
+rests_on = ["I2", "P4"]
+vault = ["Prior Distribution", "Prior Probability", "Prior Given as Numbers", "Prior Given in Words", "Prior Not Given (Choose Equal Weights)", "Prior Parameters from Mean and Variance", "Improper Prior", "Prior as Pretend Data"]
+source = "L2 section 2.3, L3"
+certified = false
+
+# ---------------------------------------------------------------- U2 Bayes estimation
+[[term]]
+id = "B1"
+unit = "U2"
+name = "Posterior distribution and kernel matching"
+kind = "method"
+lectures = [3]
+means = '''Bayes theorem (L3 Thm 1.1): $\pi(\theta\mid x_1,\dots,x_n)=\frac{f(x_1\mid\theta)\cdots f(x_n\mid\theta)\,\pi(\theta)}{m_n(x_1,\dots,x_n)}\propto L(\theta)\,\pi(\theta)$, with $m_n$ the joint marginal of the data (the textbook writes $\xi(\theta\mid x)$ and $g_n(x)$): posterior is proportional to likelihood times prior.'''
+given = '''A likelihood and a prior.'''
+find = '''The posterior distribution of $\theta$.'''
+how = '''1. Likelihood (I3). 2. Times prior. 3. Drop every factor without $\theta$. 4. Recognize the kernel ($\theta^{a-1}(1-\theta)^{b-1}$ is Beta, $\theta^{a-1}e^{-b\theta}$ is Gamma, $e^{-(\theta-m)^2/(2v)}$ is Normal). 5. Name it with its parameters.'''
+cue = '''"Find the posterior distribution of $\theta$".'''
+trap = '''Only drop constants in $\theta$, never in the data step where you need the marginal $m_n(x)$ explicitly.'''
+rests_on = ["I3", "I4"]
+vault = ["Posterior Distribution", "Bayes' Theorem for Distributions", "Posterior Proportionality", "Kernel of a Distribution", "Naming the Curve Normalizes (Kernel Matching)", "STAT 132 Kernels", "Bayes Update Algorithm", "Bayes' Rule"]
+source = "L3 sections 1.1-1.3"
+certified = false
+
+[[term]]
+id = "B2"
+unit = "U2"
+name = "Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal)"
+kind = "formula"
+lectures = [3]
+means = '''Prior and posterior in the same family: just update the parameters.'''
+formulas = '''Bernoulli$(\theta)$ data, Beta$(\alpha,\beta)$ prior: posterior Beta$(\alpha+\sum x_i,\ \beta+n-\sum x_i)$. Poisson$(\theta)$ data, Gamma$(\alpha,\beta)$ prior: Gamma$(\alpha+\sum x_i,\ \beta+n)$. Exponential$(\theta)$ data, Gamma$(\alpha,\beta)$ prior: Gamma$(\alpha+n,\ \beta+\sum x_i)$. Normal$(\theta,\sigma^2)$ data ($\sigma^2$ known), $N(\mu_0,v_0^2)$ prior: $N(\mu_1,v_1^2)$ with $\mu_1=\frac{\sigma^2\mu_0+nv_0^2\bar x_n}{\sigma^2+nv_0^2}$, $v_1^2=\frac{\sigma^2v_0^2}{\sigma^2+nv_0^2}$.'''
+box = "memorize"
+cue = '''Prior is Beta / Gamma / Normal and the data family matches.'''
+trap = '''Beta: failures are $n-\sum x_i$. Posterior mean is a weighted average of prior mean and $\bar x$.'''
+rests_on = ["B1"]
+vault = ["Conjugate Prior", "Beta-Bernoulli Update", "Gamma-Poisson Update", "Gamma-Exponential Update", "Normal-Normal Update", "Posterior Mean as a Weighted Average", "Sequential Bayesian Updating", "Prior Influence and Sample Size"]
+source = "L3 Theorems 1.2-1.4 (Bernoulli, Poisson, Normal); the Exponential-Gamma row is from homework (Fluorescent Lamp), not L3"
+certified = false
+
+[[term]]
+id = "B3"
+unit = "U2"
+name = "Loss functions and Bayes estimators"
+kind = "method"
+lectures = [4]
+means = '''Loss $L(\theta,a)$ = cost of guessing $a$ when the truth is $\theta$. The Bayes estimator minimizes posterior expected loss $E[L(\theta,a)\mid x]$.'''
+given = '''A posterior and a loss.'''
+find = '''$\delta^*(x)$.'''
+how = '''Squared error $(\theta-a)^2$: the posterior mean $E(\theta\mid X)$ (L4 Thm 2.1). Absolute error $|\theta-a|$: the posterior median (L4 Thm 2.2). Then plug in the posterior parameters (Beta mean $\frac{\alpha+\sum x}{\alpha+\beta+n}$, Gamma mean $\frac{\alpha'}{\beta'}$).'''
+cue = '''"Bayes estimator under squared error loss".'''
+rests_on = ["B2", "P3"]
+vault = ["Loss Function", "Squared Error Loss", "Absolute Error Loss", "Bayes Estimator", "Decision Theory"]
+source = "L4"
+certified = false
+
+# ---------------------------------------------------------------- U3 MLE
+[[term]]
+id = "M1"
+unit = "U3"
+name = "Maximum likelihood estimator"
+kind = "method"
+lectures = [5]
+means = '''$\hat\theta$ = the $\theta$ that maximizes $L(\theta)$ (the parameter value under which the observed data is most probable).'''
+given = '''iid sample from a named family.'''
+find = '''$\hat\theta$ as a formula in the data.'''
+how = '''1. $L(\theta)$ (I3). 2. $\ell=\log L$. 3. $\ell'(\theta)=0$, solve. 4. Check it is a max ($\ell''<0$). 5. Edge cases: does the maximum sit on the boundary of the parameter space $\Theta$? (L5: $\hat\theta(X)=\arg\max_\theta L(\theta\mid X)$.) Results: Bernoulli and Poisson $\hat\theta=\bar x$; Exponential $\hat\beta=1/\bar x$; Normal $\hat\mu=\bar x$, $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$.'''
+cue = '''"Find the MLE".'''
+trap = '''$\hat\sigma^2$ divides by $n$, not $n-1$.'''
+rests_on = ["I3"]
+vault = ["MLE for Bernoulli Sample", "MLE for Normal Distribution", "Log-Likelihood", "MLE vs Most Likely Parameter Value", "MLE Independence from Sampling Plan", "Existence and Uniqueness of the MLE"]
+source = "L5 sections 1.1-1.3"
+certified = false
+
+[[term]]
+id = "M2"
+unit = "U3"
+name = "MLE edge case, support depends on theta"
+kind = "method"
+lectures = [5, 6]
+means = '''When the support depends on $\theta$ the derivative test fails; look at the shape of $L$ directly.'''
+how = '''Uniform$(0,\theta)$: $L=\theta^{-n}$ for $\theta\ge\max x_i$, decreasing, so $\hat\theta=\max X_i$. $E[\max X_i]=\frac{n}{n+1}\theta$, so it is biased.'''
+cue = '''Uniform, or any pdf whose range contains $\theta$.'''
+rests_on = ["M1"]
+vault = ["MLE for Uniform Distribution", "Distribution of the Sample Maximum"]
+source = "L5 section 1.4, L6 section 1.3"
+certified = false
+
+[[term]]
+id = "M3"
+unit = "U3"
+name = "Invariance and consistency of the MLE"
+kind = "theorem"
+lectures = [6]
+means = '''Invariance: the MLE of $g(\theta)$ is $g(\hat\theta)$. Consistency: $\hat\theta_n\to\theta$ in probability as $n\to\infty$. The MLE need not be unbiased.'''
+cue = '''"MLE of the mean wait time $1/\beta$", "MLE of $\theta^2$".'''
+rests_on = ["M1"]
+vault = ["Invariance Property of MLEs", "Consistency of the MLE", "Consistent Estimator", "Asymptotic Normality of the MLE", "Estimating a Function of the Parameter"]
+source = "L6"
+certified = false
+
+# ---------------------------------------------------------------- U4 sampling distributions
+[[term]]
+id = "D1"
+unit = "U4"
+name = "Sampling distribution"
+kind = "concept"
+lectures = [7]
+means = '''The distribution of a statistic (like $\bar X$ or $\hat\theta$) over repeated samples. It is what makes CIs and tests possible.'''
+formulas = '''Normal data: $\bar X\sim N(\mu,\sigma^2/n)$. Bernoulli: $\sum X_i\sim$ Binomial$(n,\theta)$.'''
+rests_on = ["P3", "P4", "P5"]
+vault = ["Sampling Distribution"]
+source = "L7"
+certified = false
+
+[[term]]
+id = "D2"
+unit = "U4"
+name = "Chi-square distribution"
+kind = "formula"
+lectures = [8]
+means = '''$\chi^2_m$ = sum of $m$ squared independent standard normals. It is Gamma$(m/2,1/2)$. Pdf: $f(x\mid m)=\frac{1}{2^{m/2}\Gamma(m/2)}x^{m/2-1}e^{-x/2}$, $x>0$.'''
+formulas = '''Mean $m$, variance $2m$. $Z^2\sim\chi^2_1$. Independent $\chi^2_{m_1}+\chi^2_{m_2}\sim\chi^2_{m_1+m_2}$. Scaling: $X\sim\chi^2_m$ gives $cX\sim$ Gamma$(\frac m2,\frac1{2c})$. Use the $\chi^2$ table for probabilities and quantiles.'''
+box = "memorize"
+rests_on = ["P4", "D1"]
+vault = ["Chi-Square Distribution", "Square of a Standard Normal Is Chi-Square", "Sum of Squares of iid Standard Normal Is Chi-Square", "Chi-Square Additivity", "Chi-Square Distribution Mean Variance and MGF"]
+source = "L8"
+certified = false
+
+[[term]]
+id = "D3"
+unit = "U4"
+name = "Joint distribution of the sample mean and sample variance"
+kind = "theorem"
+lectures = [9]
+means = '''For $X_1,\dots,X_n$ iid $N(\mu,\sigma^2)$: (1) $\bar X\sim N(\mu,\sigma^2/n)$; (2) $\frac{(n-1)S^2}{\sigma^2}=\frac{\sum(X_i-\bar X)^2}{\sigma^2}\sim\chi^2_{n-1}$; (3) $\bar X$ and $S^2$ are independent.'''
+formulas = '''$S^2=\frac1{n-1}\sum(X_i-\bar X)^2$. The Midterm 2 guide writes it with $\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2$: $\frac{n\hat\sigma^2}{\sigma^2}\sim\chi^2_{n-1}$ (same statement, since $n\hat\sigma^2=(n-1)S^2$).'''
+box = "memorize"
+trap = '''$n-1$ degrees of freedom: one is used up by estimating $\mu$ with $\bar X$.'''
+rests_on = ["D1", "D2"]
+vault = ["Independence of Sample Mean and Sample Variance", "Sample Variance Chi-Square Distribution", "Sample Mean and Sample Variance", "Orthogonal Transformation of iid Standard Normals"]
+source = "L9 Theorem 1.1"
+certified = false
+
+[[term]]
+id = "D4"
+unit = "U4"
+name = "t distribution"
+kind = "formula"
+lectures = [10]
+means = '''$T=\frac{Z}{\sqrt{Y/m}}$ with $Z\sim N(0,1)$, $Y\sim\chi^2_m$ independent, is $t_m$. Symmetric about 0, heavier tails than normal, approaches $N(0,1)$ as $m$ grows. Pdf: $f(x)=\frac{\Gamma(\frac{m+1}2)}{\sqrt{m\pi}\,\Gamma(\frac m2)}\left(1+\frac{x^2}m\right)^{-(m+1)/2}$.'''
+formulas = '''Key use: $\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}$ (replace unknown $\sigma$ by $S$). Mean 0 for $m>1$ (does not exist for $m=1$); variance $\frac m{m-2}$ for $m>2$. The table's $\infty$ row is the standard normal.'''
+box = "given"
+rests_on = ["D3"]
+vault = ["t Distribution", "t Distribution of the Sample Mean", "t Distribution PDF", "Moments of the t Distribution"]
+source = "L10"
+certified = false
+
+# ---------------------------------------------------------------- U5 intervals
+[[term]]
+id = "C1"
+unit = "U5"
+name = "Confidence interval for a normal mean"
+kind = "method"
+lectures = [11]
+means = '''A random interval $(L,U)$ with $P(L<\theta<U)=1-\alpha$ before the data are seen.'''
+given = '''Normal sample, $\bar x$, $n$, and $\sigma$ (known) or $s$ (unknown), confidence $1-\alpha$.'''
+find = '''The interval.'''
+how = '''Known $\sigma$: $\bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}$. Unknown $\sigma$: $\bar x\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n}$.'''
+box = "memorize"
+cue = '''"Construct a 95% confidence interval for $\mu$".'''
+trap = '''$\sigma$ known means $z$; estimated by $s$ means $t$ with $n-1$ df. Use $1-\alpha/2$, not $1-\alpha$.'''
+rests_on = ["D4", "P6"]
+vault = ["Confidence Interval for the Mean of a Normal Distribution", "Confidence Interval", "Confidence Intervals", "One-Sided Confidence Intervals", "Point Estimate vs Interval Estimate"]
+source = "L11 Theorems 2.1, 2.2"
+certified = false
+
+[[term]]
+id = "C2"
+unit = "U5"
+name = "Interpreting a confidence interval"
+kind = "concept"
+lectures = [11]
+means = '''In repeated sampling, $100(1-\alpha)\%$ of the intervals built this way contain $\theta$. A computed interval either contains $\theta$ or not; "95% probability that $\mu$ is in (3.1, 4.2)" is the Bayesian (credible) reading, not the frequentist one.'''
+rests_on = ["C1", "I2"]
+vault = ["Interpretation of Confidence Intervals", "Confidence Intervals Can Ignore Extra Information"]
+source = "L11 section 3"
+certified = false
+
+[[term]]
+id = "C3"
+unit = "U5"
+name = "Pivotal quantity and the CI for a variance"
+kind = "method"
+lectures = [11]
+means = '''A pivot is a function of data and $\theta$ whose distribution does not depend on $\theta$. Trap it between quantiles and solve for $\theta$.'''
+how = '''1. Find a pivot, e.g. $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$. 2. $P(\chi^2_{n-1,\alpha/2}<\text{pivot}<\chi^2_{n-1,1-\alpha/2})=1-\alpha$. 3. Isolate $\sigma^2$: $\left(\frac{(n-1)s^2}{\chi^2_{n-1,1-\alpha/2}},\ \frac{(n-1)s^2}{\chi^2_{n-1,\alpha/2}}\right)$.'''
+cue = '''"Confidence interval for $\sigma^2$" (HW4 #5).'''
+trap = '''Dividing by the bigger quantile gives the LOWER endpoint.'''
+rests_on = ["D3", "C1"]
+vault = ["Pivotal Quantity", "Confidence Interval from a Pivotal", "Pivotal Quantity (Preview)"]
+source = "L11 section 4"
+certified = false
+
+[[term]]
+id = "C4"
+unit = "U5"
+name = "Bayesian credible interval"
+kind = "method"
+lectures = [11]
+means = '''An interval with posterior probability $1-\alpha$: $P(L<\theta<U\mid x)=1-\alpha$. Equal-tail: $L$, $U$ = the $\alpha/2$ and $1-\alpha/2$ posterior quantiles.'''
+rests_on = ["B2", "C2"]
+contrasts = ["C1"]
+vault = ["Posterior Interval for the Mean (Normal-Gamma)"]
+source = "L11 section 5"
+certified = false
+
+# ---------------------------------------------------------------- U6 unbiased (Tier A)
+[[term]]
+id = "E1"
+unit = "U6"
+name = "Unbiased estimator and bias"
+kind = "method"
+lectures = [12]
+means = '''$\delta(X)$ is unbiased for $\theta$ if $E_\theta[\delta(X)]=\theta$ for ALL $\theta$. $\operatorname{Bias}(\delta)=E[\delta(X)]-\theta$.'''
+given = '''An estimator formula.'''
+find = '''Its expectation, bias, and whether it is unbiased.'''
+how = '''1. $E[\delta(X)]$ by linearity (P3). 2. Subtract $\theta$. 3. Zero for every $\theta$ means unbiased. To fix a biased one, rescale: $\frac{n+1}{n}\max X_i$ is unbiased for Uniform$(0,\theta)$. Sample moments $\frac1n\sum X_i^k$ are unbiased for $E(X^k)$. Combining two unbiased estimators: $\alpha T_1+(1-\alpha)T_2$ is unbiased for every $\alpha$; the variance is smallest at $\alpha=\frac{\operatorname{Var}T_2}{\operatorname{Var}T_1+\operatorname{Var}T_2}$ (independent).'''
+formulas = '''$E[\delta(X)]=\theta\ \forall\theta$; $\operatorname{Bias}=E[\delta(X)]-\theta$. $\bar X$ unbiased for $\mu$; $S^2$ unbiased for $\sigma^2$; $\hat\sigma^2=\frac{n-1}nS^2$ has bias $-\sigma^2/n$.'''
+box = "given"
+cue = '''"Is $\delta$ unbiased", "find the bias", "find $c$ so $c\,\delta$ is unbiased".'''
+rests_on = ["P3", "I1", "M2"]
+vault = ["Unbiased Estimator", "Unbiased Estimation of the Mean", "Unbiased Estimator of the Variance", "Limitations of Unbiased Estimation"]
+source = "L12 section 1; Final review guide 1"
+certified = false
+
+[[term]]
+id = "E2"
+unit = "U6"
+name = "Mean squared error and the bias-variance decomposition"
+kind = "method"
+lectures = [12]
+means = '''$\operatorname{MSE}(\delta)=E[(\delta(X)-\theta)^2]$ scores an estimator by both its center and its spread.'''
+how = '''1. $\operatorname{Var}(\delta)$ (P3; for $S^2$ use $\operatorname{Var}\chi^2_{n-1}=2(n-1)$). 2. $\operatorname{Bias}$ (E1). 3. Add $\operatorname{Var}+\operatorname{Bias}^2$. 4. Compare estimators: smaller MSE is better, even if biased.'''
+formulas = '''$E[(\delta-\theta)^2]=\operatorname{Var}(\delta)+\operatorname{Bias}^2(\delta)$.'''
+box = "given"
+cue = '''"Compute the MSE", "which estimator is better".'''
+trap = '''Unbiased does not mean smallest MSE ($\hat\sigma^2$ beats $S^2$ in MSE for normal data).'''
+rests_on = ["E1", "D3"]
+vault = ["Mean Squared Error (MSE)", "MSE Bias-Variance Decomposition", "Minimum MSE Estimator of the Normal Variance"]
+source = "L12 section 2; Final review guide 1"
+certified = false
+
+# ---------------------------------------------------------------- U7 testing fundamentals (Tier A)
+[[term]]
+id = "T1"
+unit = "U7"
+name = "Null and alternative, simple and composite, one and two-sided"
+kind = "concept"
+lectures = [13]
+means = '''$H_0$ = status-quo claim about $\theta$; $H_1$ = competing claim. Simple: one value ($\mu=0$). Composite: a range ($\mu\le0$). One-sided: $H_0:\theta\le\theta_0$ vs $H_1:\theta>\theta_0$ (or reversed). Two-sided: $H_0:\theta=\theta_0$ vs $H_1:\theta\neq\theta_0$.'''
+how = '''Read the claim being tested from the wording: what you want evidence FOR goes in $H_1$. Equality always sits in $H_0$.'''
+box = "given"
+cue = '''"Set up the hypotheses".'''
+trap = '''"Is the machine overfilling" means $H_1:\mu>\mu_0$.'''
+rests_on = ["I1"]
+vault = ["Hypothesis Testing", "Null and Alternative Hypotheses", "Simple and Composite Hypotheses", "One-Sided and Two-Sided Hypotheses"]
+source = "L13 section 2; Final review guide 2"
+certified = false
+
+[[term]]
+id = "T2"
+unit = "U7"
+name = "Test statistic and rejection region"
+kind = "concept"
+lectures = [13]
+means = '''A test is "reject $H_0$ if $T\in R$": $T=T(X)$ is the test statistic, $R$ the rejection (critical) region.'''
+box = "given"
+rests_on = ["T1", "D1"]
+vault = ["Test Statistic and Rejection Region", "Critical Region"]
+source = "L13 section 3"
+certified = false
+
+[[term]]
+id = "T3"
+unit = "U7"
+name = "Type I and II error, power function, level and size"
+kind = "method"
+lectures = [13, 14]
+means = '''Type I: reject a true $H_0$. Type II: fail to reject a false $H_0$. Power function $\phi(T\mid\theta)=P(T\in R\mid\theta)$. Level $\alpha_0$: $\phi(T\mid\theta)\le\alpha_0$ for all $\theta\in\Theta_0$. Size = $\sup_{\theta\in\Theta_0}\phi(T\mid\theta)$.'''
+given = '''A rejection rule, a distribution, a $\theta$.'''
+find = '''$\phi(T\mid\theta)$, $\alpha$, $\beta$, or a cutoff that achieves level $\alpha_0$.'''
+how = '''1. Write $R$ in terms of the statistic. 2. Under $\theta$, standardize: $P(\bar X>c\mid\mu)=1-\Phi\left(\frac{c-\mu}{\sigma/\sqrt n}\right)$. 3. $\alpha=\phi(T\mid\theta_0)$; $\beta(\theta_1)=1-\phi(T\mid\theta_1)$. 4. For a cutoff: set $\phi(T\mid\theta_0)=\alpha_0$ and solve for $c$.'''
+box = "given"
+cue = '''"Find the power", "probability of type II error", "find $c$ so the test has level 0.05".'''
+trap = '''Power is computed under the ALTERNATIVE value; level under the null. For composite $H_0:\mu\le\mu_0$ the worst case is the boundary $\mu_0$.'''
+rests_on = ["T2", "P6"]
+vault = ["Type I and Type II Error", "Power Function", "Level and Size of a Test"]
+source = "L13 section 4; Final review guide 2"
+certified = false
+
+[[term]]
+id = "T4"
+unit = "U7"
+name = "p-value"
+kind = "method"
+lectures = [13, 15]
+means = '''The smallest level $\alpha_0$ at which the observed $T=t$ would reject $H_0$. Equivalently, the probability under $H_0$ of a statistic at least as extreme as observed.'''
+how = '''Upper one-sided: $P(T\ge t\mid H_0)$. Lower: $P(T\le t)$. Two-sided: $2P(T\ge|t|)$. Reject when p-value $\le\alpha_0$.'''
+box = "given"
+trap = '''The p-value is not $P(H_0\text{ true})$ (that is the Bayesian posterior, L18).'''
+rests_on = ["T3"]
+vault = ["p-values for t Tests"]
+source = "L13; Final review guide 2"
+certified = false
+
+[[term]]
+id = "T5"
+unit = "U7"
+name = "Confidence intervals and tests are the same thing"
+kind = "theorem"
+lectures = [13]
+means = '''A level $\alpha_0$ two-sided test of $H_0:\theta=\theta_0$ rejects exactly when $\theta_0$ is outside the $1-\alpha_0$ confidence interval.'''
+cue = '''"Use the interval to decide the test".'''
+rests_on = ["T3", "C1"]
+vault = ["Confidence Set"]
+source = "L13 section 6"
+certified = false
+
+# ---------------------------------------------------------------- U8 simple vs simple (Tier A)
+[[term]]
+id = "N1"
+unit = "U8"
+name = "Minimize a alpha plus b beta, likelihood ratio test"
+kind = "method"
+lectures = [14]
+means = '''For simple $H_0:\theta=\theta_0$ vs $H_1:\theta=\theta_1$, the test minimizing $a\alpha+b\beta$ rejects when the likelihood ratio favors $H_1$ enough.'''
+how = '''1. $f_0(x)=f_n(x\mid\theta_0)$, $f_1(x)=f_n(x\mid\theta_1)$. 2. Ratio $\frac{f_1(x)}{f_0(x)}$, simplify to a function of the sufficient summary ($\bar x$ or $\sum x_i$). 3. Reject when $\frac{f_1}{f_0}>\frac ab$ (either choice at equality). 4. Rewrite as "$\bar x>c$" by taking logs.'''
+formulas = '''Reject $H_0$ if $\frac{f_1(x)}{f_0(x)}>\frac ab$.'''
+box = "given"
+cue = '''Two specific values of $\theta$ and costs $a$, $b$ for the two errors.'''
+trap = '''When you divide by a negative number in the log step, the inequality flips (happens when $\theta_1<\theta_0$).'''
+rests_on = ["T3", "I3"]
+vault = ["Likelihood Ratio Test"]
+source = "L14 section 3.1; Final review guide 2"
+certified = false
+
+[[term]]
+id = "N2"
+unit = "U8"
+name = "Most powerful test at level alpha_0 (Neyman-Pearson)"
+kind = "method"
+lectures = [14]
+means = '''Fix $\alpha=\alpha_0$; the test that minimizes $\beta$ rejects when $\frac{f_1(x)}{f_0(x)}>k$, with $k$ chosen so the type I error is exactly $\alpha_0$.'''
+how = '''1. Ratio reduces to "reject if $\bar x>c$" (when $\theta_1>\theta_0$). 2. Choose $c$ from the null distribution: normal mean, $c=\mu_0+z_{1-\alpha_0}\frac{\sigma}{\sqrt n}$. 3. Power $=P(\bar X>c\mid\mu_1)$. Bernoulli: reject if $\sum x_i$ large, using the Binomial null; exact $\alpha_0$ may be unreachable (discrete).'''
+formulas = '''Reject if $\frac{f_1(x)}{f_0(x)}>k$, $k$ such that $\alpha=\alpha_0$.'''
+box = "given"
+cue = '''"Most powerful test of level 0.05".'''
+rests_on = ["N1", "P6"]
+vault = ["Likelihood Ratio Test"]
+source = "L14 sections 3.2, 4; Final review guide 2"
+certified = false
+
+# ---------------------------------------------------------------- U9 t tests (Tier A)
+[[term]]
+id = "R1"
+unit = "U9"
+name = "One-sample t test"
+kind = "method"
+lectures = [15]
+means = '''Test a normal mean when $\sigma$ is unknown.'''
+given = '''$n$, $\bar x$, $s$ (with $n-1$), $\mu_0$, $\alpha_0$, the direction.'''
+find = '''$T$, the decision, the p-value.'''
+how = '''1. Hypotheses (T1). 2. $T=\frac{\bar X-\mu_0}{S/\sqrt n}$. 3. Reject: $H_1:\mu>\mu_0$ if $T\ge t_{n-1,1-\alpha_0}$; $H_1:\mu<\mu_0$ if $T\le t_{n-1,\alpha_0}$; $H_1:\mu\neq\mu_0$ if $|T|\ge t_{n-1,1-\alpha_0/2}$. 4. Conclude in words.'''
+formulas = '''$T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}$ at $\mu=\mu_0$.'''
+box = "given"
+cue = '''One sample, normal, $\sigma$ NOT given (only $s$).'''
+trap = '''If $\sigma$ IS given, it is a $z$ test (N2 / T3), not $t$.'''
+rests_on = ["D4", "T3", "T4"]
+vault = ["One-Sided t Test", "Two-Sided t Test", "t Test as a Likelihood Ratio Test", "Power of the t Test"]
+exam = "L15 Example 3.2 (soda machine)"
+source = "L15 sections 2-4; Final review guide 3.1"
+certified = false
+
+[[term]]
+id = "R2"
+unit = "U9"
+name = "Bracket a p-value from the t table"
+kind = "method"
+lectures = [15]
+means = '''The table only lists some quantiles, so give the p-value as an interval.'''
+how = '''1. Row $n-1$. 2. Find the two table values $t_{n-1,p_1}<t<t_{n-1,p_2}$. 3. One-sided: $1-p_2<\text{p-value}<1-p_1$. 4. Two-sided: double both bounds.'''
+cue = '''"Find a lower and upper bound for the p-value".'''
+trap = '''Two-sided doubles. A negative $t$ in a lower-tailed test: use symmetry.'''
+rests_on = ["R1", "T4"]
+vault = ["p-values for t Tests"]
+exam = "L15 Example 3.3"
+source = "L15 section 4.2"
+certified = false
+
+[[term]]
+id = "R3"
+unit = "U9"
+name = "Paired t test"
+kind = "method"
+lectures = [15]
+means = '''Same subject measured twice: work with differences $D_i=X_i-Y_i$ and run a one-sample t test on them.'''
+how = '''1. $D_i$, $\bar d$, $s_D$. 2. $T=\frac{\bar D-0}{S_D/\sqrt n}$, $n-1$ df ($n$ = number of PAIRS). 3. Decide as in R1.'''
+box = "given"
+cue = '''"Before and after", "same volunteers", "measured under both conditions".'''
+trap = '''Not a two-sample test: the samples are not independent.'''
+rests_on = ["R1"]
+contrasts = ["R4"]
+vault = ["Paired t Test"]
+exam = "L15 sleep medication example"
+source = "L15 section 5; Final review guide 3.1"
+certified = false
+
+[[term]]
+id = "R4"
+unit = "U9"
+name = "Two-sample t test (equal variances)"
+kind = "method"
+lectures = [16]
+means = '''Compare means of two INDEPENDENT normal samples with a common unknown $\sigma^2$.'''
+given = '''$m$, $n$, $\bar x$, $\bar y$, and $SS_X$, $SS_Y$ (or the sample variances: $SS_X=(m-1)s_X^2$).'''
+find = '''$U$, decision, p-value.'''
+how = '''1. Hypotheses on $\mu_1-\mu_2$. 2. $SS_X=\sum(X_i-\bar X)^2$, $SS_Y=\sum(Y_j-\bar Y)^2$. 3. $U$ below. 4. Reject: $H_1:\mu_1>\mu_2$ if $U\ge t_{m+n-2,1-\alpha_0}$; $<$: $U\le t_{m+n-2,\alpha_0}$; $\neq$: $|U|\ge t_{m+n-2,1-\alpha_0/2}$.'''
+formulas = '''$U=\frac{\sqrt{m+n-2}\,(\bar X-\bar Y)}{\sqrt{\frac1m+\frac1n}\sqrt{SS_X+SS_Y}}\sim t_{m+n-2}$ when $\mu_1=\mu_2$.'''
+box = "given"
+cue = '''Two separate groups, two sample sizes $m$, $n$.'''
+trap = '''Given $s^2$ instead of $SS$: multiply by $m-1$ / $n-1$. df is $m+n-2$.'''
+rests_on = ["R1", "D2"]
+vault = ["Two-Sample t Test", "Two-Sample t Statistic", "p-values for Two-Sample t Tests", "Power of Two-Sample t Test", "Welch's t Approximation", "Behrens-Fisher Problem"]
+source = "L16; Final review guide 3.2"
+certified = false
+
+# ---------------------------------------------------------------- U10 chi-square tests (Tier A)
+[[term]]
+id = "Q1"
+unit = "U10"
+name = "Chi-square goodness-of-fit test"
+kind = "method"
+lectures = [17]
+means = '''Checks whether category counts could plausibly come from hypothesized probabilities $p_1^{(0)},\dots,p_k^{(0)}$.'''
+given = '''Observed counts $N_1,\dots,N_k$ (total $n$), null probabilities, $\alpha_0$.'''
+find = '''$Q$, decision, p-value.'''
+how = '''1. $E_i=np_i^{(0)}$. 2. $Q=\sum_{i=1}^k\frac{(N_i-E_i)^2}{E_i}$. 3. Reject if $Q\ge\chi^2_{k-1,1-\alpha_0}$; p-value $=1-F_{\chi^2_{k-1}}(Q)$. 4. Check each $E_i\ge5$. Continuous data: bin into $k$ intervals first.'''
+formulas = '''$Q=\sum\frac{(N_i-E_i)^2}{E_i}$, df $k-1$.'''
+box = "given"
+cue = '''Counts in categories, "fair die", "does the data fit".'''
+trap = '''df is categories minus 1, not $n-1$. Always an upper-tail test.'''
+rests_on = ["D2", "T4"]
+vault = ["Chi-Square Test of Goodness-of-Fit", "Chi-Square Goodness-of-Fit Statistic", "Continuous Distribution Goodness-of-Fit"]
+source = "L17 section 2; Final review guide 4"
+certified = false
+
+[[term]]
+id = "Q2"
+unit = "U10"
+name = "Chi-square test of independence (contingency table)"
+kind = "method"
+lectures = [17]
+means = '''Tests whether two categorical variables are independent from an $R\times C$ table of counts $N_{ij}$.'''
+how = '''1. Row totals $N_{i\cdot}$, column totals $N_{\cdot j}$, grand total $n$. 2. $E_{ij}=\frac{N_{i\cdot}N_{\cdot j}}{n}$. 3. $Q=\sum_i\sum_j\frac{(N_{ij}-E_{ij})^2}{E_{ij}}$. 4. Reject if $Q\ge\chi^2_{(R-1)(C-1),1-\alpha_0}$.'''
+formulas = '''$E_{ij}=\frac{N_{i\cdot}N_{\cdot j}}{n}$, df $(R-1)(C-1)$.'''
+box = "given"
+cue = '''A two-way table, "is X related to Y".'''
+trap = '''A 2x3 table has df $1\cdot2=2$.'''
+exam = "L17 Example 3.1 (curriculum vs candidate), Example 3.2 (personal finance vs income bracket)"
+rests_on = ["Q1"]
+vault = ["Chi-Square Test of Goodness-of-Fit"]
+source = "L17 section 3; Final review guide 4"
+certified = false
+
+# ---------------------------------------------------------------- U11 Bayes tests (Tier B)
+[[term]]
+id = "H1"
+unit = "U11"
+name = "Bayesian test with costs w0 and w1"
+kind = "method"
+lectures = [18]
+means = '''Choose the decision that minimizes posterior expected loss. $w_0$ = cost of rejecting a true $H_0$ (type I); $w_1$ = cost of accepting a false $H_0$ (type II).'''
+given = '''Prior, data, $H_0$, the two costs.'''
+find = '''$P(H_0\mid x)$ and the decision.'''
+how = '''1. Posterior (B2). 2. $P_0=P(H_0\mid x)$, e.g. $P(\theta\le\theta_0\mid x)$ from the Beta / Gamma / Normal posterior. 3. Reject $H_0$ if $P_0\le\frac{w_1}{w_0+w_1}$.'''
+formulas = '''Reject $H_0$ if $P(H_0\mid x)\le\frac{w_1}{w_0+w_1}$.'''
+box = "memorize"
+cue = '''A prior AND a hypothesis AND costs.'''
+trap = '''$w_1$ goes on top. Equal costs: reject when $P_0\le\frac12$.'''
+rests_on = ["B2", "T1"]
+contrasts = ["T4"]
+vault = ["Bayes Test Procedure", "Bayes Test via Posterior Probability", "Bayes One-Sided Test", "Posterior Odds Equal Prior Odds Times Likelihood Ratio", "Posterior Probability"]
+source = "L18 Theorem 2.1, examples 3.1-3.3"
+certified = false
+
+# ---------------------------------------------------------------- router
+[[route]]
+see = '''"Is $\delta$ unbiased", "bias", "find $c$ so that ... is unbiased"'''
+go = ["E1"]
+[[route]]
+see = '''"MSE", "which estimator is better"'''
+go = ["E2"]
+[[route]]
+see = '''"State $H_0$ and $H_1$"'''
+go = ["T1"]
+[[route]]
+see = '''"Power", "type I / type II error probability", "find $c$ for level $\alpha_0$"'''
+go = ["T3"]
+[[route]]
+see = '''"p-value"'''
+go = ["T4", "R2"]
+[[route]]
+see = '''Two specific values $\theta_0$, $\theta_1$ and costs $a$, $b$'''
+go = ["N1"]
+[[route]]
+see = '''"Most powerful test", two simple hypotheses, fixed $\alpha_0$'''
+go = ["N2"]
+[[route]]
+see = '''One normal sample, $\sigma$ known, test or interval'''
+go = ["N2", "C1"]
+[[route]]
+see = '''One normal sample, only $s$ given'''
+go = ["R1", "R2"]
+[[route]]
+see = '''Before/after on the same subjects'''
+go = ["R3"]
+[[route]]
+see = '''Two independent groups, sizes $m$ and $n$'''
+go = ["R4"]
+[[route]]
+see = '''Counts in $k$ categories vs claimed probabilities'''
+go = ["Q1"]
+[[route]]
+see = '''Two-way table of counts'''
+go = ["Q2"]
+[[route]]
+see = '''Prior + hypothesis + costs $w_0$, $w_1$'''
+go = ["H1"]
+[[route]]
+see = '''"Confidence interval for $\mu$"'''
+go = ["C1", "C2"]
+[[route]]
+see = '''"Confidence interval for $\sigma^2$"'''
+go = ["C3"]
+[[route]]
+see = '''"Credible interval", "posterior probability that $\theta$ is in"'''
+go = ["C4"]
+[[route]]
+see = '''"Posterior distribution of $\theta$"'''
+go = ["B1", "B2"]
+[[route]]
+see = '''"Bayes estimator", "squared / absolute error loss"'''
+go = ["B3"]
+[[route]]
+see = '''"Find the MLE"'''
+go = ["M1", "M2", "M3"]
+[[route]]
+see = '''"Distribution of $\bar X$ / $S^2$ / $\frac{\bar X-\mu}{S/\sqrt n}$"'''
+go = ["D3", "D4"]
+[[route]]
+see = '''Sum of squared standard normals'''
+go = ["D2"]
+[[route]]
+see = '''"Write the likelihood"'''
+go = ["I3"]
+[[route]]
+see = '''"Find $c$ so ... has a $\chi^2$ / $t$ distribution", "smallest $n$ with $P(\hat\sigma^2/\sigma^2\le\dots)$"'''
+go = ["D5"]
+[[route]]
+see = '''"How large a sample so the CI has length at most ..."'''
+go = ["C5"]
+[[route]]
+see = '''"How large must $n$ be so that $P(|\bar X-\mu|\le d)\ge0.95$"'''
+go = ["D6"]
+[[route]]
+see = '''Base rate plus an imperfect test or machine, "given it was flagged"'''
+go = ["P7"]
+[[route]]
+see = '''Prior on both $\mu$ and $\sigma^2$ (Tier D)'''
+go = ["X1"]
+[[route]]
+see = '''Two samples, variances NOT assumed equal (Tier D)'''
+go = ["X4"]
+
+# ---------------------------------------------------------------- terms added from homework and discussion sets
+[[term]]
+id = "P7"
+unit = "U0"
+name = "Bayes' rule for events"
+kind = "method"
+lectures = [1]
+means = '''Turn $P(B\mid A)$ into $P(A\mid B)$ with the base rate: $P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)}$. The denominator is the law of total probability.'''
+how = '''1. Name the events. 2. Prior $P(A)$, likelihoods $P(B\mid A)$, $P(B\mid A^c)$. 3. Total probability for $P(B)$. 4. Divide.'''
+cue = '''A test or machine with a known error rate and a base rate; "given that it was flagged".'''
+trap = '''A rare $A$ keeps $P(A\mid B)$ small even with an accurate test.'''
+rests_on = ["P2"]
+vault = ["Bayes' Rule", "Evidence (Bayes' Rule)"]
+source = "L1 section 1.1"
+certified = false
+
+[[term]]
+id = "D5"
+unit = "U4"
+name = "Build a chi-square or t variable and read probabilities"
+kind = "method"
+lectures = [8, 9, 10]
+means = '''Rescale sums of normals until they match a named distribution, then use the table.'''
+how = '''1. Standardize: $\frac{X_1+X_2}{\sqrt2}\sim N(0,1)$, $\frac{X_1+X_2+X_3}{\sqrt3}\sim N(0,1)$. 2. $\chi^2$: sum of $m$ squared standard normals, so $\frac13[(X_1+X_2+X_3)^2+(X_4+X_5+X_6)^2]\sim\chi^2_2$. 3. $t$: $\frac{N(0,1)}{\sqrt{\chi^2_m/m}}$, so $\frac{(X_1+X_2)/\sqrt2}{\sqrt{(X_3^2+X_4^2+X_5^2)/3}}\sim t_3$, giving $c=\sqrt{3/2}$. 4. Sample variance events: multiply through by $n/\sigma^2$ (or $(n-1)/\sigma^2$) so $P(\hat\sigma^2\le1.5\sigma^2)=P(\chi^2_{n-1}\le1.5n)$, then scan the table for $n$.'''
+cue = '''"Find $c$ such that ... has a $\chi^2$ / $t$ distribution", "$P(\hat\sigma^2/\sigma^2\le1.5)\ge0.95$", "radius of the circle".'''
+trap = '''Known $\mu$: $\sum(X_i-\mu)^2/\sigma^2\sim\chi^2_n$. Estimated by $\bar X$: $\chi^2_{n-1}$.'''
+rests_on = ["D2", "D3", "D4"]
+vault = ["Sum of Squares of iid Standard Normal Is Chi-Square", "Sample Variance Chi-Square Distribution"]
+exam = "HW3 P1, P2, P5; HW4 P1; Disc 5 P2, P3, P5; Disc 6 P1"
+source = "L8, L9, L10"
+certified = false
+
+[[term]]
+id = "C5"
+unit = "U5"
+name = "Sample size for a confidence interval"
+kind = "method"
+lectures = [11]
+means = '''With $\sigma$ known the CI length is $2z_{1-\alpha/2}\sigma/\sqrt n$, which does not depend on the data, so you can pick $n$ in advance.'''
+how = '''Set $2z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\le\ell$ and solve: $n\ge\left(\frac{2z_{1-\alpha/2}\sigma}{\ell}\right)^2$, round UP.'''
+cue = '''"How many patients so the 99% CI has length at most 1".'''
+trap = '''Length is the whole width (both sides), not the half-width.'''
+rests_on = ["C1"]
+vault = []
+exam = "HW4 P2, Disc 6 P3"
+source = "L11 section 2.1"
+certified = false
+
+[[unit]]
+id = "U12"
+name = "Tier D. Homework only (DeGroot), not in any lecture"
+rests_on = ["U2", "U3", "U9", "U10"]
+
+[[term]]
+id = "X1"
+unit = "U12"
+name = "Normal-gamma prior (mean and precision both unknown)"
+kind = "method"
+lectures = []
+means = '''Joint conjugate prior for $(\mu,\tau)$ with $\tau=1/\sigma^2$: $\tau\sim$ Gamma$(\alpha_0,\beta_0)$, $\mu\mid\tau\sim N(\mu_0,1/(\lambda_0\tau))$.'''
+formulas = '''$\mu_1=\frac{\lambda_0\mu_0+n\bar x}{\lambda_0+n}$, $\lambda_1=\lambda_0+n$, $\alpha_1=\alpha_0+\frac n2$, $\beta_1=\beta_0+\frac12\sum(x_i-\bar x)^2+\frac{n\lambda_0(\bar x-\mu_0)^2}{2(\lambda_0+n)}$. Marginal: $\left(\frac{\lambda_1\alpha_1}{\beta_1}\right)^{1/2}(\mu-\mu_1)\sim t_{2\alpha_1}$.'''
+cue = '''Prior on BOTH the mean and the variance of normal data.'''
+rests_on = ["B2", "D4"]
+vault = ["Normal-Gamma Family of Distributions", "Normal-Gamma Posterior Update", "Marginal Distribution of the Mean (Normal-Gamma)", "Mean and Variance of the Normal-Gamma Marginal Mean", "Precision of a Normal Distribution"]
+source = "DeGroot 8.6, homework"
+certified = false
+
+[[term]]
+id = "X2"
+unit = "U12"
+name = "Improper priors and the posterior predictive"
+kind = "concept"
+lectures = []
+means = '''An improper prior (Beta(0,0), $\xi(\theta)\propto1/\theta$) does not integrate to 1 but can still give a proper posterior, and often reproduces the frequentist answer (posterior interval equals the t CI). Predictive: $f(x_{n+1}\mid x)=\int f(x_{n+1}\mid\theta)\xi(\theta\mid x)d\theta$.'''
+rests_on = ["B2"]
+vault = ["Improper Prior", "Improper Priors Yield Confidence Intervals", "Improper Prior for a Normal Mean and Precision", "Posterior Predictive Distribution", "Bayes Tests as t Tests"]
+source = "DeGroot 7.3, 8.6, 9.6, homework"
+certified = false
+
+[[term]]
+id = "X3"
+unit = "U12"
+name = "Numerical MLE (Newton's method, EM)"
+kind = "method"
+lectures = []
+means = '''When $\ell'(\theta)=0$ has no closed form. Newton: $\theta_{k+1}=\theta_k-\ell'(\theta_k)/\ell''(\theta_k)$. EM: alternate expected complete-data log-likelihood (E) and its maximizer (M).'''
+rests_on = ["M1"]
+vault = ["Newton's Method", "EM Algorithm"]
+source = "DeGroot 7.6, homework"
+certified = false
+
+[[term]]
+id = "X4"
+unit = "U12"
+name = "Welch approximation (unequal variances)"
+kind = "method"
+lectures = []
+means = '''Two-sample test without assuming equal variances: $V=\frac{\bar X-\bar Y}{\sqrt{S_X^2/m+S_Y^2/n}}$, approximately $t$ with estimated df.'''
+rests_on = ["R4"]
+contrasts = ["R4"]
+vault = ["Welch's t Approximation", "Behrens-Fisher Problem"]
+source = "DeGroot 9.6, homework"
+certified = false
+
+[[term]]
+id = "X5"
+unit = "U12"
+name = "Likelihood ratio test for multinomial proportions"
+kind = "method"
+lectures = []
+means = '''$\Lambda=\frac{\sup_{\Omega_0}L}{\sup_\Omega L}$; $-2\ln\Lambda\approx\chi^2$ with the same df as the goodness-of-fit $Q$, and usually gives a similar number.'''
+rests_on = ["Q1", "N1"]
+vault = ["Likelihood Ratio Test for Multinomial Proportions", "Likelihood Ratio Test"]
+source = "DeGroot 9.1, homework"
+certified = false
+
+[[term]]
+id = "D6"
+unit = "U4"
+name = "Sample size from a sampling distribution"
+kind = "method"
+lectures = [7]
+means = '''Pick $n$ so an estimator is close enough to the truth: use the estimator's exact sampling distribution and solve the inequality for $n$.'''
+how = '''Normal mean, $\sigma$ known: $P(|\bar X-\mu|\le d)=2\Phi(d\sqrt n/\sigma)-1\ge0.95$ gives $d\sqrt n/\sigma\ge1.96$. Mean squared error: $E|\bar X-\mu|^2=\sigma^2/n\le\epsilon$ gives $n\ge\sigma^2/\epsilon$; Bernoulli uses the worst case $p(1-p)\le\frac14$. Uniform max: $P(\max X_i\ge0.9\theta)=1-0.9^n\ge0.95$. Round $n$ UP.'''
+cue = '''"How large must the sample size be to ensure that $P(\dots)\ge0.95$" or "$E|\bar X-\mu|^2\le$".'''
+trap = '''For Bernoulli with $p$ unknown, bound $p(1-p)$ by $\frac14$.'''
+rests_on = ["D1", "P6", "M2"]
+vault = ["Sampling Distribution", "Distribution of the Sample Maximum"]
+exam = "Disc 4 P1, P2, P3, P5"
+source = "L7"
+certified = false
+
+[[term]]
+id = "K1"
+unit = "U6"
+name = "Proofs given in class"
+kind = "method"
+lectures = [9, 10, 11, 12, 14, 18]
+means = '''"Any proofs that I've given you in class you should be familiar with" (Nov 5). The proofs the lectures contain, each in one line.'''
+how = '''L9: $\bar X\sim N(\mu,\sigma^2/n)$ by MGFs; $(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$ and independence by an orthogonal transformation of the standardized sample. L10: $\frac{\bar X-\mu}{S/\sqrt n}=\frac{Z}{\sqrt{Y/(n-1)}}$ with $Z$, $Y$ from L9, so it is $t_{n-1}$. L11: the CI theorems by solving $P(-c<\text{pivot}<c)=1-\alpha$ for $\mu$. L12: MSE $=\operatorname{Var}+\operatorname{Bias}^2$ by adding and subtracting $E[\delta]$ inside the square. L14: $a\alpha+b\beta=b+\int_R(af_0-bf_1)\,dx$, which is smallest when $R$ holds exactly the $x$ with $af_0<bf_1$. L18: posterior expected loss of rejecting is $w_0P_0$, of accepting $w_1(1-P_0)$; reject when $w_0P_0\le w_1(1-P_0)$, i.e. $P_0\le\frac{w_1}{w_0+w_1}$.'''
+cue = '''"Show that", "prove", "derive".'''
+rests_on = ["D3", "D4", "C1", "E2", "N1", "H1"]
+vault = ["Orthogonal Transformation of iid Standard Normals", "Orthogonal Transformation Preserves Squared Length", "Derivation of the t Distribution PDF"]
+exam = "Professor, Nov 5: proofs from class are fair game"
+source = "L9 to L12, L14, L18; professor's Midterm 2 remarks (Nov 5)"
+certified = false
+
+# ---------------------------------------------------------------- practice (problem notes, homework, discussions)
+[practice]
+"Acid Concentration in Cheese Confidence Interval" = {g = '''90% t interval for mean lactic acid, $n=10$''', go = ["C1"]}
+"Acid Concentration in Cheese" = {g = '''Rescale a mean squared deviation by $k/\sigma^2$ to use the $\chi^2$ table''', go = ["D5", "D3"]}
+"Acid Concentration in Cheese Posterior" = {g = '''Normal-gamma update, $P(\sigma>0.3\mid x)$''', go = ["X1"]}
+"Automobile Emissions Posterior" = {g = '''$n=46$, $\sigma^2=0.25$, $N(2,1)$ prior: posterior mean''', go = ["B2"]}
+"Ball Bearings Normal Fit" = {g = '''Bin log-lifetimes into 4 equal-probability intervals, test normality''', go = ["Q1"]}
+"Bernoulli Bayes Estimate" = {g = '''Beta(0,0) prior, 22 of 40: squared-error Bayes estimate''', go = ["B3", "X2"]}
+"Bernoulli Test Rejection Threshold" = {g = '''Smallest integer $c$ for a Binomial test with size $\le\alpha_0$''', go = ["T3", "N2"]}
+"Blood Types Chi-Square Test" = {g = '''Observed blood-type counts vs hypothesized probabilities''', go = ["Q1"]}
+"Blood Types Likelihood Ratio Test" = {g = '''LRT statistic vs $Q$ on the same data''', go = ["X5", "Q1"]}
+"Calorie Counts One-Sided Bayes Test" = {g = '''Posterior probability of a one-sided null, normal prior''', go = ["H1", "B2"]}
+"Calorie Difference Posterior" = {g = '''$\sigma^2=100$, $N(0,60)$ prior, $n=20$, $\bar x=0.125$''', go = ["B2"]}
+"Chi-Square Quantile for Sample Variance" = {g = '''Scale $\hat\sigma^2$ by $n/\sigma^2$ for a $\chi^2$ quantile''', go = ["D5", "D3"]}
+"Coin Flip Posterior" = {g = '''8 heads in 10, Beta(1,1) prior''', go = ["B2"]}
+"Coin Flips Likelihood" = {g = '''$L(p)$ for 8 heads in 10''', go = ["I3"]}
+"Coin Prior (Fair or Two-Headed)" = {g = '''Two-point prior for a coin''', go = ["I4"]}
+"Coin Tossing, Probability vs Inference" = {g = '''$P(X=6)$ for a fair coin vs estimating $p$''', go = ["I1"]}
+"Comparing Copper Ores Two-Sided t Test" = {g = '''Two-sided two-sample t, equal variances''', go = ["R4"]}
+"Comparing Copper Ores Welch Approximation" = {g = '''Same data without equal variances''', go = ["X4"]}
+"Crash Test Dummies Paired t Test" = {g = '''Paired head-injury measurements by seat, one-sided''', go = ["R3"]}
+"Defective iPhones Uniform Prior" = {g = '''No information: Uniform(0,1) prior''', go = ["I4"]}
+"Defective Items Beta Posterior" = {g = '''Uniform prior, $y$ of $n$: Beta$(y+1,n-y+1)$''', go = ["B2"]}
+"Defective Items Posterior" = {g = '''Uniform prior times Bernoulli likelihood, kernel to Beta''', go = ["B1", "B2"]}
+"Defective Items, Two Machines" = {g = '''Two machines: total probability, Bayes' rule, Binomial''', go = ["P7"]}
+"Derivation of the t Distribution PDF" = {g = '''Jacobian transform to get the $t_m$ pdf''', go = ["D4"]}
+"Device Charging Time" = {g = '''Normal-normal update by precision weighting''', go = ["B2"]}
+"Disease Test MLE" = {g = '''$\Omega=\{0.1,0.9\}$: MLE by comparing two likelihoods''', go = ["M1"]}
+"Egyptian Skulls" = {g = '''Which claim is $H_0$ so the worse error is type I''', go = ["T1"]}
+"Egyptian Skulls Two-Sided t Test" = {g = '''$H_0:\mu=140$ two-sided''', go = ["R1"]}
+"Electronic Components Bias and MSE Comparison" = {g = '''$3/T$, $2/T$, $1/T$ for a failure rate, compare MSE''', go = ["E2"]}
+"Electronic Components Upper Confidence Limit" = {g = '''Pivot $\theta T\sim$ Gamma(3,1), 98% upper limit''', go = ["C3"]}
+"EM Algorithm for a Mixture of Two Normals" = {g = '''M-step for a two-normal mixture''', go = ["X3"]}
+"EM Algorithm for Heights and Weights (Missing Data)" = {g = '''E-step for a missing coordinate''', go = ["X3"]}
+"Evening Bicycle Repairs" = {g = '''Gamma(8,2) prior to Gamma(33,7)''', go = ["B2"]}
+"Exam Scores CLT Test" = {g = '''$n=25$, $\bar x=78$, $s^2=25$: hypotheses, statistic, $z=-2$''', go = ["P5", "T3"]}
+"Fair Coin Eight Heads Check" = {g = '''Binomial tail for 8 heads in 10''', go = ["T4"]}
+"Fluorescent Lamp Posterior" = {g = '''5 exponential lifetimes, Gamma(4,20000) prior''', go = ["B2"]}
+"Improper Prior for Seeded Cloud Rainfall" = {g = '''Improper prior gives the t interval; $P(\mu>4\mid x)$''', go = ["X2", "C4"]}
+"Lamp Lifetime Gamma Prior" = {g = '''Gamma prior from a mean and sd''', go = ["I4"]}
+"Lengths of Fibers One-Sided vs Two-Sided" = {g = '''Same $U$, opposite decisions one- vs two-sided''', go = ["R4", "T1"]}
+"Mean Time to Failure Estimate" = {g = '''Gamma(4,8.6) posterior: Bayes estimate of $1/\theta$''', go = ["B3"]}
+"MLE for Exponential Lifetimes" = {g = '''Three lifetimes summing to 6.6: $\hat\theta=3/6.6$''', go = ["M1"]}
+"MLE of Variance of a Normal Distribution" = {g = '''Known mean: $n\hat\sigma_0^2/\sigma^2\sim\chi^2_n$''', go = ["M1", "D2"]}
+"Montana Outlook Poll" = {g = '''Responses uniform across three categories?''', go = ["Q1"]}
+"Newton's Method for Gamma Shape MLE" = {g = '''One Newton step with digamma and trigamma''', go = ["X3"]}
+"Next Lamp Lifetime Prediction" = {g = '''Predictive pdf of the sixth lifetime''', go = ["X2"]}
+"Nursing Homes in New Mexico Posterior Interval" = {g = '''Elicit normal-gamma prior, 95% posterior interval''', go = ["X1", "C4"]}
+"Nursing Homes t Test" = {g = '''One-sided t for in-patient days''', go = ["R1"]}
+"On-Time Bus Arrivals" = {g = '''Binomial likelihood and its maximizer''', go = ["I3", "M1"]}
+"Pesticide Residue Bayes t Test" = {g = '''Improper-prior Bayes test equals the t test''', go = ["X2", "R1"]}
+"Pivotal Quantity for the Exponential MLE" = {g = '''$\hat\theta/\theta$ is pivotal; probability within 10%''', go = ["C3"]}
+"Plagiarism Screening Tool" = {g = '''$P(\text{copied}\mid\text{flagged})\approx0.269$''', go = ["P7"]}
+"Poisson Combined Unbiased Estimator" = {g = '''Linear combination of two unbiased estimators''', go = ["E1"]}
+"Prussian Army Horsekick Deaths" = {g = '''Prior $\theta^{-1}$, 280 counts summing to 196''', go = ["X2"]}
+"Rain from Seeded Clouds Confidence Interval" = {g = '''95% t interval, $n=26$''', go = ["C1"]}
+"Rain from Seeded Clouds, t Quantile" = {g = '''$t_{25,0.9}=1.316$ bound on $\bar X-\mu$''', go = ["D4"]}
+"Rain from Seeded Clouds Two-Sample t Test" = {g = '''Seeded vs unseeded, one-sided two-sample''', go = ["R4"]}
+"Reusable Container Participation" = {g = '''Beta(5,5) to Beta(26,14)''', go = ["B2"]}
+"Roman Pottery One-Sided t Test" = {g = '''Two sites, unequal $m$, $n$, one-sided''', go = ["R4"]}
+"Roman Pottery Two-Sided Posterior Interval" = {g = '''Posterior probability two means are within $d$''', go = ["X1"]}
+"Sample Size for Mean and SD Precision" = {g = '''Joint precision factors by independence of $\bar X$ and $S^2$''', go = ["D3", "D5"]}
+"Sampling Distribution of Relapse Proportion (Clinical Trial)" = {g = '''p.f. of a sample proportion''', go = ["D1"]}
+"Sampling Distribution of the Posterior Mean vs the MLE (Electronic Components)" = {g = '''cdf of an estimator via the gamma cdf''', go = ["D1"]}
+"Sampling Distribution of the Uniform Upper-Bound MLE" = {g = '''Mean and variance of $\max X_i$''', go = ["M2", "D1"]}
+"Service Times Simple Bayes Test" = {g = '''Two models, weighted likelihoods''', go = ["H1"]}
+"STAT 132 HW1" = {g = '''Priors and likelihoods (HW 1)''', go = ["I3", "I4"]}
+"Store Arrivals Posterior" = {g = '''Gamma(3,2) prior, $X=3$: Gamma(6,3)''', go = ["B2"]}
+"Testing a Mean, Fruit Weight" = {g = '''Set up $H_0:\mu=100$ vs $\mu\neq100$''', go = ["T1"]}
+"Testing a Proportion via Chi-Square" = {g = '''Two-category $\chi^2$ instead of a $z$ test''', go = ["Q1"]}
+"Test Scores Likelihood" = {g = '''Likelihood of 3 normal scores, $\sigma=10$''', go = ["I3"]}
+"Uniform Interval Length One Confidence Interval" = {g = '''Confidence coefficient 1/2, yet some intervals surely contain $\theta$''', go = ["C2"]}
+"Z Test for Normal Mean (Known Variance)" = {g = '''Exact level $\alpha_0$ two-sided $z$ test''', go = ["T3", "T5"]}
+"HW3 P1" = {g = '''Distribution of $n(\bar X-\mu)^2/\sigma^2$''', go = ["D3", "D2"]}
+"HW3 P2" = {g = '''3 normals: $P$(distance from origin $<1$)''', go = ["D2"]}
+"HW3 P3" = {g = '''Mean of the chi distribution $X^{1/2}$''', go = ["D2", "P4"]}
+"HW3 P4" = {g = '''$\chi^2_{200}$ by the CLT: $P(160<X<240)$''', go = ["D2", "P5"]}
+"HW3 P5" = {g = '''Smallest $n$ with $P(\hat\sigma^2/\sigma^2\le1.5)\ge0.95$''', go = ["D5"]}
+"HW4 P1" = {g = '''$c$ so $\frac{c(X_1-X_2)}{\sqrt{X_3^2+\dots+X_6^2}}$ is $t$, df''', go = ["D5"]}
+"HW4 P2" = {g = '''$\sigma^2=4$: patients for a 99% CI of length $\le1$''', go = ["C5"]}
+"HW4 P3" = {g = '''Eight values: 90, 95, 99% intervals for $\mu$''', go = ["C1"]}
+"HW4 P4" = {g = '''$E(L^2)$ for the length of a 95% t interval, $n=5$''', go = ["C1", "D3"]}
+"HW4 P5" = {g = '''$n=15$, $S^2=0.0225$: 95% CI for $\sigma^2$''', go = ["C3"]}
+"HW5 P1" = {g = '''Uniform$[0,\theta]$, one $X$, $H_0:\theta=1$ vs 2: test with $\alpha=0$, $\beta<1$''', go = ["T3"]}
+"HW5 P2" = {g = '''3 coin flips, $p=\frac12$ vs $\frac34$: minimize $\alpha+\beta$''', go = ["N1"]}
+"HW5 P3" = {g = '''Toy Yoda mpg, 9 fills, claim $\ge20$, level 0.05''', go = ["R1"]}
+"HW5 P4" = {g = '''Three chips, reject if two match: significance level''', go = ["T3"]}
+"HW5 P5" = {g = '''Drugs A (8) vs B (6), two-sided, level 0.10''', go = ["R4"]}
+"Disc5 P1" = {g = '''Mode of $\chi^2_m$''', go = ["D2"]}
+"Disc5 P2" = {g = '''Smallest circle holding $(X,Y)$ with probability 0.99''', go = ["D2", "D5"]}
+"Disc5 P3" = {g = '''$c$ so $c[(X_1+X_2+X_3)^2+(X_4+X_5+X_6)^2]$ is $\chi^2$''', go = ["D5"]}
+"Disc5 P4" = {g = '''$\hat\sigma^2\sim$ Gamma$(\frac{n-1}2,\frac n{2\sigma^2})$''', go = ["D3", "D2"]}
+"Disc5 P5" = {g = '''$n=16$: $P(\frac{\sigma^2}2\le\frac1n\sum(X_i-\mu)^2\le2\sigma^2)$ and with $\bar X$''', go = ["D5"]}
+"Disc6 P1" = {g = '''$c$ so $\frac{c(X_1+X_2)}{\sqrt{X_3^2+X_4^2+X_5^2}}$ is $t$''', go = ["D5"]}
+"Disc6 P2" = {g = '''Show $\bar X\pm\Phi^{-1}(\frac{1+\gamma}2)\frac\sigma{\sqrt n}$ is a $\gamma$ CI''', go = ["C1"]}
+"Disc6 P3" = {g = '''$n$ so a 95% CI has length $<0.01\sigma$''', go = ["C5"]}
+"Disc6 P4" = {g = '''Exponential mean: CI from the pivot $\frac1\mu\sum X_i$''', go = ["C3"]}
+"Disc7 P1" = {g = '''Sample moment unbiased for $E(X^k)$''', go = ["E1"]}
+"Disc7 P2" = {g = '''Unbiased estimator of $[E(X)]^2$''', go = ["E1"]}
+"Disc7 P3" = {g = '''$\alpha\bar X_m+(1-\alpha)\bar Y_n$: unbiased when, minimum-variance $\alpha$''', go = ["E1", "E2"]}
+"Disc7 P4" = {g = '''Show $\frac{n+1}nY$ is unbiased for $\theta$''', go = ["E1", "M2"]}
+"Disc8 P1" = {g = '''Exponential, reject if $X\ge1$: power function, level''', go = ["T3"]}
+"Disc8 P2" = {g = '''Uniform, reject if $\max\le1.5$: power function, level''', go = ["T3", "M2"]}
+"Disc8 P3" = {g = '''$n=25$, $\sigma=1$: $c$ for $|\bar X-\mu_0|\ge c$ at level 0.05''', go = ["T3"]}
+"Disc8 P4" = {g = '''Power of $\sqrt n(\bar X-\mu_0)\ge c$ increasing; $c$ for level 0.05''', go = ["T3"]}
+"Disc8 P5" = {g = '''Exponential, $\theta_0<\theta_1$: most powerful level $\alpha_0$ test''', go = ["N2"]}
+"Disc9 P1" = {g = '''$n=9$, $\bar X=22$, $\sum(X_i-\bar X)^2=72$: one- and two-sided t''', go = ["R1"]}
+"Disc9 P2" = {g = '''$n=8$, $\sum X_i=11.2$, $\sum X_i^2=43.7$: two-sided t at 0.10''', go = ["R1"]}
+"Disc9 P3" = {g = '''Drugs A vs B, one-sided two-sample at 0.10''', go = ["R4"]}
+"HW1 P1" = {g = '''Gamma prior with given mean and variance: the pdf''', go = ["I4"]}
+"HW1 P2" = {g = '''Beta prior with given mean and variance: the pdf''', go = ["I4"]}
+"HW1 P3" = {g = '''60 heads in 1000: likelihood for $p$, sketch''', go = ["I3"]}
+"HW1 P4" = {g = '''Poisson household sizes, 10 homes: likelihood for $\lambda$''', go = ["I3"]}
+"HW1 P5" = {g = '''Is a Normal(1,10) prior reasonable for a Poisson mean''', go = ["I4"]}
+"HW2 P1" = {g = '''Poisson with Gamma prior: posterior mean is $\gamma_n\bar X+(1-\gamma_n)\mu_0$, $\gamma_n\to1$''', go = ["B2"]}
+"HW2 P2" = {g = '''Exponential times, Gamma prior from mean 10.2 and variance 1, $n=10$, $\bar x=3$: Bayes estimate''', go = ["I4", "B2", "B3"]}
+"HW2 P3" = {g = '''Normal, $\sigma^2=1$, $n=22$, $\bar x=32$, posterior $N(30,\frac1{30})$: recover the prior''', go = ["B2"]}
+"HW2 P4" = {g = '''Beta(2,200) prior, 3 of 100 faulty: posterior and its mean''', go = ["B2", "B3"]}
+"HW2 P5" = {g = '''$f(x\mid\theta)=\frac1{\theta^2}xe^{-x/\theta}$, data 2, 3, 4: MLE''', go = ["M1"]}
+"HW2 P6" = {g = '''Geometric $f(x\mid\theta)=(1-\theta)^x\theta$: MLE''', go = ["M1"]}
+"Disc1 P1" = {g = '''Beta prior with mean 1/3, variance 1/45''', go = ["I4"]}
+"Disc1 P2" = {g = '''Exponential study times 2, 2.5, 3: likelihood, sketch''', go = ["I3"]}
+"Disc1 P3" = {g = '''Is Uniform$[0,10]$ reasonable for an exponential rate''', go = ["I4"]}
+"Disc1 P4" = {g = '''$p\in\{0.1,0.2\}$: a two-point prior''', go = ["I4"]}
+"Disc1 P5" = {g = '''Prior $2(1-p)$: prior mean and variance''', go = ["I4", "P3"]}
+"Disc2 P1" = {g = '''Beta(2,200), 3 of 100 defective: posterior''', go = ["B2"]}
+"Disc2 P2" = {g = '''$n=100$, $\sigma=2$, normal prior: posterior sd $<1/5$ whatever the prior sd''', go = ["B2"]}
+"Disc2 P3" = {g = '''Exponential service times, Gamma prior mean 0.2 sd 1, $n=20$, $\bar x=3.8$''', go = ["I4", "B2"]}
+"Disc2 P4" = {g = '''Bernoulli, Beta prior with mean $\mu_0$: posterior mean as a weighted average''', go = ["B2"]}
+"Disc2 P5" = {g = '''Poisson defects 2, 2, 6, 0, 3 with Gamma(3,1): Bayes estimate''', go = ["B2", "B3"]}
+"Disc3 P1" = {g = '''Normal, both unknown: MLEs of $\mu$ and $\sigma^2$''', go = ["M1"]}
+"Disc3 P2" = {g = '''$f(x\mid\theta)=\theta/x^{\theta+1}$, $x>1$: MLE''', go = ["M1"]}
+"Disc3 P3" = {g = '''Uniform$[\theta_1,\theta_2]$: MLEs are $\min$ and $\max$''', go = ["M2"]}
+"Disc3 P4" = {g = '''Exponential: MLE of the median $\ln2/\beta$''', go = ["M1", "M3"]}
+"Disc3 P5" = {g = '''Normal: MLE of the 0.95 quantile $\mu+1.645\sigma$''', go = ["M1", "M3"]}
+"Disc4 P1" = {g = '''Uniform max: $n$ with $P(|\max X_i-\theta|\le0.1\theta)\ge0.95$''', go = ["D6", "M2"]}
+"Disc4 P2" = {g = '''$\sigma^2=4$: $n$ with $E|\bar X-\mu|^2\le0.1$''', go = ["D6"]}
+"Disc4 P3" = {g = '''$\sigma^2=4$: $n$ with $P(|\bar X-\mu|\le0.1)\ge0.95$''', go = ["D6"]}
+"Disc4 P4" = {g = '''Exponential: cdf of the MLE $1/\bar X$''', go = ["D1", "M1"]}
+"Disc4 P5" = {g = '''Bernoulli: $n$ with $E|\bar X-p|^2\le0.01$''', go = ["D6"]}
+"L7 Ex1.1" = {g = '''Sampling distribution of a relapse proportion''', go = ["D1"]}
+"L7 Ex1.2" = {g = '''Normal data: distribution of $\bar X$''', go = ["D1"]}
+"L7 Ex1.3" = {g = '''Uniform data: distribution of the max''', go = ["D1", "M2"]}
+"L8 Ex2.1" = {g = '''Variance estimation with the $\chi^2$ link''', go = ["D3", "D5"]}
+"L8 Ex2.2" = {g = '''A $\chi^2$ probability for a variance estimate''', go = ["D5"]}
+"L8 Ex2.3" = {g = '''Sampling distribution of the variance''', go = ["D3"]}
+"L9 proofs" = {g = '''Distribution of $\bar X$, of $S^2$, and their independence''', go = ["D3"]}
+"L10 Ex3.1-3.4" = {g = '''Building and using $t$ variables''', go = ["D4", "D5"]}
+"L11 Ex2.1" = {g = '''Rainfall, known variance: 95% CI''', go = ["C1"]}
+"L11 Ex2.2" = {g = '''Rainfall, unknown variance: 95% t interval''', go = ["C1"]}
+"L11 Ex4.1-4.2" = {g = '''CI for a variance''', go = ["C3"]}
+"L11 section 3" = {g = '''100 simulated 95% intervals: how many contain $\mu$''', go = ["C2"]}
+"Quiz1 (Oct 22)" = {g = '''In-class quiz on the $\chi^2$ distribution''', go = ["D2"]}
+"Quiz2 (Oct 29)" = {g = '''In-class quiz, expected squared length of a t interval (as HW4 P4)''', go = ["C1", "D3"]}
+
+# ---------------------------------------------------------------- review guides: every bullet -> the term(s) that cover it
+[guide]
+"Midterm 1 / Basics: population, sample, parameter" = ["I1"]
+"Midterm 1 / Basics: frequentist vs Bayesian inference" = ["I2"]
+"Midterm 1 / Basics: likelihood function" = ["I3"]
+"Midterm 1 / Bayes: prior" = ["I4"]
+"Midterm 1 / Bayes: posterior and Bayes theorem with the marginal" = ["B1"]
+"Midterm 1 / Bayes: conjugacy, Beta-Bernoulli, Gamma-Poisson, Normal-Normal" = ["B2"]
+"Midterm 1 / Bayes: loss, posterior expected loss, Bayes estimator" = ["B3"]
+"Midterm 1 / Bayes: squared error gives the mean, absolute error the median" = ["B3"]
+"Midterm 1 / MLE: definition and the five-step procedure with edge cases" = ["M1", "M2"]
+"Midterm 1 / MLE: invariance, consistency" = ["M3"]
+"Midterm 2 / Sampling distributions, including those of MLEs" = ["D1", "D6", "M2"]
+"Midterm 2 / Chi-square: pdf, mean, variance, additivity, Z squared, sum of squares" = ["D2"]
+"Midterm 2 / Chi-square: cX is Gamma, using the chi-square table" = ["D2", "D5"]
+"Midterm 2 / Sample mean normal, sample variance chi-square, independent" = ["D3", "K1"]
+"Midterm 2 / t: definition, symmetry, mean, variance, limit, pdf, table" = ["D4"]
+"Midterm 2 / t: root n (Xbar minus mu) over S is t with n-1 df" = ["D4", "K1"]
+"Midterm 2 / CI: definition; normal mean with known and unknown sigma" = ["C1"]
+"Midterm 2 / CI: other parameters (variance), pivotal quantities" = ["C3"]
+"Midterm 2 / CI: long-run frequency interpretation" = ["C2"]
+"Final / Unbiased estimator, bias" = ["E1"]
+"Final / MSE and its decomposition" = ["E2"]
+"Final / Null and alternative, simple and composite, one and two-sided" = ["T1"]
+"Final / Test statistic, rejection region" = ["T2"]
+"Final / Type I and II error, power function, level" = ["T3"]
+"Final / p-value" = ["T4"]
+"Final / Minimize a alpha + b beta: likelihood ratio above a over b" = ["N1"]
+"Final / Most powerful level alpha_0 test" = ["N2"]
+"Final / One-sample t test, one and two-sided rejection regions" = ["R1", "R2"]
+"Final / Paired t test on differences" = ["R3"]
+"Final / Two-sample t test, statistic U with m+n-2 df" = ["R4"]
+"Final / Chi-square goodness of fit, expected counts, k-1 df" = ["Q1"]
+"Final / Contingency table independence, (R-1)(C-1) df" = ["Q2"]
+
+# ---------------------------------------------------------------- lecture statements: every definition/theorem -> the term that states it
+[statements]
+"L1 Def 5.1 statistic" = ["P1", "I1"]
+"L2 Def 1.1-1.3 population, sample, parameter" = ["I1"]
+"L2 Def 1.4-1.5 frequentist vs Bayesian" = ["I2"]
+"L2 Def 2.1 likelihood" = ["P1", "I3"]
+"L2 Def 2.2 prior" = ["I2", "I4"]
+"L3 Def 1.1 / Thm 1.1 posterior, Bayes theorem, marginal" = ["B1"]
+"L3 Def 1.2 conjugate prior" = ["P4", "B2"]
+"L3 Thm 1.2 Beta-Bernoulli" = ["P4", "B2"]
+"L3 Thm 1.3 Gamma-Poisson" = ["P4", "I4", "B2"]
+"L3 Thm 1.4 Normal-Normal" = ["B2"]
+"L4 Def 1.1 point estimator" = ["I1", "B3"]
+"L4 Def 1.2 loss function" = ["B3"]
+"L4 Def 1.3 Bayes estimator" = ["B3"]
+"L4 Def 1.4-1.5 squared and absolute error loss" = ["B3"]
+"L4 Thm 2.1-2.2 posterior mean, posterior median" = ["B3"]
+"L5 Def 1.1 MLE argmax" = ["M1"]
+"L6 Thm 1.1 invariance" = ["M3"]
+"L6 Thm 1.2 consistency" = ["M3"]
+"L7 Def 1.1 sampling distribution" = ["D1", "D6"]
+"L8 Def 1.1 chi-square pdf" = ["D2"]
+"L8 Thm 1.1 cX is Gamma" = ["D2"]
+"L8 Thm 1.2 Z^2 is chi-square 1" = ["D2"]
+"L9 Thm 1.1 Xbar, S^2, independent" = ["D3", "K1"]
+"L9 Thm 1.2 sum (Z_i - Zbar)^2 is chi-square n-1" = ["K1"]
+"L10 Def 1.1 t = Z / sqrt(Y/m)" = ["D4", "K1"]
+"L10 Thm 1.1 t pdf" = ["D4"]
+"L10 Thm 2.1 root n (Xbar-mu)/S is t" = ["D4", "K1"]
+"L11 Def 1.1 confidence interval" = ["P6", "C1", "C2", "C3", "C4", "C5", "K1"]
+"L11 Thm 2.1 known sigma z interval" = ["C1", "C5"]
+"L11 Thm 2.2 unknown sigma t interval" = ["C1"]
+"L11 Def 4.1 pivotal quantity" = ["C3", "K1"]
+"L11 Def 5.1 Bayesian credible interval" = ["C2", "C4"]
+"L12 Def 1.1-1.2 unbiased, bias" = ["P3", "E1", "E2", "K1"]
+"L12 Def 2.1 / Thm 2.1 MSE decomposition" = ["E2", "K1"]
+"L13 Def 2.1 null and alternative, Theta_0" = ["T1", "T3", "T5"]
+"L13 Def 2.2 simple vs composite" = ["T1", "T3"]
+"L13 Def 2.3 one-sided vs two-sided" = ["T1", "T4", "T5"]
+"L13 Def 3.1 test statistic, rejection region" = ["T2"]
+"L13 Def 4.1 power function phi(Tgiventheta)" = ["T3"]
+"L13 Def 4.2 level alpha" = ["T3", "T4", "T5"]
+"L13 Def 5.1 p-value" = ["T4"]
+"L14 Thm 3.1 minimize a alpha + b beta" = ["K1"]
+"L14 Thm 3.2 Neyman-Pearson" = ["N2"]
+"L16 Thm 2.1 two-sample U" = ["R4"]
+"L17 Thm 2.1 chi-square goodness of fit" = ["Q1"]
+"L17 Thm 3.1 independence, (R-1)(C-1)" = ["Q2"]
+"L18 Thm 2.1 Bayesian 2x2 cost rule" = ["H1", "K1"]

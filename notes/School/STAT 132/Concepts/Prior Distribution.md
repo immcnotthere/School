@@ -6,10 +6,14 @@ course: "STAT 132"
 status: draft
 source: "Reading 2 §2.6; DS 7.2"
 week: 1
-prereqs:
-  - "[[Bayesian Approach]]"
-  - "[[Parameters]]"
+prereqs: ["[[Bayesian Approach]]", "[[Parameters]]", "[[Frequentist vs Bayesian]]", "[[The distribution sheet]]"]
 retention_band: cold
+ontology_id: "STAT132.I4"
+kind: "concept"
+lectures: [2, 3]
+operation: "Prior given by mean and variance: solve for the family's parameters (Gamma: $\\alpha/\\beta=m$, $\\alpha/\\beta^2=v$, so $\\beta=m/v$, $\\alpha=m\\beta$; Beta: $\\frac{\\alpha}{\\alpha+\\beta}=m$ and $\\frac{m(1-m)}{\\alpha+\\beta+1}=v$). Two possible values: a two-point prior. Prior given as a pdf: its mean and variance by integration."
+trap: "A prior is reasonable only if its support matches the parameter's: a Normal prior puts weight on negative $\\lambda$ for a Poisson mean; Uniform$[0,10]$ for an exponential rate rules out rates above 10."
+certified: false
 ---
 # Prior distribution $\pi(\theta)$
 

@@ -5,10 +5,14 @@ domain: stats
 course: "STAT 132"
 status: draft
 source: "DeGroot 9.1 Testing Hypotheses p.548"
-prereqs:
-  - "[[Critical Region]]"
+prereqs: ["[[Critical Region]]", "[[Null and alternative, simple and composite, one and two-sided]]", "[[Sampling Distribution]]"]
 mastery: 0
 retention_band: cold
+ontology_id: "STAT132.T2"
+kind: "concept"
+lectures: [13]
+formula_box: "given"
+certified: false
 ---
 # Test Statistic and Rejection Region
 

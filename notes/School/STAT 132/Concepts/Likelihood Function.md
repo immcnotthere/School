@@ -6,11 +6,15 @@ course: "STAT 132"
 status: draft
 source: "Reading 2 §2.5; DS 7.2"
 week: 1
-prereqs:
-  - "[[PMF, PDF and CDF]]"
-  - "[[Parameters]]"
-  - "[[Joint probability distribution]]"
+prereqs: ["[[PMF, PDF and CDF]]", "[[Parameters]]", "[[Joint probability distribution]]", "[[Sum, product and sample notation]]", "[[The distribution sheet]]", "[[Population, sample, parameter, statistic, estimator]]"]
 retention_band: cold
+ontology_id: "STAT132.I3"
+kind: "method"
+lectures: [2]
+cue: "\"Write the likelihood\"."
+operation: "1. Write $f(x_i\\mid\\theta)$ from the sheet. 2. Multiply over $i$. 3. Collect powers: $\\theta^{\\sum x_i}$, $e^{-\\theta\\sum x_i}$. 4. Include the support (indicator) when it depends on $\\theta$."
+trap: "Uniform$(0,\\theta)$: $L(\\theta)=\\theta^{-n}$ only when $\\theta\\ge\\max x_i$, else 0."
+certified: false
 ---
 # Likelihood function
 

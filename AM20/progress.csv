@@ -1,5 +1,5 @@
 concept,course,lecture,needs,reps,first_studied,last_studied,days_since,recall_now,recall_due,recall_stability_days,use_now,use_due,use_stability_days
-Abels Formula,AM 20,(no source),,1,2026-10-13,2026-10-13,56,,,,,,
+Abels Formula,AM 20,(no source),,1,2026-10-13,2026-10-13,57,,,,,,
 AM20L18,AM 20,(no source),,0,,,,,,,,,
 Real numbers,(none),(no source),,0,,,,,,,,,
 Vectors,(none),(no source),Real numbers,0,,,,,,,,,
@@ -9,46 +9,46 @@ Dot Product,(none),(no source),Vectors,0,,,,,,,,,
 Matrix-Vector Multiplication,AM 20,AM20 Review3 Matrices,Matrix; Dot Product,0,,,,,,,,,
 Eigenvalue and Eigenvector Definition,AM 20,AM20 Review5 Eigenvalues,Matrix-Vector Multiplication; Determinant,0,,,,,,,,,
 Characteristic Equation,AM 20,(no source),Determinant; Eigenvalue and Eigenvector Definition,0,,,,,,,,,
-Constant Coefficient ODE,AM 20,(no source),,2,2026-10-12,2026-10-14,55,,,,0.721,2026-10-22,7.32
+Constant Coefficient ODE,AM 20,(no source),,2,2026-10-12,2026-10-14,56,,,,0.72,2026-10-22,7.32
 Continuity,AM 20,(no source),,0,,,,,,,,,
 Set,(none),(no source),,0,,,,,,,,,
-Function,(none),(no source),Set,6,2026-09-30,2026-09-30,69,0.3,2026-10-02,1.66,,,
+Function,(none),(no source),Set,6,2026-09-30,2026-09-30,70,0.3,2026-10-02,1.66,,,
 Derivative,(none),(no source),Function,0,,,,,,,,,
-Differential Equation,AM 20,AM20 Lecture1,Derivative; Function,3,2026-10-14,2026-10-18,51,,,,0.79,2026-11-01,13.83
-Independent vs Dependent Variable,AM 20,AM20 Lecture1,Differential Equation,2,2026-10-12,2026-10-18,51,,,,0.816,2026-11-05,18.17
-Initial Value Problem,AM 20,(no source),Differential Equation; Independent vs Dependent Variable,4,2026-10-12,2026-10-18,51,,,,0.824,2026-11-07,19.83
+Differential Equation,AM 20,AM20 Lecture1,Derivative; Function,3,2026-10-14,2026-10-18,52,,,,0.789,2026-11-01,13.83
+Independent vs Dependent Variable,AM 20,AM20 Lecture1,Differential Equation,2,2026-10-12,2026-10-18,52,,,,0.814,2026-11-05,18.17
+Initial Value Problem,AM 20,(no source),Differential Equation; Independent vs Dependent Variable,4,2026-10-12,2026-10-18,52,,,,0.822,2026-11-07,19.83
 Existence and Uniqueness,AM 20,(no source),Initial Value Problem,0,,,,,,,,,
 Forcing Function,AM 20,(no source),,0,,,,,,,,,
-Fundamental Set of Solutions,AM 20,(no source),,1,2026-10-13,2026-10-13,56,,,,0.559,2026-10-14,1.29
+Fundamental Set of Solutions,AM 20,(no source),,1,2026-10-13,2026-10-13,57,,,,0.558,2026-10-14,1.29
 Fundamental Solutions,AM 20,(no source),,0,,,,,,,,,
 Homogeneous Linear ODE,AM 20,(no source),,0,,,,,,,,,
-ODE,AM 20,(no source),Differential Equation,1,2026-10-14,2026-10-14,55,,,,0.612,2026-10-17,2.31
-Linear ODE,AM 20,(no source),ODE,4,2026-10-14,2026-10-18,51,,,,0.805,2026-11-03,16.18
-Canonical Form of a First-Order Linear ODE,AM 20,AM20 Lecture3,Linear ODE,2,2026-10-14,2026-10-14,55,,,,0.612,2026-10-17,2.31
+ODE,AM 20,(no source),Differential Equation,1,2026-10-14,2026-10-14,56,,,,0.61,2026-10-17,2.31
+Linear ODE,AM 20,(no source),ODE,4,2026-10-14,2026-10-18,52,,,,0.804,2026-11-03,16.18
+Canonical Form of a First-Order Linear ODE,AM 20,AM20 Lecture3,Linear ODE,2,2026-10-14,2026-10-14,56,,,,0.61,2026-10-17,2.31
 Natural logarithm,(none),(no source),,0,,,,,,,,,
-Integrating-Factor,AM 20,(no source),Canonical Form of a First-Order Linear ODE; Natural logarithm,3,2026-10-13,2026-10-14,55,,,,0.675,2026-10-19,4.55
-Linear Independence,AM 20,(no source),,1,2026-10-13,2026-10-13,56,,,,0.559,2026-10-14,1.29
+Integrating-Factor,AM 20,(no source),Canonical Form of a First-Order Linear ODE; Natural logarithm,3,2026-10-13,2026-10-14,56,,,,0.673,2026-10-19,4.55
+Linear Independence,AM 20,(no source),,1,2026-10-13,2026-10-13,57,,,,0.558,2026-10-14,1.29
 Linear Operator Theory,AM 20,(no source),,0,,,,,,,,,
-Equilibrium Solution,(none),(no source),Differential Equation,2,2026-10-12,2026-10-18,51,,,,0.816,2026-11-05,18.17
-Chain Rule,(none),(no source),Derivative,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
+Equilibrium Solution,(none),(no source),Differential Equation,2,2026-10-12,2026-10-18,52,,,,0.814,2026-11-05,18.17
+Chain Rule,(none),(no source),Derivative,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
 U Substitution,(none),(no source),Chain Rule,0,,,,,,,,,
-Separable Equation,AM 20,AM20 Lecture4,U Substitution,1,2026-10-12,2026-10-12,57,,,,0.608,2026-10-15,2.31
+Separable Equation,AM 20,AM20 Lecture4,U Substitution,1,2026-10-12,2026-10-12,58,,,,0.607,2026-10-15,2.31
 Logistic-Growth,AM 20,(no source),Equilibrium Solution; Separable Equation,0,,,,,,,,,
 Second Order ODE,AM 20,(no source),,0,,,,,,,,,
 Spring Mass Dashpot,AM 20,(no source),,0,,,,,,,,,
 Superposition Principle,AM 20,(no source),,0,,,,,,,,,
 Vector Space,AM 20,(no source),,0,,,,,,,,,
-Wronskian,AM 20,(no source),,1,2026-10-13,2026-10-13,56,,,,0.61,2026-10-15,2.31
-Bisection Method,AM 20,AM20 L1 Supplementary Problems,Function; Real numbers,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
-Order and Variables of an ODE,AM 20,AM20 L1 Supplementary Problems,Derivative,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
-Separation of Variables,AM 20,AM20 L1 Supplementary Problems,Equilibrium Solution; Natural logarithm,2,2026-10-14,2026-10-18,51,,,,0.79,2026-11-01,13.83
-Second Law of Motion,(none),(no source),Derivative,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
-Terminal Velocity,AM 20,AM20 L1 Supplementary Problems,Second Law of Motion,2,2026-10-12,2026-10-18,51,,,,0.816,2026-11-05,18.17
-Verifying a Solution to an ODE,AM 20,AM20 L1 Supplementary Problems,Chain Rule,2,2026-10-12,2026-10-18,51,,,,0.816,2026-11-05,18.17
-General Solution,AM 20,AM20 Lecture1,Separation of Variables,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
+Wronskian,AM 20,(no source),,1,2026-10-13,2026-10-13,57,,,,0.608,2026-10-15,2.31
+Bisection Method,AM 20,AM20 L1 Supplementary Problems,Function; Real numbers,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
+Order and Variables of an ODE,AM 20,AM20 L1 Supplementary Problems,Derivative,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
+Separation of Variables,AM 20,AM20 L1 Supplementary Problems,Equilibrium Solution; Natural logarithm,2,2026-10-14,2026-10-18,52,,,,0.789,2026-11-01,13.83
+Second Law of Motion,(none),(no source),Derivative,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
+Terminal Velocity,AM 20,AM20 L1 Supplementary Problems,Second Law of Motion,2,2026-10-12,2026-10-18,52,,,,0.814,2026-11-05,18.17
+Verifying a Solution to an ODE,AM 20,AM20 L1 Supplementary Problems,Chain Rule,2,2026-10-12,2026-10-18,52,,,,0.814,2026-11-05,18.17
+General Solution,AM 20,AM20 Lecture1,Separation of Variables,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
 Nonlinear ODE,(none),(no source),Linear ODE,0,,,,,,,,,
 Linearization,AM 20,AM20 Lecture2,Nonlinear ODE,0,,,,,,,,,
-Order of a Differential Equation,AM 20,AM20 Lecture2,ODE,2,2026-10-12,2026-10-18,51,,,,0.816,2026-11-05,18.17
+Order of a Differential Equation,AM 20,AM20 Lecture2,ODE,2,2026-10-12,2026-10-18,52,,,,0.815,2026-11-05,18.17
 Partial Differential Equation (PDE),AM 20,AM20 Lecture2,ODE,0,,,,,,,,,
 Scalar vs System of Differential Equations,AM 20,AM20 Lecture2,ODE,0,,,,,,,,,
 Time-Invariant vs Time-Varying,AM 20,AM20 Lecture2,Order of a Differential Equation,0,,,,,,,,,
@@ -56,12 +56,12 @@ Leibniz Notation for Higher Derivatives,AM 20,AM20 Lecture2 Notation,Derivative,
 Velocity,(none),(no source),,0,,,,,,,,,
 "Position, Velocity and Acceleration",AM 20,AM20 Lecture2 Notation,Leibniz Notation for Higher Derivatives; Velocity,0,,,,,,,,,
 Choosing the Unknown Changes the Order,AM 20,AM20 Lecture2 Notation,"Order of a Differential Equation; Position, Velocity and Acceleration",0,,,,,,,,,
-Constant-Coefficient Linear ODE General Solution,AM 20,AM20 Lecture3,Integrating-Factor,1,2026-10-14,2026-10-14,55,,,,0.612,2026-10-17,2.31
+Constant-Coefficient Linear ODE General Solution,AM 20,AM20 Lecture3,Integrating-Factor,1,2026-10-14,2026-10-14,56,,,,0.61,2026-10-17,2.31
 Interval of Validity (First-Order Linear ODE),AM 20,AM20 Lecture3 p.5-6,Canonical Form of a First-Order Linear ODE,0,,,,,,,,,
 Quadratic Equation,(none),(no source),,0,,,,,,,,,
 Interval of Validity (Separable Equation),AM 20,AM20 Lecture4 p.3-5,Separable Equation; Quadratic Equation,0,,,,,,,,,
 Rate Balance (Inflow Minus Outflow),AM 20,AM20 Lecture5,Derivative,0,,,,,,,,,
-Autonomous vs Non-Autonomous ODE,AM 20,AM20 Lecture5 p.4-5,ODE,1,2026-10-12,2026-10-12,57,,,,0.608,2026-10-15,2.31
+Autonomous vs Non-Autonomous ODE,AM 20,AM20 Lecture5 p.4-5,ODE,1,2026-10-12,2026-10-12,58,,,,0.607,2026-10-15,2.31
 Recognizing Which Solution Method Applies,AM 20,AM20 Lecture5 p.5-6,Integrating-Factor,0,,,,,,,,,
 Complex numbers,(none),(no source),Real numbers,0,,,,,,,,,
 Complex Conjugate and Modulus,AM 20,AM20 Review1 Complex Numbers,Complex numbers,0,,,,,,,,,
@@ -95,28 +95,88 @@ Symmetric Matrix Eigenvalues,AM 20,AM20 Review5 Eigenvalues,Characteristic Equat
 Three Cases for Eigenvalues and Eigenvectors,AM 20,AM20 Review5 Eigenvalues,Characteristic Equation; Finding Eigenvectors Procedure,0,,,,,,,,,
 Trace and Determinant Shortcut for Two by Two Matrices,AM 20,AM20 Review5 Eigenvalues,Characteristic Equation; Determinant,0,,,,,,,,,
 Triangular Matrix Eigenvalues,AM 20,AM20 Review5 Eigenvalues,Eigenvalue and Eigenvector Definition; Determinant,0,,,,,,,,,
-Basic Derivative Formulas,AM 20,AM20 Review6 Derivative Formulas,Derivative,1,2026-10-12,2026-10-12,57,0.3,2026-10-14,2.31,,,
+Basic Derivative Formulas,AM 20,AM20 Review6 Derivative Formulas,Derivative,1,2026-10-12,2026-10-12,58,0.3,2026-10-14,2.31,,,
 Partial Derivatives,AM 20,AM20 Review6 Derivative Formulas,Derivative,0,,,,,,,,,
 Product Rule (Calculus),(none),(no source),Derivative,0,,,,,,,,,
 Recurring Derivative Products,AM 20,AM20 Review6 Derivative Formulas,Product Rule (Calculus); Chain Rule; Basic Derivative Formulas,0,,,,,,,,,
-Antiderivative,(none),(no source),,1,2026-10-14,2026-10-14,55,,,,0.612,2026-10-17,2.31
+Antiderivative,(none),(no source),,1,2026-10-14,2026-10-14,56,,,,0.61,2026-10-17,2.31
 Basic Antiderivatives,AM 20,AM20 Review7 Integration Formulas,Antiderivative,0,,,,,,,,,
 Integrals,(none),(no source),,0,,,,,,,,,
 Integration By Parts,(none),(no source),Integrals,0,,,,,,,,,
 Exponential Times Trigonometric Integrals,AM 20,AM20 Review7 Integration Formulas,Integration By Parts,0,,,,,,,,,
 Improper Integrals,AM 20,AM20 Review7 Integration Formulas,,0,,,,,,,,,
-Partial Fractions,AM 20,AM20 Review7 Integration Formulas,,0,,,,,,,,,
+Quadratic formula and the discriminant,AM 20,Review 01; Exam 1/Practice Exam 1 formula box,,0,,,,,,,,,
+Partial Fractions,AM 20,AM20 Review7 Integration Formulas,Quadratic formula and the discriminant,0,,,,,,,,,
 System of Differential Equations,AM 20,Boyce 1.1-1.3 Introduction,ODE,0,,,,,,,,,
-Homogeneous Equation (First Order),AM 20,Boyce 2.2 Separable Equations,Separable Equation,2,2026-10-14,2026-10-14,55,,,,0.612,2026-10-17,2.31
+Homogeneous Equation (First Order),AM 20,Boyce 2.2 Separable Equations,Separable Equation,2,2026-10-14,2026-10-14,56,,,,0.61,2026-10-17,2.31
 Velocity Chain Rule Substitution,AM 20,Boyce 2.3 Modeling,Chain Rule,0,,,,,,,,,
 Escape Velocity,AM 20,Boyce 2.3 Modeling,Velocity Chain Rule Substitution; Separable Equation,0,,,,,,,,,
 Torricelli's Law,AM 20,Boyce 2.3 Modeling,Rate Balance (Inflow Minus Outflow),0,,,,,,,,,
 Bernoulli Equation,AM 20,Boyce 2.4 Linear vs Nonlinear,Linear ODE; Integrating-Factor,0,,,,,,,,,
 Discontinuous Coefficients,AM 20,Boyce 2.4 Linear vs Nonlinear,Integrating-Factor; Linear ODE,0,,,,,,,,,
 Interval of Existence (Nonlinear ODE),AM 20,Boyce 2.4 Linear vs Nonlinear,Nonlinear ODE; Existence and Uniqueness,0,,,,,,,,,
-Asymptotic Stability,(none),(no source),Equilibrium Solution,1,2026-10-18,2026-10-18,51,,,,0.618,2026-10-20,2.31
+Asymptotic Stability,(none),(no source),Equilibrium Solution,1,2026-10-18,2026-10-18,52,,,,0.617,2026-10-20,2.31
 Bifurcation,AM 20,Boyce 2.5 Autonomous Equations,Equilibrium Solution; Asymptotic Stability,0,,,,,,,,,
 Critical Threshold Model,AM 20,Boyce 2.5 Autonomous Equations,Logistic-Growth; Asymptotic Stability,0,,,,,,,,,
 Logistic Growth with a Threshold,AM 20,Boyce 2.5 Autonomous Equations,Critical Threshold Model; Logistic-Growth,0,,,,,,,,,
 Semistable Equilibrium,AM 20,Boyce 2.5 Autonomous Equations,Equilibrium Solution; Asymptotic Stability,0,,,,,,,,,
 Exact Equation,AM 20,Boyce 2.6 Exact Equations,Separable Equation,0,,,,,,,,,
+Derivative rules,AM 20,Review 06,,0,,,,,,,,,
+Differential equation; independent vs dependent variable,AM 20,"L1 sections 1.1, 1.3",Derivative rules,0,,,,,,,,,
+"Classify, ODE or PDE, order, linear or nonlinear",AM 20,L2,Differential equation; independent vs dependent variable,0,,,,,,,,,
+Autonomous vs non-autonomous,AM 20,L5 section 5.4,"Classify, ODE or PDE, order, linear or nonlinear",0,,,,,,,,,
+Direction field and equilibrium,AM 20,L1 section 1.4,Differential equation; independent vs dependent variable,0,,,,,,,,,
+Equilibria and their stability (autonomous first order),AM 20,"L1 P5, P9; L5 P2, P7, P10",Direction field and equilibrium; Autonomous vs non-autonomous,0,,,,,,,,,
+Solving for the constants (small linear systems),AM 20,Review 04,,0,,,,,,,,,
+Initial value problem and general solution,AM 20,"L1, L3, L7",Differential equation; independent vs dependent variable; Solving for the constants (small linear systems),0,,,,,,,,,
+Build an ODE from a description (modeling),AM 20,"L1 section 1.2, L5 sections 5.1-5.3",Differential equation; independent vs dependent variable; Initial value problem and general solution,0,,,,,,,,,
+Verify a solution,AM 20,"L1, L10",Derivative rules; Differential equation; independent vs dependent variable,0,,,,,,,,,
+Choose a first-order method,AM 20,L5 section 5.5,"Classify, ODE or PDE, order, linear or nonlinear",0,,,,,,,,,
+"Integration, substitution and by parts",AM 20,Review 07,,0,,,,,,,,,
+"First-order linear, integrating factor",AM 20,L3,"Choose a first-order method; Integration, substitution and by parts",0,,,,,,,,,
+Separable equations,AM 20,L4,"Choose a first-order method; Integration, substitution and by parts; Quadratic formula and the discriminant",0,,,,,,,,,
+"2x2 matrices, determinant, inverse, eigenpairs",AM 20,"Review 03, 04, 05",Quadratic formula and the discriminant,0,,,,,,,,,
+"Second-order linear, canonical forms, homogeneous",AM 20,L7 sections 7.1-7.2,"Classify, ODE or PDE, order, linear or nonlinear; Initial value problem and general solution",0,,,,,,,,,
+Superposition,AM 20,"L7 Theorem 1, L8 Theorem 2","Second-order linear, canonical forms, homogeneous",0,,,,,,,,,
+Wronskian and fundamental set,AM 20,L8 section 8.3,"Superposition; 2x2 matrices, determinant, inverse, eigenpairs; Derivative rules",0,,,,,,,,,
+Reduction of order,AM 20,L10,"Wronskian and fundamental set; Verify a solution; First-order linear, integrating factor; Separable equations",0,,,,,,,,,
+"Characteristic equation, distinct real roots",AM 20,L7 section 7.4,"Second-order linear, canonical forms, homogeneous; Quadratic formula and the discriminant; Solving for the constants (small linear systems)",0,,,,,,,,,
+Structure of a non-homogeneous solution,AM 20,L11 Theorem 1,"Characteristic equation, distinct real roots; Superposition",0,,,,,,,,,
+Undetermined coefficients,AM 20,L11 section 11.2,Structure of a non-homogeneous solution,0,,,,,,,,,
+Interval of validity (linear first order),AM 20,"L3, L8 Theorem 1","First-order linear, integrating factor",0,,,,,,,,,
+Existence and uniqueness (second order),AM 20,L8 Theorem 1,"Second-order linear, canonical forms, homogeneous; Interval of validity (linear first order)",0,,,,,,,,,
+nth order linear theory,AM 20,L13 sections 13.1-13.2,Existence and uniqueness (second order); Wronskian and fundamental set,0,,,,,,,,,
+Linear dependence of functions,AM 20,L13 section 13.3-13.4,Solving for the constants (small linear systems); nth order linear theory,0,,,,,,,,,
+Complex numbers and Euler's formula,AM 20,Review 01,Quadratic formula and the discriminant,0,,,,,,,,,
+Complex roots,AM 20,L9 section 9.1,"Characteristic equation, distinct real roots; Complex numbers and Euler's formula",0,,,,,,,,,
+Repeated roots,AM 20,L9 section 9.2-9.3,"Characteristic equation, distinct real roots",0,,,,,,,,,
+"Roots of a polynomial, rational roots and synthetic division",AM 20,L14 section 14.2,Quadratic formula and the discriminant,0,,,,,,,,,
+"nth order constant coefficients, three cases",AM 20,L14,"nth order linear theory; Roots of a polynomial, rational roots and synthetic division; Complex roots; Repeated roots",0,,,,,,,,,
+"Laplace transform, definition and existence",AM 20,L15 sections 15.1-15.2,"Integration, substitution and by parts",0,,,,,,,,,
+Linearity of the transform,AM 20,L15 Theorem 2,"Laplace transform, definition and existence",0,,,,,,,,,
+Transforms from the definition,AM 20,L15 examples,"Laplace transform, definition and existence; Integration, substitution and by parts",0,,,,,,,,,
+Polynomial,(none),(no source),,0,,,,,,,,,
+Completing the Square,(none),L17 section 17.5,Polynomial; Quadratic Equation,0,,,,,,,,,
+Table of elementary transforms (L16 item numbers),AM 20,L16 section 16.2,Transforms from the definition,0,,,,,,,,,
+Inverse transform,AM 20,L16 section 16.3,Table of elementary transforms (L16 item numbers); Partial Fractions; Completing the Square,0,,,,,,,,,
+Transform of a derivative,AM 20,L16 Theorem 1,"Laplace transform, definition and existence; Linearity of the transform",0,,,,,,,,,
+Solve an IVP with the Laplace transform,AM 20,L16 Steps 1-6,Transform of a derivative; Inverse transform,0,,,,,,,,,
+Unit step function and piecewise functions,AM 20,L17 sections 17.1-17.2,"Laplace transform, definition and existence",0,,,,,,,,,
+Shift in t (step times shifted function),AM 20,L17 Theorem 1,Unit step function and piecewise functions; Table of elementary transforms (L16 item numbers),0,,,,,,,,,
+Shift in s,AM 20,L17 Theorem 2,Table of elementary transforms (L16 item numbers); Completing the Square,0,,,,,,,,,
+Higher-order equation to a first-order system,AM 20,L18 section 18.1,"Second-order linear, canonical forms, homogeneous; 2x2 matrices, determinant, inverse, eigenpairs",0,,,,,,,,,
+Superposition and Wronskian for systems; elimination,AM 20,L18 section 18.2,Superposition; Wronskian and fundamental set; Higher-order equation to a first-order system,0,,,,,,,,,
+"x'=Ax by eigenvalues, real distinct",AM 20,"L18 section 18.3, L19 section 19.1","2x2 matrices, determinant, inverse, eigenpairs; Superposition and Wronskian for systems; elimination",0,,,,,,,,,
+Complex eigenvalues,AM 20,L19 section 19.2,"x'=Ax by eigenvalues, real distinct; Complex numbers and Euler's formula",0,,,,,,,,,
+"Repeated eigenvalue, generalized eigenvector",AM 20,L19 section 19.3,"x'=Ax by eigenvalues, real distinct; Repeated roots",0,,,,,,,,,
+Phase plane and classification by trace and determinant,AM 20,"L18 section 18.4, L19 examples","x'=Ax by eigenvalues, real distinct; Complex eigenvalues; Repeated eigenvalue, generalized eigenvector",0,,,,,,,,,
+Linearization of a nonlinear equation,AM 20,L2 section 2.5,"Classify, ODE or PDE, order, linear or nonlinear; Derivative rules",0,,,,,,,,,
+Fundamental matrix,AM 20,L20 sections 20.1-20.2,"x'=Ax by eigenvalues, real distinct; 2x2 matrices, determinant, inverse, eigenpairs",0,,,,,,,,,
+Matrix exponential,AM 20,L20 section 20.3,Fundamental matrix,0,,,,,,,,,
+Non-homogeneous system by Laplace,AM 20,L20 section 20.4,"Matrix exponential; Solve an IVP with the Laplace transform; 2x2 matrices, determinant, inverse, eigenpairs",0,,,,,,,,,
+Exact equations,AM 20,L6,"Choose a first-order method; Integration, substitution and by parts",0,,,,,,,,,
+Integrating factor for exactness,AM 20,L6,Exact equations,0,,,,,,,,,
+"Run it backwards, equation from its solution or roots",AM 20,"L7 P5, L9 P8, L13 P9, L14 P8","Characteristic equation, distinct real roots; Complex roots; Repeated roots",0,,,,,,,,,
+Long-run behavior and which initial data decay,AM 20,"L7 P6, P8, P10; L9 P10; L14 P10","Characteristic equation, distinct real roots; Complex roots; Solving for the constants (small linear systems)",0,,,,,,,,,
+Abel's theorem,AM 20,L8 section 8.4,Wronskian and fundamental set,0,,,,,,,,,
+"Vibrations, quasi-period and resonance",AM 20,"L9 P9, L11 P10, L16 P10",Complex roots; Undetermined coefficients,0,,,,,,,,,

@@ -5,10 +5,14 @@ domain: stats
 course: "STAT 132"
 status: draft
 source: "DeGroot 8.1 Sampling Distributions p.464"
-prereqs:
-  - "[[Statistic (inference)]]"
+prereqs: ["[[Statistic (inference)]]", "[[Expectation and variance rules]]", "[[The distribution sheet]]", "[[Law of large numbers and central limit theorem]]"]
 mastery: 0
 retention_band: cold
+ontology_id: "STAT132.D1"
+kind: "concept"
+lectures: [7]
+formula: "Normal data: $\\bar X\\sim N(\\mu,\\sigma^2/n)$. Bernoulli: $\\sum X_i\\sim$ Binomial$(n,\\theta)$."
+certified: false
 ---
 # Sampling Distribution
 
