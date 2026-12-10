@@ -1050,11 +1050,11 @@ certified = false
 "Disc9 P3" = {g = '''Drugs A vs B, one-sided two-sample at 0.10''', go = ["R4"]}
 "HW1 P1" = {g = '''Gamma prior with given mean and variance: the pdf''', go = ["I4"]}
 "HW1 P2" = {g = '''Beta prior with given mean and variance: the pdf''', go = ["I4"]}
-"HW1 P3" = {g = '''60 heads in 1000: likelihood for $p$, sketch''', go = ["I3"]}
+"HW1 P3" = {g = '''60 heads in 100: likelihood for $p$, sketch''', go = ["I3"]}
 "HW1 P4" = {g = '''Poisson household sizes, 10 homes: likelihood for $\lambda$''', go = ["I3"]}
 "HW1 P5" = {g = '''Is a Normal(1,10) prior reasonable for a Poisson mean''', go = ["I4"]}
 "HW2 P1" = {g = '''Poisson with Gamma prior: posterior mean is $\gamma_n\bar X+(1-\gamma_n)\mu_0$, $\gamma_n\to1$''', go = ["B2"]}
-"HW2 P2" = {g = '''Exponential times, Gamma prior from mean 10.2 and variance 1, $n=10$, $\bar x=3$: Bayes estimate''', go = ["I4", "B2", "B3"]}
+"HW2 P2" = {g = '''Exponential times, Gamma prior from mean 0.2 and variance 1, $n=10$, $\bar x=3$: Bayes estimate''', go = ["I4", "B2", "B3"]}
 "HW2 P3" = {g = '''Normal, $\sigma^2=1$, $n=22$, $\bar x=32$, posterior $N(30,\frac1{30})$: recover the prior''', go = ["B2"]}
 "HW2 P4" = {g = '''Beta(2,200) prior, 3 of 100 faulty: posterior and its mean''', go = ["B2", "B3"]}
 "HW2 P5" = {g = '''$f(x\mid\theta)=\frac1{\theta^2}xe^{-x/\theta}$, data 2, 3, 4: MLE''', go = ["M1"]}

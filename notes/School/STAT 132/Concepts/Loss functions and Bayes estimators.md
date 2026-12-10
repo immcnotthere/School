@@ -49,7 +49,7 @@ generated_by: "ontology_render.py"
 
 - [[Bernoulli Bayes Estimate]]: Beta(0,0) prior, 22 of 40: squared-error Bayes estimate
 - [[Mean Time to Failure Estimate]]: Gamma(4,8.6) posterior: Bayes estimate of $1/\theta$
-- HW2 P2: Exponential times, Gamma prior from mean 10.2 and [[Variance (Math)|variance]] 1, $n=10$, $\bar x=3$: Bayes estimate
+- HW2 P2: Exponential times, Gamma prior from mean 0.2 and [[Variance (Math)|variance]] 1, $n=10$, $\bar x=3$: Bayes estimate
 - HW2 P4: Beta(2,200) prior, 3 of 100 faulty: posterior and its mean
 - Disc2 P5: Poisson defects 2, 2, 6, 0, 3 with Gamma(3,1): Bayes estimate
 

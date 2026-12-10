@@ -728,7 +728,7 @@
  "mappings": [
   {
    "concept": "STAT132.P1",
-   "note": "Inbox/Sum, product and sample notation.md",
+   "note": "School/STAT 132/Concepts/Sum, product and sample notation.md",
    "lectures": [
     1,
     2
@@ -747,7 +747,7 @@
   },
   {
    "concept": "STAT132.P2",
-   "note": "Inbox/Random variables, pmf, pdf, cdf.md",
+   "note": "School/STAT 132/Concepts/Random variables, pmf, pdf, cdf.md",
    "lectures": [
     1
    ],
@@ -767,7 +767,7 @@
   },
   {
    "concept": "STAT132.P3",
-   "note": "Inbox/Expectation and variance rules.md",
+   "note": "School/STAT 132/Concepts/Expectation and variance rules.md",
    "lectures": [
     1,
     12
@@ -785,7 +785,7 @@
   },
   {
    "concept": "STAT132.P4",
-   "note": "Inbox/The distribution sheet.md",
+   "note": "School/STAT 132/Concepts/The distribution sheet.md",
    "lectures": [
     1,
     3,
@@ -811,7 +811,7 @@
   },
   {
    "concept": "STAT132.P5",
-   "note": "Inbox/Law of large numbers and central limit theorem.md",
+   "note": "School/STAT 132/Concepts/Law of large numbers and central limit theorem.md",
    "lectures": [
     1,
     7
@@ -830,7 +830,7 @@
   },
   {
    "concept": "STAT132.P6",
-   "note": "Inbox/Standard normal table and quantiles.md",
+   "note": "School/STAT 132/Concepts/Standard normal table and quantiles.md",
    "lectures": [
     11,
     13,
@@ -845,7 +845,7 @@
   },
   {
    "concept": "STAT132.I1",
-   "note": "Inbox/Population, sample, parameter, statistic, estimator.md",
+   "note": "School/STAT 132/Concepts/Population, sample, parameter, statistic, estimator.md",
    "lectures": [
     1,
     2,
@@ -877,7 +877,7 @@
   },
   {
    "concept": "STAT132.I2",
-   "note": "Inbox/Frequentist vs Bayesian.md",
+   "note": "School/STAT 132/Concepts/Frequentist vs Bayesian.md",
    "lectures": [
     2
    ],
@@ -964,7 +964,7 @@
   },
   {
    "concept": "STAT132.B1",
-   "note": "Inbox/Posterior distribution and kernel matching.md",
+   "note": "School/STAT 132/Concepts/Posterior distribution and kernel matching.md",
    "lectures": [
     3
    ],
@@ -990,7 +990,7 @@
   },
   {
    "concept": "STAT132.B2",
-   "note": "Inbox/Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal).md",
+   "note": "School/STAT 132/Concepts/Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal).md",
    "lectures": [
     3
    ],
@@ -1038,7 +1038,7 @@
   },
   {
    "concept": "STAT132.B3",
-   "note": "Inbox/Loss functions and Bayes estimators.md",
+   "note": "School/STAT 132/Concepts/Loss functions and Bayes estimators.md",
    "lectures": [
     4
    ],
@@ -1070,7 +1070,7 @@
   },
   {
    "concept": "STAT132.M1",
-   "note": "Inbox/Maximum likelihood estimator.md",
+   "note": "School/STAT 132/Concepts/Maximum likelihood estimator.md",
    "lectures": [
     5
    ],
@@ -1104,7 +1104,7 @@
   },
   {
    "concept": "STAT132.M2",
-   "note": "Inbox/MLE edge case, support depends on theta.md",
+   "note": "School/STAT 132/Concepts/MLE edge case, support depends on theta.md",
    "lectures": [
     5,
     6
@@ -1129,7 +1129,7 @@
   },
   {
    "concept": "STAT132.M3",
-   "note": "Inbox/Invariance and consistency of the MLE.md",
+   "note": "School/STAT 132/Concepts/Invariance and consistency of the MLE.md",
    "lectures": [
     6
    ],
@@ -1213,7 +1213,7 @@
   },
   {
    "concept": "STAT132.D3",
-   "note": "Inbox/Joint distribution of the sample mean and sample variance.md",
+   "note": "School/STAT 132/Concepts/Joint distribution of the sample mean and sample variance.md",
    "lectures": [
     9
    ],
@@ -1271,7 +1271,7 @@
   },
   {
    "concept": "STAT132.C1",
-   "note": "Inbox/Confidence interval for a normal mean.md",
+   "note": "School/STAT 132/Concepts/Confidence interval for a normal mean.md",
    "lectures": [
     11
    ],
@@ -1303,7 +1303,7 @@
   },
   {
    "concept": "STAT132.C2",
-   "note": "Inbox/Interpreting a confidence interval.md",
+   "note": "School/STAT 132/Concepts/Interpreting a confidence interval.md",
    "lectures": [
     11
    ],
@@ -1325,7 +1325,7 @@
   },
   {
    "concept": "STAT132.C3",
-   "note": "Inbox/Pivotal quantity and the CI for a variance.md",
+   "note": "School/STAT 132/Concepts/Pivotal quantity and the CI for a variance.md",
    "lectures": [
     11
    ],
@@ -1351,7 +1351,7 @@
   },
   {
    "concept": "STAT132.C4",
-   "note": "Inbox/Bayesian credible interval.md",
+   "note": "School/STAT 132/Concepts/Bayesian credible interval.md",
    "lectures": [
     11
    ],
@@ -1370,7 +1370,7 @@
   },
   {
    "concept": "STAT132.E1",
-   "note": "Inbox/Unbiased estimator and bias.md",
+   "note": "School/STAT 132/Concepts/Unbiased estimator and bias.md",
    "lectures": [
     12
    ],
@@ -1396,7 +1396,7 @@
   },
   {
    "concept": "STAT132.E2",
-   "note": "Inbox/Mean squared error and the bias-variance decomposition.md",
+   "note": "School/STAT 132/Concepts/Mean squared error and the bias-variance decomposition.md",
    "lectures": [
     12
    ],
@@ -1419,7 +1419,7 @@
   },
   {
    "concept": "STAT132.T1",
-   "note": "Inbox/Null and alternative, simple and composite, one and two-sided.md",
+   "note": "School/STAT 132/Concepts/Null and alternative, simple and composite, one and two-sided.md",
    "lectures": [
     13
    ],
@@ -1463,7 +1463,7 @@
   },
   {
    "concept": "STAT132.T3",
-   "note": "Inbox/Type I and II error, power function, level and size.md",
+   "note": "School/STAT 132/Concepts/Type I and II error, power function, level and size.md",
    "lectures": [
     13,
     14
@@ -1518,7 +1518,7 @@
   },
   {
    "concept": "STAT132.T5",
-   "note": "Inbox/Confidence intervals and tests are the same thing.md",
+   "note": "School/STAT 132/Concepts/Confidence intervals and tests are the same thing.md",
    "lectures": [
     13
    ],
@@ -1537,7 +1537,7 @@
   },
   {
    "concept": "STAT132.N1",
-   "note": "Inbox/Minimize a alpha plus b beta, likelihood ratio test.md",
+   "note": "School/STAT 132/Concepts/Minimize a alpha plus b beta, likelihood ratio test.md",
    "lectures": [
     14
    ],
@@ -1554,7 +1554,7 @@
   },
   {
    "concept": "STAT132.N2",
-   "note": "Inbox/Most powerful test at level alpha_0 (Neyman-Pearson).md",
+   "note": "School/STAT 132/Concepts/Most powerful test at level alpha_0 (Neyman-Pearson).md",
    "lectures": [
     14
    ],
@@ -1574,7 +1574,7 @@
   },
   {
    "concept": "STAT132.R1",
-   "note": "Inbox/One-sample t test.md",
+   "note": "School/STAT 132/Concepts/One-sample t test.md",
    "lectures": [
     15
    ],
@@ -1599,7 +1599,7 @@
   },
   {
    "concept": "STAT132.R2",
-   "note": "Inbox/Bracket a p-value from the t table.md",
+   "note": "School/STAT 132/Concepts/Bracket a p-value from the t table.md",
    "lectures": [
     15
    ],
@@ -1631,7 +1631,7 @@
   },
   {
    "concept": "STAT132.R4",
-   "note": "Inbox/Two-sample t test (equal variances).md",
+   "note": "School/STAT 132/Concepts/Two-sample t test (equal variances).md",
    "lectures": [
     16
    ],
@@ -1660,7 +1660,7 @@
   },
   {
    "concept": "STAT132.Q1",
-   "note": "Inbox/Chi-square goodness-of-fit test.md",
+   "note": "School/STAT 132/Concepts/Chi-square goodness-of-fit test.md",
    "lectures": [
     17
    ],
@@ -1685,7 +1685,7 @@
   },
   {
    "concept": "STAT132.Q2",
-   "note": "Inbox/Chi-square test of independence (contingency table).md",
+   "note": "School/STAT 132/Concepts/Chi-square test of independence (contingency table).md",
    "lectures": [
     17
    ],
@@ -1702,7 +1702,7 @@
   },
   {
    "concept": "STAT132.H1",
-   "note": "Inbox/Bayesian test with costs w0 and w1.md",
+   "note": "School/STAT 132/Concepts/Bayesian test with costs w0 and w1.md",
    "lectures": [
     18
    ],
@@ -1724,7 +1724,7 @@
   },
   {
    "concept": "STAT132.P7",
-   "note": "Inbox/Bayes' rule for events.md",
+   "note": "School/STAT 132/Concepts/Bayes' rule for events.md",
    "lectures": [
     1
    ],
@@ -1741,7 +1741,7 @@
   },
   {
    "concept": "STAT132.D5",
-   "note": "Inbox/Build a chi-square or t variable and read probabilities.md",
+   "note": "School/STAT 132/Concepts/Build a chi-square or t variable and read probabilities.md",
    "lectures": [
     8,
     9,
@@ -1772,7 +1772,7 @@
   },
   {
    "concept": "STAT132.C5",
-   "note": "Inbox/Sample size for a confidence interval.md",
+   "note": "School/STAT 132/Concepts/Sample size for a confidence interval.md",
    "lectures": [
     11
    ],
@@ -1789,7 +1789,7 @@
   },
   {
    "concept": "STAT132.X1",
-   "note": "Inbox/Normal-gamma prior (mean and precision both unknown).md",
+   "note": "School/STAT 132/Concepts/Normal-gamma prior (mean and precision both unknown).md",
    "lectures": [],
    "lecture_statements": [],
    "guide_items": [],
@@ -1808,7 +1808,7 @@
   },
   {
    "concept": "STAT132.X2",
-   "note": "Inbox/Improper priors and the posterior predictive.md",
+   "note": "School/STAT 132/Concepts/Improper priors and the posterior predictive.md",
    "lectures": [],
    "lecture_statements": [],
    "guide_items": [],
@@ -1829,7 +1829,7 @@
   },
   {
    "concept": "STAT132.X3",
-   "note": "Inbox/Numerical MLE (Newton's method, EM).md",
+   "note": "School/STAT 132/Concepts/Numerical MLE (Newton's method, EM).md",
    "lectures": [],
    "lecture_statements": [],
    "guide_items": [],
@@ -1845,7 +1845,7 @@
   },
   {
    "concept": "STAT132.X4",
-   "note": "Inbox/Welch approximation (unequal variances).md",
+   "note": "School/STAT 132/Concepts/Welch approximation (unequal variances).md",
    "lectures": [],
    "lecture_statements": [],
    "guide_items": [],
@@ -1873,7 +1873,7 @@
   },
   {
    "concept": "STAT132.D6",
-   "note": "Inbox/Sample size from a sampling distribution.md",
+   "note": "School/STAT 132/Concepts/Sample size from a sampling distribution.md",
    "lectures": [
     7
    ],
@@ -1896,7 +1896,7 @@
   },
   {
    "concept": "STAT132.K1",
-   "note": "Inbox/Proofs given in class.md",
+   "note": "School/STAT 132/Concepts/Proofs given in class.md",
    "lectures": [
     9,
     10,
@@ -4664,7 +4664,7 @@
    ]
   },
   "HW1 P3": {
-   "given": "60 heads in 1000: likelihood for $p$, sketch",
+   "given": "60 heads in 100: likelihood for $p$, sketch",
    "go": [
     "STAT132.I3"
    ]
@@ -4688,7 +4688,7 @@
    ]
   },
   "HW2 P2": {
-   "given": "Exponential times, Gamma prior from mean 10.2 and variance 1, $n=10$, $\\bar x=3$: Bayes estimate",
+   "given": "Exponential times, Gamma prior from mean 0.2 and variance 1, $n=10$, $\\bar x=3$: Bayes estimate",
    "go": [
     "STAT132.I4",
     "STAT132.B2",

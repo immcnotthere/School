@@ -1,0 +1,288 @@
+# STAT 132 solution-method tree. Parsed by System/scripts/decompose.py.
+# A path code is NODE.letter.roman, e.g. 8.6.b.i = one-sample t test, lower-tailed, decide by critical value.
+# Lines: @family N name | @node CODE [TERM IDS] name | E0/E1..: equation ## why | cue: | axis: opt || opt | trap:
+# axis options start with their letter (a, b, ...) or roman numeral (i, ii, ...).
+
+@family 1 Probability floor
+@node 1.1 [P7] Bayes rule for events
+E0: P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)} ## template
+E1: \text{name }A\text{ (cause) and }B\text{ (what was observed)} ## sort the givens
+E2: P(B)=P(B\mid A)P(A)+P(B\mid A^c)P(A^c) ## total probability
+E3: P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} ## divide
+cue: a base rate plus an imperfect test or machine; "given that it was flagged / defective"
+axis: a two causes (A vs not A) || b several causes (a partition, e.g. machines)
+trap: the denominator is P(B), not P(B given A)
+
+@node 1.2 [P4 P2] Exact probability from a named distribution
+E0: P(X\in A)=\sum_{x\in A}f(x)\ \text{or}\ \int_A f(x)\,dx ## template
+cue: a fully specified distribution and an event about X (no unknown parameter to estimate)
+axis: a Binomial pmf or tail sum || b Normal via standardizing and the Phi table || c other sheet distribution (Poisson, Exponential, Gamma cdf)
+
+@node 1.3 [P3] Expectation and variance algebra
+E0: E[aX+b]=aE[X]+b,\ \operatorname{Var}(aX+b)=a^2\operatorname{Var}X,\ \operatorname{Var}\sum X_i=\sum\operatorname{Var}X_i ## template (independent)
+cue: "find the mean / variance of" a combination of random variables
+axis: a linear combination of independent variables || b a moment by integrating x^k f(x)
+
+@family 2 Likelihood and prior
+@node 2.1 [I3] Write the likelihood
+E0: L(\theta)=\prod_{i=1}^n f(x_i\mid\theta) ## template
+E1: f(x_i\mid\theta)\text{ from the distribution sheet} ## pick the family
+E2: \prod\theta^{x_i}=\theta^{\sum x_i},\ \prod e^{-\theta x_i}=e^{-\theta\sum x_i} ## collect powers into sums
+E3: \times\,\mathbf 1\{\theta\ \text{in the allowed range}\} ## only if the support depends on theta
+cue: "write the likelihood", data values plus a model with one unknown parameter
+axis: a discrete family || b continuous family || c support depends on theta (indicator)
+axis: i write L || ii also sketch it or locate its peak
+trap: the likelihood is a function of theta with the data fixed, not a pdf in theta
+
+@node 2.2 [I4] Build or judge a prior
+E0: \pi(\theta)\ \text{a pdf on the parameter space}\ \Theta ## template
+cue: "determine the prior pdf", "is this a reasonable prior", prior given by its mean and variance
+axis: a Gamma from mean m and variance v: beta=m/v, alpha=m beta || b Beta from mean m and variance v: alpha+beta=m(1-m)/v - 1 || c discrete prior on the listed values || d no information: Uniform(0,1)=Beta(1,1) || e judge a prior: its support must equal Theta || f prior mean or variance by integration
+trap: Beta variance is m(1-m)/(alpha+beta+1), with the +1
+
+@family 3 Bayesian estimation
+@node 3.1 [B1] Posterior by kernel matching
+E0: \pi(\theta\mid x)\propto f_n(x\mid\theta)\,\pi(\theta) ## template
+E1: f_n(x\mid\theta)\ \text{(node 2.1)} ## likelihood
+E2: f_n(x\mid\theta)\pi(\theta) ## multiply by the prior
+E3: \text{drop every factor without }\theta ## proportionality
+E4: \theta^{a-1}(1-\theta)^{b-1}\to\text{Beta},\ \theta^{a-1}e^{-b\theta}\to\text{Gamma},\ e^{-(\theta-m)^2/2v}\to N ## match the kernel
+cue: "find the posterior distribution", a prior and data
+axis: a Beta kernel || b Gamma kernel || c Normal kernel || d discrete prior (normalize by the sum)
+
+@node 3.2 [B2] Conjugate update
+E0: \text{prior parameters}+\text{data summary}\to\text{posterior parameters} ## template
+cue: prior family matches the data family (Beta with 0/1 data, Gamma with counts or waiting times, Normal with normal data and known variance)
+axis: a Beta-Bernoulli: Beta(alpha+sum x, beta+n-sum x) || b Gamma-Poisson: Gamma(alpha+sum x, beta+n) || c Gamma-Exponential: Gamma(alpha+n, beta+sum x) || d Normal-Normal: mu1=(s2 mu0+n v0 xbar)/(s2+n v0), v1=s2 v0/(s2+n v0)
+axis: i forward: posterior from prior and data || ii backward: recover the prior from the posterior || iii structure: weighted average, limit as n grows, or a bound
+trap: Exponential data adds n to alpha and the SUM to beta; Poisson does the reverse
+
+@node 3.3 [B3] Bayes estimator
+E0: \delta^*(x)=\arg\min_a E[L(\theta,a)\mid x] ## template
+E1: \text{posterior (3.1 or 3.2)} ## first get the posterior
+E2: \text{squared error}\Rightarrow E(\theta\mid x);\ \text{absolute error}\Rightarrow\text{median} ## the loss picks the summary
+cue: "Bayes estimate / estimator", "squared error loss", "absolute error loss"
+axis: a squared error: posterior mean || b absolute error: posterior median || c estimate a function g(theta): E[g(theta) given x] by an integral
+
+@node 3.4 [X2] Predictive density and improper priors (Tier D)
+cue: "predict the next observation", a prior like 1/theta that does not integrate
+axis: a posterior predictive: integral of f(x_new given theta) times the posterior || b improper prior to posterior
+
+@node 3.5 [X1] Normal-gamma prior, mean and precision unknown (Tier D)
+cue: a prior on BOTH mu and sigma^2 (hyperparameters mu0, lambda0, alpha0, beta0)
+axis: a posterior hyperparameters || b marginal t for mu and its interval || c probability about sigma via 2 beta1 tau ~ chi-square
+
+@family 4 Maximum likelihood
+@node 4.1 [M1] Calculus MLE
+E0: \hat\theta=\arg\max_\theta\ell(\theta),\ \ell=\log L ## template
+E1: L(\theta)\ \text{(node 2.1)} ## likelihood
+E2: \ell(\theta)=\log L ## logs turn products into sums
+E3: \ell^\prime(\theta)=0 ## stationary point
+E4: \hat\theta=\dots ## solve
+E5: \ell^{\prime\prime}<0\ \text{and check the boundary of }\Theta ## confirm a maximum
+cue: "find the MLE", a smooth pdf whose support does not depend on theta
+axis: a one parameter || b two parameters (set both partial derivatives to 0)
+
+@node 4.2 [M2] Support-boundary MLE (no derivative)
+E0: L(\theta)\propto\theta^{-n}\,\mathbf 1\{\theta\ge\max x_i\}\ \text{is monotone, so the MLE is an endpoint} ## template
+cue: Uniform, or any pdf whose range involves theta
+axis: a upper bound only: max X || b both endpoints: (min X, max X)
+trap: setting the derivative to zero gives nothing here
+
+@node 4.3 [M1] Finite parameter space
+E0: \hat\theta=\arg\max_{\theta\in\{\theta_1,\dots\}}L(\theta) ## compare L at each allowed value
+cue: Theta is a short list of values
+
+@node 4.4 [M3] Invariance: MLE of g(theta)
+E0: \widehat{g(\theta)}=g(\hat\theta) ## template
+cue: "MLE of the median / mean / quantile / 1 over theta"
+axis: a function of one parameter || b quantile or median of the fitted distribution
+
+@node 4.5 [X3] Numerical MLE (Tier D)
+axis: a Newton step alpha1 = alpha0 - l'(alpha0)/l''(alpha0) || b EM: E-step then M-step
+
+@family 5 Sampling distributions
+@node 5.1 [D1 P5] Distribution of a mean or a sum
+E0: \bar X\sim N(\mu,\tfrac{\sigma^2}{n})\ \text{(normal)};\ \sum X_i\sim\text{Bin}(n,p);\ \sum X_i\sim\text{Gamma}(n,\lambda)\ \text{(exponential)} ## template
+cue: "sampling distribution of", "distribution of the sample mean / proportion / sum"
+axis: a exact normal || b binomial count or proportion || c gamma sum of exponentials || d CLT approximation
+
+@node 5.2 [D1 M2] Distribution of the maximum
+E0: P(\max X_i\le t)=F(t)^n=(t/\theta)^n\ \text{for Uniform}(0,\theta) ## template
+cue: max of the sample, Uniform(0, theta)
+axis: i CDF and pdf || ii mean and variance || iii a probability statement about the max
+
+@node 5.3 [D2 D5] Build or use a chi-square variable
+E0: \sum_{j=1}^m Z_j^2\sim\chi^2_m\ \text{for independent } Z_j\sim N(0,1) ## template
+E1: Z_j=\frac{\text{sum}}{\sqrt{\text{its variance}}} ## standardize each piece
+E2: \sum Z_j^2 ## square and add
+E3: m=\text{number of independent squared standard normals} ## count df
+cue: sums of squares of normals, "distance from the origin", "find c so cY is chi-square"
+axis: a find c and df so cY is chi-square || b probability or quantile from the chi-square table || c chi-square to Gamma: cX ~ Gamma(m/2, 1/(2c)) || d moments, mode, or related (mean m, var 2m, chi mean) || e CLT approximation for large df
+
+@node 5.4 [D3 D5] Variance estimator to chi-square
+E0: \frac{\sum(X_i-\mu)^2}{\sigma^2}\sim\chi^2_n;\quad\frac{\sum(X_i-\bar X)^2}{\sigma^2}=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1} ## template
+E1: \text{multiply the event through by } n/\sigma^2\ \text{(or }(n-1)/\sigma^2) ## make the chi-square appear
+E2: \text{read the table} ## probability, or scan rows for n
+cue: an event about a variance estimate divided by sigma^2
+axis: a mu known (n df) || b mu estimated by Xbar (n-1 df)
+axis: i the distribution || ii a probability || iii the smallest n (scan the table)
+trap: mu known gives n df; estimating mu costs one
+
+@node 5.5 [D3] Proofs about Xbar and S^2
+cue: "show that", "prove" with normal samples
+axis: a Xbar is normal || b sum of squared deviations is chi-square n-1 || c Xbar and S^2 are independent
+
+@node 5.6 [D4 D5] Build or use a t variable
+E0: \frac{Z}{\sqrt{Y/m}}\sim t_m;\quad\frac{\sqrt n(\bar X-\mu)}{S}\sim t_{n-1} ## template
+E1: Z=\frac{\text{normal combination}}{\sqrt{\text{variance}}} ## numerator
+E2: Y=\sum(\text{other }X_j)^2\sim\chi^2_m ## denominator, independent pieces
+E3: \frac{Z}{\sqrt{Y/m}}\ \text{then match constants} ## solve for c
+cue: normal over root of sum of squares; Xbar with S in place of sigma
+axis: a find c and df || b probability, percentile or quantile from the t table || c t moments (mean 0, variance m/(m-2)) || d derive the t pdf (Tier D)
+
+@node 5.7 [D6] Sample size from a sampling distribution
+E0: \text{probability or MSE condition in }n\ \Rightarrow\ \text{solve, round UP} ## template
+cue: "how large must n be so that P(...) >= 0.95" or "E|Xbar - mu|^2 <= eps"
+axis: a P(|Xbar-mu|<=d) >= gamma, normal || b E|Xbar-mu|^2 <= eps (Bernoulli: worst case p=1/2) || c Uniform max: 1-0.9^n || d mean and sd precision together
+
+@node 5.8 [D1] Distribution of a transformed estimator or pivot ratio
+E0: P(g(T)\le t)=P(T\ \text{on the other side of }g^{-1}(t))\ \text{when }g\text{ decreases} ## template
+cue: estimator is 1/T, n/T, or a/(b+T) of a gamma T
+axis: a CDF of the transformed estimator via the Gamma cdf || b probability that thetahat/theta lands in a band (pivot)
+
+@family 6 Interval estimation
+@node 6.1 [C1] Confidence interval for a normal mean
+E0: \bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\ (\sigma\text{ known});\quad\bar x\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n}\ (\sigma\text{ unknown}) ## template
+E1: \text{pick }z\text{ or }t\ \text{from whether }\sigma\text{ is given} ## the fork
+E2: \text{quantile from the table at }1-\alpha/2 ## both tails share alpha
+E3: \text{half-width}=\text{quantile}\times\text{SE} ## margin
+cue: "confidence interval for mu", normal data
+axis: a sigma known (z) || b sigma unknown (t)
+axis: i numeric interval || ii derive or prove the coverage || iii length or expected length
+trap: data given but no sigma means t with n-1 df
+
+@node 6.2 [C3] Confidence interval for a variance
+E0: \left(\frac{(n-1)s^2}{\chi^2_{n-1,1-\alpha/2}},\ \frac{(n-1)s^2}{\chi^2_{n-1,\alpha/2}}\right) ## template
+E1: \chi^2_{n-1,\alpha/2}\le\frac{(n-1)S^2}{\sigma^2}\le\chi^2_{n-1,1-\alpha/2} ## pivot sandwich
+E2: \text{take reciprocals (inequalities flip), multiply by }(n-1)S^2 ## isolate sigma^2
+cue: "confidence interval for sigma^2 / the variance"
+axis: i general formula || ii numeric
+trap: the BIG quantile goes under the LOWER limit
+
+@node 6.3 [C3] Interval from another pivot
+cue: exponential or gamma data, "use ... as a pivotal quantity"
+axis: a two-sided via 2 sum X / mu ~ chi-square 2n || b one-sided upper limit from a gamma quantile
+
+@node 6.4 [C5] Sample size for a confidence interval length
+E0: 2z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\le\ell\Rightarrow n\ge\left(\frac{2z_{1-\alpha/2}\sigma}{\ell}\right)^2 ## round UP
+cue: "how many ... so the CI has length at most"
+
+@node 6.5 [C2] Interpret a confidence interval
+cue: "interpret", "what does 95% mean", repeated intervals
+axis: a long-run coverage of the procedure || b a coverage paradox example
+
+@node 6.6 [C4 X1 X2] Bayesian interval
+cue: "credible / posterior interval", "posterior probability that theta is in"
+axis: a from a named posterior || b improper prior gives the t interval
+
+@family 7 Estimator quality
+@node 7.1 [E1] Unbiasedness
+E0: \operatorname{Bias}(\delta)=E[\delta(X)]-\theta ## template
+E1: E[\delta(X)]\ \text{by linearity (1.3) or a known sampling distribution} ## expectation
+E2: E[\delta]-\theta=0\ \text{for every }\theta ## the test
+cue: "is ... unbiased", "find c so that c delta is unbiased", "find an unbiased estimator of"
+axis: a check or prove E[delta]=theta || b rescale a biased estimator || c build an unbiased estimator of g(theta) || d linear combination of unbiased estimators
+
+@node 7.2 [E2] Mean squared error
+E0: \operatorname{MSE}(\delta)=\operatorname{Var}(\delta)+\operatorname{Bias}(\delta)^2 ## template
+cue: "MSE", "which estimator is better", "minimum variance"
+axis: a compute || b compare estimators || c minimize the variance over a weight (calculus)
+
+@family 8 Hypothesis tests
+@node 8.1 [T1] Set up H0 and H1
+E0: H_0:\theta\in\Theta_0\ \text{vs}\ H_1:\theta\in\Theta_1,\ \text{equality always in }H_0 ## template
+cue: "test the claim", "state the hypotheses"
+axis: a "equals" claim: two-sided || b "at least / at most" claim: one-sided, equality in H0 || c pick H0 so the serious error is Type I
+
+@node 8.2 [T2 T3] Power, level and cutoff of a given test
+E0: \pi(\theta)=P(X\in R\mid\theta);\ \alpha=\sup_{\theta\in\Theta_0}\pi(\theta);\ \beta(\theta_1)=1-\pi(\theta_1) ## template
+E1: R\ \text{in terms of the statistic} ## the rule
+E2: \pi(\theta)\ \text{as a function of }\theta ## power
+E3: \sup\ \text{over }H_0\ \text{(usually at the boundary)} ## level
+cue: "power function", "level / size", "type I / II error", "find c for level 0.05"
+axis: a power function of a given rule || b level = sup over H0 || c cutoff c for level alpha0 (continuous) || d smallest integer cutoff (discrete) || e level by counting outcomes || f construct a test with alpha = 0
+
+@node 8.3 [T4 R2] p-value
+E0: p=P(T\ \text{as or more extreme than observed}\mid H_0) ## template; reject iff p <= alpha0
+cue: "p-value", "smallest level at which H0 is rejected", "is this surprising"
+axis: a exact tail (binomial) || b normal tail || c bracket from the t or chi-square table
+
+@node 8.4 [N1 N2] Simple vs simple tests
+E0: \frac{f_1(x)}{f_0(x)}\ \text{compared with a constant} ## template
+E1: f_0=f_n(x\mid\theta_0),\ f_1=f_n(x\mid\theta_1) ## two likelihoods
+E2: \frac{f_1}{f_0}\ \text{as a function of the summary }(\sum x\ \text{or}\ \bar x) ## simplify
+E3: \text{log both sides; flip if dividing by a negative} ## rewrite as summary vs c
+cue: two specific parameter values; "minimize alpha + beta" or "most powerful test of level alpha0"
+axis: a minimize a alpha + b beta: reject iff f1/f0 > a/b || b Neyman-Pearson: most powerful at level alpha0
+axis: i normal mean || ii exponential or Poisson sum (gamma) || iii Bernoulli or binomial (discrete) || iv uniform or other
+
+@node 8.5 [N2 T3] z test for a normal mean (sigma known)
+E0: Z=\frac{\sqrt n(\bar X-\mu_0)}{\sigma}\sim N(0,1)\ \text{at }\mu_0 ## template
+cue: normal data, sigma GIVEN, claim about mu
+axis: a upper: H1 mu > mu0 || b lower: H1 mu < mu0 || c two-sided
+axis: i decide by critical value || ii p-value || iii power or cutoff
+
+@node 8.6 [R1] One-sample t test
+E0: U=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{n-1}\ \text{at }\mu_0 ## template
+E1: \bar x,\ S^2=\frac{\sum(x_i-\bar x)^2}{n-1} ## summaries
+E2: U\ \text{value} ## plug in
+E3: \text{compare with }t_{n-1,1-\alpha_0}\ \text{(or }1-\alpha_0/2) ## decide
+cue: one normal sample, sigma NOT given, claim about mu
+axis: a upper: H1 mu > mu0 || b lower: H1 mu < mu0 || c two-sided
+axis: i decide by critical value || ii p-value (bracket)
+trap: DeGroot writes sigma-hat with n-1 inside; with the MLE sigma-hat use sqrt(n-1) in U
+
+@node 8.7 [R3] Paired t test
+E0: U=\frac{\sqrt n\,\bar D}{S_D}\sim t_{n-1},\ D_i=X_i-Y_i,\ n=\#\text{pairs} ## template
+cue: before/after on the same subjects, matched pairs
+axis: a upper || b lower || c two-sided
+axis: i decide || ii p-value
+
+@node 8.8 [R4] Two-sample t test, equal variances
+E0: U=\frac{\sqrt{m+n-2}\,(\bar X-\bar Y)}{\sqrt{\frac1m+\frac1n}\sqrt{SS_X+SS_Y}}\sim t_{m+n-2} ## template
+E1: \bar x,\bar y,\ SS_X=\sum(x_i-\bar x)^2,\ SS_Y ## summaries
+E2: U\ \text{value} ## plug in
+E3: \text{compare with }t_{m+n-2} ## decide
+cue: two independent groups, sizes m and n, common unknown variance
+axis: a upper || b lower || c two-sided
+axis: i decide || ii p-value
+
+@node 8.9 [X4] Welch test, unequal variances (Tier D)
+cue: two groups, variances NOT assumed equal
+
+@node 8.10 [Q1] Chi-square goodness of fit
+E0: Q=\sum_{i=1}^k\frac{(N_i-E_i)^2}{E_i}\sim\chi^2_{k-1},\ E_i=np_i^{(0)} ## template
+cue: counts in k categories against claimed probabilities
+axis: a given probabilities || b binned continuous data || c two categories (a proportion test)
+axis: i decide || ii p-value
+trap: df is k-1, minus one more per estimated parameter
+
+@node 8.11 [Q2] Chi-square test of independence
+E0: Q=\sum_{i,j}\frac{(N_{ij}-E_{ij})^2}{E_{ij}},\ E_{ij}=\frac{R_iC_j}{n},\ \text{df}=(R-1)(C-1) ## template
+cue: a two-way table of counts
+axis: i decide || ii p-value
+
+@node 8.12 [X5] Likelihood ratio test for multinomial proportions (Tier D)
+cue: -2 log Lambda, multinomial counts
+
+@node 8.13 [T5] Confidence interval and test duality
+cue: "use the interval to decide the test"
+
+@family 9 Bayesian tests
+@node 9.1 [H1] Bayes test with costs
+E0: \text{reject }H_0\iff P(H_0\mid x)\le\frac{w_1}{w_0+w_1} ## template
+E1: \text{posterior (3.1 or 3.2)} ## first
+E2: P(H_0\mid x)\ \text{from the posterior} ## e.g. Phi or Beta/Gamma cdf
+cue: a prior AND a hypothesis AND costs w0, w1
+axis: a simple vs simple: compare weighted likelihoods || b one-sided H0 with a named posterior || c improper prior: same as the t test || d two-sided closeness |mu1-mu2| <= d

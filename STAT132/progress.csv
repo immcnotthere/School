@@ -8,7 +8,7 @@ Axioms of Probability,STAT 132,Lecture_01,Sample Space and Events,9,2026-09-29,2
 Conditional Probability,(none),(no source),Axioms of Probability,8,2026-09-29,2026-10-05,65,,,,,,
 Bayes' Rule,STAT 132,Lec 1 §1.1; Reading 1 §1.2.1; DS 2.3,Conditional Probability,8,2026-09-29,2026-10-05,65,,,,,,
 Parameters,(none),(no source),,1,2026-10-05,2026-10-05,65,,,,,,
-Population,STAT 132,Lecture_02,Set,9,2026-09-29,2026-10-12,58,0.807,2026-10-31,18.73,,,
+Population,STAT 132,Lecture_02,Set,9,2026-09-29,2026-10-12,58,0.806,2026-10-31,18.73,,,
 What Is Statistical Inference,STAT 132,Lecture_01,Population; Parameters,9,2026-09-29,2026-10-12,58,0.3,2026-10-15,2.31,,,
 Probability vs Inference,STAT 132,Lec 1 §2; Reading 1 §1.8,What Is Statistical Inference,6,2026-09-29,2026-09-29,71,,,,,,
 Bayesian Approach,STAT 132,Reading 2 §2.4.2–2.4.3; DS 7.2,Probability vs Inference; Bayes' Rule,0,,,,,,,,,
@@ -106,7 +106,7 @@ Absolute Error Loss,STAT 132,DeGroot 7.4 Bayes Estimators,Loss Function,0,,,,,,,
 Bayes Estimator,STAT 132,DeGroot 7.4 Bayes Estimators,Loss Function; Posterior Distribution,0,,,,,,,,,
 Properties of Probability Measures,STATS 131,Notes_01,Axioms of Probability,1,2026-09-30,2026-09-30,70,0.3,2026-10-02,1.65,,,
 Convergence in Probability,STATS 131,Notes_09,Random variable; Properties of Probability Measures,0,,,,,,,,,
-Sample Mean,STATS 131,Notes_09,Expectation and Variance,1,2026-10-22,2026-10-22,48,,,,0.624,2026-10-25,2.31
+Sample Mean,STATS 131,Notes_09,Expectation and Variance,1,2026-10-22,2026-10-22,48,,,,0.623,2026-10-25,2.31
 Law of Large Numbers,STAT 132,Lec 1 §1.6; Reading 1 §1.7.1,Expectation and Variance; Convergence in Probability; Sample Mean,3,2026-09-29,2026-09-29,71,,,,,,
 Consistent Estimator,STAT 132,DeGroot 7.4 Bayes Estimators,Bayes Estimator; Law of Large Numbers,0,,,,,,,,,
 Estimating a Function of the Parameter,STAT 132,DeGroot 7.4 Bayes Estimators,Bayes Estimator,0,,,,,,,,,
@@ -141,7 +141,7 @@ Chi-Square Additivity,STAT 132,DeGroot 8.2 Chi-Square Distributions,Chi-Square D
 Discrete Random Variable,STAT 132,Lecture_01,Random variable,0,,,,,,,,,
 Probability Mass Function,STAT 132,Lecture_01,Discrete Random Variable,0,,,,,,,,,
 Expectation,(none),(no source),Probability Mass Function; Probability density function,0,,,,,,,,,
-Moments and Central Moments,STATS 131,Notes_08,Expectation,1,2026-10-22,2026-10-22,48,,,,0.624,2026-10-25,2.31
+Moments and Central Moments,STATS 131,Notes_08,Expectation,1,2026-10-22,2026-10-22,48,,,,0.623,2026-10-25,2.31
 Moment Generating Function (MGF),STATS 131,Notes_08,Moments and Central Moments,0,,,,,,,,,
 Chi-Square Distribution Mean Variance and MGF,STAT 132,DeGroot 8.2 Chi-Square Distributions,Chi-Square Distribution; Moment Generating Function (MGF),0,,,,,,,,,
 Square of a Standard Normal Is Chi-Square,STAT 132,DeGroot 8.2 Chi-Square Distributions p.470-471,Standard Normal Distribution; Chi-Square Distribution,0,,,,,,,,,
@@ -189,7 +189,7 @@ Marginal Distribution of the Mean (Normal-Gamma),STAT 132,DeGroot 8.6 Bayesian N
 Mean and Variance of the Normal-Gamma Marginal Mean,STAT 132,DeGroot 8.6 Bayesian Normal Samples,Marginal Distribution of the Mean (Normal-Gamma); Moments of the t Distribution,0,,,,,,,,,
 Posterior Interval for the Mean (Normal-Gamma),STAT 132,DeGroot 8.6 Bayesian Normal Samples,Marginal Distribution of the Mean (Normal-Gamma); Normal-Gamma Posterior Update,0,,,,,,,,,
 Normal-gamma prior (mean and precision both unknown),STAT 132,"DeGroot 8.6, homework","Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal); t Distribution",0,,,,,,,,,
-Unbiased Estimator,STAT 132,DeGroot 8.7 Unbiased Estimators,Estimators; Estimator vs Estimate; Expectation,1,2026-10-22,2026-10-22,48,,,,0.624,2026-10-25,2.31
+Unbiased Estimator,STAT 132,DeGroot 8.7 Unbiased Estimators,Estimators; Estimator vs Estimate; Expectation,1,2026-10-22,2026-10-22,48,,,,0.623,2026-10-25,2.31
 Mean Squared Error (MSE),STAT 132,DeGroot 8.7 Unbiased Estimators,Unbiased Estimator; Expectation and Variance,0,,,,,,,,,
 MSE Bias-Variance Decomposition,STAT 132,DeGroot 8.7 Unbiased Estimators,Mean Squared Error (MSE); Unbiased Estimator,0,,,,,,,,,
 Limitations of Unbiased Estimation,STAT 132,DeGroot 8.7 Unbiased Estimators,Unbiased Estimator; MSE Bias-Variance Decomposition,0,,,,,,,,,

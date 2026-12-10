@@ -61,7 +61,7 @@ generated_by: "ontology_render.py"
 - [[Reusable Container Participation]]: Beta(5,5) to Beta(26,14)
 - [[Store Arrivals Posterior]]: Gamma(3,2) prior, $X=3$: Gamma(6,3)
 - HW2 P1: Poisson with Gamma prior: posterior mean is $\gamma_n\bar X+(1-\gamma_n)\mu_0$, $\gamma_n\to1$
-- HW2 P2: Exponential times, Gamma prior from mean 10.2 and [[Variance (Math)|variance]] 1, $n=10$, $\bar x=3$: Bayes estimate
+- HW2 P2: Exponential times, Gamma prior from mean 0.2 and [[Variance (Math)|variance]] 1, $n=10$, $\bar x=3$: Bayes estimate
 - HW2 P3: Normal, $\sigma^2=1$, $n=22$, $\bar x=32$, posterior $N(30,\frac1{30})$: recover the prior
 - HW2 P4: Beta(2,200) prior, 3 of 100 faulty: posterior and its mean
 - Disc2 P1: Beta(2,200), 3 of 100 defective: posterior

@@ -1,0 +1,452 @@
+# Ranks 41-80. Format: see System/scripts/decompose.py.
+
+@@ Disc5 P4
+ask: Normal sample. Show sigma-hat^2 (divide by n) is Gamma((n-1)/2, n/(2 sigma^2)).
+give: X_1..X_n iid N(mu, sigma^2); sigma-hat^2 = (1/n) sum (X_i - Xbar)^2
+cue: "show ... has the gamma distribution" for a variance estimate => it is a constant times a chi-square
+sys: chi-square fact for the estimator + scaling rule cX ~ Gamma(m/2, 1/(2c))
+code: 5.4.b.i 5.3.c
+E0: W=\frac{n\hat\sigma^2}{\sigma^2}\sim\chi^2_{n-1} ## template 5.4.b
+E1: \hat\sigma^2=cW,\ c=\frac{\sigma^2}{n} ## rewrite
+E2: cW\sim\text{Gamma}\left(\tfrac{n-1}{2},\tfrac1{2c}\right)=\text{Gamma}\left(\tfrac{n-1}{2},\tfrac{n}{2\sigma^2}\right) ## scaling rule
+ans: Shown.
+
+@@ HW3 P1
+ask: Normal sample. Find the distribution of n(Xbar - mu)^2 / sigma^2.
+give: X_i iid N(mu, sigma^2)
+cue: a squared, standardized Xbar => Z^2 => chi-square_1
+sys: distribution of Xbar, standardize, square
+code: 5.1.a 5.3.a
+E0: \sum_{j=1}^m Z_j^2\sim\chi^2_m ## template 5.3
+E1: \bar X\sim N(\mu,\sigma^2/n) ## 5.1.a
+E2: Z=\frac{\sqrt n(\bar X-\mu)}{\sigma}\sim N(0,1) ## standardize
+E3: Z^2=\frac{n(\bar X-\mu)^2}{\sigma^2}\sim\chi^2_1 ## one squared standard normal
+ans: chi-square with 1 df.
+
+@@ Disc8 P5
+ask: Exponential(theta) sample, 0 < theta0 < theta1. Most powerful level alpha0 test of H0: theta = theta0 vs H1: theta = theta1.
+give: two simple hypotheses, theta1 > theta0; level alpha0
+cue: "most powerful test of level alpha0" + two values => Neyman-Pearson likelihood ratio
+cue: exponential sample => the ratio depends on the data only through T = sum X_i, and T is gamma
+sys: LR in T, decreasing because theta1 > theta0 => reject for SMALL T; size from the Gamma / chi-square null distribution
+code: 8.4.b.ii 5.1.c 5.3.c
+E0: \text{reject}\iff\frac{f_1(x)}{f_0(x)}>k,\ k\text{ chosen so }\alpha=\alpha_0 ## template 8.4.b
+E1: \frac{f_1}{f_0}=\left(\frac{\theta_1}{\theta_0}\right)^ne^{-(\theta_1-\theta_0)T},\ T=\sum X_i ## ratio
+E2: \text{decreasing in }T\Rightarrow\text{reject iff }T\le c ## theta1 - theta0 > 0
+E3: T\sim\text{Gamma}(n,\theta_0)\Rightarrow2\theta_0T\sim\chi^2_{2n}\ \text{under }H_0 ## null distribution
+E4: P(2\theta_0T\le2\theta_0c)=\alpha_0\Rightarrow c=\frac{\chi^2_{2n,\alpha_0}}{2\theta_0} ## size
+ans: Reject H0 iff sum X_i <= chi-square_{2n, alpha0} / (2 theta0).
+
+@@ Crash Test Dummies Paired t Test
+ask: Paired log differences: n = 164, dbar = 0.2199, s = 0.5342. H0: mu <= 0 vs mu > 0 at 0.01.
+give: n = 164 pairs; dbar = 0.2199; s_D = 0.5342; t_{163, 0.99} = 2.35
+cue: the same car measured at two seats => paired, work with differences
+cue: H1: mu > 0 => upper tail
+sys: paired data => one-sample t on D with n - 1 df
+code: 8.7.a.i
+E0: U=\frac{\sqrt n\,\bar D}{S_D}\sim t_{n-1} ## template 8.7
+E1: U=\frac{\sqrt{164}(0.2199)}{0.5342}=5.271 ## plug in
+E2: 5.271>2.35\Rightarrow\text{reject} ## decide
+ans: U = 5.27: reject H0.
+
+@@ L7 Ex1.3
+ask: Uniform[0, theta]: sampling distribution of thetahat = max X_i and its mean.
+give: X_i iid Uniform[0, theta]
+cue: "sampling distribution of the max" => P(max <= t) = product of P(X_i <= t)
+sys: CDF by independence, differentiate, integrate for the mean
+code: 5.2.i 5.2.ii
+E0: P(\hat\theta\le t)=\prod P(X_i\le t)=(t/\theta)^n ## template 5.2
+E1: f(t)=\frac{nt^{n-1}}{\theta^n},\ 0\le t\le\theta ## differentiate
+E2: E\hat\theta=\int_0^\theta t\frac{nt^{n-1}}{\theta^n}dt=\frac{n}{n+1}\theta ## mean
+ans: F(t) = (t/theta)^n, f(t) = n t^{n-1}/theta^n, mean n theta/(n+1) (biased low).
+
+@@ Sampling Distribution of the Uniform Upper-Bound MLE
+ask: Mean and variance of thetahat = max X_i from Uniform(0, theta).
+give: pdf of the max n t^{n-1}/theta^n
+cue: "mean and variance" of the max => two power integrals
+sys: E[Y] and E[Y^2] from the max pdf, then Var = E Y^2 - (E Y)^2
+code: 5.2.ii
+E0: f(t)=\frac{nt^{n-1}}{\theta^n} ## template 5.2
+E1: E Y=\frac{n}{n+1}\theta,\ E Y^2=\frac{n}{n+2}\theta^2 ## power integrals
+E2: \operatorname{Var}Y=\frac{n\theta^2}{n+2}-\frac{n^2\theta^2}{(n+1)^2}=\frac{n\theta^2}{(n+1)^2(n+2)} ## subtract
+ans: E = n theta/(n+1), Var = n theta^2 / ((n+1)^2 (n+2)).
+
+@@ MLE of Variance of a Normal Distribution
+ask: Normal, mu known, sigma-hat_0^2 = (1/n) sum (X_i - mu)^2. Distribution of n sigma-hat_0^2 / sigma^2.
+give: mu known
+cue: deviations from the TRUE mean => n df
+sys: each (X_i - mu)/sigma is standard normal, square and add
+code: 5.4.a.i
+E0: \frac{\sum(X_i-\mu)^2}{\sigma^2}\sim\chi^2_n ## template 5.4.a
+E1: \frac{n\hat\sigma_0^2}{\sigma^2}=\sum Z_i^2,\ Z_i=\frac{X_i-\mu}{\sigma} ## rewrite
+ans: chi-square with n df.
+
+@@ Coin Tossing, Probability vs Inference
+ask: Fair coin: P(6 heads in 10)? Unknown coin, 8 heads in 10: what is unknown, and a natural guess for p?
+give: n = 10; fair coin for the probability part; 8 heads observed for the inference part
+cue: "fair coin" (p known) => probability; "8 heads observed, p unknown" => inference
+sys: known parameter => compute a probability; unknown parameter + data => estimate it
+code: 1.2.a 4.1.a
+E0: P(X=6)=\binom{10}{6}(0.5)^{10} ## template 1.2.a
+E1: =\frac{210}{1024}\approx0.205 ## value
+E2: \hat p=\frac{8}{10}=0.8 ## sample proportion (the MLE)
+ans: 0.205; p is the unknown; guess p = 0.8.
+
+@@ L7 Ex1.1
+ask: Bernoulli relapse indicators, T = sample proportion. Sampling distribution of T.
+give: X_i iid Bernoulli(p); T = (1/n) sum X_i
+cue: proportion of successes => n T is binomial
+sys: count is Binomial(n, p), T is that count over n; CLT for large n
+code: 5.1.b 5.1.d
+E0: nT=\sum X_i\sim\text{Bin}(n,p) ## template 5.1.b
+E1: P(T=\tfrac kn)=\binom nk p^k(1-p)^{n-k},\ k=0..n ## pmf of T
+E2: E T=p,\ \operatorname{Var}T=\frac{p(1-p)}{n},\ T\approx N(p,\tfrac{p(1-p)}{n}) ## moments, CLT
+ans: nT ~ Binomial(n, p).
+
+@@ L7 Ex1.2
+ask: Normal, sigma^2 known. Sampling distribution of the MLE muhat.
+give: X_i iid N(mu, sigma^2), sigma known
+cue: MLE of a normal mean is Xbar => linear combination of normals
+sys: Xbar is normal with mean mu and variance sigma^2/n
+code: 5.1.a
+E0: \hat\mu=\bar X\sim N(\mu,\sigma^2/n) ## template 5.1.a
+E1: E\bar X=\mu,\ \operatorname{Var}\bar X=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n ## linearity
+ans: N(mu, sigma^2/n), standard error sigma/sqrt(n).
+
+@@ Sampling Distribution of Relapse Proportion (Clinical Trial)
+ask: 40 patients Bernoulli(theta); T = proportion without relapse. pf of T given theta.
+give: n = 40
+cue: proportion of Bernoulli outcomes => rescaled binomial
+sys: 40 T ~ Binomial(40, theta)
+code: 5.1.b
+E0: 40T\sim\text{Bin}(40,\theta) ## template 5.1.b
+E1: f(t\mid\theta)=\binom{40}{40t}\theta^{40t}(1-\theta)^{40(1-t)},\ t=0,\tfrac1{40},\dots,1 ## change variable
+ans: As in E1.
+
+@@ Sampling Distribution of the Posterior Mean vs the MLE (Electronic Components)
+ask: n = 3 Exponential(theta) lifetimes, prior Gamma(1, 2), posterior mean thetahat = 4/(2 + T), T ~ Gamma(3, theta). P(thetahat <= t given theta).
+give: thetahat = 4/(2 + T); T ~ Gamma(3, theta); G = Gamma(3, theta) cdf
+cue: estimator a decreasing function of a gamma T => flip the inequality
+sys: invert 4/(2+T) <= t to a statement about T
+code: 5.8.a 3.2.c.i
+E0: P(g(T)\le t)=P(T\ge g^{-1}(t))\ \text{for decreasing }g ## template 5.8
+E1: \frac{4}{2+T}\le t\iff T\ge\frac4t-2 ## invert
+E2: F(t\mid\theta)=1-G\left(\tfrac4t-2\mid\theta\right),\ t>0 ## gamma cdf
+ans: 1 - G(4/t - 2 given theta).
+
+@@ Calorie Counts One-Sided Bayes Test
+ask: Posterior theta ~ N(0.923 Xbar_20, 4.62). H0: theta <= 0 vs theta > 0. P(theta <= 0 given x) in terms of Phi.
+give: posterior mean 0.923 xbar, posterior variance 4.62
+cue: normal posterior + one-sided H0 => standardize 0 under the posterior
+sys: posterior probability of H0 is a Phi value
+code: 9.1.b
+E0: P(H_0\mid x)\le\frac{w_1}{w_0+w_1}\Rightarrow\text{reject} ## template 9.1
+E1: P(\theta\le0\mid x)=\Phi\left(\frac{0-0.923\bar x}{\sqrt{4.62}}\right) ## standardize
+E2: =\Phi(-0.429\bar x) ## 0.923/2.149
+ans: Phi(-0.429 xbar).
+
+@@ Disc5 P2
+ask: (X, Y) iid N(0, 1). Smallest radius r with P(point inside the circle) = 0.99.
+give: X, Y iid standard normal
+cue: "inside a circle of radius r" => X^2 + Y^2 <= r^2, a chi-square_2
+sys: chi-square quantile, then square root
+code: 5.3.b
+E0: X^2+Y^2\sim\chi^2_2 ## template 5.3
+E1: P(\chi^2_2\le r^2)=0.99\Rightarrow r^2=\chi^2_{2,0.99}=9.210 ## table (or 2 ln 100)
+E2: r=\sqrt{9.210}=3.035 ## root
+ans: r = 3.035.
+
+@@ HW2 P2
+ask: Homework times Exponential(lambda); Gamma prior with mean 0.2, variance 1; n = 10, xbar = 3. Bayes estimate under squared error.
+give: prior mean 0.2, prior variance 1; n = 10, xbar = 3 (sum 30)
+cue: prior given by mean and variance => solve for alpha, beta
+cue: exponential data + Gamma prior => conjugate: add n to alpha, sum to beta
+cue: "squared error loss" => posterior mean
+sys: build prior (2.2.a) -> update (3.2.c) -> posterior mean (3.3.a)
+code: 2.2.a 3.2.c.i 3.3.a
+E0: \beta=\frac mv,\ \alpha=m\beta ## template 2.2.a
+E1: \beta=\frac{0.2}{1}=0.2,\ \alpha=0.04 ## prior Gamma(0.04, 0.2)
+E2: \text{Gamma}(\alpha+n,\ \beta+\sum x)=\text{Gamma}(10.04,\ 30.2) ## update
+E3: \hat\lambda=\frac{10.04}{30.2}=0.3325 ## posterior mean
+ans: 0.332 (per hour).
+
+@@ On-Time Bus Arrivals
+ask: Bus on time on 12 of 20 mornings. Likelihood for p and the maximizing p.
+give: 12 successes in 20
+cue: count of successes => binomial likelihood
+sys: write L(p), maximize
+code: 2.1.a.ii 4.1.a
+E0: L(p)=\prod f(x_i\mid p) ## template 2.1
+E1: L(p)\propto p^{12}(1-p)^8,\ 0\le p\le1 ## binomial kernel
+E2: \frac{12}{p}-\frac{8}{1-p}=0\Rightarrow\hat p=0.6 ## log-derivative
+ans: L(p) proportional to p^12 (1-p)^8, peak at 0.60.
+
+@@ HW4 P4
+ask: n = 5 normal, mu and sigma^2 unknown. L = length of the 95% t interval. Find E(L^2).
+give: n = 5; 95% equal-tailed t interval; t_{4, 0.975} = 2.776
+cue: length of a t interval => 2 t S / sqrt(n), random through S
+cue: E(L^2) => needs only E(S^2) = sigma^2
+sys: write L, square it, take the expectation using the chi-square fact
+code: 6.1.b.iii 5.4.b.i
+E0: L=2t_{n-1,0.975}\frac{S}{\sqrt n} ## template 6.1.b
+E1: L^2=\frac{4(2.776)^2}{5}S^2 ## square
+E2: E[S^2]=\sigma^2\ \text{since }\frac{4S^2}{\sigma^2}\sim\chi^2_4\ \text{has mean 4} ## chi-square mean
+E3: E[L^2]=\frac{4(7.706)}{5}\sigma^2\approx6.165\sigma^2 ## combine
+ans: About 6.165 sigma^2.
+
+@@ Quiz2 (Oct 29)
+ask: n = 5 normal, U = sqrt(5)(Xbar - mu)/S. Find E(U^2).
+give: n = 5
+cue: sqrt(n)(Xbar - mu)/S => t with n - 1 = 4 df
+cue: E(U^2) of a mean-zero variable => its variance m/(m-2)
+sys: identify t_4, then use t moments
+code: 5.6.c
+E0: U\sim t_4 ## template 5.6
+E1: E U^2=\operatorname{Var}U+(EU)^2=\frac{m}{m-2}+0 ## moments
+E2: =\frac42=2 ## m = 4
+ans: 2 (choice B).
+
+@@ STAT 132 HW1
+ask: Homework 1 overview: two priors from moments, two likelihoods, one prior judgment. Each question has its own block (HW1 P1 to P5).
+give: see HW1 P1 to HW1 P5
+cue: "determine the prior pdf" => 2.2.a / 2.2.b; "write the likelihood" => 2.1; "is this prior reasonable" => 2.2.e
+sys: three skills: prior from moments, likelihood, support check
+code: 2.2.a 2.2.b 2.1.a.ii 2.1.a.i 2.2.e
+E0: \text{see the per-question blocks} ## overview note
+ans: See HW1 P1 to HW1 P5.
+
+@@ Disc2 P3
+ask: Service times Exponential(theta); Gamma prior with mean 0.2, sd 1; n = 20, xbar = 3.8. Posterior of theta.
+give: prior mean 0.2, prior sd 1 (variance 1); n = 20, sum = 76
+cue: prior from mean and sd => solve for alpha, beta
+cue: exponential data + Gamma prior => add n to alpha, sum to beta
+sys: build prior -> conjugate update
+code: 2.2.a 3.2.c.i
+E0: \beta=\frac mv,\ \alpha=m\beta ## template 2.2.a
+E1: \beta=0.2,\ \alpha=0.04 ## prior Gamma(0.04, 0.2)
+E2: \text{Gamma}(0.04+20,\ 0.2+76)=\text{Gamma}(20.04,\ 76.2) ## update
+ans: Gamma(20.04, 76.2).
+
+@@ Acid Concentration in Cheese
+ask: k chunks, Y = (1/k) sum (X_i - mu)^2, W = kY/sigma^2. P(Y <= u^2)? Example k = 10, sigma^2 = 0.09, u = 0.3.
+give: k = 10, sigma^2 = 0.09, u = 0.3, mu known
+cue: deviations from the known mean => chi-square with k df
+sys: rescale the event by k/sigma^2, read the table
+code: 5.4.a.ii
+E0: W=\frac{kY}{\sigma^2}\sim\chi^2_k ## template 5.4.a
+E1: P(Y\le u^2)=P\left(W\le\frac{ku^2}{\sigma^2}\right)=P(W\le10) ## 10(0.09)/0.09
+E2: P(\chi^2_{10}\le10)\approx0.56 ## table
+ans: About 0.56.
+
+@@ Chi-Square Quantile for Sample Variance
+ask: n = 26, sigma-hat^2 = SS/26; chi-square_25 0.25 quantile = 19.94. Find P(sigma-hat^2 <= 0.77 sigma^2).
+give: n = 26; quantile 19.94
+cue: estimated mean => n - 1 = 25 df
+sys: multiply by n/sigma^2, match the quantile
+code: 5.4.b.ii
+E0: U=\frac{n\hat\sigma^2}{\sigma^2}\sim\chi^2_{25} ## template 5.4.b
+E1: \hat\sigma^2\le0.77\sigma^2\iff U\le26(0.77)\approx19.94 ## rescale (0.77 is 19.94/26 = 0.767 rounded)
+E2: P=0.25 ## it is the 0.25 quantile
+ans: 0.25.
+
+@@ L8 Ex2.1
+ask: Normal, mu known; sigma-hat^2 = (1/n) sum (X_i - mu)^2. Distribution of n sigma-hat^2 / sigma^2.
+give: mu known
+cue: true mean subtracted => n df
+sys: sum of n squared standard normals
+code: 5.4.a.i
+E0: \frac{n\hat\sigma^2}{\sigma^2}=\sum\left(\frac{X_i-\mu}{\sigma}\right)^2 ## rewrite
+E1: \sim\chi^2_n ## n independent squared standard normals
+ans: chi-square_n.
+
+@@ Sample Size for Mean and SD Precision
+ask: Smallest n with P(|muhat - mu| < sigma/5) P(|sigmahat - sigma| < sigma/5) >= 1/2.
+give: muhat = Xbar, sigmahat^2 = MLE; independence of the two
+cue: product of two probabilities => independence of Xbar and sigma-hat^2
+cue: each factor => one normal-table and one chi-square-table probability
+sys: factor, convert each factor to a table event, trial values of n
+code: 5.7.d 5.4.b.ii 5.5.c
+E0: p_1p_2\ge\tfrac12 ## template 5.7.d
+E1: p_1=P\left(|Z|<\tfrac{\sqrt n}{5}\right) ## standardize Xbar
+E2: p_2=P(0.8\sigma<\hat\sigma<1.2\sigma)=P(0.64n<V<1.44n),\ V=\frac{n\hat\sigma^2}{\sigma^2}\sim\chi^2_{n-1} ## square, rescale
+E3: n=20:\ p_1p_2=0.490;\quad n=21:\ p_1=0.64,\ p_2=0.79,\ p_1p_2=0.507 ## trial values
+ans: n = 21.
+
+@@ Disc5 P1
+ask: Mode of chi-square_m.
+give: pdf proportional to x^{m/2-1} e^{-x/2}
+cue: "mode" => maximize the pdf (log is easier)
+sys: derivative of log f, then check small m separately
+code: 5.3.d
+E0: \frac{d}{dx}\ln f=\frac{m/2-1}{x}-\frac12=0 ## log-derivative
+E1: x=m-2\ \text{valid for }m\ge3 ## solve
+E2: m=1,2:\ f\ \text{decreasing on }(0,\infty)\Rightarrow\text{mode }0 ## boundary
+ans: max(m - 2, 0).
+
+@@ HW3 P2
+ask: (X, Y, Z) iid N(0, 1). P(distance from the origin < 1).
+give: three independent standard normals
+cue: "distance from the origin" => square it: sum of three squared standard normals
+sys: chi-square_3 lower tail at 1
+code: 5.3.b
+E0: X^2+Y^2+Z^2\sim\chi^2_3 ## template 5.3
+E1: \sqrt W<1\iff W<1 ## both sides nonnegative
+E2: \chi^2_{3,0.10}=0.584,\ \chi^2_{3,0.25}=1.213\Rightarrow P\approx0.20 ## bracket
+ans: About 0.20 (exact 0.199).
+
+@@ Quiz1 (Oct 22)
+ask: n = 15 normal, mu = 10 known, sigma^2 = 1; sigma-hat^2 = (1/15) sum (X_i - 10)^2. P(0.8 <= sigma-hat^2 <= 1.5).
+give: n = 15, mu known, sigma^2 = 1
+cue: known mean => 15 df
+sys: multiply the event by 15, read the chi-square_15 row
+code: 5.4.a.ii
+E0: W=\frac{15\hat\sigma^2}{\sigma^2}\sim\chi^2_{15} ## template 5.4.a
+E1: 0.8\le\hat\sigma^2\le1.5\iff12\le W\le22.5 ## times 15
+E2: F(22.5)\approx0.90,\ F(12)\approx0.30 ## table
+ans: About 0.6 (choice C).
+
+@@ L10 Ex3.1-3.4
+ask: Four t-table uses: (3.1) P(-2 <= T <= 2), T ~ t_5; (3.2) distribution of sqrt(10)(Xbar - 50)/S; (3.3) 90th percentile of Xbar, n = 26; (3.4) c with P(Xbar <= mu + cS) = 0.95, n = 20.
+give: as listed
+cue: Xbar with S in place of sigma => t_{n-1}
+cue: percentile or c for a probability => invert through a t quantile
+sys: each part converts the event into one about U ~ t_{n-1}, then reads the table
+code: 5.6.b
+E0: U=\frac{\sqrt n(\bar X-\mu)}{S}\sim t_{n-1} ## template 5.6
+E1: P(|T_5|\le2)=2P(T_5\le2)-1\approx2(0.95)-1=0.90 ## 3.1
+E2: \frac{\sqrt{10}(\bar X-50)}{S}\sim t_9 ## 3.2
+E3: x_{0.90}=\mu+\frac{t_{25,0.90}}{\sqrt{26}}S=\mu+0.258S ## 3.3
+E4: c=\frac{t_{19,0.95}}{\sqrt{20}}=\frac{1.729}{4.472}=0.3866 ## 3.4
+ans: 0.90; t_9; mu + 0.258 S; c = 0.387.
+
+@@ Defective Items Posterior
+ask: Uniform(0, 1) prior on a defect proportion, Bernoulli data. Posterior.
+give: prior Uniform(0, 1) = Beta(1, 1); x_1..x_n in {0, 1}
+cue: uniform prior on a proportion => Beta(1, 1)
+sys: kernel matching gives a Beta posterior
+code: 3.1.a 2.2.d
+E0: \pi(\theta\mid x)\propto f_n(x\mid\theta)\pi(\theta) ## template 3.1
+E1: \propto\theta^{\sum x_i}(1-\theta)^{n-\sum x_i}\cdot1 ## likelihood times prior
+E2: \text{Beta}\left(1+\sum x_i,\ 1+n-\sum x_i\right) ## kernel
+ans: Beta(1 + sum x, 1 + n - sum x).
+
+@@ L8 Ex2.3
+ask: Cereal boxes n = 10, mu = 12 known, sigma^2 = 0.25. P(0.2 <= sigma-hat^2 <= 0.4).
+give: n = 10, mu known, sigma^2 = 0.25
+cue: known mean => 10 df
+sys: multiply by n/sigma^2 = 40, read the chi-square_10 row
+code: 5.4.a.ii
+E0: W=40\hat\sigma^2\sim\chi^2_{10} ## template 5.4.a
+E1: 8\le W\le16 ## times 40
+E2: F(16)\approx0.90,\ F(8)\approx0.37 ## table, interpolate
+ans: About 0.53.
+
+@@ L9 proofs
+ask: Prove: Xbar ~ N(mu, sigma^2/n); n sigma-hat^2/sigma^2 ~ chi-square_{n-1}; Xbar and sigma-hat^2 independent.
+give: X_i iid N(mu, sigma^2)
+cue: "show / prove" about Xbar and S^2 => the three facts of L9
+sys: linear combination for Xbar; split sum Z_i^2 for the chi-square; zero covariance plus joint normality for independence
+code: 5.5.a 5.5.b 5.5.c
+E0: \bar X=\tfrac1n\sum X_i\Rightarrow N(\mu,\sigma^2/n) ## linear combination of normals
+E1: \sum Z_i^2=\sum(Z_i-\bar Z)^2+n\bar Z^2 ## split
+E2: \chi^2_n=W+\chi^2_1,\ \text{independent}\Rightarrow W\sim\chi^2_{n-1} ## subtraction fact
+E3: \operatorname{Cov}(\bar X,X_i-\bar X)=\tfrac{\sigma^2}n-\tfrac{\sigma^2}n=0 ## covariance
+E4: \text{jointly normal + zero covariance}\Rightarrow\text{independent} ## conclude
+ans: All three shown.
+
+@@ Disc2 P5
+ask: Defects per roll Poisson(theta), prior Gamma(3, 1); counts 2, 2, 6, 0, 3. Bayes estimate under squared error.
+give: alpha = 3, beta = 1; n = 5; sum = 13
+cue: Poisson counts + Gamma prior => add the sum to alpha, n to beta
+cue: squared error => posterior mean
+sys: update then mean
+code: 3.2.b.i 3.3.a
+E0: \text{Gamma}(\alpha+\sum x,\ \beta+n) ## template 3.2.b
+E1: \text{Gamma}(16,\ 6) ## 3 + 13, 1 + 5
+E2: \hat\theta=\frac{16}{6}=2.667 ## posterior mean
+ans: 2.667.
+
+@@ HW2 P4
+ask: Faulty chargers: Beta(2, 200) prior; 3 faulty of 100. Posterior (and its mean).
+give: alpha = 2, beta = 200; n = 100, 3 successes
+cue: proportion + Beta prior => Beta-Bernoulli update
+sys: add successes to alpha, failures to beta
+code: 3.2.a.i 3.3.a
+E0: \text{Beta}(\alpha+\sum x,\ \beta+n-\sum x) ## template 3.2.a
+E1: \text{Beta}(5,\ 297) ## 2 + 3, 200 + 97
+E2: E(\theta\mid x)=\frac{5}{302}=0.0166 ## posterior mean
+ans: Beta(5, 297), mean 0.0166.
+
+@@ Coin Flips Likelihood
+ask: 10 flips, 8 heads. L(p).
+give: n = 10, 8 heads
+cue: count of heads => binomial
+sys: write the binomial pmf as a function of p
+code: 2.1.a.i
+E0: L(p)=P(X=8\mid p) ## template 2.1
+E1: L(p)=\binom{10}{8}p^8(1-p)^2 ## binomial
+ans: C(10, 8) p^8 (1-p)^2.
+
+@@ Disc1 P2
+ask: Study times Exponential(lambda): 2, 2.5, 3. Likelihood for lambda and a sketch.
+give: n = 3, sum = 7.5
+cue: continuous waiting times => exponential product
+sys: write L, then locate the peak for the sketch
+code: 2.1.b.ii
+E0: L(\lambda)=\prod\lambda e^{-\lambda x_i} ## template 2.1
+E1: L(\lambda)=\lambda^3e^{-7.5\lambda} ## collect
+E2: \frac3\lambda-7.5=0\Rightarrow\text{peak at }\lambda=0.4 ## sketch: rises from 0, peaks, decays
+ans: lambda^3 e^{-7.5 lambda}, peak at 0.4.
+
+@@ HW1 P3
+ask: 100 flips, 60 heads. Likelihood for p and sketch on [0, 1].
+give: n = 100, 60 heads
+cue: count of heads => binomial
+sys: write L(p), find the peak for the sketch
+code: 2.1.a.ii
+E0: L(p)=P(X=60\mid p) ## template 2.1
+E1: L(p)=\binom{100}{60}p^{60}(1-p)^{40} ## binomial
+E2: \text{peak at }\hat p=0.6;\ \text{narrow hump, near 0 outside about }[0.45,0.75] ## sketch
+ans: C(100, 60) p^60 (1-p)^40, a narrow hump peaking at 0.6.
+
+@@ HW1 P4
+ask: Household sizes Poisson(lambda), 10 households. Likelihood for lambda.
+give: n = 10; x_1..x_10
+cue: counts => Poisson
+sys: product of Poisson pmfs, collect powers
+code: 2.1.a.i
+E0: L(\lambda)=\prod_{i=1}^{10}\frac{e^{-\lambda}\lambda^{x_i}}{x_i!} ## template 2.1
+E1: L(\lambda)=\frac{e^{-10\lambda}\lambda^{\sum x_i}}{\prod x_i!} ## collect
+ans: e^{-10 lambda} lambda^{sum x} / prod x_i!.
+
+@@ Test Scores Likelihood
+ask: Scores 45, 55, 50 iid N(mu, 10^2). L(mu).
+give: sigma = 10 known
+cue: normal with known sigma => product of normal densities
+sys: write the product
+code: 2.1.b.i
+E0: L(\mu)=\prod_{i=1}^3\frac1{10\sqrt{2\pi}}\exp\left(-\frac{(x_i-\mu)^2}{200}\right) ## template 2.1
+E1: \propto\exp\left(-\frac{3(\mu-50)^2}{200}\right) ## collect: peaks at xbar = 50
+ans: As in E0; proportional to exp(-3(mu - 50)^2/200).
+
+@@ Automobile Emissions Posterior
+ask: n = 46, sigma^2 = 0.25, prior N(2, 1), xbar = 1.329. Posterior mean.
+give: n = 46, sigma^2 = 0.25, mu0 = 2, v0^2 = 1, xbar = 1.329
+cue: normal data, known variance, normal prior => Normal-Normal
+sys: plug into mu1 and v1^2
+code: 3.2.d.i
+E0: \mu_1=\frac{\sigma^2\mu_0+nv_0^2\bar x}{\sigma^2+nv_0^2},\ v_1^2=\frac{\sigma^2v_0^2}{\sigma^2+nv_0^2} ## template 3.2.d
+E1: \mu_1=\frac{0.25(2)+46(1.329)}{46.25}=1.333 ## plug in
+E2: v_1^2=\frac{0.25}{46.25}=0.0054 ## variance
+ans: Posterior N(1.333, 0.0054).
+
+@@ Calorie Difference Posterior
+ask: sigma^2 = 100 known, prior N(0, 60), n = 20, xbar = 0.125. Posterior.
+give: sigma^2 = 100, mu0 = 0, v0^2 = 60, n = 20, xbar = 0.125
+cue: Normal-Normal
+sys: plug in
+code: 3.2.d.i
+E0: \mu_1=\frac{\sigma^2\mu_0+nv_0^2\bar x}{\sigma^2+nv_0^2} ## template 3.2.d
+E1: \mu_1=\frac{0+1200(0.125)}{1300}=0.115 ## mean
+E2: v_1^2=\frac{100(60)}{1300}=4.615 ## variance
+ans: N(0.115, 4.615).

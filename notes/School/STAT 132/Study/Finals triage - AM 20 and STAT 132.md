@@ -16,7 +16,7 @@ Go top to bottom; AM 20 first, since it is the earlier exam. For each problem:
 Weak spots so far (filled `prep` below 3):
 
 ```dataview
-TASK FROM "Inbox"
+TASK FROM "School/STAT 132/Study"
 WHERE file.path = this.file.path AND prep AND prep < 3
 ```
 
@@ -264,7 +264,7 @@ Hub: [[STAT 132 Ontology]].
     - Do: [[Prior Distribution]]
 - [ ] **STAT 132 HW1 P2** · Tier C · Beta prior with given mean and variance: the pdf [prep:: ]
     - Do: [[Prior Distribution]]
-- [ ] **STAT 132 HW1 P3** · Tier C · 60 heads in 1000: likelihood for $p$, sketch [prep:: ]
+- [ ] **STAT 132 HW1 P3** · Tier C · 60 heads in 100: likelihood for $p$, sketch [prep:: ]
     - Learn first: [[Likelihood Function]]
     - Do: [[Likelihood Function]]
     - Cue for Likelihood Function: "Write the likelihood".
@@ -280,7 +280,7 @@ Hub: [[STAT 132 Ontology]].
     - Do: [[Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal)]]
     - Cue for Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal): Prior is Beta / Gamma / Normal and the data family matches.
     - Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal) on the exam: memorize it
-- [ ] **STAT 132 HW2 P2** · Tier C · Exponential times, Gamma prior from mean 10.2 and variance 1, $n=10$, $\bar x=3$: Bayes estimate [prep:: ]
+- [ ] **STAT 132 HW2 P2** · Tier C · Exponential times, Gamma prior from mean 0.2 and variance 1, $n=10$, $\bar x=3$: Bayes estimate [prep:: ]
     - Learn first: [[Loss functions and Bayes estimators]]
     - Do: [[Prior Distribution]], [[Conjugate priors (Beta-Bernoulli, Gamma-Poisson, Normal-Normal)]], [[Loss functions and Bayes estimators]]
     - Cue for Loss functions and Bayes estimators: "Bayes estimator under squared error loss".

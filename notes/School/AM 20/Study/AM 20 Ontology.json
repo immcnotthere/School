@@ -812,7 +812,7 @@
  "mappings": [
   {
    "concept": "AM20.F1",
-   "note": "Inbox/Quadratic formula and the discriminant.md",
+   "note": "School/AM 20/Concepts/Quadratic formula and the discriminant.md",
    "lectures": [
     7,
     9
@@ -849,7 +849,7 @@
   },
   {
    "concept": "AM20.F3",
-   "note": "Inbox/Complex numbers and Euler's formula.md",
+   "note": "School/AM 20/Concepts/Complex numbers and Euler's formula.md",
    "lectures": [
     9,
     19
@@ -872,7 +872,7 @@
   },
   {
    "concept": "AM20.F4",
-   "note": "Inbox/Derivative rules.md",
+   "note": "School/AM 20/Concepts/Derivative rules.md",
    "lectures": [
     1,
     10
@@ -892,7 +892,7 @@
   },
   {
    "concept": "AM20.F5",
-   "note": "Inbox/Integration, substitution and by parts.md",
+   "note": "School/AM 20/Concepts/Integration, substitution and by parts.md",
    "lectures": [
     3,
     4,
@@ -943,7 +943,7 @@
   },
   {
    "concept": "AM20.F7",
-   "note": "Inbox/2x2 matrices, determinant, inverse, eigenpairs.md",
+   "note": "School/AM 20/Concepts/2x2 matrices, determinant, inverse, eigenpairs.md",
    "lectures": [
     18,
     19,
@@ -965,7 +965,7 @@
   },
   {
    "concept": "AM20.F8",
-   "note": "Inbox/Solving for the constants (small linear systems).md",
+   "note": "School/AM 20/Concepts/Solving for the constants (small linear systems).md",
    "lectures": [
     7,
     14
@@ -985,7 +985,7 @@
   },
   {
    "concept": "AM20.B1",
-   "note": "Inbox/Differential equation; independent vs dependent variable.md",
+   "note": "School/AM 20/Concepts/Differential equation; independent vs dependent variable.md",
    "lectures": [
     1
    ],
@@ -1005,7 +1005,7 @@
   },
   {
    "concept": "AM20.B2",
-   "note": "Inbox/Classify, ODE or PDE, order, linear or nonlinear.md",
+   "note": "School/AM 20/Concepts/Classify, ODE or PDE, order, linear or nonlinear.md",
    "lectures": [
     2
    ],
@@ -1041,7 +1041,7 @@
   },
   {
    "concept": "AM20.B3",
-   "note": "Inbox/Verify a solution.md",
+   "note": "School/AM 20/Concepts/Verify a solution.md",
    "lectures": [
     1,
     8,
@@ -1074,7 +1074,7 @@
   },
   {
    "concept": "AM20.B4",
-   "note": "Inbox/Direction field and equilibrium.md",
+   "note": "School/AM 20/Concepts/Direction field and equilibrium.md",
    "lectures": [
     1
    ],
@@ -1095,7 +1095,7 @@
   },
   {
    "concept": "AM20.B5",
-   "note": "Inbox/Initial value problem and general solution.md",
+   "note": "School/AM 20/Concepts/Initial value problem and general solution.md",
    "lectures": [
     1,
     3,
@@ -1114,7 +1114,7 @@
   },
   {
    "concept": "AM20.B6",
-   "note": "Inbox/Build an ODE from a description (modeling).md",
+   "note": "School/AM 20/Concepts/Build an ODE from a description (modeling).md",
    "lectures": [
     1,
     5
@@ -1152,7 +1152,7 @@
   },
   {
    "concept": "AM20.B7",
-   "note": "Inbox/Autonomous vs non-autonomous.md",
+   "note": "School/AM 20/Concepts/Autonomous vs non-autonomous.md",
    "lectures": [
     5
    ],
@@ -1172,7 +1172,7 @@
   },
   {
    "concept": "AM20.B8",
-   "note": "Inbox/Choose a first-order method.md",
+   "note": "School/AM 20/Concepts/Choose a first-order method.md",
    "lectures": [
     5
    ],
@@ -1187,7 +1187,7 @@
   },
   {
    "concept": "AM20.B9",
-   "note": "Inbox/Linearization of a nonlinear equation.md",
+   "note": "School/AM 20/Concepts/Linearization of a nonlinear equation.md",
    "lectures": [
     2
    ],
@@ -1204,7 +1204,7 @@
   },
   {
    "concept": "AM20.O1",
-   "note": "Inbox/First-order linear, integrating factor.md",
+   "note": "School/AM 20/Concepts/First-order linear, integrating factor.md",
    "lectures": [
     3
    ],
@@ -1252,7 +1252,7 @@
   },
   {
    "concept": "AM20.O2",
-   "note": "Inbox/Interval of validity (linear first order).md",
+   "note": "School/AM 20/Concepts/Interval of validity (linear first order).md",
    "lectures": [
     3,
     8
@@ -1275,7 +1275,7 @@
   },
   {
    "concept": "AM20.O3",
-   "note": "Inbox/Separable equations.md",
+   "note": "School/AM 20/Concepts/Separable equations.md",
    "lectures": [
     4
    ],
@@ -1316,7 +1316,7 @@
   },
   {
    "concept": "AM20.O4",
-   "note": "Inbox/Exact equations.md",
+   "note": "School/AM 20/Concepts/Exact equations.md",
    "lectures": [
     6
    ],
@@ -1348,7 +1348,7 @@
   },
   {
    "concept": "AM20.O5",
-   "note": "Inbox/Integrating factor for exactness.md",
+   "note": "School/AM 20/Concepts/Integrating factor for exactness.md",
    "lectures": [
     6
    ],
@@ -1373,7 +1373,7 @@
   },
   {
    "concept": "AM20.S1",
-   "note": "Inbox/Second-order linear, canonical forms, homogeneous.md",
+   "note": "School/AM 20/Concepts/Second-order linear, canonical forms, homogeneous.md",
    "lectures": [
     7
    ],
@@ -1391,7 +1391,7 @@
   },
   {
    "concept": "AM20.S2",
-   "note": "Inbox/Characteristic equation, distinct real roots.md",
+   "note": "School/AM 20/Concepts/Characteristic equation, distinct real roots.md",
    "lectures": [
     7
    ],
@@ -1426,7 +1426,7 @@
   },
   {
    "concept": "AM20.S3",
-   "note": "Inbox/Existence and uniqueness (second order).md",
+   "note": "School/AM 20/Concepts/Existence and uniqueness (second order).md",
    "lectures": [
     8
    ],
@@ -1446,7 +1446,7 @@
   },
   {
    "concept": "AM20.S4",
-   "note": "Inbox/Superposition.md",
+   "note": "School/AM 20/Concepts/Superposition.md",
    "lectures": [
     7,
     8,
@@ -1470,7 +1470,7 @@
   },
   {
    "concept": "AM20.S5",
-   "note": "Inbox/Wronskian and fundamental set.md",
+   "note": "School/AM 20/Concepts/Wronskian and fundamental set.md",
    "lectures": [
     8
    ],
@@ -1511,7 +1511,7 @@
   },
   {
    "concept": "AM20.S6",
-   "note": "Inbox/Abel's theorem.md",
+   "note": "School/AM 20/Concepts/Abel's theorem.md",
    "lectures": [
     8
    ],
@@ -1534,7 +1534,7 @@
   },
   {
    "concept": "AM20.S7",
-   "note": "Inbox/Complex roots.md",
+   "note": "School/AM 20/Concepts/Complex roots.md",
    "lectures": [
     9
    ],
@@ -1563,7 +1563,7 @@
   },
   {
    "concept": "AM20.S8",
-   "note": "Inbox/Repeated roots.md",
+   "note": "School/AM 20/Concepts/Repeated roots.md",
    "lectures": [
     9
    ],
@@ -1580,7 +1580,7 @@
   },
   {
    "concept": "AM20.S9",
-   "note": "Inbox/Reduction of order.md",
+   "note": "School/AM 20/Concepts/Reduction of order.md",
    "lectures": [
     10
    ],
@@ -1604,7 +1604,7 @@
   },
   {
    "concept": "AM20.N1",
-   "note": "Inbox/Structure of a non-homogeneous solution.md",
+   "note": "School/AM 20/Concepts/Structure of a non-homogeneous solution.md",
    "lectures": [
     11
    ],
@@ -1624,7 +1624,7 @@
   },
   {
    "concept": "AM20.N2",
-   "note": "Inbox/Undetermined coefficients.md",
+   "note": "School/AM 20/Concepts/Undetermined coefficients.md",
    "lectures": [
     11
    ],
@@ -1677,7 +1677,7 @@
   },
   {
    "concept": "AM20.H1",
-   "note": "Inbox/nth order linear theory.md",
+   "note": "School/AM 20/Concepts/nth order linear theory.md",
    "lectures": [
     13
    ],
@@ -1702,7 +1702,7 @@
   },
   {
    "concept": "AM20.H2",
-   "note": "Inbox/Linear dependence of functions.md",
+   "note": "School/AM 20/Concepts/Linear dependence of functions.md",
    "lectures": [
     13
    ],
@@ -1725,7 +1725,7 @@
   },
   {
    "concept": "AM20.H3",
-   "note": "Inbox/Roots of a polynomial, rational roots and synthetic division.md",
+   "note": "School/AM 20/Concepts/Roots of a polynomial, rational roots and synthetic division.md",
    "lectures": [
     14
    ],
@@ -1746,7 +1746,7 @@
   },
   {
    "concept": "AM20.H4",
-   "note": "Inbox/nth order constant coefficients, three cases.md",
+   "note": "School/AM 20/Concepts/nth order constant coefficients, three cases.md",
    "lectures": [
     14
    ],
@@ -1776,7 +1776,7 @@
   },
   {
    "concept": "AM20.L1",
-   "note": "Inbox/Laplace transform, definition and existence.md",
+   "note": "School/AM 20/Concepts/Laplace transform, definition and existence.md",
    "lectures": [
     15
    ],
@@ -1798,7 +1798,7 @@
   },
   {
    "concept": "AM20.L2",
-   "note": "Inbox/Transforms from the definition.md",
+   "note": "School/AM 20/Concepts/Transforms from the definition.md",
    "lectures": [
     15
    ],
@@ -1827,7 +1827,7 @@
   },
   {
    "concept": "AM20.L3",
-   "note": "Inbox/Linearity of the transform.md",
+   "note": "School/AM 20/Concepts/Linearity of the transform.md",
    "lectures": [
     15
    ],
@@ -1848,7 +1848,7 @@
   },
   {
    "concept": "AM20.L4",
-   "note": "Inbox/Table of elementary transforms (L16 item numbers).md",
+   "note": "School/AM 20/Concepts/Table of elementary transforms (L16 item numbers).md",
    "lectures": [
     16,
     17
@@ -1867,7 +1867,7 @@
   },
   {
    "concept": "AM20.L5",
-   "note": "Inbox/Transform of a derivative.md",
+   "note": "School/AM 20/Concepts/Transform of a derivative.md",
    "lectures": [
     16
    ],
@@ -1883,7 +1883,7 @@
   },
   {
    "concept": "AM20.L6",
-   "note": "Inbox/Inverse transform.md",
+   "note": "School/AM 20/Concepts/Inverse transform.md",
    "lectures": [
     16,
     17
@@ -1905,7 +1905,7 @@
   },
   {
    "concept": "AM20.L7",
-   "note": "Inbox/Solve an IVP with the Laplace transform.md",
+   "note": "School/AM 20/Concepts/Solve an IVP with the Laplace transform.md",
    "lectures": [
     16,
     17
@@ -1931,7 +1931,7 @@
   },
   {
    "concept": "AM20.L8",
-   "note": "Inbox/Unit step function and piecewise functions.md",
+   "note": "School/AM 20/Concepts/Unit step function and piecewise functions.md",
    "lectures": [
     17
    ],
@@ -1952,7 +1952,7 @@
   },
   {
    "concept": "AM20.L9",
-   "note": "Inbox/Shift in t (step times shifted function).md",
+   "note": "School/AM 20/Concepts/Shift in t (step times shifted function).md",
    "lectures": [
     17
    ],
@@ -1976,7 +1976,7 @@
   },
   {
    "concept": "AM20.L10",
-   "note": "Inbox/Shift in s.md",
+   "note": "School/AM 20/Concepts/Shift in s.md",
    "lectures": [
     17
    ],
@@ -1994,7 +1994,7 @@
   },
   {
    "concept": "AM20.Y1",
-   "note": "Inbox/Higher-order equation to a first-order system.md",
+   "note": "School/AM 20/Concepts/Higher-order equation to a first-order system.md",
    "lectures": [
     18
    ],
@@ -2013,7 +2013,7 @@
   },
   {
    "concept": "AM20.Y2",
-   "note": "Inbox/Superposition and Wronskian for systems; elimination.md",
+   "note": "School/AM 20/Concepts/Superposition and Wronskian for systems; elimination.md",
    "lectures": [
     18
    ],
@@ -2033,7 +2033,7 @@
   },
   {
    "concept": "AM20.Y3",
-   "note": "Inbox/x'=Ax by eigenvalues, real distinct.md",
+   "note": "School/AM 20/Concepts/x'=Ax by eigenvalues, real distinct.md",
    "lectures": [
     18,
     19
@@ -2068,7 +2068,7 @@
   },
   {
    "concept": "AM20.Y4",
-   "note": "Inbox/Complex eigenvalues.md",
+   "note": "School/AM 20/Concepts/Complex eigenvalues.md",
    "lectures": [
     19
    ],
@@ -2088,7 +2088,7 @@
   },
   {
    "concept": "AM20.Y5",
-   "note": "Inbox/Repeated eigenvalue, generalized eigenvector.md",
+   "note": "School/AM 20/Concepts/Repeated eigenvalue, generalized eigenvector.md",
    "lectures": [
     19
    ],
@@ -2105,7 +2105,7 @@
   },
   {
    "concept": "AM20.Y6",
-   "note": "Inbox/Phase plane and classification by trace and determinant.md",
+   "note": "School/AM 20/Concepts/Phase plane and classification by trace and determinant.md",
    "lectures": [
     18,
     19
@@ -2132,7 +2132,7 @@
   },
   {
    "concept": "AM20.Y7",
-   "note": "Inbox/Fundamental matrix.md",
+   "note": "School/AM 20/Concepts/Fundamental matrix.md",
    "lectures": [
     20
    ],
@@ -2152,7 +2152,7 @@
   },
   {
    "concept": "AM20.Y8",
-   "note": "Inbox/Matrix exponential.md",
+   "note": "School/AM 20/Concepts/Matrix exponential.md",
    "lectures": [
     20
    ],
@@ -2174,7 +2174,7 @@
   },
   {
    "concept": "AM20.Y9",
-   "note": "Inbox/Non-homogeneous system by Laplace.md",
+   "note": "School/AM 20/Concepts/Non-homogeneous system by Laplace.md",
    "lectures": [
     20
    ],
@@ -2190,7 +2190,7 @@
   },
   {
    "concept": "AM20.B10",
-   "note": "Inbox/Equilibria and their stability (autonomous first order).md",
+   "note": "School/AM 20/Concepts/Equilibria and their stability (autonomous first order).md",
    "lectures": [
     1,
     5
@@ -2216,7 +2216,7 @@
   },
   {
    "concept": "AM20.S10",
-   "note": "Inbox/Run it backwards, equation from its solution or roots.md",
+   "note": "School/AM 20/Concepts/Run it backwards, equation from its solution or roots.md",
    "lectures": [
     7,
     9,
@@ -2239,7 +2239,7 @@
   },
   {
    "concept": "AM20.S11",
-   "note": "Inbox/Long-run behavior and which initial data decay.md",
+   "note": "School/AM 20/Concepts/Long-run behavior and which initial data decay.md",
    "lectures": [
     7,
     9,
@@ -2269,7 +2269,7 @@
   },
   {
    "concept": "AM20.S12",
-   "note": "Inbox/Vibrations, quasi-period and resonance.md",
+   "note": "School/AM 20/Concepts/Vibrations, quasi-period and resonance.md",
    "lectures": [
     9,
     11,

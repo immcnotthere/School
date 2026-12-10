@@ -1,0 +1,349 @@
+# Ranks 121-152. Format: see System/scripts/decompose.py.
+
+@@ Disc5 P3
+ask: X_1..X_6 iid N(0, 1), Y = (X1 + X2 + X3)^2 + (X4 + X5 + X6)^2. Find c so cY is chi-square.
+give: six independent standard normals
+cue: squares of SUMS of normals => standardize each sum first
+sys: each sum is N(0, 3); divide by 3 to get two squared standard normals
+code: 5.3.a
+E0: \sum_{j=1}^m Z_j^2\sim\chi^2_m ## template 5.3
+E1: X_1+X_2+X_3\sim N(0,3)\Rightarrow Z_1=\frac{X_1+X_2+X_3}{\sqrt3} ## standardize
+E2: \frac Y3=Z_1^2+Z_2^2\sim\chi^2_2 ## independent: no shared X
+ans: c = 1/3, chi-square with 2 df.
+
+@@ Disc5 P5
+ask: n = 16 normal. (a) P(sigma^2/2 <= (1/n) sum (X_i - mu)^2 <= 2 sigma^2). (b) Same with Xbar in place of mu.
+give: n = 16
+cue: (a) true mean => 16 df; (b) Xbar => 15 df
+sys: multiply through by n/sigma^2 = 16/sigma^2, read two chi-square rows
+code: 5.4.a.ii 5.4.b.ii
+E0: \frac{\sum(X_i-\mu)^2}{\sigma^2}\sim\chi^2_{16},\ \frac{\sum(X_i-\bar X)^2}{\sigma^2}\sim\chi^2_{15} ## template 5.4
+E1: \tfrac{\sigma^2}2\le\tfrac1{16}\sum\dots\le2\sigma^2\iff8\le W\le32 ## times 16/sigma^2
+E2: \text{(a) }F_{16}(32)-F_{16}(8)\approx0.99-0.05=0.94 ## chi-square_16 row
+E3: \text{(b) }F_{15}(32)-F_{15}(8)\approx0.994-0.076=0.92 ## chi-square_15 row
+ans: (a) about 0.94; (b) about 0.92.
+
+@@ Disc6 P1
+ask: X_1..X_5 iid N(0, 1). c so that c(X1 + X2)/sqrt(X3^2 + X4^2 + X5^2) is t.
+give: five independent standard normals
+cue: normal over root of a sum of squares => t recipe
+sys: numerator to N(0, 1), denominator chi-square_3 over 3, match constants
+code: 5.6.a
+E0: \frac Z{\sqrt{Y/m}}\sim t_m ## template 5.6
+E1: Z=\frac{X_1+X_2}{\sqrt2},\ Y=X_3^2+X_4^2+X_5^2\sim\chi^2_3 ## pieces
+E2: \frac{Z}{\sqrt{Y/3}}=\sqrt{\tfrac32}\,\frac{X_1+X_2}{\sqrt Y} ## match
+ans: c = sqrt(3/2) = 1.225, t with 3 df.
+
+@@ HW3 P5
+ask: Normal sample, sigma-hat^2 the (divide by n) sample variance. Smallest n with P(sigma-hat^2/sigma^2 <= 1.5) >= 0.95.
+give: sigma-hat^2 divides by n
+cue: ratio sigma-hat^2/sigma^2 => multiply by n: chi-square_{n-1}
+cue: "smallest n" => scan the 0.95 column
+sys: condition 1.5n >= chi-square_{n-1, 0.95}, check rows
+code: 5.4.b.iii
+E0: \frac{n\hat\sigma^2}{\sigma^2}\sim\chi^2_{n-1} ## template 5.4.b
+E1: P(\chi^2_{n-1}\le1.5n)\ge0.95\iff1.5n\ge\chi^2_{n-1,0.95} ## rescale
+E2: n=20:\ 30<30.14;\quad n=21:\ 31.5\ge31.41 ## scan
+ans: n = 21.
+
+@@ HW4 P1
+ask: X_1..X_6 iid N(0, 1). c so U = c(X1 - X2)/sqrt(X3^2 + ... + X6^2) is t; df?
+give: six independent standard normals
+cue: normal over root of sum of squares => t recipe
+sys: X1 - X2 ~ N(0, 2); denominator chi-square_4
+code: 5.6.a
+E0: \frac Z{\sqrt{Y/m}}\sim t_m ## template 5.6
+E1: Z=\frac{X_1-X_2}{\sqrt2},\ Y=\sum_{j=3}^6X_j^2\sim\chi^2_4 ## pieces (variances add for a difference)
+E2: \frac Z{\sqrt{Y/4}}=\frac{2}{\sqrt2}\frac{X_1-X_2}{\sqrt Y}=\sqrt2\frac{X_1-X_2}{\sqrt Y} ## match
+ans: c = sqrt 2, 4 df.
+
+@@ L8 Ex2.2
+ask: Normal, mu known. Sampling distribution of sigma-hat^2 = (1/n) sum (X_i - mu)^2.
+give: mu known
+cue: constant times a chi-square => Gamma
+sys: chi-square_n then the scaling rule
+code: 5.4.a.i 5.3.c
+E0: \hat\sigma^2=\frac{\sigma^2}{n}W,\ W\sim\chi^2_n ## template 5.4.a
+E1: cW\sim\text{Gamma}\left(\tfrac n2,\tfrac1{2c}\right)=\text{Gamma}\left(\tfrac n2,\tfrac{n}{2\sigma^2}\right) ## scaling rule
+ans: Gamma(n/2, n/(2 sigma^2)), mean sigma^2.
+
+@@ Bernoulli Bayes Estimate
+ask: Improper Beta(0, 0) prior; 22 successes in 40. Squared-error Bayes estimate.
+give: alpha = beta = 0; n = 40, 22 successes
+cue: Beta(0, 0) is improper, but the update rule still works
+cue: squared error => posterior mean
+sys: update, then mean (median for absolute error)
+code: 3.4.b 3.2.a.i 3.3.a 3.3.b
+E0: \text{Beta}(\alpha+\sum x,\ \beta+n-\sum x) ## template 3.2.a
+E1: \text{Beta}(22,18) ## update
+E2: E=\frac{22}{40}=0.55 ## mean
+ans: 0.55 (posterior median 0.5508 for absolute error).
+
+@@ Improper Prior for Seeded Cloud Rainfall
+ask: Usual improper prior; n = 26, xbar = 5.134, s_n^2 = 63.96. 95% posterior interval for mu and P(mu > 4 given x).
+give: n = 26, xbar = 5.134, sum of squares 63.96
+cue: improper prior on mu and sigma => posterior of mu is a t_{n-1} centred at xbar
+sys: same pivot as the frequentist t interval
+code: 6.6.b 3.5.b
+E0: U=\left(\frac{\lambda_1\alpha_1}{\beta_1}\right)^{1/2}(\mu-\mu_1)\sim t_{2\alpha_1} ## template 3.5.b
+E1: \mu_1=5.134,\ \lambda_1=26,\ \alpha_1=12.5,\ \beta_1=31.98\Rightarrow U=3.188(\mu-5.134)\sim t_{25} ## improper-prior posterior
+E2: \mu\in5.134\pm\frac{2.060}{3.188}=(4.488,5.780) ## 95% interval
+E3: P(\mu>4\mid x)=1-T_{25}(-3.615)=0.9993 ## tail
+ans: (4.488, 5.780), identical to the t interval; P(mu > 4) = 0.9993.
+
+@@ Mean Time to Failure Estimate
+ask: Posterior of the failure rate theta is Gamma(4, 8.6). Squared-error Bayes estimate of psi = 1/theta.
+give: posterior Gamma(4, 8.6)
+cue: estimate a function of theta under squared error => E[g(theta) given x]
+sys: gamma integral for E[1/theta]
+code: 3.3.c
+E0: \hat\psi=E\left[\tfrac1\theta\mid x\right]=\int_0^\infty\theta^{-1}\pi(\theta\mid x)d\theta ## template 3.3.c
+E1: =\frac{\beta}{\alpha-1}=\frac{8.6}{3} ## gamma integral
+ans: 2.867 (not 1 over the posterior mean of theta).
+
+@@ Next Lamp Lifetime Prediction
+ask: Posterior Gamma(9, 36178). Predictive pdf of the sixth lifetime.
+give: posterior Gamma(9, 36178); X_6 given theta ~ Exponential(theta)
+cue: "predict the next observation" => integrate the likelihood against the posterior
+sys: posterior predictive by the gamma integral
+code: 3.4.a
+E0: f(x_6\mid x)=\int_0^\infty\theta e^{-\theta x_6}\pi(\theta\mid x)d\theta ## template 3.4.a
+E1: =\frac{36178^9}{\Gamma(9)}\int\theta^{9}e^{-\theta(x_6+36178)}d\theta=\frac{9\cdot36178^9}{(x_6+36178)^{10}} ## gamma integral
+ans: 9 (36178^9) / (x_6 + 36178)^10, about 9.555e41/(x_6 + 36178)^10.
+
+@@ Prussian Army Horsekick Deaths
+ask: 280 Poisson counts summing to 196, improper prior 1/theta. Posterior.
+give: n = 280, sum = 196; prior proportional to theta^{-1}
+cue: improper prior theta^{-1} = "Gamma(0, 0)"
+sys: Gamma-Poisson update with alpha = beta = 0
+code: 3.4.b 3.2.b.i
+E0: \pi(\theta\mid x)\propto\theta^{\sum x}e^{-n\theta}\cdot\theta^{-1} ## template 3.1
+E1: =\theta^{196-1}e^{-280\theta}\Rightarrow\text{Gamma}(196,280) ## kernel
+ans: Gamma(196, 280), mean 0.7.
+
+@@ Disc6 P4
+ask: Exponential with unknown mean mu. Build a 1 - alpha CI using (1/mu) sum X_i as a pivot.
+give: X_i iid exponential, mean mu
+cue: "use ... as a pivotal quantity" => its distribution is free of mu
+sys: pivot ~ Gamma(n, 1); 2 times it is chi-square_{2n}; sandwich and invert
+code: 6.3.a 5.3.c
+E0: Q=\frac1\mu\sum X_i\sim\text{Gamma}(n,1) ## pivot
+E1: 2Q\sim\text{Gamma}(n,\tfrac12)=\chi^2_{2n} ## table-friendly
+E2: P\left(\chi^2_{2n,\alpha/2}\le\frac{2\sum X_i}{\mu}\le\chi^2_{2n,1-\alpha/2}\right)=1-\alpha ## sandwich
+E3: \left(\frac{2\sum X_i}{\chi^2_{2n,1-\alpha/2}},\ \frac{2\sum X_i}{\chi^2_{2n,\alpha/2}}\right) ## invert (flip)
+ans: As in E3.
+
+@@ Electronic Components Upper Confidence Limit
+ask: theta T ~ Gamma(3, 1) is pivotal for the failure rate. 98% upper confidence limit B.
+give: pivot theta T ~ Gamma(3, 1); G^{-1}(0.98) = 7.516
+cue: "upper confidence limit" => one-sided: put all of alpha in one tail
+sys: P(theta T <= g_{0.98}) = 0.98, invert
+code: 6.3.b
+E0: P(\theta T\le G^{-1}(0.98))=0.98 ## pivot
+E1: \theta\le\frac{7.516}{T} ## divide by T > 0
+ans: B = 7.516/T.
+
+@@ HW4 P5
+ask: n = 15 bottles, S^2 = 0.0225. 95% CI for sigma^2.
+give: n = 15, S^2 = 0.0225; chi-square_{14}: 5.629 and 26.12
+cue: "confidence interval for the variance" => chi-square pivot, 14 df
+sys: sandwich the pivot, invert (flip)
+code: 6.2.ii
+E0: \left(\frac{(n-1)s^2}{\chi^2_{n-1,0.975}},\ \frac{(n-1)s^2}{\chi^2_{n-1,0.025}}\right) ## template 6.2
+E1: (n-1)s^2=14(0.0225)=0.315 ## numerator
+E2: \left(\frac{0.315}{26.12},\ \frac{0.315}{5.629}\right)=(0.01206,\ 0.05596) ## divide
+ans: (0.0121, 0.0560) cm^4.
+
+@@ L11 Ex4.1-4.2
+ask: (4.1) general 1 - alpha CI for sigma^2; (4.2) n = 26, S^2 = 0.45, 95%.
+give: n = 26, S^2 = 0.45; chi-square_{25}: 13.12 and 40.65
+cue: "CI for the variance" => chi-square pivot
+sys: formula, then numbers
+code: 6.2.i 6.2.ii
+E0: \chi^2_{n-1,\alpha/2}\le\frac{(n-1)S^2}{\sigma^2}\le\chi^2_{n-1,1-\alpha/2} ## pivot sandwich
+E1: \left(\frac{(n-1)S^2}{\chi^2_{n-1,1-\alpha/2}},\ \frac{(n-1)S^2}{\chi^2_{n-1,\alpha/2}}\right) ## 4.1
+E2: \left(\frac{11.25}{40.65},\ \frac{11.25}{13.12}\right)=(0.277,0.857) ## 4.2
+ans: (0.277, 0.857).
+
+@@ Pivotal Quantity for the Exponential MLE
+ask: thetahat = 3/T, theta T ~ Gamma(3, 1). P(|thetahat/theta - 1| < 0.1).
+give: n = 3; G = Gamma(3, 1) cdf
+cue: ratio thetahat/theta => 3/(theta T), a function of the pivot
+sys: rewrite the band as a band for theta T
+code: 5.8.b
+E0: \frac{\hat\theta}{\theta}=\frac{3}{\theta T} ## pivot form
+E1: 0.9<\frac3{\theta T}<1.1\iff2.73<\theta T<3.33 ## invert
+E2: G(3.33)-G(2.73)=0.134 ## gamma cdf
+ans: 0.134.
+
+@@ Nursing Homes in New Mexico Posterior Interval
+ask: Normal-gamma prior mu0 = 200, lambda0 = 2, alpha0 = 2, beta0 = 6300; n = 18, xbar = 182.17, s_n^2 = 88678.5. 95% posterior interval for mu.
+give: hyperparameters and data as stated; t_{22, 0.975} = 2.074
+cue: prior on both mu and sigma => normal-gamma update, marginal t
+sys: update the four hyperparameters, then the t interval for mu
+code: 3.5.a 3.5.b
+E0: \mu_1=\frac{\lambda_0\mu_0+n\bar x}{\lambda_0+n},\ \lambda_1=\lambda_0+n,\ \alpha_1=\alpha_0+\tfrac n2,\ \beta_1=\beta_0+\tfrac12s_n^2+\frac{n\lambda_0(\bar x-\mu_0)^2}{2(\lambda_0+n)} ## template 3.5.a
+E1: \mu_1=183.95,\ \lambda_1=20,\ \alpha_1=11,\ \beta_1=50925.37 ## update
+E2: U=\left(\frac{20\cdot11}{50925.37}\right)^{1/2}(\mu-183.95)=0.0657(\mu-183.95)\sim t_{22} ## marginal
+E3: 183.95\pm\frac{2.074}{0.0657}=(152.38,\ 215.52) ## interval
+ans: (152.38, 215.52).
+
+@@ Disc4 P2
+ask: Normal, variance 4. Smallest n with E|Xbar - mu|^2 <= 0.1.
+give: sigma^2 = 4
+cue: E|Xbar - mu|^2 is Var(Xbar)
+sys: sigma^2/n <= 0.1
+code: 5.7.b
+E0: E|\bar X-\mu|^2=\operatorname{Var}\bar X=\frac{\sigma^2}n ## template 5.7.b
+E1: \frac4n\le0.1\Rightarrow n\ge40 ## solve
+ans: n = 40.
+
+@@ Disc4 P3
+ask: Normal, variance 4. Smallest n with P(|Xbar - mu| <= 0.1) >= 0.95.
+give: sigma = 2
+cue: probability about |Xbar - mu| => standardize, z_{0.975}
+sys: 0.1 sqrt(n)/2 >= 1.96
+code: 5.7.a
+E0: P(|\bar X-\mu|\le d)=2\Phi\left(\frac{d\sqrt n}\sigma\right)-1 ## template 5.7.a
+E1: \frac{0.1\sqrt n}{2}\ge1.96\Rightarrow\sqrt n\ge39.2 ## solve
+E2: n\ge1536.6\Rightarrow n=1537 ## round up
+ans: n = 1537.
+
+@@ Disc4 P5
+ask: Bernoulli(p). Smallest n with E|Xbar - p|^2 <= 0.01 for every p.
+give: p unknown
+cue: variance depends on the unknown p => plan for the worst case p = 1/2
+sys: p(1-p)/n <= 0.01 with p(1-p) <= 1/4
+code: 5.7.b
+E0: E|\bar X-p|^2=\frac{p(1-p)}n ## template 5.7.b
+E1: \max_p p(1-p)=\tfrac14\Rightarrow\frac1{4n}\le0.01 ## worst case
+E2: n\ge25 ## solve
+ans: n = 25.
+
+@@ EM Algorithm for Heights and Weights (Missing Data)
+ask: Bivariate normal heights and weights, theta^(0) = (69.60, 194.75, 2.87, 14.82, 0.1764). Row 4: height 68, weight missing. E-step mean and variance.
+give: current parameter estimates; observed height 68
+cue: missing coordinate of a bivariate normal => conditional normal mean and variance (E-step)
+sys: plug into the conditional-normal formulas
+code: 4.5.b
+E0: E[X_2\mid X_1=x]=\mu_2+\rho\sigma_2\frac{x-\mu_1}{\sigma_1},\ \operatorname{Var}=(1-\rho^2)\sigma_2^2 ## conditional normal
+E1: 194.75+0.1764(14.82)\frac{68-69.60}{2.87}=193.3 ## mean; 2.87 and 14.82 act as SDs here
+E2: (1-0.1764^2)(14.82)^2=212.8 ## variance, as printed
+ans: Mean 193.3, variance 212.8 (Tier D).
+
+@@ EM Algorithm for a Mixture of Two Normals
+ask: Two-component normal mixture by EM. M-step updates for p, mu1, mu2 given q_i^(j).
+give: q_i = conditional probability X_i came from component 1
+cue: mixture + responsibilities => weighted averages
+sys: M-step maximizes the expected complete-data log-likelihood
+code: 4.5.b
+E0: p^{(j+1)}=\tfrac1n\sum q_i^{(j)} ## average responsibility
+E1: \mu_1^{(j+1)}=\frac{\sum q_iX_i}{\sum q_i},\ \mu_2^{(j+1)}=\frac{\sum(1-q_i)X_i}{\sum(1-q_i)} ## weighted means
+ans: As in E0 and E1 (Tier D).
+
+@@ Newton's Method for Gamma Shape MLE
+ask: Gamma(alpha, 1), n = 20, mean of logs 1.220, xbar = 3.679. One Newton step from alpha0 = 3.679, psi = 1.1607, psi' = 0.3120.
+give: values as stated
+cue: likelihood equation psi(alpha) = mean of logs has no closed form => Newton
+sys: alpha1 = alpha0 - (psi(alpha0) - mean log)/psi'(alpha0)
+code: 4.5.a
+E0: \alpha_1=\alpha_0-\frac{g(\alpha_0)}{g^\prime(\alpha_0)},\ g(\alpha)=\psi(\alpha)-\overline{\log x} ## Newton
+E1: \alpha_1=3.679-\frac{1.1607-1.220}{0.3120}=3.869 ## plug in (DeGroot prints 3.871 from unrounded psi)
+ans: 3.871 (Tier D).
+
+@@ Acid Concentration in Cheese Posterior
+ask: Normal-gamma prior (1, 1, 0.5, 0.5); n = 10, xbar = 1.379, s_n^2 = 0.9663. Posterior, then P(sigma > 0.3 given x).
+give: mu0 = 1, lambda0 = 1, alpha0 = 0.5, beta0 = 0.5; data as stated
+cue: prior on mu and sigma => normal-gamma update
+cue: probability about sigma => precision tau = 1/sigma^2, and 2 beta1 tau ~ chi-square_{2 alpha1}
+sys: update, convert sigma > 0.3 to tau < 11.11, chi-square table
+code: 3.5.a 3.5.c
+E0: \mu_1=\frac{\lambda_0\mu_0+n\bar x}{\lambda_0+n},\ \lambda_1=\lambda_0+n,\ \alpha_1=\alpha_0+\tfrac n2,\ \beta_1=\beta_0+\tfrac12s_n^2+\frac{n\lambda_0(\bar x-\mu_0)^2}{2(\lambda_0+n)} ## template 3.5.a
+E1: \mu_1=1.345,\ \lambda_1=11,\ \alpha_1=5.5,\ \beta_1=1.0484 ## update
+E2: \sigma>0.3\iff\tau<11.11 ## tau = 1/sigma^2
+E3: P(2\beta_1\tau<23.30)=P(\chi^2_{11}\le23.30)\approx0.984 ## chi-square link
+ans: About 0.984.
+
+@@ Roman Pottery Two-Sided Posterior Interval
+ask: Posterior of mu1 - mu2 satisfies 1.33(mu1 - mu2 + 4.76) ~ t_17. P(|mu1 - mu2| <= d given x) in terms of T_17.
+give: posterior pivot as stated
+cue: "within d of each other" => two-sided closeness, a difference of t cdfs
+sys: standardize both endpoints
+code: 9.1.d
+E0: P(-d\le\mu_1-\mu_2\le d\mid x) ## event
+E1: =T_{17}(1.33(d+4.76))-T_{17}(1.33(-d+4.76)) ## standardize both ends
+ans: As in E1.
+
+@@ Defective Items, Two Machines
+ask: Machine A makes 60% (5% defective), B 40% (2% defective). P(defective); P(A given defective); X = defectives in 10: distribution, mean, variance.
+give: P(A) = 0.6, P(D given A) = 0.05; P(B) = 0.4, P(D given B) = 0.02
+cue: "given defective" with machine shares => Bayes rule over a partition
+cue: count in 10 independent items => Binomial
+sys: total probability, Bayes rule, then a binomial with the total rate
+code: 1.1.b 1.2.a 1.3.a
+E0: P(A\mid D)=\frac{P(D\mid A)P(A)}{P(D)} ## template 1.1
+E1: P(D)=0.05(0.6)+0.02(0.4)=0.038 ## total probability
+E2: P(A\mid D)=\frac{0.03}{0.038}=0.789 ## Bayes
+E3: X\sim\text{Bin}(10,0.038):\ EX=0.38,\ \operatorname{Var}X=0.366 ## binomial
+ans: 0.038; 0.789; Binomial(10, 0.038), mean 0.38, variance 0.366.
+
+@@ Plagiarism Screening Tool
+ask: Tool flags 90% of copied papers and 5% of clean ones; 2% are copied. P(copied given flagged).
+give: P(F given C) = 0.90, P(F given not C) = 0.05, P(C) = 0.02
+cue: base rate + imperfect test + "given flagged" => Bayes rule
+sys: total probability in the denominator
+code: 1.1.a
+E0: P(C\mid F)=\frac{P(F\mid C)P(C)}{P(F\mid C)P(C)+P(F\mid C^c)P(C^c)} ## template 1.1
+E1: =\frac{0.9(0.02)}{0.9(0.02)+0.05(0.98)}=\frac{0.018}{0.067} ## plug in
+ans: 0.269.
+
+@@ Disc6 P3
+ask: Normal, known sigma. n so a 95% CI for mu has length less than 0.01 sigma.
+give: 95%; target length 0.01 sigma
+cue: CI length with known sigma => 2 z sigma/sqrt(n), no data needed
+sys: solve for n, sigma cancels
+code: 6.4
+E0: 2z_{0.975}\frac{\sigma}{\sqrt n}<0.01\sigma ## template 6.4
+E1: \sqrt n>392\Rightarrow n>153664 ## solve
+ans: n = 153,665.
+
+@@ HW4 P2
+ask: Blood pressure reduction normal, sigma^2 = 4. n so the 99% CI has length at most 1.
+give: sigma = 2; 99%; z_{0.995} = 2.576
+cue: CI length with known sigma => solve for n, round up
+sys: 2 z sigma/sqrt(n) <= 1
+code: 6.4
+E0: 2z_{0.995}\frac{\sigma}{\sqrt n}\le1 ## template 6.4
+E1: \frac{10.304}{\sqrt n}\le1\Rightarrow n\ge106.17 ## solve
+ans: n = 107.
+
+@@ L11 section 3
+ask: 100 simulated 95% intervals: how many contain mu, and what does "95% confidence" mean?
+give: R demo, n = 26, mu = 5.1, sigma = 1.6
+cue: "interpretation" => long-run coverage of the procedure
+sys: the probability belongs to the random interval before sampling, not to a computed one
+code: 6.5.a
+E0: P(L<\theta<U)=1-\alpha\ \text{before sampling} ## definition
+E1: \text{after: }(l,u)\ \text{either contains }\theta\text{ or not} ## nothing random
+ans: About 95 of 100 contain mu. Never say "95% probability mu is in (l, u)".
+
+@@ Uniform Interval Length One Confidence Interval
+ask: Two uniforms on (theta - 1/2, theta + 1/2), Y1 = min, Y2 = max. Confidence coefficient of (Y1, Y2), and when is containment certain?
+give: X_1, X_2 iid Uniform(theta - 1/2, theta + 1/2)
+cue: coverage of a random interval => P(Y1 < theta < Y2)
+sys: theta is inside iff the two points fall on opposite sides of theta
+code: 6.5.b
+E0: P(Y_1<\theta<Y_2)=P(X_1<\theta<X_2)+P(X_2<\theta<X_1) ## split
+E1: =\tfrac14+\tfrac14=\tfrac12 ## each side has probability 1/2
+E2: y_2-y_1>\tfrac12\Rightarrow\theta\in(y_1,y_2)\ \text{surely} ## both within 1/2 of theta
+ans: Confidence coefficient 1/2, yet a wide observed interval contains theta for certain.
+
+@@ Comparing Copper Ores Welch Approximation
+ask: Copper data without equal variances: Welch V = 3.321, nu = 12.49. Two-sided p-value.
+give: V = 3.321, nu = 12.49
+cue: variances NOT assumed equal => Welch
+sys: t with estimated df, two-sided
+code: 8.9
+E0: V\approx t_\nu\ \text{under }H_0 ## Welch
+E1: p=2[1-T_{12.49}(3.321)]=0.0058 ## two-sided
+ans: p = 0.0058 (Tier D).

@@ -1,0 +1,505 @@
+# Ranks 1-40. Format: see System/scripts/decompose.py.
+
+@@ Lengths of Fibers One-Sided vs Two-Sided
+ask: Fiber lengths, n = 15, observed U = 1.833, alpha0 = 0.05. Is H0: mu <= 5.2 rejected? Is H0: mu = 5.2 rejected?
+give: n = 15, so 14 df
+give: observed U = 1.833 (already computed)
+give: alpha0 = 0.05; two different null hypotheses
+cue: "mu <= 5.2" => one-sided, upper tail (H1: mu > 5.2)
+cue: "mu = 5.2" => two-sided
+cue: U given, sigma not => t with n-1 = 14 df
+sys: same U, same level, two sidedness choices => two different critical values; the one-sided cutoff is smaller
+code: 8.1.b 8.1.a 8.6.a.i 8.6.c.i
+E0: U=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{14}\ \text{at }\mu_0=5.2 ## template 8.6
+E1: \text{one-sided: reject iff }U\ge t_{14,0.95}=1.761 ## all of alpha in the upper tail
+E2: 1.833>1.761\Rightarrow\text{reject }H_0:\mu\le5.2 ## decide
+E3: \text{two-sided: reject iff }|U|\ge t_{14,0.975}=2.145 ## alpha split in two tails
+E4: 1.833<2.145\Rightarrow\text{do not reject }H_0:\mu=5.2 ## decide
+ans: One-sided: reject. Two-sided: do not reject. Same data, opposite decisions, because the two-sided test needs a larger |U|.
+alt: p-value route: one-sided p is between 0.025 and 0.05; two-sided p doubles it to between 0.05 and 0.10 ## 8.3.c
+
+@@ Bernoulli Test Rejection Threshold
+ask: H0: p <= 0.3 vs H1: p > 0.3 with Y ~ Binomial(10, p), reject when Y >= c. Smallest c giving size <= 0.1, and that size.
+give: Y ~ Binomial(10, p); rule Y >= c; alpha0 = 0.1
+cue: "smallest c" with a discrete statistic => scan integer cutoffs, size can not hit 0.1 exactly
+cue: composite H0 p <= 0.3 => size is the sup over H0, at the boundary p = 0.3
+sys: discrete statistic + composite null + target level => evaluate the upper tail at the boundary for c = 4, 5, 6 ... and stop at the first one <= alpha0
+code: 8.1.b 8.2.b 8.2.d 1.2.a
+E0: \alpha(c)=\sup_{p\le0.3}P(Y\ge c\mid p)=P(Y\ge c\mid p=0.3) ## power rises in p, so the sup is at the boundary
+E1: P(Y\ge5\mid0.3)=\sum_{y=5}^{10}\binom{10}{y}0.3^y0.7^{10-y}=0.1503>0.1 ## c = 5 fails
+E2: P(Y\ge6\mid0.3)=0.0473\le0.1 ## c = 6 works
+ans: c = 6, size 0.0473.
+alt: Exact level 0.1 is unreachable without randomizing; that is the discrete-test caveat ## 8.4.b.iii
+
+@@ Exam Scores CLT Test
+ask: 25 exam scores, xbar = 78, s^2 = 25. Test whether the true mean is 80.
+give: n = 25, xbar = 78, s^2 = 25 (s = 5); mu0 = 80
+cue: "whether the true mean is 80" => equality claim, two-sided
+cue: exam scores, no normality stated, n = 25 => CLT: Xbar approximately normal
+cue: only s given => use s in place of sigma (large-sample z)
+sys: claim about a mean + approximate normality from the CLT => z statistic with s, two-sided
+code: 8.1.a 5.1.d 8.5.c.ii
+E0: Z=\frac{\bar X-\mu_0}{s/\sqrt n}\approx N(0,1)\ \text{under }H_0 ## template 8.5 with s for sigma
+E1: H_0:\mu=80,\ H_1:\mu\ne80 ## equality claim
+E2: \bar X\approx N(80,\tfrac{25}{25})=N(80,1) ## CLT under H0
+E3: z=\frac{78-80}{5/5}=-2 ## plug in
+E4: p=2(1-\Phi(2))=2(0.0228)=0.0455 ## two-sided p-value
+ans: z = -2, p = 0.0455: reject at 0.05, not at 0.01.
+alt: With n = 25 and only s, the exact route is the t test: 8.6.c with t_24 (p about 0.057, then do not reject at 0.05) ## 8.6.c.ii
+
+@@ Disc7 P3
+ask: Xbar_m (type A, variance 4 sigma^2) and Ybar_n (type B, variance sigma^2) share mean theta. thetahat = alpha Xbar_m + (1-alpha) Ybar_n. (a) When unbiased? (b) Which alpha minimizes the variance?
+give: E X = E Y = theta; Var X = 4 sigma^2, Var Y = sigma^2; independent samples of sizes m, n
+cue: "for what values ... unbiased" => compute E[thetahat] and set it to theta
+cue: "minimum variance" with a free weight alpha => calculus in alpha
+sys: weighted combination of two unbiased means => always unbiased, then pick alpha by minimizing the variance
+code: 7.1.d 7.2.c 1.3.a
+E0: \operatorname{Bias}(\hat\theta)=E[\hat\theta]-\theta ## template 7.1
+E1: E[\hat\theta]=\alpha\theta+(1-\alpha)\theta=\theta ## linearity, any alpha, m, n
+E2: \operatorname{Var}\hat\theta=\alpha^2\frac{4\sigma^2}{m}+(1-\alpha)^2\frac{\sigma^2}{n} ## independent, constants squared
+E3: \frac{d}{d\alpha}:\ \frac{8\alpha\sigma^2}{m}-\frac{2(1-\alpha)\sigma^2}{n}=0 ## minimize
+E4: 4\alpha n=m(1-\alpha)\Rightarrow\alpha=\frac{m}{m+4n} ## solve
+ans: (a) Unbiased for every alpha, m, n. (b) alpha = m/(m+4n): the noisier sample gets less weight.
+alt: General rule: weight each unbiased estimator by the inverse of its variance ## 7.2.c
+
+@@ Z Test for Normal Mean (Known Variance)
+ask: For H0: mu = mu0 with known sigma^2, which statistic and rejection rule give an exact level alpha0 test?
+give: normal data, sigma^2 known, two-sided H1
+cue: "known sigma^2" => z, not t
+cue: "exact level alpha0" => set P(reject given H0) = alpha0 and solve for the cutoff
+sys: known variance + two-sided => standardize Xbar, split alpha0 into two tails
+code: 8.5.c.i 8.2.c
+E0: Z=\frac{\sqrt n(\bar X-\mu_0)}{\sigma}\sim N(0,1)\ \text{at }\mu_0 ## template 8.5
+E1: P(|Z|\ge c\mid\mu_0)=2(1-\Phi(c))=\alpha_0 ## level condition
+E2: c=\Phi^{-1}(1-\alpha_0/2) ## solve
+ans: Reject H0 iff |Z| >= Phi^{-1}(1 - alpha0/2) (1.96 at alpha0 = 0.05).
+
+@@ Disc8 P2
+ask: Uniform[0, theta], Y = max, H0: theta >= 2 vs H1: theta < 2, reject if Y <= 1.5. (a) Power function. (b) Level.
+give: X_1..X_n iid Uniform[0, theta]; rejection region Y <= 1.5
+cue: rule written in terms of the max of uniforms => use the max CDF (t/theta)^n
+cue: "power function" then "level" => pi(theta) for all theta, then sup over H0
+sys: given rule + order statistic => compute P(Y <= 1.5) piecewise in theta, then maximize over theta >= 2
+code: 8.2.a 8.2.b 5.2.iii
+E0: \pi(\theta)=P(Y\le1.5\mid\theta) ## template 8.2
+E1: P(Y\le t\mid\theta)=(t/\theta)^n\ \text{for }t\le\theta ## max CDF
+E2: \pi(\theta)=1\ (\theta\le1.5);\quad\pi(\theta)=(1.5/\theta)^n\ (\theta>1.5) ## piecewise
+E3: \alpha=\sup_{\theta\ge2}(1.5/\theta)^n=(0.75)^n ## decreasing in theta, so at theta = 2
+ans: pi(theta) = 1 for theta <= 1.5 and (1.5/theta)^n above; level (3/4)^n.
+
+@@ Egyptian Skulls
+ask: Testing whether skull breadth decreased over time (mean 140 before). Why take H0: mu >= 140 rather than H0: mu <= 140?
+give: theory: breadth decreased (mu < 140)
+cue: "testing whether ... decreased" => the theory you want evidence for goes in H1
+cue: which mistake is worse => make it the Type I error, which alpha controls
+sys: theory to confirm + error seriousness => H1 = theory, H0 = its negation with the equality
+code: 8.1.c 8.1.b
+E0: H_0:\mu\ge140\ \text{vs}\ H_1:\mu<140 ## template 8.1
+E1: \text{Type I}=\text{reject }H_0\text{ when true}=\text{confirm the theory falsely} ## the serious error
+E2: P(\text{Type I})\le\alpha_0\ \text{is the only error the test controls} ## why it must be the serious one
+ans: H0: mu >= 140, so that falsely confirming the decrease is the Type I error, held to level alpha0.
+
+@@ Testing a Mean, Fruit Weight
+ask: State H0 and H1 for testing whether a fruit's average weight is 100 g.
+give: claim: mean weight equals 100 g
+cue: "equals 100" => equality in H0, two-sided H1
+sys: an equality claim with no direction => two-sided test
+code: 8.1.a
+E0: H_0:\mu=100\ \text{vs}\ H_1:\mu\ne100 ## template 8.1, equality always in H0
+ans: H0: mu = 100, H1: mu != 100.
+
+@@ Disc8 P1
+ask: X ~ Exponential(beta), one observation. H0: beta >= 1 vs H1: beta < 1, reject if X >= 1. (a) Power function. (b) Level.
+give: one observation; rejection region X >= 1
+cue: "power function" => P(reject) as a function of beta
+cue: composite H0 => level is the sup over beta >= 1
+sys: given rule + exponential tail => pi(beta) = e^{-beta}, decreasing, so the sup over H0 is at beta = 1
+code: 8.2.a 8.2.b 1.2.c
+E0: \pi(\beta)=P(X\ge1\mid\beta) ## template 8.2
+E1: P(X\ge x)=e^{-\beta x}\Rightarrow\pi(\beta)=e^{-\beta} ## exponential tail
+E2: \alpha=\sup_{\beta\ge1}e^{-\beta}=e^{-1}\approx0.368 ## decreasing, so at beta = 1
+ans: pi(beta) = e^{-beta}; level e^{-1} = 0.368.
+
+@@ Disc8 P3
+ask: Normal, variance 1, n = 25, H0: mu = mu0 vs mu != mu0, reject if |Xbar - mu0| >= c. Find c for level 0.05.
+give: sigma^2 = 1, n = 25; rule |Xbar - mu0| >= c; alpha = 0.05
+cue: known variance + two-sided => z cutoff 1.96
+cue: rule on the Xbar scale => convert: c = z times sigma / sqrt n
+sys: level condition under H0 + standardize Xbar => solve for c on the original scale
+code: 8.5.c.iii 8.2.c
+E0: P(|\bar X-\mu_0|\ge c\mid\mu_0)=0.05 ## level condition
+E1: \bar X\sim N(\mu_0,1/25)\Rightarrow P(|Z|\ge5c)=0.05 ## standardize, SE = 1/5
+E2: 5c=1.96\Rightarrow c=0.392 ## solve
+ans: c = 0.392.
+
+@@ Disc8 P4
+ask: Normal, variance 1, H0: mu <= mu0 vs mu > mu0, reject if sqrt(n)(Xbar - mu0) >= c. (a) Show the power function increases in mu. (b) c for level 0.05.
+give: sigma = 1; rule sqrt(n)(Xbar - mu0) >= c
+cue: "show ... increasing function of mu" => write pi(mu) through Phi and read off monotonicity
+cue: composite H0 mu <= mu0 + increasing power => the level is attained at mu0
+sys: standardize under a general mu, then the sup over H0 sits at the boundary
+code: 8.5.a.iii 8.2.a 8.2.b 8.2.c
+E0: \pi(\mu)=P(\sqrt n(\bar X-\mu_0)\ge c\mid\mu) ## template 8.2
+E1: \sqrt n(\bar X-\mu_0)=Z+\sqrt n(\mu-\mu_0),\ Z\sim N(0,1) ## shift
+E2: \pi(\mu)=1-\Phi(c-\sqrt n(\mu-\mu_0)) ## increasing, since c - sqrt(n)(mu - mu0) falls as mu rises
+E3: \alpha=\pi(\mu_0)=1-\Phi(c)=0.05 ## sup over H0 at the boundary
+E4: c=1.645 ## solve
+ans: (a) pi(mu) = 1 - Phi(c - sqrt(n)(mu - mu0)), increasing in mu. (b) c = 1.645.
+
+@@ HW5 P1
+ask: Uniform[0, theta], one observation X. H0: theta = 1 vs H1: theta = 2. Find a test delta with alpha(delta) = 0 and beta(delta) < 1.
+give: one X; theta is 1 or 2
+cue: "alpha = 0" => reject only on outcomes impossible under H0
+cue: under H0 X lies in [0, 1] => X > 1 can only happen if theta = 2
+sys: support mismatch between H0 and H1 => reject on the part of the H1 support outside the H0 support
+code: 8.2.f 8.4.b.iv
+E0: \alpha(\delta)=P(\text{reject}\mid\theta=1),\ \beta(\delta)=P(\text{accept}\mid\theta=2) ## template 8.2
+E1: \delta:\ \text{reject }H_0\iff X>1 ## impossible under theta = 1
+E2: \alpha=P(X>1\mid\theta=1)=0 ## support [0, 1]
+E3: \beta=P(X\le1\mid\theta=2)=\tfrac12<1 ## uniform on [0, 2]
+ans: Reject iff X > 1: alpha = 0, beta = 1/2.
+
+@@ HW5 P4
+ask: Chips of 3 colors; H0: equal numbers of each. Draw 3 with replacement; reject iff at least two match. Find the level.
+give: 3 draws with replacement; under H0 each color has probability 1/3; reject iff at least two the same color
+cue: "significance level" => P(reject given H0)
+cue: "at least two the same" => complement is "all three different", easier to count
+sys: discrete outcome space + counting => level = 1 - P(all different)
+code: 8.2.e
+E0: \alpha=P(\text{reject}\mid H_0)=1-P(\text{all different}\mid H_0) ## complement
+E1: P(\text{all different})=\frac{3\cdot2\cdot1}{3^3}=\frac{6}{27} ## ordered outcomes
+E2: \alpha=1-\frac{6}{27}=\frac{21}{27}=\frac79\approx0.778 ## level
+ans: 7/9, about 0.778 (a very poor test).
+
+@@ Disc7 P4
+ask: Uniform[0, theta], Y = max. Show (n+1)Y/n is unbiased for theta.
+give: X_1..X_n iid Uniform[0, theta]; Y = max X_i
+cue: "show ... unbiased" => compute E of the estimator
+cue: max of uniforms => pdf of the max, n y^{n-1}/theta^n
+sys: biased MLE (the max) + its known mean => rescale by the reciprocal of the bias factor
+code: 7.1.b 5.2.ii
+E0: E\left[\tfrac{n+1}{n}Y\right]=\theta\ ? ## template 7.1
+E1: f_Y(y)=\frac{ny^{n-1}}{\theta^n},\ 0\le y\le\theta ## max pdf
+E2: E[Y]=\int_0^\theta y\frac{ny^{n-1}}{\theta^n}dy=\frac{n}{n+1}\theta ## mean of the max
+E3: E\left[\tfrac{n+1}{n}Y\right]=\tfrac{n+1}{n}\cdot\tfrac{n}{n+1}\theta=\theta ## linearity
+ans: Shown: E[(n+1)Y/n] = theta.
+
+@@ HW3 P3
+ask: If X ~ chi-square_m, X^{1/2} has the chi distribution. Find its mean.
+give: X ~ chi-square_m with pdf x^{m/2-1}e^{-x/2}/(2^{m/2}Gamma(m/2))
+cue: E of a power of a gamma-type variable => gamma integral
+sys: integrand is an unnormalized gamma density => use int x^{a-1}e^{-x/2} dx = Gamma(a) 2^a
+code: 5.3.d 1.3.b
+E0: E[X^{1/2}]=\int_0^\infty x^{1/2}f(x)\,dx ## template 1.3.b
+E1: =\frac{1}{2^{m/2}\Gamma(m/2)}\int_0^\infty x^{\frac{m+1}{2}-1}e^{-x/2}dx ## combine powers
+E2: \int_0^\infty x^{a-1}e^{-x/2}dx=\Gamma(a)2^a,\ a=\tfrac{m+1}{2} ## gamma integral
+E3: E[X^{1/2}]=\frac{\sqrt2\,\Gamma(\frac{m+1}{2})}{\Gamma(\frac m2)} ## divide
+ans: sqrt(2) Gamma((m+1)/2) / Gamma(m/2). Check m = 1: sqrt(2/pi) = E|Z|.
+
+@@ Fair Coin Eight Heads Check
+ask: 10 tosses, 8 heads. P(X >= 8) under p = 0.5, and what it says about p = 0.5.
+give: n = 10, x = 8; null p = 0.5
+cue: "is this surprising" with a count => exact binomial upper tail = p-value
+sys: discrete count + fully specified null => sum the tail of Binomial(10, 0.5)
+code: 8.3.a 1.2.a
+E0: p=P(X\ge8\mid p=0.5) ## template 8.3
+E1: =\frac{\binom{10}{8}+\binom{10}{9}+\binom{10}{10}}{2^{10}}=\frac{45+10+1}{1024} ## tail sum
+E2: =\frac{56}{1024}\approx0.0547 ## value
+ans: 0.0547: not below 0.05, so 8 heads is not strong evidence against a fair coin (one-sided).
+
+@@ Pesticide Residue Bayes t Test
+ask: Celery data n = 77, xbar = 50.23, s_n^2 = 34106; H0: mu >= 55 vs mu < 55, improper prior. Posterior P(H0).
+give: n = 77, xbar = 50.23, sum of squares 34106; u = sqrt(77)(55 - 50.23)/sqrt(34106/76) = 1.974
+cue: "improper prior" + normal mean => the posterior of mu is a shifted, scaled t_{n-1}
+cue: "posterior probability that H0 is true" => Bayes test quantity P(H0 given x)
+sys: improper prior + one-sided H0 => P(H0 given x) equals the one-sided t-test p-value
+code: 9.1.c 8.6.b.ii
+E0: \text{reject }H_0\iff P(H_0\mid x)\le\frac{w_1}{w_0+w_1} ## template 9.1
+E1: \frac{\sqrt n(\mu-\bar x)}{\sqrt{s_n^2/(n-1)}}\Big|x\sim t_{76} ## improper-prior posterior
+E2: P(\mu\ge55\mid x)=1-T_{76}(1.974) ## standardize 55
+E3: =0.026 ## t table
+ans: P(H0 given x) = 0.026: the same number as the frequentist one-sided p-value.
+
+@@ HW3 P4
+ask: X ~ chi-square_200. Why can the CLT approximate P(160 < X < 240)? Find it.
+give: m = 200
+cue: chi-square with huge df => a sum of 200 iid chi-square_1 pieces, so the CLT applies
+cue: need mean and SD => m and sqrt(2m)
+sys: large-df chi-square + CLT => normal with mean 200, sd 20, then standardize the endpoints
+code: 5.3.e 5.1.d 1.2.b
+E0: X\overset d=\sum_{i=1}^{200}Z_i^2\approx N(m,2m) ## template 5.3.e
+E1: E X=200,\ \operatorname{Var}X=400,\ \text{SD}=20 ## moments
+E2: \frac{160-200}{20}=-2,\ \frac{240-200}{20}=2 ## standardize
+E3: P\approx2\Phi(2)-1=0.954 ## table
+ans: About 0.954 (exact 0.955).
+
+@@ Disc9 P1
+ask: n = 9, xbar = 22, sum (x - xbar)^2 = 72. Test (a) H0: mu <= 20 vs mu > 20 and (b) H0: mu = 20 vs mu != 20, at 0.05.
+give: n = 9, xbar = 22, SS = 72; mu0 = 20; alpha0 = 0.05
+cue: sigma unknown, raw summaries => one-sample t, 8 df
+cue: (a) one-sided upper, (b) two-sided => two cutoffs
+sys: same U against t_{8,0.95} and t_{8,0.975}
+code: 8.6.a.i 8.6.c.i
+E0: U=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_8 ## template 8.6
+E1: S^2=\frac{72}{8}=9,\ S=3 ## divide by n - 1
+E2: U=\frac{3(22-20)}{3}=2 ## plug in
+E3: \text{(a) }2\ge t_{8,0.95}=1.860\Rightarrow\text{reject} ## upper tail
+E4: \text{(b) }|2|<t_{8,0.975}=2.306\Rightarrow\text{do not reject} ## two tails
+ans: (a) Reject. (b) Do not reject.
+
+@@ Disc9 P2
+ask: n = 8, sum x = 11.2, sum x^2 = 43.7. H0: mu = 0 vs mu != 0 at 0.10.
+give: n = 8, sum x_i = 11.2, sum x_i^2 = 43.7; alpha0 = 0.10
+cue: sums instead of xbar and s => shortcut SS = sum x^2 - n xbar^2
+cue: two-sided at 0.10 => t_{7,0.95}
+sys: raw sums => xbar and S, then the two-sided one-sample t
+code: 8.6.c.i
+E0: U=\frac{\sqrt n(\bar X-0)}{S}\sim t_7 ## template 8.6
+E1: \bar x=1.4,\ SS=43.7-8(1.4)^2=28.02 ## shortcut formula
+E2: S=\sqrt{28.02/7}=2.0007 ## divide by n - 1
+E3: U=\frac{\sqrt8(1.4)}{2.0007}=1.979 ## plug in
+E4: |1.979|>t_{7,0.95}=1.895\Rightarrow\text{reject} ## alpha/2 = 0.05 each tail
+ans: U = 1.98 > 1.895: reject H0 at 0.10.
+
+@@ Egyptian Skulls Two-Sided t Test
+ask: n = 30, xbar = 131.37, sigma-hat = 5.129 (with n - 1). H0: mu = 140, two-sided, alpha0 = 0.05.
+give: n = 30, xbar = 131.37, s = 5.129; t_{29, 0.975} = 2.045
+cue: two-sided "= 140" => |U| against 2.045
+cue: sigma not known => t with 29 df
+sys: one sample + unknown sigma + equality => two-sided t
+code: 8.6.c.i
+E0: U=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{29} ## template 8.6
+E1: U=\frac{\sqrt{30}(131.37-140)}{5.129}=-9.216 ## plug in
+E2: |{-9.216}|>2.045\Rightarrow\text{reject} ## decide
+ans: U = -9.22: reject H0 decisively.
+
+@@ HW5 P3
+ask: Toy Yoda claims at least 20 mpg on average. 9 fill-ups: 15.6, 18.6, 18.3, 20.1, 21.5, 18.4, 19.1, 20.4, 19.0. Test at 0.05; state assumptions.
+give: n = 9 raw values; claim mu >= 20; alpha0 = 0.05
+cue: "claims at least 20" => the claim holds the equality: H0: mu >= 20, H1: mu < 20
+cue: raw data, no sigma => t with 8 df, lower tail
+cue: "list any assumptions" => iid normal mileages
+sys: one-sided claim + one normal sample + unknown sigma => lower-tailed one-sample t
+code: 8.1.b 8.6.b.i
+E0: U=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_8\ \text{at }\mu_0=20 ## template 8.6
+E1: H_0:\mu\ge20,\ H_1:\mu<20 ## claim with equality to H0
+E2: \bar x=19.0,\ SS=22.0,\ S=\sqrt{22/8}=1.658 ## summaries
+E3: U=\frac{3(19.0-20)}{1.658}=-1.809 ## plug in
+E4: -1.809>t_{8,0.05}=-1.860\Rightarrow\text{do not reject} ## lower cutoff
+ans: U = -1.81, cutoff -1.86: do not reject; not enough evidence against the claim (close call). Assumes iid normal mileages.
+alt: p-value bracket: P(t_8 <= -1.809) is between 0.05 and 0.10 ## 8.6.b.ii
+
+@@ Nursing Homes t Test
+ask: n = 18, xbar = 182.17, sigma-hat = 72.22 (MLE, divide by n). H0: mu >= 200 vs mu < 200 at 0.1.
+give: n = 18, xbar = 182.17, sigma-hat = 72.22 (divide by n); t_{17, 0.1} = -1.333
+cue: MLE sigma-hat (divide by n) => use sqrt(n-1) in U
+cue: "mu >= 200" in H0 => lower-tailed
+sys: one sample + unknown sigma + one-sided => lower-tailed t, DeGroot form
+code: 8.6.b.i
+E0: U=\frac{\sqrt{n-1}(\bar X-\mu_0)}{\hat\sigma}\sim t_{n-1} ## template 8.6, MLE sigma-hat form
+E1: U=\frac{\sqrt{17}(182.17-200)}{72.22}=-1.018 ## plug in
+E2: -1.018>-1.333\Rightarrow\text{do not reject} ## decide
+ans: U = -1.02: do not reject H0.
+
+@@ Disc7 P1
+ask: Show the sample moment (1/n) sum X_i^k is unbiased for E(X^k).
+give: iid sample, finite moments
+cue: "show ... unbiased" => expectation by linearity
+sys: average of iid copies => its mean is the common mean
+code: 7.1.a 1.3.a
+E0: E\left[\tfrac1n\sum X_i^k\right]=E[X^k]\ ? ## template 7.1
+E1: =\tfrac1n\sum E[X_i^k]=\tfrac1n\cdot nE[X^k]=E[X^k] ## linearity, identical distribution
+ans: Shown, for every k.
+
+@@ Disc7 P2
+ask: Find an unbiased estimator of [E(X)]^2.
+give: iid sample, finite moments; mu = E X
+cue: "unbiased estimator for" a function of mu => Xbar^2 is biased, so correct it
+cue: E[Xbar^2] = Var(Xbar) + mu^2 => subtract an unbiased estimate of sigma^2/n
+sys: biased plug-in + known bias => subtract S^2/n
+code: 7.1.c 1.3.a
+E0: \operatorname{Bias}=E[\delta]-\mu^2 ## template 7.1
+E1: E[\bar X^2]=\operatorname{Var}\bar X+\mu^2=\frac{\sigma^2}{n}+\mu^2 ## biased by sigma^2/n
+E2: E[S^2]=\sigma^2\Rightarrow E\left[\bar X^2-\tfrac{S^2}{n}\right]=\mu^2 ## correct the bias
+E3: \bar X^2-\frac{S^2}{n}=\frac{(\sum X_i)^2-\sum X_i^2}{n(n-1)}=\frac{1}{n(n-1)}\sum_{i\ne j}X_iX_j ## same estimator
+ans: Xbar^2 - S^2/n, equivalently the average of X_i X_j over pairs i != j (needs n >= 2).
+
+@@ Poisson Combined Unbiased Estimator
+ask: For a Poisson sample, Xbar and sigma-hat_1^2 are both unbiased for theta. Build a family of unbiased estimators.
+give: Poisson: mean = variance = theta; two unbiased estimators
+cue: "family of unbiased estimators" => convex or linear combination
+sys: two unbiased estimators of the same theta => any alpha T1 + (1 - alpha) T2 is unbiased
+code: 7.1.d
+E0: E[\alpha T_1+(1-\alpha)T_2]=\alpha\theta+(1-\alpha)\theta=\theta ## template 7.1.d
+ans: alpha Xbar + (1 - alpha) sigma-hat_1^2 is unbiased for every constant alpha.
+alt: Choose alpha by minimum variance next ## 7.2.c
+
+@@ Blood Types Likelihood Ratio Test
+ask: Blood-type data: -2 log Lambda = 20.16 on 3 df. Compare with the chi-square test p-value.
+give: -2 log Lambda = 20.16; df 3; chi-square test p = 1.42e-4
+cue: "-2 log Lambda" => large-sample LRT, chi-square with df = number of free parameters
+sys: LRT statistic => p = P(chi-square_3 >= 20.16)
+code: 8.12 8.10.a.ii
+E0: -2\log\Lambda\approx\chi^2_{3}\ \text{under }H_0 ## large-sample LRT
+E1: p=P(\chi^2_3\ge20.16)=1.57\times10^{-4} ## table or software
+ans: LRT p = 1.57e-4 vs chi-square p = 1.42e-4: nearly identical.
+
+@@ HW5 P2
+ask: X = heads in 3 flips. H0: p = 1/2 vs H1: p = 3/4. Find the test minimizing alpha + beta; decide for every X.
+give: X ~ Binomial(3, p); two simple hypotheses
+cue: "minimizes the sum of type I and II error" => reject iff f1/f0 > 1 (a = b = 1)
+cue: X takes only 0..3 => compute the ratio at each value
+sys: simple vs simple + equal costs => likelihood ratio against 1, value by value
+code: 8.4.a.iii 1.2.a
+E0: \text{reject }H_0\iff\frac{f_1(x)}{f_0(x)}>\frac ab=1 ## template 8.4.a
+E1: \frac{f_1(x)}{f_0(x)}=\frac{\binom3x(3/4)^x(1/4)^{3-x}}{\binom3x(1/2)^3}=\frac{3^x}{8} ## simplify
+E2: x=0:\tfrac18,\ x=1:\tfrac38,\ x=2:\tfrac98,\ x=3:\tfrac{27}8 ## evaluate
+E3: \text{reject iff }X\in\{2,3\} ## ratio > 1
+E4: \alpha=P(X\ge2\mid\tfrac12)=\tfrac48=0.5,\ \beta=P(X\le1\mid\tfrac34)=\tfrac{10}{64}=0.156 ## errors
+ans: Reject for X = 2 or 3, accept for X = 0 or 1; alpha + beta = 0.656.
+
+@@ Ball Bearings Normal Fit
+ask: 23 log-lifetimes vs N(3.912, 0.25), 4 equal-probability bins, counts (3, 4, 8, 8). Q and p-value.
+give: n = 23, k = 4 equal-probability bins, observed 3, 4, 8, 8
+cue: continuous data + "fit a normal" => bin, then chi-square goodness of fit
+cue: equal-probability bins => every E_i = n/4
+sys: binned continuous data + fully specified null => Q with k - 1 = 3 df
+code: 8.10.b.ii
+E0: Q=\sum\frac{(N_i-E_i)^2}{E_i}\sim\chi^2_{k-1} ## template 8.10
+E1: E_i=23/4=5.75 ## equal-probability bins
+E2: Q=\frac{2.75^2+1.75^2+2.25^2+2.25^2}{5.75}=\frac{20.75}{5.75}=3.609 ## plug in
+E3: p=P(\chi^2_3\ge3.609)=0.307 ## table bracket 0.25 to 0.5
+ans: Q = 3.61, p = 0.307: no evidence against normality.
+
+@@ Blood Types Chi-Square Test
+ask: Counts (2162, 738, 228, 2876) vs expected (2001.3, 750.5, 250.2, 3002.0), n = 6004, k = 4. Q and p.
+give: observed and expected counts; k = 4
+cue: counts vs claimed probabilities => goodness of fit, 3 df
+sys: plug in Q, read the chi-square_3 tail
+code: 8.10.a.ii
+E0: Q=\sum\frac{(N_i-E_i)^2}{E_i}\sim\chi^2_3 ## template 8.10
+E1: Q=\frac{160.7^2}{2001.3}+\frac{12.5^2}{750.5}+\frac{22.2^2}{250.2}+\frac{126^2}{3002}=20.37 ## plug in
+E2: p=1-F_{\chi^2_3}(20.37)=1.42\times10^{-4} ## tail
+ans: Q = 20.37, p = 0.000142: reject.
+
+@@ Montana Outlook Poll
+ask: 189 people split 58 / 64 / 67 over three answers. Test H0: each probability 1/3 at 0.05.
+give: n = 189, counts 58, 64, 67; p_i = 1/3
+cue: three categories vs equal probabilities => goodness of fit, 2 df
+sys: E_i = 63 each, Q against chi-square_{2, 0.95} = 5.991
+code: 8.10.a.i
+E0: Q=\sum\frac{(N_i-E_i)^2}{E_i}\sim\chi^2_2 ## template 8.10
+E1: E_i=189/3=63 ## expected
+E2: Q=\frac{25+1+16}{63}=0.667 ## plug in
+E3: 0.667<\chi^2_{2,0.95}=5.991\Rightarrow\text{do not reject} ## decide
+ans: Q = 0.667: do not reject (p about 0.72).
+
+@@ Testing a Proportion via Chi-Square
+ask: H0: p = 0.1, n = 100, 16 defectives. Q and p-value with chi-square_1.
+give: n = 100, 16 defective, p0 = 0.1
+cue: one proportion = two categories => chi-square with 1 df (equals z squared)
+sys: two-cell goodness of fit
+code: 8.10.c.ii
+E0: Q=\sum_{i=1}^2\frac{(N_i-E_i)^2}{E_i}\sim\chi^2_1 ## template 8.10
+E1: E=(10,90),\ N=(16,84) ## expected and observed
+E2: Q=\frac{36}{10}+\frac{36}{90}=4 ## plug in
+E3: p=P(\chi^2_1\ge4)=P(|Z|\ge2)=0.0455 ## same as the two-sided z test
+ans: Q = 4, p = 0.0455.
+alt: z = (16 - 10)/sqrt(100(0.1)(0.9)) = 2, two-sided ## 8.5.c.ii
+
+@@ Comparing Copper Ores Two-Sided t Test
+ask: m = 8, n = 10, observed U = 3.442 on 16 df. H0: mu1 = mu2: decision and smallest level that rejects.
+give: U = 3.442, df 16; t_{16, 0.995} = 2.921
+cue: two independent groups + equal variances => pooled two-sample t, m + n - 2 df
+cue: "smallest level" => p-value bracket
+sys: two-sided pooled t, compare |U| with the column quantiles
+code: 8.8.c.ii
+E0: U\sim t_{m+n-2}=t_{16}\ \text{under }H_0 ## template 8.8
+E1: |3.442|>t_{16,0.995}=2.921 ## 0.5% in each tail
+E2: p=2P(t_{16}\ge3.442)<0.01 ## bracket
+ans: Reject; rejected at every level alpha0 >= 0.01 (p about 0.003).
+
+@@ Disc9 P3
+ask: Drug A (8 patients) and drug B (6 patients), common variance. H0: mu_A >= mu_B vs H1: mu_B > mu_A at 0.10.
+give: A: 1.23, 1.42, 1.41, 1.62, 1.55, 1.51, 1.60, 1.76; B: 1.76, 1.41, 1.87, 1.49, 1.67, 1.81
+cue: two separate groups + "common unknown variance" => pooled two-sample t, 12 df
+cue: H1: B larger => with U built from A - B, reject for U very negative
+sys: pooled t, lower tail on A - B
+code: 8.1.b 8.8.b.i
+E0: U=\frac{\sqrt{m+n-2}(\bar X_A-\bar X_B)}{\sqrt{\frac1m+\frac1n}\sqrt{SS_A+SS_B}}\sim t_{12} ## template 8.8
+E1: \bar x_A=1.5125,\ \bar x_B=1.6683,\ SS_A=0.1808,\ SS_B=0.1677 ## summaries
+E2: U=\frac{\sqrt{12}(-0.1558)}{\sqrt{0.2917}\sqrt{0.3484}}=-1.693 ## plug in
+E3: -1.693\le-t_{12,0.90}=-1.356\Rightarrow\text{reject} ## lower tail, 0.10
+ans: U = -1.69 < -1.356: reject; B's mean concentration is higher.
+
+@@ HW5 P5
+ask: Same drug A / B data. H0: mu_A = mu_B vs H1: mu_A != mu_B at 0.10.
+give: same data as Disc9 P3; alpha0 = 0.10, two-sided
+cue: "different" => two-sided
+sys: same U as Disc9 P3, now against t_{12, 0.95}
+code: 8.8.c.i
+E0: U\sim t_{12}\ \text{under }H_0 ## template 8.8
+E1: U=-1.693\ \text{(as in Disc9 P3)} ## same summaries
+E2: |{-1.693}|<t_{12,0.95}=1.782\Rightarrow\text{do not reject} ## 0.05 in each tail
+ans: Do not reject at 0.10. Note the one-sided version (Disc9 P3) does reject.
+
+@@ Rain from Seeded Clouds Two-Sample t Test
+ask: Seeded vs unseeded, m = n = 26, xbar = 5.13, ybar = 3.99, S_X^2 = 63.96, S_Y^2 = 67.39 (sums of squares). H0: mu1 <= mu2 at 0.01.
+give: m = n = 26; sums of squares 63.96 and 67.39; t_{50, 0.99} = 2.403
+cue: two groups + equal variances => pooled t, 50 df
+cue: H1: seeded higher => upper tail
+sys: pooled t, upper tail
+code: 8.8.a.i
+E0: U=\frac{\sqrt{m+n-2}(\bar X-\bar Y)}{\sqrt{\frac1m+\frac1n}\sqrt{S_X^2+S_Y^2}}\sim t_{50} ## template 8.8
+E1: U=\frac{\sqrt{50}(1.14)}{\sqrt{2/26}\sqrt{131.35}}=2.536 ## plug in with the rounded means (DeGroot gets 2.544 from unrounded data)
+E2: 2.536>2.403\Rightarrow\text{reject} ## decide
+ans: U = 2.54: reject H0.
+
+@@ Roman Pottery One-Sided t Test
+ask: Llanederyn (m = 14) vs Ashley Rails (n = 5): U = -6.302, 17 df. H0: mu1 >= mu2. Decision and smallest rejecting level.
+give: U = -6.302; t_{17, 0.995} = 2.898
+cue: H0: mu1 >= mu2 => lower tail
+cue: "smallest level" => p-value bracket
+sys: pooled t, lower tail, compare with the most extreme column
+code: 8.8.b.ii
+E0: U\sim t_{17}\ \text{under }\mu_1=\mu_2 ## template 8.8
+E1: -6.302<-2.898=t_{17,0.005} ## beyond the 0.005 quantile
+ans: Reject at every alpha0 >= 0.005 (p far below 0.005).
+
+@@ Disc4 P4
+ask: X_1..X_n iid Exponential(lambda). CDF of the sampling distribution of the MLE of lambda.
+give: Exponential with rate lambda
+cue: "sampling distribution of the MLE" => first find the MLE, then its distribution
+cue: sum of exponentials => Gamma(n, lambda)
+sys: MLE = n/T with T gamma + a decreasing transform => flip the inequality
+code: 4.1.a 5.1.c 5.8.a
+E0: \hat\lambda=\arg\max\ell,\ \ell=n\log\lambda-\lambda\sum x_i ## template 4.1
+E1: \ell^\prime=\frac n\lambda-\sum x_i=0\Rightarrow\hat\lambda=\frac{n}{T},\ T=\sum X_i ## MLE
+E2: T\sim\text{Gamma}(n,\lambda) ## sum of exponentials
+E3: P(\hat\lambda\le t)=P(T\ge n/t) ## n/T decreases in T
+E4: F(t)=\int_{n/t}^\infty\frac{\lambda^n}{\Gamma(n)}y^{n-1}e^{-\lambda y}dy=\sum_{k=0}^{n-1}e^{-n\lambda/t}\frac{(n\lambda/t)^k}{k!} ## gamma tail = Poisson sum
+ans: F(t) = P(Gamma(n, lambda) >= n/t) for t > 0, and 0 for t <= 0.
+
+@@ Electronic Components Bias and MSE Comparison
+ask: Failure rate theta: MLE 3/T (mean 3 theta/2, var 9 theta^2/4), unbiased 2/T, and 1/T (var = bias^2 = theta^2/4). Rank by MSE.
+give: moments of each estimator as above
+cue: "which estimator is better" => MSE = Var + Bias^2
+sys: three estimators with known moments => compute each MSE and compare
+code: 7.2.b 7.2.a 7.1.a
+E0: \operatorname{MSE}=\operatorname{Var}+\operatorname{Bias}^2 ## template 7.2
+E1: \operatorname{MSE}(3/T)=\tfrac94\theta^2+(\tfrac12\theta)^2=\tfrac52\theta^2 ## MLE
+E2: \operatorname{MSE}(2/T)=\theta^2+0=\theta^2 ## unbiased
+E3: \operatorname{MSE}(1/T)=\tfrac14\theta^2+\tfrac14\theta^2=\tfrac12\theta^2 ## biased
+ans: 1/T is best (theta^2/2), then 2/T (theta^2), then the MLE (5 theta^2/2): biased can beat unbiased.
+
+@@ Disc1 P5
+ask: Prior pi(p) = 2(1 - p) on [0, 1]. Prior mean and variance.
+give: pi(p) = 2(1 - p), 0 <= p <= 1
+cue: prior given as a pdf => moments by integration
+sys: E p and E p^2 by polynomial integrals, then Var = E p^2 - (E p)^2
+code: 2.2.f 1.3.b
+E0: E[p^k]=\int_0^1p^k\,2(1-p)\,dp ## template 1.3.b
+E1: E[p]=2\left(\tfrac12-\tfrac13\right)=\tfrac13 ## k = 1
+E2: E[p^2]=2\left(\tfrac13-\tfrac14\right)=\tfrac16 ## k = 2
+E3: \operatorname{Var}=\tfrac16-\tfrac19=\tfrac1{18} ## subtract
+ans: Mean 1/3, variance 1/18 (it is Beta(1, 2)).
