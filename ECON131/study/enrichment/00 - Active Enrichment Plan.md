@@ -147,4 +147,5 @@ A01 name/acronym; A02 definition; A03 purpose; A04 recognition cue; A05 direct p
 ## Status ledger
 - 2026-12-08: active plan initialized, commit d7fe80fda237676bd9d157708e50ace97271fc1a.
 - 2026-12-08: [Batch 01 — Foundations and Replication](01%20-%20Foundations%20and%20Replication.md) committed (9b20ccb0a7f2d3a7902ea8eff04f289172fd9ec7). Enriched-draft nodes: L3.2, L3.3, L7.3, L13.5, L14.2. Source sections checked; student mastery unverified. 5/109 nodes authored; independent final audit pending.
-- Next: L15.3, L8.2, L9.4, L4.6, L10.2; then continue queue, skipping already authored nodes.
+- 2026-12-09: [Batch 02 — Hedging Financing and Valuation](02%20-%20Hedging%20Financing%20and%20Valuation.md) committed (eb6b645fda151574b379019226f3bd10f3c94fa1), read-back verified. Enriched-draft nodes: L15.3, L8.2, L9.4, L4.6, L10.2. OCS lecture text checked; numerical examples independently checked; original PDF and PS4 key audit pending; fee basis assumption flagged. Student mastery unverified. 10/109 nodes authored; 99 remaining.
+- Next: L2.1, L2.3, L7.1, L2.4, L7.2; then continue queue, skipping already authored nodes.
