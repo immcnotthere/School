@@ -94,7 +94,7 @@
 94	s	Note that although we dropped more than $90\%$ of all observations, the estimated regression function is very close to the line estimated based on the full sample.
 95	s	In the third case we face sample selection bias.
 96	s	We can illustrate this by using only observations with $X_i<55$ and $Y_i>100$.
-97	s	These observations are easily identified using the function `which()` and logical operators: `which(dat $X < 55 & dat$ Y > 100)`.
+97	s	These observations are easily identified using the function `which()` and logical operators: `which(dat$X < 55 & dat$Y > 100)`.
 98	s	We see that the selection process leads to biased estimation results.
 99	s	There are methods that allow to correct for sample selection bias.
 100	s	However, these methods are beyond the scope of the book and are therefore not considered here.

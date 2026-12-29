@@ -28,6 +28,7 @@ def cut(text):
         while "\x01" in s:
             s = re.sub("\x01(\\d+)\x01", lambda m: kept[int(m[1])], s)
         s = re.sub(r"\s+([.,;:)])", r"\1", " ".join(s.replace("\x02", ".").split()))
+        s = re.sub(r"`[^`]*`", lambda m: re.sub(r" ?\$ ?", "$", m[0]), s)  # dat$X in code is no formula
         if len(re.findall(r"[A-Za-z]{3,}", re.sub(r"\$.*?\$", "", s))) < 2 and out and not re.fullmatch(r"\d+\.", s):
             out[-1] += " " + s
         elif s and not re.fullmatch(r"\d+\.", s):  # a list number on its own line

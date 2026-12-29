@@ -647,7 +647,7 @@ B9.93	Introduction to Econometrics with R, Ch.9	e		E177		We will now drop all ob
 B9.94	Introduction to Econometrics with R, Ch.9	e		E177		Note that although we dropped more than $90\%$ of all observations, the estimated regression function is very close to the line estimated based on the full sample.
 B9.95	Introduction to Econometrics with R, Ch.9	c	E178			In the third case we face sample selection bias.
 B9.96	Introduction to Econometrics with R, Ch.9	e		E178	Only cases with high Y are kept.	We can illustrate this by using only observations with $X_i<55$ and $Y_i>100$.
-B9.97	Introduction to Econometrics with R, Ch.9	g				These observations are easily identified using the function `which()` and logical operators: `which(dat $X < 55 & dat$ Y > 100)`.
+B9.97	Introduction to Econometrics with R, Ch.9	g				These observations are easily identified using the function `which()` and logical operators: `which(dat$X < 55 & dat$Y > 100)`.
 B9.98	Introduction to Econometrics with R, Ch.9	e		E178		We see that the selection process leads to biased estimation results.
 B9.99	Introduction to Econometrics with R, Ch.9	g				There are methods that allow to correct for sample selection bias.
 B9.100	Introduction to Econometrics with R, Ch.9	g				However, these methods are beyond the scope of the book and are therefore not considered here.
@@ -762,7 +762,7 @@ B11.18	Introduction to Econometrics with R, Ch.11	e		E188		It is straightforward
 B11.19	Introduction to Econometrics with R, Ch.11	e		E188		\begin{align} deny = \beta_0 + \beta_1 \times P/I\ ratio + u. (\#eq:denymod1) \end{align}
 B11.20	Introduction to Econometrics with R, Ch.11	e		E188 E268		We estimate this model just as any other linear regression model using `lm()`.
 B11.21	Introduction to Econometrics with R, Ch.11	e		E045	The software codes the two groups 1 and 2, so subtract 1.	Before we do so, the variable `deny` must be converted to a numeric variable using `as.numeric()` as `lm()` does not accept the dependent variable to be of class `factor`.
-B11.22	Introduction to Econometrics with R, Ch.11	e		E045	The software codes the two groups 1 and 2, so subtract 1.	Note that `as.numeric(HMDA $deny)` will turn `deny = no` into `deny = 1` and `deny = yes` into `deny = 2`, so using `as.numeric(HMDA$ deny)-1` we obtain the values `0` and `1`.
+B11.22	Introduction to Econometrics with R, Ch.11	e		E045	The software codes the two groups 1 and 2, so subtract 1.	Note that `as.numeric(HMDA$deny)` will turn `deny = no` into `deny = 1` and `deny = yes` into `deny = 2`, so using `as.numeric(HMDA$deny)-1` we obtain the values `0` and `1`.
 B11.23	Introduction to Econometrics with R, Ch.11	g				Next, we plot the data and the regression line to reproduce Figure 11.1 of the book.
 B11.24	Introduction to Econometrics with R, Ch.11	e		E188 E187		According to the estimated model, a payment-to-income ratio of $1$ is associated with an expected probability of mortgage application denial of roughly $50\%$.
 B11.25	Introduction to Econometrics with R, Ch.11	e		E189		The model indicates that there is a positive relation between the payment-to-income ratio and the probability of a denied mortgage application so individuals with a high ratio of loan payments to income are more likely to be rejected.
