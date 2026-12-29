@@ -905,7 +905,7 @@ L17.4	68	c	A590			The QR method uses the fact that any square matrix has a QR de
 L17.5	68	c	A590	A057		That is, for any $A$ there are matrices $Q$ and $R$ such the $A = QR$ where $Q$ has the property $Q^{-1} = Q'$ and $R$ is upper triangular.
 L17.6	68	c	A057 A061			A matrix $Q$ with the property that its transpose equals its inverse is called an orthogonal matrix, because its column vectors are mutually orthogonal.
 L17.7	68	g				The QR method consists of iterating following steps:
-L17.8	68	c	A593		"Tridiagonal" is right for a symmetric A. For other matrices the result is the Hessenberg form.	Transform $A$ into a tridiagonal matrix $H$.
+L17.8	68	c	A593 A1123		"Tridiagonal" is right for a symmetric A. For other matrices the result is the Hessenberg form.	Transform $A$ into a tridiagonal matrix $H$.
 L17.9	68	c	A591			Decompose $H$ in $QR$.
 L17.10	68	c	A591			Multiply $Q$ and $R$ together in reverse order to form a new $H$.
 L17.11	68	c	A592			The diagonal of $H$ will converge to the eigenvalues.
@@ -1227,8 +1227,8 @@ L23.7	93	c	A304			Instead of the command ` mesh`, you could use the command ⟦s
 L23.8	93	c	A300			The key command in this sequence is ` [X Y] = meshgrid(a:h:b,c:k:d)`, which produces matrices of x and y values in `X` and `Y`.
 L23.9	93	e		A262		Enter: ⟦size(X) ⏎ size(Y) ⏎ size(Z)⟧ to see that each of these variables is a $101 \times 51$ matrix.
 L23.10	93	c	A101			To see the first few entries of `X` enter ⟦X(1:6,1:6)⟧ and to see the first few values of `Y` type ⟦Y(1:6,1:6)⟧
-L23.11	93	c	A670			You should observe that the $x$ values in `X` begin at $0$ on the left column and increase from left to right.
-L23.12	93	c	A670			The $y$ values on the other have start at $\pi$ at the top and increase from top to bottom.
+L23.11	93	c	A670 A1122			You should observe that the $x$ values in `X` begin at $0$ on the left column and increase from left to right.
+L23.12	93	c	A670 A1122			The $y$ values on the other have start at $\pi$ at the top and increase from top to bottom.
 L23.13	93	c	A670			Note that this arrangement is flipped from the usual arrangment in the $x$-$y$ plane.
 L23.14	94	c	A300			In the command ` [X Y] = meshgrid(a:h:b,c:k:d)`, $h$ is the increment in the $x$ direction and $k$ is the increment in the $y$ direction.
 L23.15	94	c	A671			Often we will calculate $h = \frac{b-a}{m} \quad \textrm{ and } \quad k = \frac{d-c}{n},$ where $m$ is the number of intervals in the $x$ direction and $n$ is the number of intervals in the $y$ direction.
@@ -1437,8 +1437,8 @@ L27.23	108	c	A713 A714 A715			These all have error of order $O(h^2)$: $f''(x_i) 
 L27.24	108	g		A716		Suppose $u = u(x,y)$ is a function of two variables that we only know at grid points $(x_i,y_j)$.
 L27.25	108	c	A716			We will use the notation $u_{i,j} = u(x_i,y_j)$ frequently throughout the rest of the lectures.
 L27.26	108	g		A671		We can suppose that the grid points are evenly spaced, with an increment of $h$ in the $x$ direction and $k$ in the $y$ direction.
-L27.27	108	c	A718			The central difference formulas for the partial derivatives would be $u_x(x_i,y_j) &\approx \frac{1}{2h} \left( u_{i+1,j} - u_{i-1,j} \right) \quad\text{and}\\ u_y(x_i,y_j) &\approx \frac{1}{2k} \left( u_{i,j+1} - u_{i,j-1} \right).$.
-L27.28	108	c	A719 A720			The second partial derivatives are $u_{xx}(x_i,y_j) &\approx \frac{1}{h^2} \left( u_{i+1,j} -2u_{i,j} + u_{i-1,j} \right) \quad\text{and}\\ u_{yy}(x_i,y_j) &\approx \frac{1}{k^2} \left( u_{i,j+1} -2u_{i,j} + u_{i,j-1} \right) ,$ and the mixed partial derivative is $u_{xy}(x_i,y_j) \approx \frac{1}{4hk} \left( u_{i+1,j+1} - u_{i+1,j-1} - u_{i-1,j+1} + u_{i-1,j-1} \right) .$.
+L27.27	108	c	A718 A1130			The central difference formulas for the partial derivatives would be $u_x(x_i,y_j) &\approx \frac{1}{2h} \left( u_{i+1,j} - u_{i-1,j} \right) \quad\text{and}\\ u_y(x_i,y_j) &\approx \frac{1}{2k} \left( u_{i,j+1} - u_{i,j-1} \right).$.
+L27.28	108	c	A719 A720 A1131			The second partial derivatives are $u_{xx}(x_i,y_j) &\approx \frac{1}{h^2} \left( u_{i+1,j} -2u_{i,j} + u_{i-1,j} \right) \quad\text{and}\\ u_{yy}(x_i,y_j) &\approx \frac{1}{k^2} \left( u_{i,j+1} -2u_{i,j} + u_{i,j-1} \right) ,$ and the mixed partial derivative is $u_{xy}(x_i,y_j) \approx \frac{1}{4hk} \left( u_{i+1,j+1} - u_{i+1,j-1} - u_{i-1,j+1} + u_{i-1,j-1} \right) .$.
 L27.29	108	c	A717			Caution: Notice that we have indexed $u_{ij}$ so that as a matrix each row represents the values of $u$ at a certain $x_i$ and each column contains values at $y_j$.
 L27.30	108	c	A717			The arrangement in the matrix does not coincide with the usual orientation of the $xy$-plane.
 L27.31	108	g				Let's consider an example.
@@ -1533,7 +1533,7 @@ L28.71	113	x		A728		Which source of error is causing this problem?
 L29.1	122	g				Consider the motion of an ideal pendulum that consists of a mass $m$ attached to an arm of length $\ell$.
 L29.2	122	c	A735			If we ignore friction, then Newton's laws of motion tell us $m \ddot{\theta} = - \frac{mg}{\ell} \sin \theta,$ where $\theta$ is the angle of displacement.
 L29.3	122	g				A pendulum.
-L29.4	122	c	A736			If we also incorporate moving friction and sinusoidal forcing then the equation takes the form $m \ddot{\theta} + \gamma \dot{\theta} + \frac{mg}{\ell} \sin \theta = A \sin \Omega t.$.
+L29.4	122	c	A736 A1124			If we also incorporate moving friction and sinusoidal forcing then the equation takes the form $m \ddot{\theta} + \gamma \dot{\theta} + \frac{mg}{\ell} \sin \theta = A \sin \Omega t.$.
 L29.5	122	c	A736			Here $\gamma$ is the coefficient of friction and $A$ and $\Omega$ are the amplitude and frequency of the forcing.
 L29.6	122	e		A736		Usually, this equation would be rewritten by dividing through by $m$ to produce $\ddot{\theta} + c \dot{\theta} + \omega \sin \theta = a \sin \Omega t,$ where $c = \gamma/m$.
 L29.7	122	g				$\omega = g/\ell$ and $a = A/m$.
@@ -1736,12 +1736,12 @@ L33.24	135	e		A783		First subdivide the interval $[0,120]$ into four equal subin
 L33.25	135	c	A783			The nodes of this subdivion are $x_0 = 0$, $x_1 = 30$, $x_2 = 60$, \ldots, $x_4 = 120$.
 L33.26	135	e		A783		We will then let $y_0, y_1, \ldots, y_4$ denote the deflections at the nodes.
 L33.27	135	c	A784			From the boundary conditions we have immediately: $y_0 = y_4 = 0.$.
-L33.28	135	c	A784			To determine the deflections at the interior points we will rely on the differential equation.
+L33.28	135	c	A784 A1125			To determine the deflections at the interior points we will rely on the differential equation.
 L33.29	135	c	A713			Recall the central difference formula $y''(x_i) \approx \frac{y_{i+1} - 2 y_i + y_{i-1}}{h^2}.$.
 L33.30	135	e		A636		In this case we have $h = (b-a)/n =(120-0)/4= 30$.
 L33.31	135	e		A782		Replacing all the variables in the equation (ref) by their discrete versions we get $y_{i+1} - 2 y_i + y_{i-1} = h^2 \alpha y_i + h^2 \beta x_i (L-x_i).$.
 L33.32	135	e		A782		Substituting in for $\alpha$, $\beta$ and $h$ we obtain: $\begin{split} y_{i+1} - 2 y_i + y_{i-1} &= 900 \times 2.850 \times 10^{-6} y_i + 900 \times 1.425 \times 10^{-6} x_i(120 - x_i) \\ &= 2.565 \times 10^{-3} y_i + 1.2825 \times 10^{-3} x_i(120 - x_i). \end{split}$.
-L33.33	136	c	A784			This equation makes sense for $i = 1,2,3$.
+L33.33	136	c	A784 A1125			This equation makes sense for $i = 1,2,3$.
 L33.34	136	e		A784		At $x_1 = 30$, the equation becomes: $\begin{split} y_2 - 2y_1 + y_0 &= 2.565 \times 10^{-3} y_1+ 1.2825 \times 10^{-3} \times 30(90)\\ \Leftrightarrow y_2 - 2.002565 y_1 & = 3.46275. \end{split}$.
 L33.35	136	c	A785			Note that this equation is linear in the unknowns $y_1$ and $y_2$.
 L33.36	136	e		A785		At $x_2 = 60$ we have: $\begin{split} y_3 - 2 y_2 + y_1 &= .002565 y_2 + 1.2825 \times 10^{-3} \times 60^2\\ \Leftrightarrow y_3 - 2.002565 y_2 + y_1 & = 4.617. \end{split}$.
@@ -1813,7 +1813,7 @@ L35.21	142	g				We will not solve this equation numerically, but the methods int
 L35.22	142	c	A795			Many equations that involve 1 time derivative and 2 spatial derivatives are parabolic and the methods introduced here will work for most of them.
 L35.23	142	g		A796		The one dimensional heat/diffusion equation $u_t = c u_{xx}$, has two independent variables, $t$ and $x$, and so we have to discretize both.
 L35.24	142	c	A796			Since we are considering $0 \le x \le L$, we subdivide $[0,L]$ into $m$ equal subintervals, i.e. let $h = L/m$ and $(x_0, x_1, x_2, \ldots, x_{m-1}, x_m) = (0, h, 2h, \ldots, L-h, L).$.
-L35.25	142	c	A796			Similarly, if we are interested in solving the equation on an interval of time $[0,T]$, let $k = T/n$ and $(t_0, t_1, t_2, \ldots, t_{n-1}, t_n) = (0, k, 2k, \ldots, T - k, T).$.
+L35.25	142	c	A796 A1126			Similarly, if we are interested in solving the equation on an interval of time $[0,T]$, let $k = T/n$ and $(t_0, t_1, t_2, \ldots, t_{n-1}, t_n) = (0, k, 2k, \ldots, T - k, T).$.
 L35.26	142	c	A796			We will then denote the approximate solution at the grid points by $u_{ij} \approx u(x_i,t_j).$.
 L35.27	142	e		A797		The equation $u_t = c u_{xx}$ can then be replaced by the difference equations $\frac{u_{i,j+1} - u_{i,j}}{k} = \frac{c}{h^2} ( u_{i-1,j} - 2 u_{i,j} + u_{i+1,j} ).$.
 L35.28	142	c	A797			Here we have used the forward difference for $u_t$ and the central difference for $u_{xx}$.
@@ -1863,11 +1863,11 @@ L36.7	146	e		A421		To see how this happens, suppose that $\Ub_j$ is the vector o
 L36.8	146	c	A804			From (ref), the approximation at the next time step will be $\ub_{j+1} = A \Ub_j + A \Eb_j,$ and if we continue for $k$ steps, $\ub_{j+k} = A^k \Ub_j + A^k \Eb_j.$.
 L36.9	146	g		A804		The problem with this is the term $A^k \Eb_j$.
 L36.10	146	c	A804	A573		This term is exactly what we would do in the power method for finding the eigenvalue of $A$ with the largest absolute value.
-L36.11	146	c	A805			If the matrix $A$ has eigenvalues with absolute value greater than $1$, then this term will grow exponentially.
+L36.11	146	c	A805 A1127			If the matrix $A$ has eigenvalues with absolute value greater than $1$, then this term will grow exponentially.
 L36.12	146	g		A574		Figure (ref) shows the largest absolute value of an eigenvalue of $A$ as a function of the parameter $r$ for various sizes of the matrix $A$.
 L36.13	146	c	A806			As you can see, for $r> 1/2$ the largest absolute eigenvalue grows rapidly for any $m$ and quickly becomes greater than $1$.
 L36.14	147	g				Maximum absolute eigenvalue as a function of $r$ for the matrix $A$ from the explicit method for the heat equation calculated for matrices $A$ of sizes $m = 2 \ldots 10$.
-L36.15	147	c	A805			Whenever the maximum absolute eigenvalue is greater than 1 the method is unstable, i.e. errors grow exponentially with each step.
+L36.15	147	c	A805 A1127			Whenever the maximum absolute eigenvalue is greater than 1 the method is unstable, i.e. errors grow exponentially with each step.
 L36.16	147	c	A806			When using the explicit method $r < 1/2$ is a safe choice.
 L36.17	147	c	A798			Recall that $r = ck/h^2$.
 L36.18	147	c	A807			Since this must be less than 1/2, we have $k < \frac{h^2}{2c}.$.
@@ -1975,7 +1975,7 @@ L38.12	153	e		A705 A706 A707		The three of them at $x_n$ would be $u'(x_n) \appr
 L38.13	153	g				If $x_n$ is the last node of our grid, then it is clear that we cannot use the right or central difference, but are stuck with the first of these.
 L38.14	153	c	A826			Setting that expression to zero implies $u_n = u_{n-1}.$.
 L38.15	153	c	A826	A211		This restriction can be easily implemented in a program simply by putting a statement `u(n+1)=u(n)` inside the loop that updates values of the profile.
-L38.16	153	c	A826			However, since this method replaces $u'(L) =0$ by an expression that is only accurate to first order, it is not very accurate and is usually avoided.
+L38.16	153	c	A826 A1128			However, since this method replaces $u'(L) =0$ by an expression that is only accurate to first order, it is not very accurate and is usually avoided.
 L38.17	153	g		A711		Instead we want to use the most accurate version, the central difference.
 L38.18	153	c	A827			For that we should have $u'(L) = u'(x_n) = \frac{u_{n+1} - u_{n-1}}{2h} = 0.$. or simply $u_{n+1} = u_{n-1}.$.
 L38.19	153	c	A827			However, $u_{n+1}$ would represent $u(x_{n+1})$ and $x_{n+1}$ would be $L+h$, which is outside the domain.
@@ -2042,7 +2042,7 @@ L39.4	158	g				For the sake of clarity we will only consider the two dimensional
 L39.5	158	g				A good model problem in this dimension is the elastic deflection of a membrane.
 L39.6	158	g				Suppose that a membrane such as a sheet of rubber is stretched across a rectangular frame.
 L39.7	158	g				If some of the edges of the frame are bent, or if forces are applied to the sheet then it will deflect by an amount $u(x,y)$ at each point $(x,y)$.
-L39.8	158	c	A836	A834		This $u$ will satisfy the boundary value problem: $\begin{split} u_{xx} + u_{yy} &= f(x,y) \quad\text{for}\quad (x,y) \text{ in } R, \\ u(x,y) &= g(x,y) \quad\text{for}\quad (x,y) \text{ on } \partial R, \end{split}$ where $R$ is the rectangle, $\partial R$ is the edge of the rectangle, $f(x,y)$ is the force density (pressure) applied at each point and $g(x,y)$ is the deflection at the edge.
+L39.8	158	c	A836 A1129	A834		This $u$ will satisfy the boundary value problem: $\begin{split} u_{xx} + u_{yy} &= f(x,y) \quad\text{for}\quad (x,y) \text{ in } R, \\ u(x,y) &= g(x,y) \quad\text{for}\quad (x,y) \text{ on } \partial R, \end{split}$ where $R$ is the rectangle, $\partial R$ is the edge of the rectangle, $f(x,y)$ is the force density (pressure) applied at each point and $g(x,y)$ is the deflection at the edge.
 L39.9	158	g				Suppose the rectangle is described by $R = \{ a\le x \le b, c \le y \le d\}.$.
 L39.10	158	g		A685		We will divide $R$ in sub-rectangles.
 L39.11	158	c	A671			If we have $m$ subdivisions in the $x$ direction and $n$ subdivisions in the $y$ direction, then the step size in the $x$ and $y$ directions respectively are $h = \frac{b-a}{m} \quad \text{and} \quad k = \frac{d-c}{n}.$.
@@ -2136,7 +2136,7 @@ L41.47	164	e		A847		By changing the values in `z` in the program we can produce 
 L41.48	164	g		A847		The point then of a finite element solution is to find the values at the nodes that best approximate the true solution.
 L41.49	164	g		A849		This task can be subdivided into two parts: (1) assigning the values at the boundary nodes and (2) assigning the values at the interior nodes.
 L41.50	164	g				Once a triangulation and a set of finite elements is set up, the next step is to incorporate the boundary conditions of the problem.
-L41.51	164	c	A836			Suppose that we have fixed boundary conditions, i.e. of the form $u(\xb) = g(\xb) \quad \text{for} \quad \xb \in \partial D,$ where $D$ is the object (domain) and $\partial D$ is its boundary.
+L41.51	164	c	A836 A1129			Suppose that we have fixed boundary conditions, i.e. of the form $u(\xb) = g(\xb) \quad \text{for} \quad \xb \in \partial D,$ where $D$ is the object (domain) and $\partial D$ is its boundary.
 L41.52	164	c	A849			Then the boundary condition directly determines the values on the boundary nodes.
 L41.53	164	g				In particular, suppose that $\vb_\ell$ is a boundary node.
 L41.54	164	c	A849			Since $\Phi_\ell(\vb_\ell) = 1$ and all the other elements are zero at node $\vb_\ell$, then to make $U(\vb_\ell) = \sum_{j=1}^n C_j \Phi_j(\vb_\ell) = g(\vb_\ell),$ we must choose $C_\ell = g(\vb_\ell).$.
@@ -2604,7 +2604,7 @@ M3.136	13	c	A941			Periodic spline: assuming that s(x0 ) = s(xN ), then we also 
 M3.137	13	g				Let us now explain the algorithm most often used for determining a cubic spline interpolant, i.e., the 4N coefficients of the N cubic polynomials, from the knowledge of f (xj ).
 M3.138	13	g				Let us consider the natural spline.
 M3.139	13	c	A942			It is advantageous to write a system of equations for the second derivatives at the grid points, that we denote σj = s00 (xj ).
-M3.140	13	c	A942			Because s(x) is piecewise cubic, we know that s00 (x) is piecewise linear. Let hj = xj − xj−1 .
+M3.140	13	c	A942 A1132			Because s(x) is piecewise cubic, we know that s00 (x) is piecewise linear. Let hj = xj − xj−1 .
 M3.141	14	e		A942		We can write xj − x x − xj −1 s00 (x) = σj −1 + σj , x ∈ [xj−1 , xj ]. hj hj Hence (xj − x)3 (x − xj−1 )3 s(x) = σj − 1 + σj + αj (x − xj −1 ) + βj (xj − x). 6hj 6hj We could have written ax + b for the effect of the integration constants in the equation above, but writing it in terms of αj and βj makes the algebra that follows simpler.
 M3.142	14	e		A942		The two interpolation conditions for [xj −1 , xj ] can be written s(xj −1 ) = f (xj −1 ) σj −1 h2j f (xj −1 ) = + hj βj , ⇒ σj h2j + hj αj .
 M3.143	14	e		A942		One then isolates αj , βj in this equation; substitutes those values in the 0 + equation for s(x); and evaluates the relation s0 (x− j ) = s (xj ).
@@ -2860,7 +2860,7 @@ M5.141	11	e		A749		Consider the grid xj = jh, j = 0, ... , N , h = 1/N .
 M5.142	11	g		A212		This grid has N + 1 points.
 M5.143	11	c	A1015	A713		The usual 3-point stencil for the centered second difference gives rise to − Uj+1 − 2Uj + Uj−1 = f (xj ). h2 (5.1) In this context, capital U denotes the numerical solution, while lowercase u denotes the exact solution.
 M5.144	11	c	A784			For the boundary conditions, we simply set U0 = UN = 0.
-M5.145	11	c	A784 A1015			The rest of the Uj for j = 1, ... N − 1 are unknowns and can be solved for from the linear system KU = F generated by (5.1).
+M5.145	11	c	A784 A1015 A1137			The rest of the Uj for j = 1, ... N − 1 are unknowns and can be solved for from the linear system KU = F generated by (5.1).
 M5.146	11	c	A1015			The resulting matrix K (of size N − 1 by N − 1) is   2 −1 −1 2 −1   1    ... ... ... K= 2   h   −1 2 −1 −1 2 The zero elements are not shown.
 M5.147	11	g				The right-hand side is here Fj = f (xj ).
 M5.148	11	e		A119		In Matlab, one then solves U as K \ F .
@@ -2921,7 +2921,7 @@ M5.202	17	g				Let us now study the eigenvalues and eigenvectors of K.
 M5.203	17	g		A1008		The best way to guess them is to notice that KU = F is a discretization of −u00 = f with Dirichlet boundary conditions.
 M5.204	17	c	A1032			The eigenvalue problem −v 00 = λv, v(0) = v(1) = 0, has a solution in terms of sines: for each n ≥ 1, we have the pair λ = n2 π 2 . vn (x) = sin(nπx), This analogy is very fruitful: the eigenvectors of K are precisely the vn sampled at xj = jh, (n) vj = sin(nπjh), j = 1, ... , N − 1, n = 1, ... , N − 1.
 M5.205	17	g				(here n is the label index, and j is the component index.)
-M5.206	17	c	A1033		Correction: the O(h²) term is negative, so the smallest eigenvalue lies just below π² (9.79 for h = 0.1). It stays above 8, which is all the proof needs.	It is straightforward and a little tedious to check from trigonometric formulas that v (n) defined by this formula are indeed eigenvectors, with eigenvalues 2 πnh sin ( ), n = 1, ... , N − 1. h2 A Taylor expansion for small h shows that the minimum eigenvalue is λ1 = π 2 + O(h2 ), and this O(h2 ) is positive, so that λ1 ≥ π 2 .
+M5.206	17	c	A1033 A1133		Correction: the O(h²) term is negative, so the smallest eigenvalue lies just below π² (9.79 for h = 0.1). It stays above 8, which is all the proof needs.	It is straightforward and a little tedious to check from trigonometric formulas that v (n) defined by this formula are indeed eigenvectors, with eigenvalues 2 πnh sin ( ), n = 1, ... , N − 1. h2 A Taylor expansion for small h shows that the minimum eigenvalue is λ1 = π 2 + O(h2 ), and this O(h2 ) is positive, so that λ1 ≥ π 2 .
 M5.207	17	g		A1020		Note in passing that since K is symmetric, the eigenvectors are automatically orthogonal, hence there is a way to normalize them so that V T V = I and V V T = I.
 M5.208	17	g				Applying the matrix V T is called the discrete sine transform (DST), and applying the matrix V is called the inverse discrete sine transform (IDST).
 M5.209	17	g				The formula for the eigenvalues has two important consequences: λn =
@@ -2983,7 +2983,7 @@ M6.29	3	x		A1042 A1048		It is a good exercise to check that sinc is not absolute
 M6.30	3	g				It turns out that the Fourier transform can still be defined for it, so lack of integrability is not a major worry.
 M6.31	3	e		A1049		Example 18: Consider the Gaussian function f (x) = e−x /2 .
 M6.32	3	c	A1049			By completing the square and adequately modifying the contour of integration in the complex plane (not part of the material for this class), it can be shown that √ fˆ(k) = 2π e−k /2 .
-M6.33	3	c	A1050			Example 19: The Dirac delta δ(x) has a FT equal to 1 (why?).
+M6.33	3	c	A1050 A1134			Example 19: The Dirac delta δ(x) has a FT equal to 1 (why?).
 M6.34	3	g		A1051		Another basic property of Fourier transforms is the convolution theorem.
 M6.35	3	c	A950 A1051			Theorem 11: (The convolution theorem.) Denote convolution as f ? g(x) = R∞ f (y)g(x − y) dy. Then −∞ f[ ? g(k) = fˆ(k) ĝ(k). Proof. Let h = f ? g.
 M6.36	4	e		A883 A1051		We can use Fubini below provided every function is integrable. Z Z −ikx ĥ(k) = e f (y)g(x − y) dydx Z Z = e−iky f (y)e−ik(x−y)) g(x − y) dydx Z  Z  −iky −ikx0 = e f (y) dy e g(x ) dx = fˆ(k) ĝ(k).
@@ -3012,7 +3012,7 @@ M6.58	6	c	A1058 A1064		The inverse formula carries the factor 1/(2π).	Semidiscr
 M6.59	6	c	A1064			If one still wanted to peek outside [−π/h, π/h] for the SFT, then the SFT would simply repeat by periodicity: 2nπ ) = fˆ(k). fˆ(k + h (why?).
 M6.60	6	g		A1057		That’s why we restrict it to the fundamental cell.
 M6.61	6	g		A1059		We can now define the proper notion of Fourier analysis for functions that are restricted to x in some interval, namely [−π, π] for convention.
-M6.62	6	c	A1064			Unsurprisingly, the frequency is sampled as a result. the following formulas are dual to those for the SFT.
+M6.62	6	c	A1064 A1135			Unsurprisingly, the frequency is sampled as a result. the following formulas are dual to those for the SFT.
 M6.63	6	c	A1059 A1060 A1061			Definition 17: Fourier series (FS): Z π ˆ e−ikx f (x) dx. fk = (6.5) −π Inverse Fourier series (IFS) ∞ 1 X ikx ˆ f (x) = e fk , 2π k=−∞ x ∈ [−π, π]. (6.6) If one uses the Fourier series inversion formula (6.6) for x outside of its intended interval [−π, π], then the function simply repeats by periodicity: f (x + 2nπ) = f (x). (again, why?)
 M6.64	6	g				The twoR formulas (6.5) and (6.6) can be justified quite intuitively.
 M6.65	6	c	A1062			The expression f (x)g(x) dx is an inner product on functions.
@@ -3022,7 +3022,7 @@ M6.68	7	g				We’d have to understand more about the peculiarities of infinite-
 M6.69	7	g				Here’s an example of SFT.
 M6.70	7	e		A1058 A430		Example 20: fj = χ[−a,a] (xj ) 2a Then a h X −ikjh fˆ(k) = e 2a j=−a 2a h ikah X −ikjh = e e 2a j=0 h ikah (e−ikh )2a+1 − 1 e 2a e−ikh − 1 h sin(kh(a + 1/2)) = . 2a sin(kh/2) = (geometric series) This function is called the discrete sinc.
 M6.71	7	g		A1064		It looks like a sinc, but it periodizes smoothly when k = −π/h and k = π/h are identified.
-M6.72	7	c	A1064			Our first slogan is therefore: Sampling in x corresponds to restriction/periodization in k, and restriction/periodization in k corresponds to sampling in x.
+M6.72	7	c	A1064 A1135			Our first slogan is therefore: Sampling in x corresponds to restriction/periodization in k, and restriction/periodization in k corresponds to sampling in x.
 M6.73	7	c	A1065			The DFT and its algorithm, the FFT The discrete Fourier transform is what is left of the Fourier transfom when both space and frequency are sampled and restricted to some interval. Consider xj = jh, j = 1, ... , N.
 M6.74	7	g		A1061		The point j = 0 is identified with j = N by periodicity, so it is not part of the grid.
 M6.75	8	c	A1067			If the endpoints are x0 = 0 and xN = 2π, then N and h relate as h= 2π N ⇒ π N = . h For the dual grid in frequency, consider that N points should be equispaced between the bounds [−π/h, π/h].
@@ -3168,7 +3168,7 @@ M6.214	18	c	A1090			Back to f , we find Z 1 dx cos (k arccos x)f (x) √ , ĝk 
 M6.215	18	c	A1090			Switch to the letter n as is usually done: Tn (x) = cos(n arccos x), x ∈ [−1, 1].
 M6.216	18	c	A1091			The first few Chebyshev polynomials are T0 (x) = 1, T1 (x) = x, T2 (x) = 2x2 − 1.
 M6.217	18	c	A1092			It is a good exercise (involving trigonometric identities) to show that they obey the recurrence relation Tn+1 (x) = 2xTn (x) − Tn−1 (x).
-M6.218	18	c	A1093		Correction: the two cases are swapped in print; n = 0 gives π and n > 0 gives π/2.	The orthogonality properties of Tn (x) over [−1, 1] follows from those of cos(nθ) over [0, π], but watch the special integration weight: Z 1 dx Tm (x)Tn (x) √ = cn δmn , 1 − x2 −1 with cn = π/2 if n = 0 and cn = π otherwise.
+M6.218	18	c	A1093 A1136		Correction: the two cases are swapped in print; n = 0 gives π and n > 0 gives π/2.	The orthogonality properties of Tn (x) over [−1, 1] follows from those of cos(nθ) over [0, π], but watch the special integration weight: Z 1 dx Tm (x)Tn (x) √ = cn δmn , 1 − x2 −1 with cn = π/2 if n = 0 and cn = π otherwise.
 M6.219	18	c	A1094			The Chebyshev expansion of f is therefore Z 1 hf, Tn i = −1 Tn (x)f (x) √ dx , 1 − x2 f (x) = ∞ 2X hf, T0 i+ Tn (x)hf, Tn i, π π n=1 Under the hood, this expansion is the FS of a periodic function, so we can apply results pertaining to Fourier series and Fourier transforms to obtain fast decay of Chebyshev expansions.
 M6.220	18	c	A1094	A1087		This way, spectral accuracy is restored for nonperiodic functions defined on an interval. k ∈ Z+ . k ∈ Z+
 M7.1	1	g		A920		Spectral Interpolation, Differentiation, Quadrature Interpolation Bandlimited interpolation While equispaced points generally cause problems for polynomial interpolation, as we just saw, they are the natural choice for discretizing the Fourier transform.
@@ -3276,7 +3276,7 @@ M7.102	10	g				For ρCheb , we get φCheb (z) = log |z − √ z 2 − 1| .
 M7.103	11	e		A1098		This function obeys (interesting exercise) φCheb (x) = − log 2 for all x ∈ [−1, 1] on the real axis.
 M7.104	11	g				The level curves of both φequiv and φCheb in the complex plane are shown on page 47 of Trefethen.
 M7.105	11	e		A1098	The second exponent belongs to the Chebyshev potential; the notes print the evenly spaced one twice.	Overlooking the fact that we have passed to a continuum limit for the potentials, we can give a precise estimate on the monic polynomial:  (2/e)N near x = ±1; (N +1)φequi (z) |pequi (z)| ≃ e = (1/e)N near x = 0. whereas |pCheb (z)| ≃ e(N +1)φequi (z) = 2−N , z ∈ [−1, 1].
-M7.106	11	c	A1098			We see that pequi can take on very different values well inside the interval vs. near the edges.
+M7.106	11	c	A1098 A1138			We see that pequi can take on very different values well inside the interval vs. near the edges.
 M7.107	11	c	A1098			On the other hand the values of pCheb are near-constant in [−1, 1].
 M7.108	11	g		A1100		The density ρCheb (x) is the only one that will give rise to this behavior, so there is something special about it.
 M7.109	11	g			It should read (2/e)ᴺ against 2⁻ᴺ.	It is the difference in asymptotic behavior of (2/e)−N vs. 2−N that makes the whole difference for interpolation, as N → ∞.

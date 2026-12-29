@@ -5,7 +5,7 @@
 5 c 590 < 57
 6 c 57 61
 7 g
-8 c 593 | "Tridiagonal" is right for a symmetric A. For other matrices the result is the Hessenberg form.
+8 c 593 1123 | "Tridiagonal" is right for a symmetric A. For other matrices the result is the Hessenberg form.
 9 c 591
 10 c 591
 11 c 592

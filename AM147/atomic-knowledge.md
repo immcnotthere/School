@@ -734,7 +734,7 @@ Extended 2026-12-28 with A073–A387.
 | A590 | QR decomposition | Any square A can be written A = QR with Q orthogonal and R upper triangular. | A056 A492 A530 | What kinds of matrices are Q and R? | review | L17 p.68 |
 | A591 | QR method step | Write H = QR, then multiply in reverse order: the new H is RQ. | A590 | H = QR. What is the next H? | review | L17 p.68 |
 | A592 | Where the eigenvalues appear in the QR method | As the steps go on, the diagonal of H converges to the eigenvalues, when these are real. | A591 A009 | Where do you read the eigenvalues in the QR method? | review | L17 p.68 |
-| A593 | Hessenberg form first | The QR method begins by turning A into a matrix H with zeros below the first diagonal under the main one; for a symmetric A, H is tridiagonal. | A340 | What is done to A before the first QR step? | review | L17 p.68 |
+| A593 | Hessenberg form first | The QR method begins by turning A into a matrix H with zeros below the first diagonal under the main one. | A340 | What is done to A before the first QR step? | review | L17 p.68 |
 | A594 | Similarity transformation | Replacing A by S⁻¹AS for some invertible S. | A053 | What does a similarity transformation do to A? | review | L17 p.68 |
 | A595 | Similar matrices share eigenvalues | S⁻¹AS has the same eigenvalues as A. | A594 A065 | What stays the same under a similarity transformation? | review | L17 p.68 |
 | A596 | A QR step keeps the eigenvalues | RQ = QᵀHQ, so the new H is similar to the old one. | A591 A595 A057 | Why do the eigenvalues survive a QR step? | review | L17 p.68 |
@@ -836,7 +836,7 @@ Extended 2026-12-28 with A073–A387.
 | A667 | Graph of f(x, y) | A surface in space: the height above the point (x, y) is f(x, y). | A471 | What does the graph of f(x, y) look like? | review | L23 p.93 |
 | A668 | Level curve | All the points (x, y) where f(x, y) has one fixed value. | A471 | What is the same along a level curve? | review | L23 p.94 |
 | A669 | Contour plot | A flat picture of a surface by several of its level curves, like a hiking map. | A668 A667 | What do the lines of a contour plot show? | review | L23 p.94 |
-| A670 | How `meshgrid` lays out the plane | In `X` the x-values grow from left to right; in `Y` the y-values grow from top to bottom, which is upside down compared with the usual picture. | A300 | Where in the matrix `Y` is the smallest y? | review | L23 p.93 |
+| A670 | How `meshgrid` lays out the plane | In the matrix `X` the x-values grow from left to right. | A300 | Where in the matrix `Y` is the smallest y? | review | L23 p.93 |
 | A671 | Two step sizes | h = (b − a)/m in the x-direction and k = (d − c)/n in the y-direction. | A636 | [0, 5] × [0, 2] with m = 10, n = 4: what are h and k? | review | L23 p.94 |
 | A672 | Gradient | ∇f is the vector of all partial derivatives of f. | A472 | What is the gradient of x²y? | review | L24 p.96 |
 | A673 | Vector field | A function that attaches a vector to each point. | A538 | What does an arrow picture made with `quiver` show? | review | L24 p.96 |
@@ -894,8 +894,8 @@ Extended 2026-12-28 with A073–A387.
 | A715 | Fourth derivative from data | f⁗(xᵢ) ≈ (yᵢ₊₂ − 4yᵢ₊₁ + 6yᵢ − 4yᵢ₋₁ + yᵢ₋₂)/h⁴. | A713 | What are the five weights for the fourth derivative? | review | L27 p.108 |
 | A716 | Grid value uᵢⱼ | uᵢ,ⱼ = u(xᵢ, yⱼ). | A471 | What does u₂,₄ stand for? | review | L27 p.108 |
 | A717 | Layout of (uᵢⱼ) as a matrix | Row i holds the values at xᵢ and column j the values at yⱼ, so x runs downward. | A716 A007 | In which direction does x grow in the matrix (uᵢⱼ)? | review | L27 p.108 |
-| A718 | Partial derivative from a grid | uₓ ≈ (uᵢ₊₁,ⱼ − uᵢ₋₁,ⱼ)/(2h), a central difference in i only; for u_y change j instead and divide by 2k. | A707 A472 A716 | Which index changes in the formula for u_y? | review | L27 p.108 |
-| A719 | Second partial derivative from a grid | uₓₓ ≈ (uᵢ₊₁,ⱼ − 2uᵢ,ⱼ + uᵢ₋₁,ⱼ)/h²; for u_yy change j instead and divide by k². | A713 A716 | Which index changes in the formula for uₓₓ? | review | L27 p.108 |
+| A718 | Partial derivative from a grid | uₓ ≈ (uᵢ₊₁,ⱼ − uᵢ₋₁,ⱼ)/(2h), a central difference in i only. | A707 A472 A716 | Which index changes in the formula for u_y? | review | L27 p.108 |
+| A719 | Second partial derivative from a grid | uₓₓ ≈ (uᵢ₊₁,ⱼ − 2uᵢ,ⱼ + uᵢ₋₁,ⱼ)/h². | A713 A716 | Which index changes in the formula for uₓₓ? | review | L27 p.108 |
 | A720 | Mixed partial derivative from a grid | u_xy ≈ (uᵢ₊₁,ⱼ₊₁ − uᵢ₊₁,ⱼ₋₁ − uᵢ₋₁,ⱼ₊₁ + uᵢ₋₁,ⱼ₋₁)/(4hk). | A718 | Which four neighbours does u_xy use? | review | L27 p.108 |
 
 ## Sources of error
@@ -922,7 +922,7 @@ Extended 2026-12-28 with A073–A387.
 |---|---|---|---|---|---|---|
 | A734 | Differential equation | An equation for an unknown function that contains its derivatives. | A405 | What is unknown in a differential equation? | review | L29 p.122 |
 | A735 | Pendulum equation | θ̈ = −(g/ℓ) sin θ, without friction or forcing. | A565 A564 | Which function of the angle drives a pendulum? | review | L29 p.122 |
-| A736 | Friction and forcing terms | Friction adds a term with θ̇; a push from outside adds a term that depends on t. | A735 | Which term in θ̈ + cθ̇ + ω sin θ = a sin Ωt is the friction? | review | L29 p.122 |
+| A736 | Friction and forcing terms | Friction adds a term with the velocity θ̇ to the equation. | A735 | Which term in θ̈ + cθ̇ + ω sin θ = a sin Ωt is the friction? | review | L29 p.122 |
 | A737 | Order of a differential equation | The highest derivative that appears in it. | A734 | What is the order of ẍ + x = 0? | review | L29 p.122 |
 | A738 | Nonlinear differential equation | The unknown function or a derivative of it appears inside a nonlinear expression, such as sin θ. | A734 | What makes the pendulum equation nonlinear? | review | L29 p.122 |
 | A739 | Solution of a differential equation | A function that satisfies the equation at every time. | A734 | Is the solution of ẍ + x = 0 a number or a function? | review | L29 p.122 |
@@ -980,7 +980,7 @@ Extended 2026-12-28 with A073–A387.
 | A781 | Drop a negligible term | If (y′)² is tiny compared with 1, leave it out; the equation becomes linear. | A738 | Why may (y′)² be dropped for a stiff beam? | review | L33 p.134 |
 | A782 | Finite difference equation | What a differential equation becomes when each derivative is replaced by a difference formula. | A750 A713 | Turn y″ = 1 into a finite difference equation. | review | L33 p.135 |
 | A783 | Nodes | The grid points at which the solution is computed. | A632 | How many nodes do 4 subintervals have? | review | L33 p.135 |
-| A784 | Only inner nodes are unknown | With fixed boundary conditions the values at the end nodes are given; one equation is written for each inner node. | A782 A783 A778 | Four subintervals, both ends fixed: how many unknowns? | review | L33 p.135 |
+| A784 | Only inner nodes are unknown | With fixed boundary conditions the values at the end nodes are given, so only the inner values are unknown. | A782 A783 A778 | Four subintervals, both ends fixed: how many unknowns? | review | L33 p.135 |
 | A785 | A linear BVP gives a linear system | The equations at the inner nodes are linear, and each contains only a node and its two neighbours. | A784 A486 | Where are the nonzero entries in such a matrix? | review | L33 p.136 |
 | A786 | Put the ends back | After solving, add the known end values to the solution vector before plotting: `y = [0; y; 0]`. | A784 A087 | Why is `y` two entries too short after `A\b`? | review | L33 p.136 |
 | A787 | A numerical method can outlive a formula | A formula can break down (0/0) or lose precision at special values where the finite difference method still works. | A782 A728 | The exact formula divides by T². What happens at T = 0? | review | L33 p.136 |
@@ -997,7 +997,7 @@ Extended 2026-12-28 with A073–A387.
 | A793 | Heat/diffusion equation | u_t = cΔu, plus a source term g if there is one. | A792 A775 | What does c measure? | review | L35 p.141 |
 | A794 | Why heat and chemicals share an equation | Both spread by the nearly random motion of many molecules. | A793 | What do heat conduction and diffusion have in common? | review | L35 p.141 |
 | A795 | Parabolic equation | A PDE with one time derivative and second derivatives in space, like the heat equation. | A793 | Which derivatives does a parabolic equation have? | review | L35 p.142 |
-| A796 | Grid in space and time | xᵢ = ih with h = L/m, and tⱼ = jk with k = T/n; uᵢⱼ approximates u(xᵢ, tⱼ). | A716 A783 A671 | Which index of uᵢⱼ counts time? | review | L35 p.142 |
+| A796 | Grid in space and time | uᵢⱼ approximates u(xᵢ, tⱼ), with xᵢ = ih and h = L/m. | A716 A783 A671 | Which index of uᵢⱼ counts time? | review | L35 p.142 |
 | A797 | Explicit method: which differences | A forward difference for u_t and a central difference for uₓₓ, both taken at time tⱼ. | A796 A705 A719 | At which time is uₓₓ taken in the explicit method? | review | L35 p.142 |
 | A798 | The number r | r = ck/h². | A796 | You halve h and keep k. What happens to r? | review | L35 p.142 |
 | A799 | Explicit step | uᵢ,ⱼ₊₁ = r uᵢ₋₁,ⱼ + (1 − 2r) uᵢ,ⱼ + r uᵢ₊₁,ⱼ. | A797 A798 | Which three old values give one new value? | review | L35 p.142 |
@@ -1006,7 +1006,7 @@ Extended 2026-12-28 with A073–A387.
 | A802 | A constant that keeps the shape | `@(t) 0*t` gives a zero for each entry of `t`; `@(t) 0` gives a single 0. | A145 A172 | Why write `0*t` for the zero function? | review | L35 p.143 |
 | A803 | Explicit step as a matrix | With both ends at 0, uⱼ₊₁ = A uⱼ, where A has 1 − 2r on the diagonal and r beside it. | A799 A474 | What stands on the diagonal of A? | review | L36 p.146 |
 | A804 | How errors travel | An error E in one step becomes AᵏE after k more steps. | A803 | What happens to an error at each explicit step? | review | L36 p.146 |
-| A805 | Unstable method | Errors grow exponentially; this happens when an eigenvalue of A has absolute value above 1. | A804 A577 A574 | The largest \|λ\| is 1.2. What happens to errors? | review | L36 p.146 |
+| A805 | Unstable method | A method whose errors grow exponentially from step to step. | A804 A577 A574 | The largest \|λ\| is 1.2. What happens to errors? | review | L36 p.146 |
 | A806 | Stability of the explicit method | r < 1/2 is safe. | A805 A798 | r = 0.6. Would you trust the explicit method? | review | L36 p.146 |
 | A807 | Largest safe time step | k < h²/(2c). | A806 | h = 0.1 and c = 0.5. How large may k be? | review | L36 p.147 |
 | A808 | Fine grids are expensive | Halving h forces the explicit method to take time steps four times smaller. | A807 | Why does a finer space grid slow the explicit method so much? | review | L36 p.147 |
@@ -1037,7 +1037,7 @@ Extended 2026-12-28 with A073–A387.
 |---|---|---|---|---|---|---|
 | A824 | Insulated boundary | u′(L) = 0 at the insulated end. | A778 | Which condition describes an insulated end? | review | L38 p.153 |
 | A825 | What insulation means | No heat flows across the end, so the temperature does not slope there. | A824 | Why is the slope 0 at an insulated end? | review | L38 p.153 |
-| A826 | Simple version of insulation | uₙ = uₙ₋₁, from the backward difference; only first-order accurate, so it is usually avoided. | A824 A710 | Why is uₙ = uₙ₋₁ a poor way to insulate? | review | L38 p.153 |
+| A826 | Simple version of insulation | uₙ = uₙ₋₁, from the backward difference. | A824 A710 | Why is uₙ = uₙ₋₁ a poor way to insulate? | review | L38 p.153 |
 | A827 | Fictional point | Add a node xₙ₊₁ outside the bar and set uₙ₊₁ = uₙ₋₁; then the central difference at xₙ is 0. | A824 A711 | Which value do you copy to the fictional point? | review | L38 p.153 |
 | A828 | Mirror image | An insulated end acts like a joint with a second bar that is the mirror image of the first. | A827 | Why does the point outside get the value of the point inside? | review | L38 p.154 |
 | A829 | Grid that straddles the end | Put the first two nodes at −h/2 and h/2 and set u₀ = u₁. | A824 A707 | Where is the insulated end between x₀ and x₁? | review | L38 p.154 |
@@ -1052,7 +1052,7 @@ Extended 2026-12-28 with A073–A387.
 | A833 | Laplace's equation | Δu = 0. | A832 A792 | Which equation has no source at all? | review | L39 p.158 |
 | A834 | Poisson's equation | Δu = f. | A832 A792 | How does Poisson's equation differ from Laplace's? | review | L39 p.158 |
 | A835 | Elliptic equations describe steady states | Steady heat, electric potential, a stretched membrane and steady flow lead to them. | A832 A776 | Name a problem that leads to Laplace's equation. | review | L39 p.158 |
-| A836 | Boundary values on a rectangle | u is given on all four edges; ∂R stands for the edge of R. | A778 A685 | What does ∂R mean? | review | L39 p.158 |
+| A836 | Boundary values on a rectangle | For a membrane or a plate, u is given on all four edges. | A778 A685 | What does ∂R mean? | review | L39 p.158 |
 | A837 | Five-point equation | (uᵢ₊₁,ⱼ − 2uᵢⱼ + uᵢ₋₁,ⱼ)/h² + (uᵢ,ⱼ₊₁ − 2uᵢⱼ + uᵢ,ⱼ₋₁)/k² = fᵢⱼ. | A834 A719 A671 | Which five nodes meet in one equation? | review | L39 p.158 |
 | A838 | Number of unknowns on a rectangle | With given edges there are (m − 1)(n − 1) unknown values and as many equations. | A837 A836 | m = n = 10: how many unknowns? | review | L39 p.159 |
 | A839 | Direct method | Stack the columns of (uᵢⱼ) into one long vector u and solve Au = b. | A838 A487 | How does a matrix of unknowns become a vector? | review | L39 p.159 |
@@ -1183,7 +1183,7 @@ Extended 2026-12-28 with A073–A387.
 | A939 | Linear spline as a sum of tents | s(x) = Σ f(xₖ)φₖ(x), where φₖ is the tent at xₖ. | A938 | Which number multiplies the tent at xₖ? | review | MIT 18.330 Ch.3 p.12 |
 | A940 | Counting a cubic spline | N pieces have 4N unknowns; passing through the points and joining smoothly gives 4N − 2 equations. | A611 A612 A613 | How many conditions are missing for a cubic spline? | review | MIT 18.330 Ch.3 p.13 |
 | A941 | Periodic spline | Slope and second derivative at the right end equal those at the left end. | A614 | Which end conditions suit a closed curve? | review | MIT 18.330 Ch.3 p.13 |
-| A942 | Spline unknowns σⱼ | Take the second derivatives σⱼ = s″(xⱼ) at the nodes as unknowns; s″ is linear on each piece. | A618 A610 | Why is s″ a straight line on each piece? | review | MIT 18.330 Ch.3 p.13 |
+| A942 | Spline unknowns σⱼ | Take the second derivatives σⱼ = s″(xⱼ) at the nodes as the unknowns. | A618 A610 | Why is s″ a straight line on each piece? | review | MIT 18.330 Ch.3 p.13 |
 | A943 | The spline system is tridiagonal | Each equation contains only σⱼ₋₁, σⱼ and σⱼ₊₁, so elimination is fast. | A942 A490 | How many unknowns stand in one spline equation? | review | MIT 18.330 Ch.3 p.14 |
 | A944 | Diagonally dominant matrix | In each row the diagonal entry is larger in size than the sum of the sizes of the others. | A009 | Is [3 1; 1 2] diagonally dominant? | review | MIT 18.330 Ch.3 p.14 |
 | A945 | Diagonal dominance means invertible | A diagonally dominant matrix always has an inverse. | A944 A054 | Why does the spline system always have one solution? | review | MIT 18.330 Ch.3 p.14 |
@@ -1271,7 +1271,7 @@ Extended 2026-12-28 with A073–A387.
 | A1012 | Shooting method | Guess the starting slope s, solve the initial value problem, and adjust s until the far end is right. | A779 A742 | What do you guess in the shooting method? | review | MIT 18.330 Ch.5 p.10 |
 | A1013 | Shooting is root finding | The right s solves u(1; s) − b = 0, for example by the secant method. | A1012 A446 | Which method adjusts s without a derivative? | review | MIT 18.330 Ch.5 p.11 |
 | A1014 | Shooting works only for ODEs | Partial differential equations need another method, such as finite differences. | A1012 A774 | Why is shooting no use for the heat equation? | review | MIT 18.330 Ch.5 p.11 |
-| A1015 | Matrix K of the second difference | (1/h²) times the matrix with 2 on the diagonal and −1 beside it; KU = F replaces −u″ = f. | A785 A713 | What stands beside the diagonal of K? | review | MIT 18.330 Ch.5 p.11 |
+| A1015 | Matrix K of the second difference | (1/h²) times the matrix with 2 on the diagonal and −1 beside it. | A785 A713 | What stands beside the diagonal of K? | review | MIT 18.330 Ch.5 p.11 |
 | A1016 | Given end values move to the right | With u(0) = a, the value a/h² is added to the first entry of F, and K stays the same. | A1015 A1008 | Where does a boundary value a go in KU = F? | review | MIT 18.330 Ch.5 p.12 |
 | A1017 | Local truncation error of KU = F | τ in Ku = F + τ, where u holds the true values. | A1015 A987 | How large is τ for the second difference? | review | MIT 18.330 Ch.5 p.12 |
 | A1018 | Error equation | Ke = τ, with e = u − U, so e = K⁻¹τ. | A1017 A477 | Which matrix turns τ into the error? | review | MIT 18.330 Ch.5 p.12 |
@@ -1289,7 +1289,7 @@ Extended 2026-12-28 with A073–A387.
 | A1030 | Stability of KU = F | ‖K⁻¹‖ = 1/(smallest eigenvalue), and it stays below a fixed bound as h → 0. | A1022 A585 A1018 | Why does a tiny eigenvalue of K make the error large? | review | MIT 18.330 Ch.5 p.16 |
 | A1031 | Norm with h in it | ‖τ‖ = √(h Σ τᵢ²), so that more grid points do not make the norm grow by themselves. | A478 A633 | Why is h put under the root? | review | MIT 18.330 Ch.5 p.17 |
 | A1032 | Eigenvectors of K are sines | The n-th eigenvector has the entries sin(nπjh). | A1015 A569 | Which curve do you see when you plot an eigenvector of K? | review | MIT 18.330 Ch.5 p.17 |
-| A1033 | Eigenvalues of K | λₙ = (4/h²) sin²(nπh/2); the smallest is a little below π². | A1032 | Towards which number does the smallest eigenvalue go as h → 0? | review | MIT 18.330 Ch.5 p.17 |
+| A1033 | Eigenvalues of K | λₙ = (4/h²) sin²(nπh/2). | A1032 | Towards which number does the smallest eigenvalue go as h → 0? | review | MIT 18.330 Ch.5 p.17 |
 | A1034 | Consistency and stability give convergence | A small local error together with a bounded K⁻¹ gives a small actual error. | A1030 A1017 | Which two facts prove that a finite difference method works? | review | MIT 18.330 Ch.5 p.18 |
 | A1035 | A poor boundary formula spoils the rest | A first-order formula at one end makes the whole solution first-order. | A1009 A826 | The inside is O(h²), one end O(h). What is the total? | review | MIT 18.330 Ch.5 p.18 |
 | A1036 | Ghost node | For u′(0) = a: add a point x₋₁, write (U₁ − U₋₁)/(2h) = a, and use the difference equation at x₀ too. | A827 A1009 | Which two extra equations come with a ghost node? | review | MIT 18.330 Ch.5 p.18 |
@@ -1311,7 +1311,7 @@ Extended 2026-12-28 with A073–A387.
 | A1047 | Shift becomes a factor | The transform of f(x + a) is e^(ika) f̂(k). | A1044 | Does a shift change \|f̂(k)\|? | review | MIT 18.330 Ch.6 p.2 |
 | A1048 | Transform of a box is a sinc | A box on [−a, a] with height 1/(2a) has the transform sin(ka)/(ka). | A1044 | Which transform has a box? | review | MIT 18.330 Ch.6 p.3 |
 | A1049 | Transform of a Gaussian is a Gaussian | e^(−x²/2) has the transform √(2π) e^(−k²/2). | A1044 | Which function keeps its shape under the Fourier transform? | review | MIT 18.330 Ch.6 p.3 |
-| A1050 | Dirac delta | An idealised unit spike at 0; its transform is 1 for all k. | A1044 | Which waves does a spike contain? | review | MIT 18.330 Ch.6 p.3 |
+| A1050 | Dirac delta | An idealised unit spike at 0: its integral is 1 although it is 0 everywhere else. | A1044 | Which waves does a spike contain? | review | MIT 18.330 Ch.6 p.3 |
 | A1051 | Convolution theorem | The transform of f ∗ g is f̂(k) ĝ(k). | A950 A1044 | What does convolution become after a Fourier transform? | review | MIT 18.330 Ch.6 p.3 |
 | A1052 | Solving a linear equation by Fourier | P(d/dx)u = f becomes P(ik) û = f̂, so û = f̂/P(ik). | A1046 | What do you divide by to solve u″ − u = f? | review | MIT 18.330 Ch.6 p.4 |
 | A1053 | Zeros of P(ik) | Where P(ik) = 0 the division fails; such k are the resonances of the system. | A1052 | What does a zero of P(ik) mean for a machine? | review | MIT 18.330 Ch.6 p.4 |
@@ -1330,7 +1330,7 @@ Extended 2026-12-28 with A073–A387.
 | A1061 | Outside the interval the series repeats | A Fourier series gives a function of period 2π. | A1059 | What does the series give at x + 2π? | review | MIT 18.330 Ch.6 p.6 |
 | A1062 | Inner product of functions | ⟨f, g⟩ = ∫ f(x) ḡ(x) dx. | A1041 A631 | When are two functions orthogonal? | review | MIT 18.330 Ch.6 p.6 |
 | A1063 | Waves are an orthogonal basis | The waves e^(ikx) with different whole k are orthogonal on [−π, π], so each coefficient is one inner product. | A1062 A1060 | Why can each Fourier coefficient be computed on its own? | review | MIT 18.330 Ch.6 p.6 |
-| A1064 | Sampling and periodising are partners | Sampling in x makes the transform periodic in k; restricting x makes k discrete. | A1057 A1059 | Space is cut to an interval. What happens to k? | review | MIT 18.330 Ch.6 p.6 |
+| A1064 | Sampling and periodising are partners | Sampling in x makes the transform periodic in k. | A1057 A1059 | Space is cut to an interval. What happens to k? | review | MIT 18.330 Ch.6 p.6 |
 | A1065 | Discrete Fourier transform (DFT) | f̂ₖ = h Σ e^(−ikjh) fⱼ for j = 1, …, N, with N wavenumbers k: both sides are finite lists. | A1058 A1064 | How many numbers go in and how many come out? | review | MIT 18.330 Ch.6 p.7 |
 | A1066 | Inverse DFT | fⱼ = (1/2π) Σ e^(ikjh) f̂ₖ, over the N wavenumbers. | A1065 | What brings the samples back? | review | MIT 18.330 Ch.6 p.8 |
 | A1067 | Grid of the DFT | h = 2π/N, and k runs over the whole numbers from −N/2 + 1 to N/2. | A1065 | N = 8: which wavenumbers are used? | review | MIT 18.330 Ch.6 p.8 |
@@ -1369,12 +1369,12 @@ Extended 2026-12-28 with A073–A387.
 | A1090 | Chebyshev polynomial Tₙ | Tₙ(x) = cos(n arccos x), a polynomial of degree n. | A1089 | What is T₁(x)? | review | MIT 18.330 Ch.6 p.18 |
 | A1091 | First Chebyshev polynomials | T₀ = 1, T₁ = x, T₂ = 2x² − 1. | A1090 | What is T₂(0)? | review | MIT 18.330 Ch.6 p.18 |
 | A1092 | Recurrence of Tₙ | Tₙ₊₁(x) = 2x Tₙ(x) − Tₙ₋₁(x). | A1091 | Compute T₃. | review | MIT 18.330 Ch.6 p.18 |
-| A1093 | Orthogonality of Tₙ | ∫ TₘTₙ/√(1 − x²) dx = 0 for m ≠ n; it is π for m = n = 0 and π/2 for m = n > 0. | A1090 A1062 | Which weight stands in the integral? | review | MIT 18.330 Ch.6 p.18 |
+| A1093 | Orthogonality of Tₙ | ∫ TₘTₙ/√(1 − x²) dx = 0 from −1 to 1 when m ≠ n. | A1090 A1062 | Which weight stands in the integral? | review | MIT 18.330 Ch.6 p.18 |
 | A1094 | Chebyshev expansion | f = Σ cₙTₙ is the Fourier series of f(cos θ), so its terms fall fast for smooth f. | A1089 A1093 A1059 | Why does a Chebyshev expansion not need a periodic f? | review | MIT 18.330 Ch.6 p.18 |
 | A1095 | Chebyshev points | xⱼ = cos(jπ/N) for j = 0, …, N. | A1089 | What are the Chebyshev points for N = 2? | review | MIT 18.330 Ch.7 p.8 |
 | A1096 | Chebyshev points crowd at the ends | They are the shadows on the x-axis of evenly spaced points on a circle. | A1095 | Where are the Chebyshev points closest together? | review | MIT 18.330 Ch.7 p.8 |
 | A1097 | Chebyshev points tame Runge | The polynomial through the values at Chebyshev points converges for smooth f. | A1096 A920 | Which grid makes high-degree interpolation safe? | review | MIT 18.330 Ch.7 p.9 |
-| A1098 | Why Chebyshev points work | For them \|π(x)\| has about the same size all over [−1, 1]; for even spacing it is far larger near the ends. | A1097 A917 | What does π(x) look like for evenly spaced points? | review | MIT 18.330 Ch.7 p.9 |
+| A1098 | Why Chebyshev points work | At Chebyshev points \|π(x)\| has about the same size all over [−1, 1]. | A1097 A917 | What does π(x) look like for evenly spaced points? | review | MIT 18.330 Ch.7 p.9 |
 | A1099 | log\|π\| as a potential | log\|π(z)\| is the sum of log\|z − xⱼ\|, like the potential of charges at the grid points. | A917 A245 | What plays the role of the charges? | review | MIT 18.330 Ch.7 p.10 |
 | A1100 | Density of the Chebyshev points | 1/(π√(1 − x²)): lowest in the middle, very high near ±1. | A1096 | Is the density of Chebyshev points higher at 0 or at 0.9? | review | MIT 18.330 Ch.7 p.10 |
 | A1101 | Chebyshev roots | The zeros of T_N also cluster like 1/(π√(1 − x²)) and work as well as the Chebyshev points. | A1100 A1090 | Name the second good family of points. | review | MIT 18.330 Ch.7 p.11 |
@@ -1403,6 +1403,28 @@ Extended 2026-12-28 with A073–A387.
 | A1119 | The ends cause the h² error | The usual O(h²) of the trapezoid rule comes only from the mismatch at the two ends. | A1118 A664 | Why is the trapezoid rule only second-order on most intervals? | review | MIT 18.330 Ch.7 p.16 |
 | A1120 | Clenshaw-Curtis quadrature | Integrate the Chebyshev interpolant: Σ 2aₙ/(1 − n²) over the even n. | A1097 A922 | Which coefficients aₙ do not matter for the integral? | review | MIT 18.330 Ch.7 p.16 |
 | A1121 | Gaussian quadrature | Uses the zeros of Legendre polynomials as points; also spectrally accurate. | A891 A1087 | Which points does Gaussian quadrature use? | review | MIT 18.330 Ch.7 p.17 |
+
+## Second halves of atoms that held two facts
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A1122 | In `Y` the y-values grow downward | In the matrix `Y` from `meshgrid` the smallest y is in the top row, upside down compared with the usual picture. | A670 | Where in `Y` is the largest y? | review | L23 p.93 |
+| A1123 | Symmetric matrix: H is tridiagonal | For a symmetric A the matrix H has nonzero entries only on the main diagonal and its two neighbours. | A593 A560 | What does `hess` give for a symmetric matrix? | review | L17 p.68 |
+| A1124 | Forcing term | A push from outside adds a term that depends on t, such as a sin Ωt. | A735 | Which term in θ̈ + cθ̇ + ω sin θ = a sin Ωt is the forcing? | review | L29 p.122 |
+| A1125 | One equation per inner node | The difference equation is written once at each inner node, which gives as many equations as unknowns. | A784 A782 | Three inner nodes: how many equations? | review | L33 p.135 |
+| A1126 | Time grid | tⱼ = jk with step k = T/n. | A796 A749 | T = 20 and n = 100: what is k? | review | L35 p.142 |
+| A1127 | An eigenvalue above 1 means unstable | If A has an eigenvalue with absolute value above 1, the errors AᵏE grow. | A805 A804 A577 | The largest \|λ\| of A is 1.2. Is the method stable? | review | L36 p.146 |
+| A1128 | The simple insulation is inaccurate | uₙ = uₙ₋₁ is only first-order accurate, so it is usually avoided. | A826 A710 | Which order has uₙ = uₙ₋₁? | review | L38 p.153 |
+| A1129 | Symbol ∂R | The boundary, or edge, of the region R. | — | What is ∂R when R is a disk? | review | L39 p.158 |
+| A1130 | Partial derivative in y from a grid | u_y ≈ (uᵢ,ⱼ₊₁ − uᵢ,ⱼ₋₁)/(2k). | A718 | Which index changes in the formula for u_y? | review | L27 p.108 |
+| A1131 | Second partial derivative in y from a grid | u_yy ≈ (uᵢ,ⱼ₊₁ − 2uᵢ,ⱼ + uᵢ,ⱼ₋₁)/k². | A719 | What is divided by in the formula for u_yy? | review | L27 p.108 |
+| A1132 | s″ is piecewise linear | On each piece a cubic spline has a straight line as its second derivative. | A942 A610 | Differentiate a cubic twice. What is left? | review | MIT 18.330 Ch.3 p.13 |
+| A1133 | Smallest eigenvalue of K | It lies a little below π² and tends to π² as h → 0. | A1033 | Towards which number does λ₁ go? | review | MIT 18.330 Ch.5 p.17 |
+| A1134 | Transform of a spike | The Fourier transform of the Dirac delta is 1 for all k. | A1050 A1044 | Which waves does a spike contain? | review | MIT 18.330 Ch.6 p.3 |
+| A1135 | Restricting x makes k discrete | On an interval only whole-number wavenumbers are needed. | A1064 A1059 | Space is cut to [−π, π]. What happens to k? | review | MIT 18.330 Ch.6 p.6 |
+| A1136 | Size of Tₙ in the weighted integral | ∫ Tₙ²/√(1 − x²) dx is π for n = 0 and π/2 for n > 0. | A1093 | Which Tₙ is the exception? | review | MIT 18.330 Ch.6 p.18 |
+| A1137 | KU = F | The linear system that replaces −u″ = f, with Fⱼ = f(xⱼ). | A1015 A785 | What stands in the vector F? | review | MIT 18.330 Ch.5 p.11 |
+| A1138 | Even spacing makes π large at the ends | For evenly spaced points \|π(x)\| is far larger near the ends than in the middle. | A917 A920 | Where does an evenly spaced grid fail first? | review | MIT 18.330 Ch.7 p.11 |
 
 ## Vocabulary provenance
 

@@ -30,7 +30,7 @@
 30 g
 31 e 1049
 32 c 1049
-33 c 1050
+33 c 1050 1134
 34 g 1051
 35 c 950 1051
 36 e 883 1051
@@ -59,7 +59,7 @@
 59 c 1064
 60 g 1057
 61 g 1059
-62 c 1064
+62 c 1064 1135
 63 c 1059 1060 1061
 64 g
 65 c 1062
@@ -69,7 +69,7 @@
 69 g
 70 e 1058 430
 71 g 1064
-72 c 1064
+72 c 1064 1135
 73 c 1065
 74 g 1061
 75 c 1067
@@ -215,6 +215,6 @@
 215 c 1090
 216 c 1091
 217 c 1092
-218 c 1093 | Correction: the two cases are swapped in print; n = 0 gives π and n > 0 gives π/2.
+218 c 1093 1136 | Correction: the two cases are swapped in print; n = 0 gives π and n > 0 gives π/2.
 219 c 1094
 220 c 1094 < 1087
