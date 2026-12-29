@@ -4,7 +4,7 @@ Created 2026-12-16. Source: tutoring on Exercise 1.1(a–c) and subsequent conce
 
 Extended 2026-12-28 with A073–A387.
 
-- **A073–A381, MATLAB and programming.** One atom for each MATLAB syntax form, each command and each programming concept in the study text (Young & Mohlenkamp), read from all of its typewriter-font text in Lectures 1–42 (pp. 2–173) and from its glossary (pp. 174–178), plus six items from `Practice/*.m` that the book lacks. These tables carry a seventh column, **Source**: the lecture and printed page of first use (printed page = PDF page − 8), `Glossary p.N` for commands the lectures never use, or the practice file. The rules are written for this file, not quoted. In each atom that shows code, at least one example stands on the cited page. Nothing here has been taught or tested, and no rule was run in MATLAB.
+- **A073–A381, MATLAB and programming.** One atom for each MATLAB syntax form, each command and each programming concept in the study text (Young & Mohlenkamp), read from all of its typewriter-font text in Lectures 1–42 (pp. 2–173) and from its glossary (pp. 174–178), plus six items from `Practice/*.m` that the book lacks (four of them can be checked in Chasnov's *Numerical Methods for Engineers*, the other AM 147 text in the math map's library; its PDF page is given. Chasnov states what `clc` and `close all` do and that a script may hold a function; he only shows `...` in use, and does not say that such a function needs its own `end`. F5 and Ctrl+Enter are in neither book). These tables carry a seventh column, **Source**: the lecture and printed page of first use (printed page = PDF page − 8), `Glossary p.N` for commands the lectures never use, or the practice file. The rules are written for this file, not quoted. In each atom that shows code, at least one example stands on the cited page. Nothing here has been taught or tested, and no rule was run in MATLAB.
 - **A382–A387, splits.** Six second facts taken out of A013, A049, A056, A062 and A067, which each held more than one. Those five keep their IDs and their first fact.
 - The operators `.*`, `*`, `.'` and `'` and the function `conj` already have atoms (A013, A017, A036, A039, A040, A031) and are not repeated.
 
@@ -478,10 +478,10 @@ Extended 2026-12-28 with A073–A387.
 
 | ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
 |---|---|---|---|---|---|---|
-| A376 | `clc` | Clears the text in the command window; the variables stay. | A164 | Which command wipes the command window without touching the variables? | review | Practice/Exercises2.m |
-| A377 | `close all` | Closes every open figure window. | A292 A140 | Which command closes all figure windows? | review | Practice/Exercises2.m |
-| A378 | Function inside a script file | A script file may define a function after its own lines; such a function must be closed with its own `end`. | A177 A148 A155 | In `exercises3.m`, which `end` is still missing? | review | Practice/exercises3.m |
-| A379 | Line continuation `...` | Three dots at the end of a line tell MATLAB that the statement continues on the next line. | — | How do you break one long statement over two lines? | review | Practice/Exercises1.m |
+| A376 | `clc` | Clears the text in the command window; the variables stay. | A164 | Which command wipes the command window without touching the variables? | review | Practice/Exercises2.m; Chasnov PDF p.15 |
+| A377 | `close all` | Closes every open figure window. | A292 A140 | Which command closes all figure windows? | review | Practice/Exercises2.m; Chasnov PDF p.15 |
+| A378 | Function inside a script file | A script file may define a function after its own lines; such a function must be closed with its own `end`. | A177 A148 A155 | In `exercises3.m`, which `end` is still missing? | review | Practice/exercises3.m; Chasnov PDF p.15 |
+| A379 | Line continuation `...` | Three dots at the end of a line tell MATLAB that the statement continues on the next line. | — | How do you break one long statement over two lines? | review | Practice/Exercises1.m; Chasnov PDF p.154 |
 | A380 | F5 runs the file | In the editor, F5 runs the whole file. | A177 | Which key runs the whole file from the editor? | review | Practice/Exercises2.m |
 | A381 | Ctrl+Enter runs a section | In the editor, Ctrl+Enter runs only the current section; a line that starts with `%%` begins a new section. | A137 | Which keys run only the current section? | review | Practice/Exercises2.m |
 
