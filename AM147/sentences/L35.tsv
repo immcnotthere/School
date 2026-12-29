@@ -1,0 +1,64 @@
+1	s	In the previous sections we studied PDE that represent steady-state heat problem.
+2	s	There was no time variable in the equation.
+3	s	In this section we begin to study how to solve equations that involve time, i.e. we calculate temperature profiles that are changing.
+4	s	The conduction of heat and diffusion of a chemical happen to be modeled by the same differential equation.
+5	s	The reason for this is that they both involve similar processes.
+6	s	Heat conduction occurs when hot, fast moving molecules bump into slower molecules and transfer some of their energy.
+7	s	In a solid this involves moles of molecules all moving in different, nearly random ways, but the net effect is that the energy eventually spreads itself out over a larger region.
+8	s	The diffusion of a chemical in a gas or liquid simliarly involves large numbers of molecules moving in different, nearly random ways.
+9	s	These molecules eventually spread out over a larger region.
+10	s	In three dimensions, the equation that governs both of these processes is the heat/diffusion equation $u_t = c \Delta u \,,$ where $c$ is the coefficient of conduction or diffusion, and $\Delta u(x,y,z) = u_{xx} + u_{yy} + u_{zz}$.
+11	s	The symbol $\Delta$ in this context is called the Laplacian.
+12	s	If there is also a heat/chemical source, then it is incorporated a function $g(x,y,z,t)$ in the equation as $u_t = c \Delta u + g.$.
+13	s	In some problems the $z$ dimension is irrelevant, either because the object in question is very thin, or $u$ does not change in the $z$ direction.
+14	s	In this case the equation is $u_t = c \Delta u = c ( u_{xx} + u_{yy}).$.
+15	s	Finally, in some cases only the $x$ direction matters.
+16	s	In this case the equation is just $u_t = c u_{xx},$ or $u_t = c u_{xx} + g(x,t).$.
+17	s	In this lecture we will learn a straight-forward technique for solving (ref) and (ref).
+18	s	It is very similar to the finite difference method we used for nonlinear boundary value problems.
+19	s	It is worth mentioning a related equation $u_t = c \Delta (u^\gamma)\quad\text{for}\quad\gamma >1 \,,$ which is called the porous-media equation.
+20	s	This equation models diffusion in a solid, but porous, material, such as sandstone or an earthen structure.
+21	s	We will not solve this equation numerically, but the methods introduced here would work.
+22	s	Many equations that involve 1 time derivative and 2 spatial derivatives are parabolic and the methods introduced here will work for most of them.
+23	s	The one dimensional heat/diffusion equation $u_t = c u_{xx}$, has two independent variables, $t$ and $x$, and so we have to discretize both.
+24	s	Since we are considering $0 \le x \le L$, we subdivide $[0,L]$ into $m$ equal subintervals, i.e. let $h = L/m$ and $(x_0, x_1, x_2, \ldots, x_{m-1}, x_m) = (0, h, 2h, \ldots, L-h, L).$.
+25	s	Similarly, if we are interested in solving the equation on an interval of time $[0,T]$, let $k = T/n$ and $(t_0, t_1, t_2, \ldots, t_{n-1}, t_n) = (0, k, 2k, \ldots, T - k, T).$.
+26	s	We will then denote the approximate solution at the grid points by $u_{ij} \approx u(x_i,t_j).$.
+27	s	The equation $u_t = c u_{xx}$ can then be replaced by the difference equations $\frac{u_{i,j+1} - u_{i,j}}{k} = \frac{c}{h^2} ( u_{i-1,j} - 2 u_{i,j} + u_{i+1,j} ).$.
+28	s	Here we have used the forward difference for $u_t$ and the central difference for $u_{xx}$.
+29	s	This equation can be solved for $u_{i,j+1}$ to produce $u_{i,j+1} = r u_{i-1,j} + (1 - 2r) u_{i,j} + r u_{i+1,j}$ for $1 \le i \le m-1$, $0 \le j \le n-1$, where $r = \frac{ck}{h^2}.$.
+30	s	The formula (ref) allows us to calculate all the values of $u$ at step $j+1$ using the values at step $j$.
+31	s	Notice that $u_{i,j+1}$ depends on $u_{i,j}$, $u_{i-1,j}$ and $u_{i+1,j}$.
+32	s	That is $u$ at grid point $i$ depends on its previous value and the values of its two nearest neighbors at the previous step (see Figure (ref).
+33	s	The value at grid point $(i,j+1)$ depends on its previous value and the previous values of its nearest neighbors.
+34	s	To solve the partial differential equation (ref) or (ref) we need an initial condition.
+35	s	This represents the state of the system when we begin, i.e. the initial temperature distribution or initial concentration profile.
+36	s	This is represented by $u(x,0) = f(x).$.
+37	s	To implement this in a program we let $u_{i,0} = f(x_i).$.
+38	s	To solve the partial differential equation (ref) or (ref) we also need boundary conditions.
+39	s	Just as in the previous section we will have to specify something about the ends of the domain, i.e. at $x = 0$ and $x = L$.
+40	s	One possibility is fixed boundary conditions, which we can implement just as we did for the ODE boundary value problem.
+41	s	A second possibility is called variable boundary conditions.
+42	s	This is represented by time-dependent functions, $u(0,t) = g_1(t) \quad\text{and}\quad u(L,t) = g_2(t).$.
+43	s	In a heat problem, $g_1$ and $g_2$ would represent heating or cooling applied to the ends.
+44	s	These are easily implemented in a program by letting $u_{0,j} = g_1(t_j)$ and $u_{m,j} = g_2(t_j)$.
+45	s	The following program (available to download as myheat.m) implements the explicit method.
+46	s	It incorporates variable boundary conditions at both ends.
+47	s	To run it you must define functions $f$, $g_1$ and $g_2$.
+48	s	Notice that the main loop has only one line.
+49	s	The values of $u$ are kept as a matrix.
+50	s	It is often convenient to define a matrix of the right dimension containing all zeros, and then fill in the calculated values as the program runs.
+51	s	Run the following program using $L = 2$, $T=20$, $f(x) = .5 x$, $g_1(t) = 0$, and $g_2(t) = \cos(t)$.
+52	s	You will find that simply `g1 = @(t) 0` will not work, because it will only produce a single number $0$.
+53	s	Instead use `g1 = @(t) 0*t`, which will produce the needed vector of zeros. ⟦myheat.m⟧
+54	x	Run the program myheat.m with $L = 2\pi$, $T=20$, $c = .5$, $g_1(t) = \sin(t)$, $g_2(t) =0$ and $f(x) = -\sin(x/4)$.
+55	x	Set $m=20$ and experiment with $n$.
+56	x	Get a plot when the program is stable and one when it isn't.
+57	x	Turn in the plots.
+58	x	Hint: The function $g_2(t)$ will need to be input using the formula `g2 = @(t) 0*t`.
+59	x	Make a version of the program myheat.m that does not input $n$ or $T$ but instead has inputs: ⟦% k -- size of the time steps ⏎ % temp -- keeps stepping in time until the maximum current ⏎ % temperature in the bar is less than temp⟧
+60	x	For $L = 2\pi$, $c = .01$, $g_1(t) = 0$, $g_2(t) = 10$, $f(x) = 100$ and $m = 10$, set $k$ so that the method will be stable.
+61	x	Run it with `temp = 20`.
+62	x	(Hint: see your Exercise 30.2 as a model.)
+63	x	When does the temperature in the bar drop below 20?
+64	x	Turn in your program and the plot.

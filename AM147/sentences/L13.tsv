@@ -1,0 +1,53 @@
+1	s	The LORAN (LOng RAnge Navigation) system calculates the position of a boat at sea using signals from fixed transmitters.
+2	s	From the time differences of the incoming signals, the boat obtains differences of distances to the transmitters.
+3	s	This leads to two equations each representing hyperbolas defined by the differences of distance of two points (foci).
+4	s	An example of such equations (E.
+5	s	Johnston, J.
+6	s	Mathews, Calculus, Addison-Wesley, 2001) are $\begin{split} \frac{x^2}{186^2} - \frac{y^2}{300^2 - 186^2} &= 1 \quad\text{and}\\ \frac{(y-500)^2}{279^2} - \frac{(x-300)^2}{500^2 - 279^2} &= 1 \,. \end{split}$.
+7	s	Solving two quadratic equations with two unknowns would require solving a 4 degree polynomial equation.
+8	s	We could do this by hand, but for a navigational system to work well, it must do the calculations automatically and numerically.
+9	s	We note that the Global Positioning System (GPS) works on similar principles and must do similar computations.
+10	s	In general, we can usually find solutions to a system of equations when the number of unknowns matches the number of equations.
+11	s	Thus, we wish to find solutions to systems that have the form $\begin{split} f_1(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ f_2(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ f_3(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ \vdots & \\ f_n(x_1, x_2, x_3, \ldots , x_n) & = 0. \\ \end{split}$.
+12	s	For convenience we can think of $(x_1, x_2, x_3, \ldots , x_n)$ as a vector $\xb$ and $(f_1, f_2, \ldots, f_n)$ as a vector-valued function $\fb$.
+13	s	With this notation, we can write the system of equations (ref) simply as $\fb(\xb) = \mathbf{0},$ i.e. we wish to find a vector that makes the vector function equal to the zero vector.
+14	s	As in Newton's method for one variable, we need to start with an initial guess $\xb_0$.
+15	s	In theory, the more variables one has, the harder it is to find a good initial guess.
+16	s	In practice, this must be overcome by using physically reasonable assumptions about the possible values of a solution, i.e. take advantage of engineering knowledge of the problem.
+17	s	In the single variable case, Newton's method was derived by considering the linear approximation of the function $f$ at the initial guess $\xb_0$.
+18	s	From Calculus, the following is the linear approximation of $\fb$ at $\xb_0$, for vectors and vector-valued functions: $\fb(\xb) \approx \fb(\xb_0) + D\fb(\xb_0) (\xb - \xb_0).$.
+19	s	Here $D\fb(\xb_0)$ is an $n \times n$ matrix whose entries are the various partial derivative of the components of $\fb$, evaluated at $\xb_0$.
+20	s	Specifically, $D\fb(\xb_0) = \left( \begin{array}{ccccc} \frac{\partial f_1}{\partial x_1}(\xb_0) & \frac{\partial f_1}{\partial x_2}(\xb_0) & \frac{\partial f_1}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_1}{\partial x_n}(\xb_0) \vspace*{.3cm} \\ \frac{\partial f_2}{\partial x_1}(\xb_0) & \frac{\partial f_2}{\partial x_2}(\xb_0) & \frac{\partial f_2}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_2}{\partial x_n}(\xb_0) \vspace*{.15cm}\\ \vdots & \vdots & \vdots & \ddots & \vdots \vspace*{.15cm}\\ \frac{\partial f_n}{\partial x_1}(\xb_0) & \frac{\partial f_n}{\partial x_2}(\xb_0) & \frac{\partial f_n}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_n}{\partial x_n}(\xb_0) \end{array} \right).$.
+21	s	We wish to find $\xb$ that makes $\fb$ equal to the zero vectors, so let's choose $\xb_1$ so that $\fb(\xb_0) + D\fb(\xb_0) (\xb_1 -\xb_0) = \mathbf{0}.$.
+22	s	Since $D\fb(\xb_0)$ is a square matrix, we can solve this equation by $\xb_1 = \xb_0 - (D\fb(\xb_0))^{-1} \fb(\xb_0),$ provided that the inverse exists.
+23	s	The formula is the vector equivalent of the Newton's method formula we learned before.
+24	s	However, in practice we never use the inverse of a matrix for computations, so we cannot use this formula directly.
+25	s	Rather, we can do the following.
+26	s	First solve the equation $D\fb(\xb_0) \Delta \xb = -\fb(\xb_0)\,,$ where we want to have $\Delta \xb = \xb_1 - \xb_0.$.
+27	s	Since $D\fb(\xb_0)$ is a known matrix and $-\fb(\xb_0)$ is a known vector, this equation is just a system of linear equations, which can be solved efficiently and accurately.
+28	s	Once we have the solution vector $\Delta \xb$, we can obtain our improved estimate $\xb_1$ by $\xb_1 = \xb_0 + \Delta \xb.$.
+29	s	For subsequent steps, we have the following process:
+30	s	Solve $D\fb(\xb_i) \Delta \xb = -\fb(\xb_i)$ for $\Delta \xb$.
+31	s	Let $\xb_{i+1} = \xb_i + \Delta \xb$
+32	s	We will solve the following set of equations: $\begin{split} x^3 + y &= 1 \\ y^3 - x & = -1. \end{split}$.
+33	s	You can easily check that $(x,y) = (1,0)$ is a solution of this system.
+34	s	By graphing both of the equations you can also see that $(1,0)$ is the only solution (Figure (ref).
+35	s	Graphs of the equations $x^3 + y = 1$ and $y^3 - x = -1$.
+36	s	There is one and only one intersection; at $(x,y) = (1,0)$.
+37	s	We can put these equations into vector-function form (ref) by letting $x_1 = x$, $x_2 = y$ and $\begin{split} f_1(x_1,x_2) &= x_1^3 + x_2 - 1 \\ f_2(x_1,x_2) &= x_2^3 - x_1 + 1\,, \end{split}$ or, equivalently, $\fb(\xb) = \left(\begin{array}{c} x_1^3 + x_2 - 1 \\ x_2^3 - x_1 + 1 \end{array} \right).$.
+38	s	The partial derivatives are $\frac{\partial f_1}{\partial x_1} = 3 x_1^2, \quad \frac{\partial f_1}{\partial x_2} = 1, \quad \frac{\partial f_2}{\partial x_1} = -1, \quad\text{and}\quad \frac{\partial f_2}{\partial x_2} = 3 x_2^2.$.
+39	s	Thus, $D \mathbf{f} = \left(\begin{array}{cc} 3x_1^2 & 1 \\ -1 & 3x_2^2 \end{array} \right).$.
+40	s	Now that we have the equations in vector-function form, we can write the following script program: ⟦format long; ⏎ f = @(x)[ x(1)^3+x(2)-1 ; x(2)^3-x(1)+1 ] ⏎ x = [.5;.5] ⏎ x = fsolve(f,x)⟧
+41	s	Save this program as `myfsolve.m` and run it.
+42	s	You will see that the internal Matlab solving command `fsolve` approximates the solution, but only to about 7 decimal places.
+43	s	While that would be close enough for most applications, one would expect that we could do better on such a simple problem.
+44	s	Next we will implement Newton's method for this problem.
+45	s	Modify your `myfsolve` program to: ⟦% mymultnewton - solve an example nonlinear system ⏎ format long; ⏎ n=8 % set some number of iterations, may need adjusting ⏎ f = @(x)[x(1)^3+x(2)-1 ; x(2)^3-x(1)+1] % the vector function ⏎ % the matrix of partial derivatives ⏎ Df = @(x)[3*x(1)^2, 1 ; -1, 3*x(2)^2] ⏎ x = [.5;.5] % starting guess ⏎ for i = 1:n ⏎ Dx = -Df(x)\f(x); % solve for increment ⏎ x = x + Dx % add on to get new guess ⏎ f(x) % see if f(x) is really zero ⏎ end⟧
+46	s	Save and run this program (as `mymultnewton`) and you will see that it finds the root exactly (to machine precision) in only 6 iterations.
+47	s	Why is this simple program able to do better than Matlab's built-in program?
+48	x	Put the LORAN equations (ref) into the function form (ref).
+49	x	Calculate (by hand) the partial derivatives of $\mathbf{f}$ and construct the matrix $D\fb$ (see (ref) and (ref)).
+50	x	Adapt the `mymultnewton` program to find a solution for these equations.
+51	x	By trying different starting vectors, find at least three different solutions.
+52	x	(There are actually four solutions.)
+53	x	Think of at least one way that the navigational system could determine the correct solution.

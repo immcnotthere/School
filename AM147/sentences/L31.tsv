@@ -1,0 +1,73 @@
+1	s	For numerical solutions of an initial value problem there are two ways to measure the error.
+2	s	The first is the error of each step.
+3	s	This is called the Local Truncation Error or LTE.
+4	s	The other is the total error for the whole interval $[a,b]$.
+5	s	We call this the Global Truncation Error or GTE.
+6	s	For the Euler method the LTE is of order $O(h^2)$, i.e. the error is comparable to $h^2$.
+7	s	We can show this directly using Taylor's Theorem: $\yb(t+h) = \yb(t) + h \dot{\yb}(t) + \frac{h^2}{2} \ddot{\yb}(c)$ for some $c$ between $t$ and $t+h$.
+8	s	In this equation we can replace $\dot{\yb}(t)$ by $f(t,\yb(t))$, which makes the first two terms of the right hand side be exactly the Euler method.
+9	s	The error is then $\frac{h^2}{2} \ddot{\yb}(c)$ or $O(h^2)$.
+10	s	It would be slightly more difficult to show that the LTE of the modified Euler method is $O(h^3)$, an improvement of one power of $h$.
+11	s	We can roughly get the GTE from the LTE by considering the number of steps times the LTE.
+12	s	For any method, if $[a,b]$ is the interval and $h$ is the step size, then $n = (b-a)/h$ is the number of steps.
+13	s	Thus for any method, the GTE is one power lower in $h$ than the LTE.
+14	s	Thus the GTE for Euler is $O(h)$ and for modified Euler it is $O(h^2)$.
+15	s	By the order of a method, we mean the power of $h$ in the GTE.
+16	s	Thus the Euler method is a 1st order method and modified Euler is a 2nd order method.
+17	s	The most famous of all IVP methods is the classic Runge-Kutta method of order 4: $\begin{split} \mathbf{k}_1 &= h \fb(t_i,\yb)\\ \mathbf{k}_2 &= h \fb(t_i+h/2, \yb_i + \mathbf{k}_1/2)\\ \mathbf{k}_3 &= h \fb(t_i+h/2, \yb_i + \mathbf{k}_2/2)\\ \mathbf{k}_4 &= h \fb(t_i+h, \yb_i + \mathbf{k}_3)\\ \yb_{i+1} &= \yb_i + \frac{1}{6} \left(\mathbf{k}_1 + 2 \mathbf{k}_2 + 2 \mathbf{k}_3 + \mathbf{k}_4\right). \end{split}$.
+18	s	Notice that this method uses values of $\fb(t,\yb)$ at $4$ different points.
+19	s	In general a method needs $n$ values of $\fb$ to achieve order $n$.
+20	s	The constants used in this method and other methods are obtained from Taylor's Theorem.
+21	s	They are precisely the values needed to make all error terms cancel up to $h^{n+1}\fb^{(n+1)}(c)/(n+1)!$.
+22	s	If the order of a method is $n$, then the GTE is comparable to $h^n$, which means it is approximately $C h^n$, where $C$ is some constant.
+23	s	However, for different differential equations, the values of $C$ may be very different.
+24	s	Thus it is not easy beforehand to tell how small $h$ should be to get the error within a given tolerence.
+25	s	For instance, if the true solution oscillates very rapidly, we will obviously need a smaller step size than for a solution that is nearly constant.
+26	s	How can a program then choose $h$ small enough to produce the required accuracy?
+27	s	We also do not wish to make $h$ much smaller than necessary, since that would increase the number of steps.
+28	s	To accomplish this a program tries an $h$ and tests to see if that $h$ is small enough.
+29	s	If not it tries again with a smaller $h$.
+30	s	If it is too small, it accepts that step, but on the next step it tries a larger $h$.
+31	s	This process is called variable step size.
+32	s	Deciding if a single step is accurate enough could be accomplished in several ways, but the most common are called embedded methods.
+33	s	The Runge-Kutta 45 method, which is used in `ode45`, is an embedded method.
+34	s	In the RK45, the function $f$ is evaluated at $5$ different points.
+35	s	These are used to make a 5th order estimate $\yb_{i+1}$.
+36	s	At the same time, 4 of the 5 values are used to also get a 4th order estimate.
+37	s	If the 4th order and 5th order estimates are close, then we can conclude that they are accurate.
+38	s	If there is a large discrepency, then we can conclude that they are not accurate and a smaller $h$ should be used.
+39	s	To see variable step size in action, we will define and solve two different ODEs and solve them on the same interval.
+40	s	Create this script and run it: ⟦% illustrates variable step size in RK45 ⏎ dy1 = @(t,y) [-y(2);y(1)]; % create two ODE IVPs ⏎ dy2 = @(t,y) [-5*y(2);5*y(1)]; ⏎ [T1 Y1] = ode45(dy1,[0 20],[1;0]); % solve with ode45 ⏎ [T2 Y2] = ode45(dy2,[0 20],[1;0]); ⏎ y1 = Y1(:,1); % extract position variables ⏎ y2 = Y2(:,1); ⏎ plot(T1,y1,'bx-') % plot both together ⏎ hold on ⏎ plot(T2,y2,'ro-') ⏎ size(T1) % print number of steps used ⏎ size(T2) ⏎ hold off⟧
+41	s	Many people would conclude on first encounter that the advantage of a higher order method would be that you can get a more accurate answer than for a lower order method.
+42	s	In reality, this is not quite how things work.
+43	s	In engineering problems, the accuracy needed is usually a given and it is usually not extremely high.
+44	s	Thus getting more and more accurate solutions is not very useful.
+45	s	So where is the advantage?
+46	s	Consider the following example.
+47	s	Suppose that you need to solve an IVP with an error of less than $10^{-4}$.
+48	s	If you use the Euler method, which has GTE of order $O(h)$, then you would need $h \approx 10^{-4}$.
+49	s	So you would need about $n \approx (b-a) \times 10^4$ steps to find the solution.
+50	s	Suppose you use the second order, modified Euler method.
+51	s	In that case the GTE is $O(h^2)$, so you would need to use $h^2 \approx 10^{-4}$, or $h \approx 10^{-2}$.
+52	s	This would require about $n \approx (b-a) \times 10^2$ steps.
+53	s	That is a hundred times fewer steps than you would need to get the same accuracy with the Euler method.
+54	s	If you use the RK4 method, then $h^4$ needs to be approximately $10^{-4}$, and so $h \approx 10^{-1}$.
+55	s	This means you need only about $n \approx (b-a)\times 10$ steps to solve the problem, i.e. a thousand times fewer steps than for the Euler method.
+56	s	Thus the real advantage of higher order methods is that they can run a lot faster at the same accuracy.
+57	s	This can be especially important in applications where one is trying to make real-time adjustments based on the calculations.
+58	s	Such is often the case in robots and other applications with dynamic controls.
+59	x	There is a Runge-Kutta 2 method, which is also known as the midpoint method.
+60	x	It is summarized by the following equations: $\begin{split} \mathbf{k}_1 &= h \fb(t_i,\yb_i) \\ \mathbf{k}_2 &= h \fb(t_i+h/2, \yb_i + \mathbf{k}_1/2) \\ \yb_{i+1} &= \yb_i + \mathbf{k}_2. \end{split}$.
+61	x	Modify the program `mymodeuler` into a program `myRK2` that does the RK2 method.
+62	x	Test `myRK2` and `mymodeuler` on the following IVP with time span $[0, 4\pi]$: $\ddot{x} + x = 0 \quad\text{with}\quad x(0) = 1\quad\text{and}\quad \dot{x}(0) = 0.$.
+63	x	Using `format long`, make a table with $\yb_{n+1}$ for each of the two programs for $n = 10$, 100, and 1000.
+64	x	Compute the difference between $\yb_{n+1}$ and the true solution $\yb(4\pi)=(1,0)$.
+65	x	Turn in the modified program and a summary of the results.
+66	x	Consider the initial value problem $\frac{dy}{dt} = y(t^2-1), \quad y(0)=1.$.
+67	x	Find the exact solution by hand using Separation of Variables.
+68	x	Solve it by hand using Euler's method with $h = 0.5$ on the interval $[0,2]$.
+69	x	Solve it using `ode45` on the interval $[0, 2]$.
+70	x	Plot all three solutions on $[0,2]$ in a single plot.
+71	x	Use a continuous curve for the exact solution and symbols at the data points for the approximate solutions (e.g. '*' for Euler, 'd' for `ode45`).
+72	x	Rank steps (a) - (d) from easiest to hardest.
+73	x	Turn in your hand work, the plot and your answer to (e).

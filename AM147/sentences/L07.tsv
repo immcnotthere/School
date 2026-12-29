@@ -1,0 +1,50 @@
+1	s	The focus of this course is on {numerical} computations, i.e. calculations, usually approximations, with floating point numbers.
+2	s	However, Matlab can also do symbolic computations, which means exact calculations using symbols as in Algebra or Calculus.
+3	s	Note: To do symbolic computations in Matlab one must have the Symbolic Toolbox.
+4	s	Before doing any symbolic computation, one must declare the variables used to be symbolic: ⟦syms x y⟧
+5	s	An expression representing a function may be defined by simply typing the formula: ⟦f = cos(x) + 3*x^2⟧
+6	s	Note that coefficients must be multiplied using `*`.
+7	s	To find specific values, you must use the command `subs`: ⟦subs(f,pi)⟧
+8	s	This command stands for substitute, it substitutes $\pi$ for $x$ in the formula for $f$.
+9	s	If we define another function: ⟦g = exp(-y^2)⟧ then we can compose the functions: ⟦h = compose(g,f)⟧ i.e. $h(x) = g(f(x))$.
+10	s	We can also form new functions by multiplying: ⟦yg = y*g⟧
+11	s	We can do simple calculus operations, like differentiation: ⟦f1 = diff(f) ⏎ h1 = diff(h)⟧ indefinite integrals (antiderivatives): ⟦F = int(f)⟧ and definite integrals: ⟦int(f,0,2*pi)⟧
+12	s	To change a symbolic answer into a numerical answer, use the `double` command, which stands for double precision (not times 2): ⟦double(ans)⟧
+13	s	Note that some antiderivatives cannot be found in terms of elementary functions; for some of these the antiderivative can be expressed in terms of special functions: ⟦G = int(g)⟧ and for others Matlab does the best it can: ⟦int(h)⟧
+14	s	For definite integrals that cannot be evaluated exactly, Matlab does nothing and prints a warning: ⟦int(h,0,1)⟧
+15	s	We will see later that even functions that don't have an antiderivative can be integrated numerically.
+16	s	You can change the last answer to a numerical answer using: ⟦double(ans)⟧
+17	s	Plotting a symbolic function can be done as follows: ⟦fplot(f)⟧ or the domain can be specified: ⟦fplot(g,[-10,10]) ⏎ fplot(g,[-2,2])⟧
+18	s	It is important to keep in mind that even though we have defined our variables to be symbolic variables, plotting can only plot a finite set of points.
+19	s	For intance: ⟦fplot(cos(x^5))⟧ will produce a plot with some small mistakes, because it does not plot enough points.
+20	s	Since $f = \cos(x) + 3x^2$ and $g = \exp(-y^2)$ are functions of different variables, their product is a function of two variables: $k(x,y) = f(x) g(y) = ( \cos(x) + 3 x^2) \exp(-y^2)$ In Matlab, set ⟦k = f*g⟧
+21	s	To evaluate, we need to specify which value goes in which variable: ⟦subs(k,[x,y],[0,1])⟧
+22	s	To plot a symbolic function of two variables use: ⟦ezsurf(k)⟧
+23	s	If we want to differentiate a function with more than one variable in Matlab, we must specify which variable we are differentiating with respect to: ⟦k1x = diff(k,x)⟧
+24	s	Here we have differentiated with respect to $x$.
+25	s	This is called the partial derivative with respect to $x$ and we use the symbol ${\displaystyle \frac{\partial k}{\partial x}}$ to denote it.
+26	s	There is also a partial derivative with respect to $y$, i.e. ${\displaystyle \frac{\partial k}{\partial y}}$: ⟦k1y = diff(k,y)⟧
+27	s	To calculate a partial derivative by hand you differentiate as normal with respect to one variable, but treat the other variables as if they were constants.
+28	s	For example if $f(x,y) = x y^2$, then $\frac{\partial f}{ \partial x} = y^2 \quad \text{ and } \quad \frac{\partial f}{ \partial y} = 2 xy.$.
+29	s	Matlab allows you to do simple algebra.
+30	s	For instance: ⟦poly = (x - 3)^5 ⏎ polyex = expand(poly) ⏎ polysi = simplify(polyex)⟧
+31	s	To find the symbolic solutions of an equation, $f(x) = 0$, use: ⟦solve(f) ⏎ solve(g) ⏎ solve(polyex)⟧
+32	s	Another useful property of symbolic functions is that you can substitute numerical vectors for the variables: ⟦X = 2:0.1:4; ⏎ Y = subs(polyex,X); ⏎ plot(X,Y)⟧
+33	s	Matlab recently expanded it notation for symbolic computations: ⟦syms x ⏎ f(x) = x^2; ⏎ f(2)⟧
+34	s	The function must be given as $f(x)$.
+35	s	If given as $f = x^2$ this will not work.
+36	s	Then we have to use ⟦subs(f,2)⟧
+37	s	It works for multivariable functions also: ⟦syms x y a b ⏎ f(x,y) = x + 2*y; ⏎ f(a,b)⟧
+38	x	Starting from `mynewton` write a well-commented function program `mysymnewton` that takes as its input a symbolic function $f$ and the ordinary variables $x_0$ and $n$.
+39	x	Let the program take the symbolic derivative $f'$.
+40	x	You will need to use the command `subs` to obtain values of $f(x)$ and $f'(x)$.
+41	x	Test it on $f(x)=x^3-4$ starting with $x_0=2$.
+42	x	Turn in the program and a brief summary of the results.
+43	x	Find a complicated function in an engineering or science textbook or website.
+44	x	Make a well-commented script program that defines a symbolic version of this function and takes its derivative and indefinite integral symbolically (if possible).
+45	x	Plot the function on the domain that is relevant for the application.
+46	x	In the comments of the script describe what the function is and properly reference where you got it.
+47	x	Turn in your script and the plot.
+48	x	Calculate all the partial derivative for the functions below.
+49	x	Do them by hand, then check them using the symbolic toolbox.
+50	x	(a) ${\displaystyle f(x,y) = \sqrt{xy} + x^2 \sin^2{y} }$ \qquad \qquad (b) ${\displaystyle g(u,v) = \frac{uv}{u+v}}$.

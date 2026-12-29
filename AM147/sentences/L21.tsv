@@ -1,0 +1,56 @@
+1	s	In this section, we wish to approximate a definite integral $\int_a^b f(x) \, dx \,,$ where $f(x)$ is a continuous function.
+2	s	In calculus we learned that integrals are (signed) areas and can be approximated by sums of smaller areas, such as the areas of rectangles.
+3	s	We begin by choosing points $\{x_i\}$ that subdivide $[a,b]$: $a = x_0 < x_1 < \ldots < x_{n-1} < x_n = b.$.
+4	s	The subintervals $[x_{i-1}, x_i]$ determine the width $\Delta x_i$ of each of the approximating rectangles.
+5	s	For the height, we learned that we can choose any height of the function $f(x^*_i)$ where $x^*_i \in [x_{i-1},x_i]$.
+6	s	The resulting approximation is $\int_a^b f(x) \, dx \approx \sum_{i=1}^n f(x^*_i) \Delta x_i.$.
+7	s	To use this to approximate integrals with actual numbers, we need to have a specific $x^*_i$ in each interval.
+8	s	The two simplest (and worst) ways to choose $x^*_i$ are as the left-hand point or the right-hand point of each interval.
+9	s	This gives concrete approximations which we denote by $L_n$ and $R_n$ given by $L_n &= \sum_{i=1}^n f(x_{i-1}) \Delta x_i \quad\text{and}& R_n &= \sum_{i=1}^n f(x_i) \Delta x_i \,.$.
+10	s	⟦function L = myleftsum(x,y) ⏎ % produces the left sum from data input. ⏎ % Inputs: x -- vector of the x coordinates of the partition ⏎ % y -- vector of the corresponding y coordinates ⏎ % Output: returns the approximate integral ⏎ n = length(x); ⏎ L = 0; ⏎ for i = 1:n-1 ⏎ % accumulate height times width ⏎ L = L + y(i)*(x(i+1) - x(i)); ⏎ end ⏎ end⟧
+11	s	Often we can take $\{x_i\}$ to be evenly spaced, with each interval having the same width: $h = \frac{b-a}{n} ,$ where $n$ is the number of subintervals.
+12	s	If this is the case, then $L_n$ and $R_n$ simplify to $L_n &= h \sum_{i=0}^{n-1} f(x_i) \quad\text{and}\\ R_n &= h \sum_{i=1}^n f(x_i).$.
+13	s	The foolishness of choosing left or right endpoints is illustrated in Figure (ref).
+14	s	As you can see, for a very simple function like $f(x) = 1 + .5 x$, each rectangle of $L_n$ is too short, while each rectangle of $R_n$ is too tall.
+15	s	This will hold for any increasing function.
+16	s	For decreasing functions $L_n$ will always be too large while $R_n$ will always be too small.
+17	s	The left and right sums, $L_n$ and $R_n$.
+18	s	Knowing that the errors of $L_n$ and $R_n$ are of opposite sign, a very reasonable way to get a better approximation is to take an average of the two.
+19	s	We will call the new approximation $T_n$: $T_n = \frac{L_n + R_n}{2}.$.
+20	s	This method also has a straight-forward geometric interpretation.
+21	s	On each subrectangle we are using $A_i = \frac{f(x_{i-1}) + f(x_i)}{2} \Delta x_i \,,$ which is exactly the area of the trapezoid with sides $f(x_{i-1})$ and $f(x_i)$.
+22	s	We thus call the method the trapezoid method.
+23	s	See Figure (ref).
+24	s	The trapezoid rule, $T_n$.
+25	s	We can rewrite $T_n$ as $T_n = \sum_{i=1}^n \frac{f(x_{i-1}) + f(x_i)}{2} \Delta x_i .$.
+26	s	In the evenly spaced case, we can write this as $T_n = \frac{h}{2} \bigl( f(x_0) + 2f(x_1) + \ldots + 2f(x_{n-1}) + f(x_n) \bigr).$.
+27	s	Caution: The convention used here is to begin numbering the points at $0$, i.e. $x_0 = a$; this allows $n$ to be the number of subintervals and the index of the last point $x_n$.
+28	s	However, Matlab's indexing convention begins at $1$.
+29	s	Thus, when programming in Matlab, the first entry in `x` will be $x_0$, i.e. `x(1)`$= x_0$ and `x(n+1)`$=x_n$.
+30	s	If we are given data about the function, rather than a formula for the function, often the data are not evenly spaced.
+31	s	The following function program could then be used.
+32	s	⟦function T = mytrap(x,y) ⏎ % Calculates the Trapezoid rule approximation of the integral from data ⏎ % Inputs: x -- vector of the x coordinates of the partitian ⏎ % y -- vector of the corresponding y coordinates ⏎ % Output: returns the approximate integral ⏎ n = length(x); ⏎ T = 0; ⏎ for i = 1:n-1 ⏎ % accumulate twice the signed area of the trapezoids ⏎ T = T + (y(i) + y(i+1)) * (x(i+1) - x(i)); ⏎ end ⏎ T = T/2; % correct for the missing 1/2 ⏎ end⟧
+33	s	Multi-variable Calculus tells us that you can calculate the area of a region $R$ in the plane by calculating the line integral $A = - \oint_{C} y \, dx\,,$ where $C$ is the counter-clockwise curve around the boundary of the region.
+34	s	We can represent such a curve by consecutive points on it, i.e. $\bar{x} = (x_0, x_1, x_2, \ldots, x_{n-1}, x_n)$, and $\bar{y} = (y_0, y_1, y_2, \ldots, y_{n-1}, y_n)$.
+35	s	Since we are assuming the curve ends where it begins, we require $(x_n,y_n) = (x_0,y_0)$.
+36	s	Applying the trapezoid method to the integral (ref) gives $A = - \sum_{i=1}^n \frac{y_{i-1} + y_i}{2} \, (x_i -x_{i-1})\,.$.
+37	s	This formula then is the basis for calculating areas when coordinates of boundary points are known, but not necessarily formulas for the boundaries such as in a land survey.
+38	s	In the following script, we can use this method to approximate the area of a unit circle using $n$ points on the circle: ⟦% Calculates pi using a trapezoid approximation of the unit circle. ⏎ format long ⏎ n = 10; % evaluate points on the circle ⏎ t = linspace(0,2*pi,n+1); ⏎ x = cos(t); ⏎ y = sin(t); ⏎ plot(x,y) ⏎ A = 0 % accumulate (twice) the trapezoid area ⏎ for i = 1:n ⏎ A = A - (y(i)+y(i+1))*(x(i+1)-x(i)); ⏎ end ⏎ A = A/2 % correct for the missing 1/2⟧
+39	s	In the programs above we used loops to explicitly accumulate sums.
+40	s	For example, in `mytrap` we had ⟦T = 0; ⏎ for i = 1:n-1 ⏎ T = T + .5*(y(i)+y(i+1))*(x(i+1) - x(i)); ⏎ end⟧
+41	s	The alternative is to use vector operations by taking slices out of the vectors and using the `sum` function.
+42	s	We can replace the above code by ⟦T = .5*sum( (y(1:n-1)+y(2:n)) .* (x(2:n)-x(1:n-1)) );⟧
+43	s	Generally, explicit loops are easier to understand but vector operations are more efficient and compact.
+44	x	For the integral $\int_1^2 \sqrt{x} \, dx$ calculate $L_4$, $R_4$, and $T_4$ with even spacing (by hand, but use a calculator and a lot of digits) using formulas (ref), (ref) and (ref).
+45	x	Find the percentage error of these approximations, using the exact value.
+46	x	Write a well-commented Matlab function program `myints` whose inputs are $f$, $a$, $b$ and $n$ and whose outputs are $L$, $R$ and $T$, the left, right and trapezoid integral approximations for $f$ on $[a,b]$ with $n$ subintervals.
+47	x	To make it efficient,
+48	x	take advantage of the fact that $\Delta x_i$ is constant,
+49	x	use `x = linspace(a,b,n+1)` to make the $x$ values,
+50	x	use `y = f(x)` to make the $y$ values,
+51	x	use slice and `sum` to add the $2$nd to $n$th $y$ entries once,
+52	x	and then add on the missing terms to obtain the left, right and trapezoid approximations.
+53	x	Change to `format long` and apply your program to the integral $\int_1^2 \sqrt{x} \, dx$.
+54	x	Compare with the results of the previous exercise.
+55	x	Also find $L_{100}$, $R_{100}$ and $T_{100}$ and the percentage errors of these approximations.
+56	x	Turn in the program and a brief summary of the results.

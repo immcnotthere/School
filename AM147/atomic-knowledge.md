@@ -30,7 +30,7 @@ Extended 2026-12-28 with A073–A387.
 | A011 | Hadamard product | Multiply corresponding entries of two equally shaped arrays. | A007 | Compute [2,3] ⊙ [4,5]. | review |
 | A012 | Hadamard product shape | The product of equally shaped arrays has that same shape. | A004 A011 | What shape results from a Hadamard product of two 2 × 3 matrices? | review |
 | A013 | MATLAB element-wise multiplication | The operator .* performs element-wise multiplication. | A011 | Which MATLAB operator multiplies entries element by element? | review |
-| A382 | Implicit expansion | With compatible shapes (in each dimension the two sizes are equal or one of them is 1), an element-wise operator repeats the size-1 array along that dimension before combining. | A013 | What shape is [1;2;3] .* [1 2]? | review |
+| A382 | Implicit expansion | With compatible shapes, an element-wise operator repeats a size-1 array along its size-1 dimension before combining. | A013 | What shape is [1;2;3] .* [1 2]? | review |
 | A014 | Matrix product conformability | AB is defined when columns of A equal rows of B. | A004 | Is (2 × 3)(2 × 3) defined? | review |
 | A015 | Matrix product shape | A conformable (m × n)(n × p) product has shape m × p. | A014 | What shape is (2 × 3)(3 × 4)? | review |
 | A016 | Matrix product entry | (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ. | A007 A014 | How do you calculate entry (2,3) of AB? | review |
@@ -120,7 +120,7 @@ Extended 2026-12-28 with A073–A387.
 | A075 | Semicolon starts a new row | Inside brackets a semicolon ends the current row: `u = [9; 10; 11; 12; 13]` is a column vector. | A073 A006 | Type the column vector 9, 10, 11. | review | L1 p.2 |
 | A076 | Matrix typed row by row | A matrix is typed as its rows in order, with a semicolon between rows: `A = [1 3 -2 5; -1 -1 5 4; 0 1 -9 0]`. | A075 A004 | Type the matrix whose rows are 1 2 and 3 4. | review | L8 p.36 |
 | A077 | A new line starts a new row | While the bracket is still open, continuing on the next line starts a new row, as a semicolon would. | A076 | Besides `;`, what starts a new row while a matrix is being typed? | review | L23 p.94 |
-| A078 | Minus sign inside brackets | In `A = [1 3 -2 5; -1 -1 5 4; 0 1 -9 0]` the `-2` is its own entry, because the minus touches the 2 and has a space before it; `[3 - 2]` is the single number 1. | A073 | How many entries does `[1 -2]` have? | review | L8 p.36 |
+| A078 | Minus sign inside brackets | In `A = [1 3 -2 5; -1 -1 5 4; 0 1 -9 0]` the `-2` is its own entry, because the minus touches the 2 and has a space before it. | A073 | How many entries does `[1 -2]` have? | review | L8 p.36 |
 | A079 | Decimal without the zero | `.1` is the number 0.1: the zero before the point may be left out. | — | What number is `.25`? | review | L1 p.2 |
 | A080 | Power-of-ten notation | `1e-10` is 1 × 10⁻¹⁰: the integer after `e` is the power of ten. | — | Type 2.5 × 10⁻³ using `e`. | review | L11 p.50 |
 | A081 | Colon range `a:b` | `a:b` is the row vector a, a+1, a+2, … that stops at b: `2:4` is 2, 3, 4. | A073 | Which numbers are in `2:4`? | review | L1 p.2 |
@@ -128,7 +128,7 @@ Extended 2026-12-28 with A073–A387.
 | A083 | Arithmetic comes before the colon | `1:n-1` runs from 1 to n−1, because `+` and `-` are worked out before `:`; the book also writes it `1:(n-1)`. | A081 | Is `1:n-1` the same as `(1:n)-1`? | review | L21 p.84 |
 | A084 | Empty array `[]` | `a = []` makes an array with no entries. | A073 | How do you make an array that holds nothing yet? | review | L5 p.20 |
 | A085 | Append to a row vector | `a = [a x(i)]` rebuilds `a` as its old entries followed by `x(i)`. | A073 A167 | Add the number `x` to the end of the row vector `a`. | review | L5 p.20 |
-| A086 | Add a row underneath | `Y = [Y; y']` rebuilds `Y` with the row `y'` added at the bottom; the new row needs as many columns as `Y`. | A075 A085 | Add the row `r` under the matrix `Y`. | review | L30 p.127 |
+| A086 | Add a row underneath | `Y = [Y; y']` rebuilds `Y` with the row `y'` added at the bottom. | A075 A085 | Add the row `r` under the matrix `Y`. | review | L30 p.127 |
 | A087 | Join columns end to end | `[0; y; 0]` is the column `y` with a 0 put above it and a 0 below it. | A075 | Put a 5 on top of the column vector `u`. | review | L33 p.136 |
 | A088 | Type a row, then transpose it | `[1 2 3 4]'` types a row and turns it into a column in the same statement. | A073 A039 | What shape is `[1 2 3 4]'`? | review | L8 p.36 |
 
@@ -142,7 +142,7 @@ Extended 2026-12-28 with A073–A387.
 | A092 | Slice `u(a:b)` | `u(2:4)` is the vector made of entries 2, 3 and 4 of `u`. | A089 A081 | Take entries 3 through 6 of `x`. | review | L1 p.2 |
 | A093 | Slice with a step | `w(2:2:n)` picks entries 2, 4, 6, … up to n. | A092 A082 | Which entries does `w(1:3:10)` pick? | review | L22 p.90 |
 | A094 | Set a slice to one number | `w(2:2:n) = 4` puts 4 into every entry the slice picks. | A093 A091 | Set entries 1 to 5 of `z` to 0 in one statement. | review | L22 p.90 |
-| A095 | Set a slice to a vector | `u(2:n) = v` copies `v` into entries 2 to n; `v` must have exactly that many entries. | A092 A091 | In `u(2:5) = v`, how many entries must `v` have? | review | L34 p.139 |
+| A095 | Set a slice to a vector | `u(2:n) = v` copies `v` into entries 2 to n. | A092 A091 | In `u(2:5) = v`, how many entries must `v` have? | review | L34 p.139 |
 | A096 | `end` inside an index | Inside the parentheses of an index, `end` means the last position: `x(2:end)` is everything except the first entry. | A092 | What does `x(1:end-1)` leave out? | review | L27 p.106 |
 | A097 | Entry of a matrix `A(i,j)` | `A(i,j)` is the entry in row i and column j, row first: `e(1,1)` is the top-left entry of `e`. | A089 A007 | Read the entry in row 2, column 3 of `A`. | review | L14 p.59 |
 | A098 | A bare colon means all | In an index, `:` alone stands for every row or every column: `v(:,1)` is the whole first column. | A097 | Take the whole 2nd column of `A`. | review | L14 p.59 |
@@ -220,7 +220,7 @@ Extended 2026-12-28 with A073–A387.
 | A160 | `else` branch | In `if` … `else` … `end`, the lines after `else` run when the condition is false. | A159 | Which lines run when the `if` condition is false? | review | L5 p.18 |
 | A161 | `break` | `break` leaves the enclosing `for` or `while` loop at once; the program goes on after that loop's `end`. | A157 | Which statement jumps out of a loop? | review | L5 p.19 |
 | A162 | `return` | `return` ends the function at that line and goes back to whatever called it. | A148 | Which statement ends a function before its last line? | review | L17 p.69 |
-| A163 | Symbolic function `f(x) = ...` | After `syms x`, the statement `f(x) = x^2` defines a symbolic function that can be called as `f(2)`; written `f = x^2` it cannot be called that way. | A342 A344 | After `syms x` and `f = x^2`, what must you use instead of `f(2)`? | review | L7 p.28 |
+| A163 | Symbolic function `f(x) = ...` | After `syms x`, the statement `f(x) = x^2` defines a symbolic function that can be called as `f(2)`. | A342 A344 | After `syms x` and `f = x^2`, what must you use instead of `f(2)`? | review | L7 p.28 |
 
 ## Programming concepts
 
@@ -230,7 +230,7 @@ Extended 2026-12-28 with A073–A387.
 | A165 | Prompt | The mark `>>` shows where to type and is never typed itself; the book prints it as ≫. | A164 | Do you type the `>>`? | review | L1 p.2 |
 | A166 | Variable | A name that holds a value until something else is assigned to it. | A105 | What does `x` hold after `x = 5` and then `x = 7`? | review | L1 p.3 |
 | A167 | Updating a variable | `S = S + i` reads the old value of `S`, adds `i`, and stores the sum back in `S`. | A166 A105 | If `S` is 10 and `i` is 4, what is `S` after `S = S + i`? | review | L3 p.11 |
-| A168 | The basic object is a matrix | MATLAB's basic objects are matrices, that is arrays of numbers; a vector is a matrix with one row or one column. | A004 | As a matrix, what shape is a row vector with 5 entries? | review | L1 p.2 |
+| A168 | The basic object is a matrix | MATLAB's basic objects are matrices, that is arrays of numbers. | A004 | As a matrix, what shape is a row vector with 5 entries? | review | L1 p.2 |
 | A169 | Input | A value handed to a function inside its parentheses. | A139 | In `sin(pi)`, what is the input? | review | L1 p.4 |
 | A170 | Output | The value a function hands back, which `=` can store under a name. | A139 A105 | In `y = sin(x)`, where does the output go? | review | L2 p.6 |
 | A171 | Built-in function | A function that comes with MATLAB, such as `sin` or `exp`. | A139 | Name two built-in functions. | review | L1 p.4 |
@@ -292,7 +292,7 @@ Extended 2026-12-28 with A073–A387.
 | A222 | `help` on your own program | `help mygraphs` prints the first block of comments in `mygraphs.m`. | A221 A187 | What does `help` print for a program you wrote? | review | L2 p.9 |
 | A223 | `format compact` | Makes MATLAB put fewer blank lines in its output. | A140 | Which command removes the extra blank lines from the output? | review | L1 p.3 |
 | A224 | `format long` | Makes MATLAB display more digits of each number. | A140 | Which command shows more digits? | review | L1 p.3 |
-| A225 | `ans` | A result that was not assigned to a name is stored in `ans`, and the next unassigned result overwrites it. | A166 | After `myfunc(3)` with no `=`, where is the result? | review | L2 p.7 |
+| A225 | `ans` | A result that was not assigned to a name is stored in `ans`. | A166 | After `myfunc(3)` with no `=`, where is the result? | review | L2 p.7 |
 | A226 | Ctrl-c | Pressing Ctrl-c stops a program that is stuck. | A202 | How do you stop a program that will not finish? | review | L4 p.16 |
 | A227 | `clear` | Removes all variables from the workspace. | A180 A140 | Which command empties the workspace? | review | L28 p.113 |
 | A228 | `clear` with names | `clear` followed by variable names removes only those variables. | A227 | How do you remove only the variable `x`? | review | Glossary p.177 |
@@ -310,7 +310,7 @@ Extended 2026-12-28 with A073–A387.
 | ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
 |---|---|---|---|---|---|---|
 | A237 | `pi` | The built-in constant π = 3.14159…. | — | Type 2π. | review | L1 p.3 |
-| A238 | `eps` | Machine epsilon, 2⁻⁵² or about 2.2 × 10⁻¹⁶: the gap between 1 and the next larger number the machine can store. | A216 | About how big is `eps`? | review | L28 p.110 |
+| A238 | `eps` | Machine epsilon: the gap between 1 and the next larger number the machine can store. | A216 | About how big is `eps`? | review | L28 p.110 |
 | A239 | `i` | The built-in constant √−1. | A021 | Which built-in name stands for √−1? | review | Glossary p.174 |
 | A240 | `Inf` | Stands for ∞. | — | What does `Inf` stand for? | review | Glossary p.174 |
 | A241 | `NaN` | “Not a number”: it marks an invalid operation such as 0/0. | — | What does MATLAB give for 0/0? | review | Glossary p.174 |
@@ -418,7 +418,7 @@ Extended 2026-12-28 with A073–A387.
 | A328 | Solve with `\`, not with `inv` | `inv(A)*b` came out less accurate than `A\b`; the book keeps the inverse for theory and computes with `\`. | A326 A119 A215 | Which is the better way to solve A x = b: `inv(A)*b` or `A\b`? | review | L9 p.44 |
 | A329 | `det` | `det(C)` is the determinant of the square matrix `C`. | A008 A139 | Type the determinant of `C`. | review | L8 p.39 |
 | A330 | `norm` of a vector | `norm(x)` is the geometric length of the vector `x`, not its number of entries. | A139 | What is `norm([3 4])`? | review | L16 p.64 |
-| A331 | `norm` of a matrix | `norm(A)` measures the size of the matrix `A`; it is not the square root of the sum of its squared entries. | A330 | What is `norm(eye(100))`? | review | L8 p.39 |
+| A331 | `norm` of a matrix | `norm(A)` is the norm of the matrix `A`, one number that measures its size. | A330 | What is `norm(eye(100))`? | review | L8 p.39 |
 | A332 | `diag` of a matrix | `diag(C)` is the column vector of the entries on the main diagonal of `C`. | A009 A139 | Get the diagonal entries of `C`. | review | L8 p.39 |
 | A333 | `diag` of a vector | `diag(u)` is the square matrix with the vector `u` on its main diagonal and 0 everywhere else. | A332 | What does `diag([1 2 3])` produce? | review | L36 p.148 |
 | A334 | `diag` with an offset | `diag(v,1)` puts `v` on the diagonal just above the main one, and `diag(v,-1)` on the one just below. | A333 | On which diagonal does `diag(v,-1)` put `v`? | review | L36 p.148 |
@@ -465,8 +465,8 @@ Extended 2026-12-28 with A073–A387.
 | A365 | `integral` | `integral(f,a,b)` computes the definite integral of the function `f` from a to b numerically. | A141 A145 | Integrate `f` from 0 to 1 numerically. | review | L22 p.91 |
 | A366 | `integral2` | `integral2(f,a,b,c,d)` computes the double integral of f(x,y) over a ≤ x ≤ b and c ≤ y ≤ d. | A365 A143 | In `integral2(f,0,1,0,2)`, which numbers are the limits for y? | review | L25 p.101 |
 | A367 | `ode45` | `[T Y] = ode45(dy,[0 20],[1;-1.5])` solves y′ = dy(t,y) for t from 0 to 20, starting from the given initial vector. | A143 A144 A152 | What are the three inputs of `ode45`? | review | L29 p.124 |
-| A368 | The function given to `ode45` | It takes `(t,y)` in that order and returns the column vector y′; `t` is listed even when the formula does not use it. | A367 | In `dy = @(t,y) [y(2); -y(1)]`, why is `t` listed? | review | L29 p.124 |
-| A369 | What `ode45` returns | `T` is the column of times and `Y` has one row for each of those times and one column for each component of y. | A367 A098 | How do you get the first component of the solution at all times? | review | L29 p.124 |
+| A368 | The function given to `ode45` | The function given to `ode45` takes `(t,y)` in that order and returns the column vector y′. | A367 | In `dy = @(t,y) [y(2); -y(1)]`, why is `t` listed? | review | L29 p.124 |
+| A369 | What `ode45` returns | In `[T Y] = ode45(…)`, `T` is the column of times at which the solution was computed. | A367 A098 | How do you get the first component of the solution at all times? | review | L29 p.124 |
 | A370 | `fzero` | Tries to find a zero of a function near a starting point or on a given interval. | A141 | Which glossary command finds a zero of one function? | review | Glossary p.175 |
 | A371 | `inline` | Defines a function in the command window; the lectures use `@` for this. | A141 | Which glossary command is the other way to define a function in the command window? | review | Glossary p.175 |
 | A372 | `ode113` | Numerical multiple-step ODE solver. | A367 | Which glossary command is a multiple-step ODE solver? | review | Glossary p.175 |
@@ -480,10 +480,219 @@ Extended 2026-12-28 with A073–A387.
 |---|---|---|---|---|---|---|
 | A376 | `clc` | Clears the text in the command window; the variables stay. | A164 | Which command wipes the command window without touching the variables? | review | Practice/Exercises2.m; Chasnov PDF p.15 |
 | A377 | `close all` | Closes every open figure window. | A292 A140 | Which command closes all figure windows? | review | Practice/Exercises2.m; Chasnov PDF p.15 |
-| A378 | Function inside a script file | A script file may define a function after its own lines; such a function must be closed with its own `end`. | A177 A148 A155 | In `exercises3.m`, which `end` is still missing? | review | Practice/exercises3.m; Chasnov PDF p.15 |
+| A378 | Function inside a script file | A script file may define a function after its own lines. | A177 A148 A155 | In `exercises3.m`, which `end` is still missing? | review | Practice/exercises3.m; Chasnov PDF p.15 |
 | A379 | Line continuation `...` | Three dots at the end of a line tell MATLAB that the statement continues on the next line. | — | How do you break one long statement over two lines? | review | Practice/Exercises1.m; Chasnov PDF p.154 |
 | A380 | F5 runs the file | In the editor, F5 runs the whole file. | A177 | Which key runs the whole file from the editor? | review | Practice/Exercises2.m |
-| A381 | Ctrl+Enter runs a section | In the editor, Ctrl+Enter runs only the current section; a line that starts with `%%` begins a new section. | A137 | Which keys run only the current section? | review | Practice/Exercises2.m |
+| A381 | Ctrl+Enter runs a section | In the editor, Ctrl+Enter runs only the current section. | A137 | Which keys run only the current section? | review | Practice/Exercises2.m |
+
+## Second facts taken out of older rows
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A388 | Minus with a space on both sides | Inside brackets, a minus with a space on both sides subtracts: `[3 - 2]` is the single number 1. | A078 | How many entries does `[3 - 2]` have? | review | L8 p.29 |
+| A389 | An added row must fit | A row added under `Y` needs as many columns as `Y` has. | A086 A004 | What must match before `Y = [Y; r]` works? | review | L30 p.111 |
+| A390 | A filled slice must fit | In `u(2:n) = v`, `v` must have exactly as many entries as the slice picks, here n−1. | A095 A092 | How many entries must `v` have in `u(2:n) = v`? | review | L36 p.133 |
+| A391 | `ans` is overwritten | The next result without a name replaces what was in `ans`. | A225 | After two unnamed results in a row, which one is in `ans`? | review | L2 p.8 |
+| A392 | The matrix norm is not the root of the squares | For a matrix, `norm(A)` is not the square root of the sum of its squared entries. | A331 | Why can you not get `norm(A)` by squaring and adding the entries? | review | L8 p.31 |
+| A393 | Layout of `Y` from `ode45` | `Y` has one row for each time in `T` and one column for each component of y. | A369 | In `[T Y] = ode45(…)`, what does column 2 of `Y` hold? | review | L30 p.111 |
+| A394 | `t` is listed even when unused | The function given to `ode45` must list `t` as an input, also when its formula does not contain t. | A368 | Why does `dy = @(t,y) …` list `t` when the formula has no t? | review | L30 p.111 |
+| A395 | A function in a script needs its own `end` | A function defined inside a script file must be closed with its own `end`. | A378 A155 | What closes a function that is written inside a script file? | review | Practice/exercises3.m; Chasnov PDF p.15 |
+| A396 | `%%` begins a section | A line that starts with `%%` begins a new section of the file. | A137 | How do you mark the start of a section in a file? | review | Practice/Exercises2.m |
+| A397 | Compatible shapes | Two shapes are compatible when in each dimension the two sizes are equal or one of them is 1. | A004 | Are the shapes 3 × 1 and 1 × 4 compatible? | review | ? |
+| A398 | A vector is a thin matrix | A vector is a matrix with only one row or only one column. | A168 A002 A003 | In what sense is a vector a matrix? | review | L1 p.2 |
+| A399 | A stored expression cannot be called | After `f = x^2` with `x` symbolic, `f(2)` does not give the value; use `subs(f,2)`. | A344 A345 A163 | `f = x^2` is symbolic. How do you get its value at 2? | review | L7 p.27 |
+| A400 | Value of `eps` | `eps` is 2⁻⁵², about 2.2 × 10⁻¹⁶. | A238 A080 | About how large is `eps`? | review | L29 p.106 |
+
+## Numerical methods: solving f(x) = 0
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A401 | Numerical methods | Doing mathematics by computer, with numbers in place of formulas. | — | What are numerical methods? | review | L1 p.4 |
+| A402 | A function known only by its data | Often all that is known about y = f(x) is a finite set of measured points (xᵢ, yᵢ). | A007 | What do you know about f if you only have a table of measurements? | review | L1 p.4 |
+| A403 | A computer holds finitely many values | A computer stores a finite amount of information, so a function is handled as a finite list of its values. | A402 | Why does a computer work with a list of values instead of the whole function? | review | L1 p.4 |
+| A404 | Root of a function | A root of f is a number x* for which f(x*) = 0. | — | What does it mean that x* is a root of f? | review | L3 p.10 |
+| A405 | Derivative | f′(x) is the slope of the graph of f at x. | — | What does f′(2) tell you about the graph of f? | review | L3 p.10 |
+| A406 | A best value is a root problem | Where a smooth F is largest or smallest inside an interval, F′(x) = 0, so finding it means finding a root of F′. | A404 A405 | Which equation do you solve to maximise F? | review | L3 p.10 |
+| A407 | Where f can come from | The f in f(x) = 0 may be a formula, the solution of a differential equation, an experiment or a simulation. | A404 | Name a source of f that gives no formula. | review | L3 p.10 |
+| A408 | Starting guess | x₀, the first approximation of the root, chosen by you. | A404 | What is x₀? | review | L3 p.10 |
+| A409 | Approximation after n steps | xₙ is the approximation of x* after n steps of a method. | A408 A191 | What does x₃ stand for? | review | L3 p.10 |
+| A410 | Convergence of approximations | The approximations xₙ converge to x* when they come as close to x* as you like and stay that close. | A409 | What does "xₙ converges to x*" mean? | review | L3 p.10 |
+| A411 | Linear approximation | Near x₀, f(x) ≈ f(x₀) + f′(x₀)(x − x₀): the graph is replaced by its tangent line at x₀. | A405 | Write the tangent-line approximation of f near x₀. | review | L3 p.10 |
+| A412 | Newton's formula | xᵢ₊₁ = xᵢ − f(xᵢ)/f′(xᵢ). | A409 A405 | Write one step of Newton's method. | review | L3 p.10 |
+| A413 | Where Newton's formula comes from | Set the linear approximation of f at xᵢ equal to 0 and solve for x; that x is xᵢ₊₁. | A412 A411 | Which line's zero does a Newton step compute? | review | L3 p.10 |
+| A414 | Newton needs a close start | Newton's method converges to x* when f is well behaved near x* and x₀ is close enough to x*. | A412 A410 A408 | What must be true of x₀ for Newton's method to converge? | review | L3 p.10 |
+| A415 | When Newton is fast | Newton's method converges rapidly when f′(x*) is neither 0 nor infinite and x₀ is close enough. | A414 | Which condition on f′(x*) makes Newton's method fast? | review | L3 p.12 |
+| A416 | Newton with an infinite slope at the root | If f′(x*) is infinite, the steps can run away: for f(x) = x^(1/3) each step gives −2x. | A412 A404 | What does Newton's method do on x^(1/3)? | review | L3 p.12 |
+| A417 | Newton with slope 0 at the root | If f′(x*) = 0, Newton's method still can converge, but slowly: for f(x) = x² each step only halves x. | A412 A404 | What does one Newton step do to x for f(x) = x²? | review | L3 p.12 |
+| A418 | Newton from a poor start | If x₀ is too far for the linear approximation to be valid, the steps may come close later or may never approach x*. | A414 A411 | What can happen when x₀ is far from x*? | review | L3 p.12 |
+| A419 | Run until the value stops changing | A simple way to stop: repeat until xₙ no longer changes. | A409 A205 | How can a program stop without knowing the root? | review | L4 p.14 |
+| A420 | No change is no proof | That xₙ has stopped changing does not show that it is close to x*. | A419 | Does a value that stopped changing have to be the root? | review | L4 p.14 |
+| A421 | Error at step n | eₙ = xₙ − x*. | A409 A404 | Write the error of xₙ. | review | L4 p.14 |
+| A422 | The error is usually unknown | eₙ contains x*, which is the number being looked for, so it usually cannot be computed. | A421 | Why can a program not simply print the error? | review | L4 p.14 |
+| A423 | Percentage error | The size of the error divided by the size of the true value, times 100. | A421 A242 | The true value is 4 and the approximation 5. What is the percentage error? | review | L5 p.21 |
+| A424 | Newton doubles the digits | Near the root, each Newton step roughly doubles the number of correct significant digits. | A415 | After a step with 4 correct digits, about how many follow? | review | L4 p.14 |
+| A425 | Residual | rₙ = f(xₙ), what is left when the approximation is put into the equation f(x) = 0. | A409 A404 | How do you compute the residual of xₙ? | review | L4 p.14 |
+| A426 | What the residual measures | The residual tells how nearly the equation is satisfied; the error tells how far xₙ is from x*. | A425 A421 | Which can you compute without knowing x*: error or residual? | review | L4 p.14 |
+| A427 | Size of the residual | \|rₙ\| = \|f(xₙ)\|, the residual without its sign. | A425 A242 | Why does a program test `abs(f(x))` and not `f(x)`? | review | L4 p.14 |
+| A428 | A fixed number of steps is a guess | With n steps set in advance, too few miss the tolerance and too many do needless work. | A195 A200 | What goes wrong when you must choose n in advance? | review | L4 p.15 |
+| A429 | Tolerance set too small | If the tolerance is smaller than the residual can ever get, a `while` loop that waits for it never ends. | A201 A202 A427 | Why does `tol = 10^(-100)` hang the program? | review | L4 p.15 |
+| A430 | Sum of a geometric series | 1 + r + r² + … = 1/(1 − r) when \|r\| < 1. | A242 | What is 1 + ½ + ¼ + …? | review | L4 p.17 |
+| A431 | Continuous function | A function whose graph has no jumps. | — | What does a continuous graph never do? | review | L5 p.18 |
+| A432 | A sign change means a root | If f is continuous and f(a), f(b) have opposite signs, f has a root between a and b. | A431 A404 | f(1) = −4 and f(3) = 4, f continuous. What do you know? | review | L5 p.18 |
+| A433 | Bisection: look at the middle | A bisection step evaluates f at the midpoint x = (a + b)/2. | A432 | Which point does bisection test next? | review | L5 p.18 |
+| A434 | Bisection: which half to keep | Keep the half whose two ends have opposite signs: if f(a) and f(x) have the same sign, x becomes the new a; otherwise x becomes the new b. | A433 | f(a) < 0 and f(x) < 0. Which end moves to x? | review | L5 p.18 |
+| A435 | Bisection always holds the root | After each bisection step the root is still inside the current interval [a, b]. | A434 A432 | Where is the root after ten bisection steps? | review | L5 p.18 |
+| A436 | Largest possible bisection error | The midpoint x of [a, b] is less than (b − a)/2 away from the root. | A435 A421 | The current interval is [1, 1.5]. How wrong can the midpoint be? | review | L5 p.18 |
+| A437 | Bisection halves the interval | Each bisection step divides the length of the interval by 2. | A434 | How long is [0, 1] after three bisection steps? | review | L5 p.19 |
+| A438 | Bisection always works | Started on a sign change of a continuous f, bisection always closes in on a root. | A435 A437 | Can bisection fail once it has a sign change? | review | L5 p.19 |
+| A439 | Starting points needed | Bisection starts from two points with a root between them; Newton's method starts from one point near the root. | A432 A408 | How many starting points does each method need? | review | L5 p.19 |
+| A440 | Flow control | Letting a program do different things in different situations. | A198 | What is flow control? | review | L5 p.18 |
+| A441 | Graph first | For an equation solved once, draw the graph and read off roughly where it crosses zero. | A404 A274 | How do you find a starting guess for a single equation? | review | L5 p.20 |
+| A442 | Natural domain of a problem | The interval in which a solution makes physical sense. | — | What is the natural domain for the length of a beam? | review | L5 p.20 |
+| A443 | Scan for sign changes | Check the sign of f at a fixed number of points in the interval; each change of sign between neighbours marks a root. | A432 A442 | How can a program find brackets without a graph? | review | L5 p.20 |
+| A444 | Newton start from a bracket | When a root is known to lie in [a, b], take x₀ between a and b, for example the midpoint. | A408 A432 | You know the root is in [1, 2]. What can x₀ be? | review | L5 p.20 |
+| A445 | Secant line | The straight line through two points of a graph. | — | How does a secant line differ from a tangent line? | review | L6 p.22 |
+| A446 | Secant step | xᵢ₊₁ = xᵢ − yᵢ(xᵢ − xᵢ₋₁)/(yᵢ − yᵢ₋₁), with yᵢ = f(xᵢ). | A409 A445 | Write one step of the secant method. | review | L6 p.22 |
+| A447 | Where the secant step comes from | Draw the line through the last two points of the graph, set y = 0 and solve for x. | A446 A445 | Which line's zero does a secant step compute? | review | L6 p.22 |
+| A448 | Secant needs no derivative | The secant method uses only values of f, never f′. | A446 A405 | What does the secant method not ask you for? | review | L6 p.23 |
+| A449 | Secant needs two starts | The secant method begins with two approximations x₀ and x₁, preferably both near the root. | A446 A408 | How many starting values does the secant method need? | review | L6 p.22 |
+| A450 | Regula Falsi point | x = b − f(b)(b − a)/(f(b) − f(a)): where the line between the two ends of the bracket crosses zero. | A445 A432 | Which point does Regula Falsi test next? | review | L6 p.23 |
+| A451 | Regula Falsi keeps the bracket | If f(x) has the sign of f(a), x becomes the new a; otherwise x becomes the new b. | A450 A434 | Which rule does Regula Falsi share with bisection? | review | L6 p.23 |
+| A452 | A Regula Falsi bracket need not shrink to 0 | Usually only one end moves to the root, so b − a does not go to 0. | A451 | Why is b − a a bad stopping test for Regula Falsi? | review | L6 p.23 |
+| A453 | Order of speed | From fastest to slowest: Newton, secant, Regula Falsi, bisection. | A415 A446 A450 A437 | Put the four methods in order of speed. | review | L6 p.24 |
+| A454 | Secant can fail | From a poor starting pair the secant method, like Newton's, can fail to converge. | A449 A410 | What do Newton and secant have in common that bisection does not? | review | L6 p.24 |
+| A455 | Regula Falsi always works | Because the root stays inside its interval, Regula Falsi always converges. | A451 A438 | Why can Regula Falsi not lose the root? | review | L6 p.24 |
+| A456 | When f′ is out of reach | If f′ has no convenient formula, for example when f is defined only implicitly, Newton's method is inconvenient or impossible. | A412 A405 | When can you not use Newton's method? | review | L6 p.24 |
+| A457 | f from experiment: use secant | When values of f come from an experiment or simulation, the secant method is usually the best choice. | A448 A407 A453 | Your f is a simulation. Which root finder do you pick? | review | L6 p.24 |
+
+## Functions, programs and symbols
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A458 | Names inside a function are its own | The names used inside a function file need not match the names used where it is called. | A148 A182 | Must the caller's variable also be named `x`? | review | L2 p.6 |
+| A459 | The file name is what is called | The command window finds a function by its file's name, whatever the names inside are. | A149 | Which name do you type to run a function file? | review | L2 p.6 |
+| A460 | Printing is not returning | A value printed inside a function cannot be used afterwards unless it is an output. | A153 A185 A170 | `y` was printed inside the function. Why does `y^2` fail afterwards? | review | L2 p.8 |
+| A461 | Store what a function returns | Give the result a name with `=` (`z = myfunc(2)`), then use or print that name. | A170 A105 | What is the best way to use a function's result? | review | L2 p.7 |
+| A462 | Why programs carry comments | Comments tell other people, and you later, what the program does. | A137 | Who are comments for? | review | L2 p.8 |
+| A463 | Fix it in the file | Correcting a mistake is easier in a saved program than in the command window. | A175 A164 | Why put a few routine commands into a script? | review | L2 p.8 |
+| A464 | Symbolic Toolbox | Symbolic computation in MATLAB works only if the Symbolic Toolbox is installed. | A220 | Which add-on does `syms` need? | review | L7 p.25 |
+| A465 | A product needs its `*` | MATLAB does not read `3x` as 3 times x; write `3*x`. | A109 | How do you type 3x²? | review | L7 p.25 |
+| A466 | Antiderivative | F is an antiderivative of f when F′ = f. | A405 | What does it mean that F is an antiderivative of f? | review | L7 p.25 |
+| A467 | Not every antiderivative has a formula | Some functions, such as e^(−y²), have no antiderivative made of elementary functions. | A466 | Name a function without an elementary antiderivative. | review | L7 p.26 |
+| A468 | `int` that cannot be done | If MATLAB cannot evaluate a definite integral exactly, it hands the integral back unevaluated. | A352 A467 | What does `int` give when no exact value can be found? | review | L7 p.26 |
+| A469 | Numbers without an antiderivative | A definite integral can be computed numerically even when no antiderivative can be written down. | A467 A220 | Can you integrate e^(−x²) from 0 to 1 without an antiderivative? | review | L7 p.26 |
+| A470 | Too few plot points draw a false picture | A plot uses finitely many points, so a function that wiggles quickly can be drawn wrong. | A174 A297 | Why does the plot of cos(x⁵) show mistakes? | review | L7 p.26 |
+| A471 | Function of two variables | k(x, y) gives one number for each pair (x, y). | — | What do you have to supply to evaluate k? | review | L7 p.27 |
+| A472 | Partial derivative | The derivative with respect to one variable while the other variables are treated as constants. | A405 A471 | How do you differentiate xy² with respect to x? | review | L7 p.27 |
+| A473 | Symbol for a partial derivative | ∂k/∂x is the partial derivative of k with respect to x. | A472 | Read ∂k/∂y aloud. | review | L7 p.27 |
+
+## Linear systems
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A474 | Matrix times vector | Entry i of Av is the dot product of row i of A with v. | A016 A018 | How do you get the second entry of Av? | review | L8 p.36 |
+| A475 | A vector means a column | Unless the text says otherwise, a vector v is a column vector. | A006 | When you read Av, what shape does v have? | review | L8 p.36 |
+| A476 | Powers of a matrix need a square matrix | A·A and A³ exist only when A is square. | A113 A014 A008 | Why is `B^2` an error for a 3 × 4 matrix? | review | L8 p.37 |
+| A477 | Solution by the inverse | If A is invertible, Ax = b has the solution x = A⁻¹b. | A053 A474 | Solve Ax = b on paper with A⁻¹. | review | L8 p.38 |
+| A478 | Norm of a vector | ‖v‖ is the length of v: the square root of the sum of its squared entries. | A018 | What is the norm of (3, 4)? | review | L8 p.38 |
+| A479 | Norm as a distance | ‖v‖ is how far v is from the zero vector. | A478 | What does ‖v‖ measure from? | review | L8 p.38 |
+| A480 | Norm of a matrix | ‖A‖ is the largest value of ‖Av‖ over all unit vectors v. | A478 A059 A474 | Define ‖A‖. | review | L8 p.38 |
+| A481 | A matrix norm is a stretch | ‖A‖ is the largest factor by which A stretches a unit vector. | A480 | ‖A‖ = 5. What can A do to a vector of length 1? | review | L8 p.38 |
+| A482 | Norm inequality | ‖Av‖ ≤ ‖A‖ ‖v‖ for any vector v. | A480 | ‖A‖ = 5 and ‖v‖ = 2. How long can Av be? | review | L8 p.38 |
+| A483 | Norm of the identity | ‖I‖ = 1. | A480 A051 | Why is the norm of I equal to 1? | review | L8 p.39 |
+| A484 | Norm of the zero matrix | The zero matrix has norm 0. | A480 | Which matrix has norm 0? | review | L8 p.39 |
+| A485 | Frobenius norm | The square root of the sum of the squares of all entries of a matrix. | A007 | Which norm do you get by squaring and adding all entries? | review | L8 p.39 |
+| A486 | System of linear equations | Several equations in which each unknown appears only multiplied by a number, all to hold at once. | — | Is xy = 3 a linear equation? | review | L9 p.41 |
+| A487 | A system as Ax = b | The coefficients form A, the unknowns x and the right-hand sides b. | A486 A474 | What goes into A, x and b? | review | L9 p.42 |
+| A488 | Augmented matrix | The matrix A with b written as one more column on its right. | A487 | What does the last column of an augmented matrix hold? | review | L9 p.42 |
+| A489 | Rows are equations, columns are unknowns | In an augmented matrix each row stands for one equation and each column left of the bar for one unknown. | A488 | Read the row (0 0 2 \| 4) as an equation. | review | L9 p.43 |
+| A490 | Sparse matrix | A matrix in which most entries are 0. | — | What is a sparse matrix? | review | L9 p.42 |
+| A491 | What works for 3 × 3 may fail for 2000 × 2000 | Methods are chosen for how they behave on large matrices. | A004 | Why is a good hand method not always a good computer method? | review | L9 p.42 |
+| A492 | Upper triangular matrix | All entries below the main diagonal are 0. | A009 | Where are the zeros of an upper triangular matrix? | review | L9 p.43 |
+| A493 | Back substitution | Solve the last equation first, put its value into the one above, and go on upward. | A492 A489 | Which equation do you solve first in an upper triangular system? | review | L9 p.43 |
+| A494 | Row operation | Subtract a multiple of one row from another row. | A489 | What does "new 2nd = old 2nd − 2 · 1st" do? | review | L9 p.43 |
+| A495 | Row operations keep the solution | Subtracting a multiple of one equation from another leaves the solutions of the system unchanged. | A494 | Why are you allowed to subtract rows? | review | L9 p.43 |
+| A496 | Gaussian elimination | Use row operations to make the entries below the diagonal 0, column by column, until the matrix is upper triangular. | A494 A492 | What shape is Gaussian elimination working toward? | review | L9 p.42 |
+| A497 | Elimination multiplier | To clear an entry, subtract (that entry ÷ the diagonal entry above it in its column) times the row of that diagonal entry. | A496 | The diagonal entry is 1 and the entry below is 2. Which multiple do you subtract? | review | L9 p.43 |
+| A498 | What backslash does | `A\b` carries out Gaussian elimination and then back substitution. | A119 A496 A493 | Which two steps hide behind `A\b`? | review | L9 p.44 |
+
+## Linear systems: solutions, accuracy, LU
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A499 | How many solutions a linear system has | Ax = b has no solution, exactly one, or infinitely many. | A487 | Can a linear system have exactly two solutions? | review | L10 p.45 |
+| A500 | Non-singular matrix | A square A for which Ax = b has exactly one solution, whatever b is. | A499 A008 | What does a non-singular A promise about Ax = b? | review | L10 p.46 |
+| A501 | Determinant test | A square A is non-singular exactly when det(A) ≠ 0. | A500 A329 | det(A) = 3. Is A singular? | review | L10 p.46 |
+| A502 | Non-singular means invertible | A square A is non-singular exactly when A⁻¹ exists. | A500 A054 | A has no inverse. What is A called? | review | L10 p.46 |
+| A503 | Zero-vector test | A square A is non-singular exactly when Ax = 0 has only the solution x = 0. | A500 | You find x ≠ 0 with Ax = 0. What do you know about A? | review | L10 p.46 |
+| A504 | Linear independence | Vectors are linearly independent when none of them is a combination of the others. | A010 | Are (1, 2) and (2, 4) linearly independent? | review | L10 p.46 |
+| A505 | Column test | A square A is non-singular exactly when its columns are linearly independent. | A500 A504 | Two columns of A are equal. Is A singular? | review | L10 p.46 |
+| A506 | Row test | A square A is non-singular exactly when its rows are linearly independent. | A500 A504 | Row 2 of A is twice row 1. Is A singular? | review | L10 p.46 |
+| A507 | Singular matrix | A square matrix that is not non-singular; it has no inverse. | A502 | What is a singular matrix? | review | L10 p.46 |
+| A508 | Singular: none or infinitely many | If A is singular, Ax = b has no solution or infinitely many, depending on b. | A507 A499 | A is singular. Can Ax = b have exactly one solution? | review | L10 p.46 |
+| A509 | Singular: Ax = 0 has more solutions | If A is singular, some x ≠ 0 solves Ax = 0. | A507 A503 | What does Ax = 0 look like for a singular A? | review | L10 p.46 |
+| A510 | Linear dependence | Vectors are linearly dependent when at least one of them is a combination of the others. | A504 | Show that (1, 2) and (2, 4) are dependent. | review | L10 p.46 |
+| A511 | Residual vector | For an approximate solution x of Ax = b: r = Ax − b. | A425 A487 | What is r when x is exactly right? | review | L10 p.47 |
+| A512 | Scalar residual | ‖Ax − b‖, the length of the residual vector. | A511 A478 | Which single number says how nearly Ax = b holds? | review | L10 p.47 |
+| A513 | Significant digits | The digits of a number counted from its first nonzero digit. | — | How many significant digits has 0.0032? | review | L11 p.48 |
+| A514 | A tiny diagonal entry spoils elimination | Dividing by a tiny diagonal entry gives a huge multiplier, and rounding then wipes out the digits of the other numbers. | A497 A218 A513 | Why is eliminating with .001 on the diagonal dangerous? | review | L11 p.48 |
+| A515 | Pivoting | Before clearing a column, switch rows so that the entry of largest absolute value, on or below the diagonal, sits on the diagonal. | A514 A496 | The column on and below the diagonal reads 1, −2. Which row goes on top? | review | L11 p.48 |
+| A516 | Switching rows does no harm | Switching two rows of an augmented matrix only changes the order of the equations. | A489 | Why does a row switch not change the solution? | review | L11 p.48 |
+| A517 | Relative error | The size of the error divided by the size of the quantity itself. | A421 A478 | An error of 2 in a value of 50: what is the relative error? | review | L11 p.50 |
+| A518 | Sensitive system | For some matrices a small change in b changes the solution of Ax = b a lot, even with exact arithmetic. | A487 | Can a solution be unreliable without any rounding? | review | L11 p.49 |
+| A519 | Condition number | cond(A) is the largest possible ratio of the relative error of the solution to the relative error of the inputs A and b. | A517 A518 | Which ratio does cond(A) bound? | review | L11 p.49 |
+| A520 | Condition number as a magnifier | Relative errors in the inputs can come out up to cond(A) times larger in the solution. | A519 | cond(A) = 1000 and b is known to 0.1 %. How wrong can x be? | review | L11 p.50 |
+| A521 | Smallest condition number | cond(A) is at least 1. | A519 | Can a condition number be 0.5? | review | L11 p.50 |
+| A522 | Cure for a bad condition number | A bad condition number comes from the problem, so the cure is to redesign the problem, not the arithmetic. | A520 | Why does more careful arithmetic not cure bad conditioning? | review | L11 p.50 |
+| A523 | Determinant near 0 | det(A) ≈ 0 usually warns that A is almost singular. | A501 A507 | What does a very small determinant suggest? | review | L11 p.50 |
+| A524 | Determinant and condition number are independent | The matrix with 10⁻¹⁰ twice on the diagonal has a tiny determinant and condition number 1. | A523 A519 | Give a matrix with a tiny determinant and a perfect condition number. | review | L11 p.50 |
+| A525 | The work is in A | Most of the work of Gaussian elimination is spent on A, not on b. | A496 | Ten right-hand sides, one A: which work would you rather not repeat? | review | L12 p.52 |
+| A526 | Lower triangular matrix | All entries above the main diagonal are 0. | A009 | Where are the zeros of a lower triangular matrix? | review | L12 p.52 |
+| A527 | LU decomposition | A = LU with L lower triangular and U upper triangular. | A526 A492 A016 | What shapes do L and U have? | review | L12 p.52 |
+| A528 | What U is | U is the upper triangular matrix that Gaussian elimination ends with. | A527 A496 | Where do you read U off? | review | L12 p.52 |
+| A529 | What L is | L has 1s on the diagonal and, below it, each elimination multiplier in the place where it made a zero. | A527 A497 | You subtracted 2 times row 1 from row 2. Which entry of L is 2? | review | L12 p.52 |
+| A530 | Matrix decomposition | Writing a matrix as a product of matrices with simpler properties. | A016 | What is a decomposition of A? | review | L12 p.53 |
+| A531 | LU with pivoting | PA = LU, where P records the row switches. | A527 A515 | What changes in A = LU when rows were switched? | review | L12 p.53 |
+| A532 | Pivot matrix | P is the identity matrix with its rows switched the same way as the rows of A. | A051 A515 | Rows 2 and 3 were switched. Write P for a 3 × 3 matrix. | review | L12 p.53 |
+| A533 | LU solve, step 1 | Multiply both sides by P: with d = Pb the system becomes LUx = d. | A531 | What do you do to b first? | review | L12 p.53 |
+| A534 | Forward substitution | Solve a lower triangular system from the first equation downward. | A526 A493 | Which equation do you solve first in a lower triangular system? | review | L12 p.53 |
+| A535 | LU solve, step 2 | Solve Ly = d for y by forward substitution, where y stands for Ux. | A533 A534 | What does y stand for in the LU method? | review | L12 p.53 |
+| A536 | LU solve, step 3 | Solve Ux = y for x by back substitution. | A535 A493 | Which system gives x in the end? | review | L12 p.53 |
+| A537 | One LU, many right-hand sides | For a new b only the substitution steps are repeated; P, L and U stay the same. | A525 A536 | What do you save when only b changes? | review | L12 p.54 |
+
+## Nonlinear systems
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A538 | Vector-valued function | f takes a vector x and gives back a vector (f₁(x), …, fₙ(x)). | A471 | What comes out of a vector-valued function? | review | L13 p.55 |
+| A539 | A system as f(x) = 0 | Move all terms of each equation to one side; those expressions are the components of f. | A538 A404 | Write x³ + y = 1 as a component of f. | review | L13 p.55 |
+| A540 | As many equations as unknowns | A system can usually be solved when it has as many equations as unknowns. | A539 | Three unknowns: how many equations do you want? | review | L13 p.55 |
+| A541 | Guess from knowledge of the problem | With many variables a good starting vector comes from what is physically reasonable. | A408 A442 | Where does a starting vector for 20 unknowns come from? | review | L13 p.56 |
+| A542 | Matrix of partial derivatives | Df(x) has ∂fᵢ/∂xⱼ in row i and column j. | A472 A538 A007 | Which derivative stands in row 1, column 2 of Df? | review | L13 p.56 |
+| A543 | Linear approximation of a vector function | f(x) ≈ f(x₀) + Df(x₀)(x − x₀) near x₀. | A411 A542 | What takes the place of f′ for a vector function? | review | L13 p.56 |
+| A544 | Newton step for a system | Solve the linear system Df(xᵢ) Δx = −f(xᵢ) for Δx. | A543 A413 A119 | Which linear system does one Newton step solve? | review | L13 p.56 |
+| A545 | Newton update for a system | xᵢ₊₁ = xᵢ + Δx. | A544 | You have Δx. What is the next approximation? | review | L13 p.56 |
+| A546 | A nonlinear system can have several solutions | Which one Newton's method finds depends on the starting vector. | A544 A408 | How do you look for a second solution of a nonlinear system? | review | L13 p.58 |
+
+## Eigenvalues by hand and by iteration
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A547 | Determinant of a 2 × 2 matrix | The determinant of the matrix with rows (a b) and (c d) is ad − bc. | A008 | What is the determinant of the matrix with rows (1 4) and (3 5)? | review | L14 p.60 |
+| A548 | An eigenvalue makes A − λI singular | (A − λI)v = 0 has a solution v ≠ 0 only if A − λI is singular. | A068 A509 | Why must det(A − λI) be 0? | review | L14 p.59 |
+| A549 | Characteristic equation of a 2 × 2 matrix | For a 2 × 2 matrix, det(A − λI) = 0 is a quadratic equation in λ. | A069 A547 | How many eigenvalues can a 2 × 2 matrix have at most? | review | L14 p.60 |
+| A550 | Eigenvector for a known eigenvalue | Put λ into (A − λI)v = 0 and solve for v by elimination. | A068 A496 | λ = 7 is known. Which system gives v? | review | L14 p.60 |
+| A551 | Multiples of an eigenvector | Any nonzero multiple of an eigenvector is an eigenvector with the same eigenvalue. | A064 A010 | (2, 3) is an eigenvector. Name another for the same λ. | review | L14 p.60 |
+| A552 | Check an eigenpair | Multiply Av and see whether it equals λv. | A066 A474 | How do you check that (2, 3) goes with λ = 7? | review | L14 p.60 |
+| A553 | Degree of the characteristic polynomial | For an n × n matrix det(A − λI) is a polynomial of degree n in λ. | A069 | Which degree has the characteristic polynomial of a 5 × 5 matrix? | review | L14 p.60 |
+| A554 | The hand method stops at 3 × 3 | Determinants and polynomials of degree 4 or more are too much work by hand and suit a computer badly too. | A553 | Why do computers not find eigenvalues from the characteristic equation? | review | L14 p.61 |
+| A555 | Real matrix, complex eigenvalues | A matrix of real numbers can have complex eigenvalues. | A065 A022 | Must a real matrix have real eigenvalues? | review | L14 p.61 |
+| A556 | Eigenvalues in conjugate pairs | If α + iβ is an eigenvalue of a real matrix, so is α − iβ. | A555 A026 | 2 + 3i is an eigenvalue of a real matrix. Name another. | review | L14 p.61 |
+| A557 | Eigenvectors in conjugate pairs | For a real matrix, the eigenvectors of α ± iβ are u ± iv. | A556 | The eigenvector for 2 + 3i is u + iv. What goes with 2 − 3i? | review | L14 p.61 |
+| A558 | Euler's formula | e^(α+iβ) = e^α (cos β + i sin β). | A021 | Write e^(iβ) with cos and sin. | review | L14 p.61 |
+| A559 | Imaginary part and oscillation | The imaginary part of an eigenvalue is often tied to the frequency of an oscillation. | A555 A558 | Which part of a complex eigenvalue tells about oscillation? | review | L14 p.61 |
+| A560 | Symmetric matrix | A is symmetric when Aᵀ = A. | A033 | Is the matrix with rows (1 3) and (3 −5) symmetric? | review | L14 p.61 |
+| A561 | Symmetric means real eigenvalues | A real symmetric matrix has only real eigenvalues. | A560 A555 | What do you know about the eigenvalues of a real symmetric matrix before computing them? | review | L14 p.61 |
 
 ## Vocabulary provenance
 

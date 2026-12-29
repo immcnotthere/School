@@ -1,0 +1,66 @@
+1	s	Triangulating a Region
+2	s	A disadvantage of finite difference methods is that they require a very regular grid, and thus a very regular region, either rectangular or a regular part of a rectangle.
+3	s	Finite elements is a method that works for any shape region because it is not built on a grid, but on triangulation of the region, i.e. cutting the region up into triangles as we did in a previous lecture.
+4	s	The following figure shows a triangularization of a region.
+5	s	An annular region with a triangulation.
+6	s	Notice that the nodes and triangles are very evenly spaced.
+7	s	This figure was produced by the script program mywasher.m.
+8	s	Notice that the nodes are evenly distributed.
+9	s	This is good for the finite element process where we will use it.
+10	s	Open the program mywasher.m.
+11	s	This program defines a triangulation by defining the vertices in a matrix `V` in which each row contains the $x$ and $y$ coordinates of a vertex.
+12	s	Notice that we list the interior nodes first, then the boundary nodes.
+13	s	Triangles are defined in the matrix `T`.
+14	s	Each row of `T` has three integer numbers indicating the indices of the nodes that form a triangle.
+15	s	For instance the first row is `43 42 25`, so $T_1$ is the triangle with vertices $\vb_{43}$, $\vb_{42}$ and $\vb_{25}$.
+16	s	The matrix $T$ in this case was produced by the Matlab command `delaunay`.
+17	s	The command produced more triangles than desired and the unwanted ones were deleted.
+18	s	A three dimensional plot of the region and triangles is produced by having the last line be `trimesh(T,x,y,z)`.
+19	s	The finite element method is a mathematically complicated process.
+20	s	However, a finite element is actually a very simple object.
+21	s	To each node $\vb_j$ we associate a function $\Phi_j$ that has the properties $\Phi_j(\vb_j)=1$ and $\Phi_j(\vb_i)=0$ for $i\not=j$.
+22	s	Between nodes, $\Phi_j$ is a linear function.
+23	s	This function is the finite element.
+24	s	(There are fancier types of finite elements that we will not discuss.)
+25	s	If we consider one dimension, then a triangulation is just a subdivision into subintervals.
+26	s	In Figure (ref) we show an uneven subdivision of an interval and the finite elements corresponding to each node.
+27	s	The finite elements for the "triangulation" of a one dimensional object.
+28	s	In two dimensions, $\Phi_j$ is composed of triangular piece of planes.
+29	s	Thus $\Phi_j$ is a function whose graph is a pyramid with its peak over node $\vb_j$.
+30	s	For an example, try: ⟦mywasher ⏎ z = 0*z; ⏎ z(1) =1 ⏎ trimesh(T,x,y,z)⟧
+31	s	A finite element (approximate) solution is a linear combination of the elements: $U(\xb) = \sum_{j=1}^n C_j \Phi_j(\xb).$.
+32	s	Thus finding a finite element solution amounts to finding the best values for the constants $\{ C_j \}_{j=1}^n$.
+33	s	In the program mywasher.m, the vector `z` contains the node values $C_j$.
+34	s	These values give the height at each node in the graph.
+35	s	For instance if we set all equal to $0$ except one equal to $1$, then the function is a finite element.
+36	s	Do this for one boundary node, then for one interior node.
+37	s	Notice that a sum of linear functions is a linear function.
+38	s	Thus the solution using linear elements is a piecewise linear function.
+39	s	Also notice that if we denote the $j$-th vertex by $\vb_j$, then $U(\vb_j) = C_j.$.
+40	s	Thus we see that the constants $C_j$ are just the values at the nodes.
+41	s	Take the one-dimensional case.
+42	s	Since we know that the solution is linear on each subinterval, knowing the values at the endpoints of the subintervals, i.e. the nodes, gives us complete knowledge of the solution.
+43	s	Figure (ref) could be a finite element solution since it is piecewise linear.
+44	s	A possible finite element solution for a one dimensional object.
+45	s	Values are assigned at each node and a linear interpolant is used in between.
+46	s	In the two-dimensional case, the solution is linear on each triangle, and so again, if we know the values $\{C_j\}_{j=1}^n$ at the nodes then we know everything.
+47	s	By changing the values in `z` in the program we can produce different three dimensional shapes based on the triangles.
+48	s	The point then of a finite element solution is to find the values at the nodes that best approximate the true solution.
+49	s	This task can be subdivided into two parts: (1) assigning the values at the boundary nodes and (2) assigning the values at the interior nodes.
+50	s	Once a triangulation and a set of finite elements is set up, the next step is to incorporate the boundary conditions of the problem.
+51	s	Suppose that we have fixed boundary conditions, i.e. of the form $u(\xb) = g(\xb) \quad \text{for} \quad \xb \in \partial D,$ where $D$ is the object (domain) and $\partial D$ is its boundary.
+52	s	Then the boundary condition directly determines the values on the boundary nodes.
+53	s	In particular, suppose that $\vb_\ell$ is a boundary node.
+54	s	Since $\Phi_\ell(\vb_\ell) = 1$ and all the other elements are zero at node $\vb_\ell$, then to make $U(\vb_\ell) = \sum_{j=1}^n C_j \Phi_j(\vb_\ell) = g(\vb_\ell),$ we must choose $C_\ell = g(\vb_\ell).$.
+55	s	Thus the constants $C_j$ for the boundary nodes are set at exactly the value of the boundary condition at the nodes.
+56	s	Thus, if there are $m$ interior nodes, then $C_j = g(\vb_j), \qquad \text{for all} \quad m+1 \le j \le n.$.
+57	s	In the program mywasher.m the first 32 vertices correspond to interior nodes and the last 32 correspond to boundary nodes.
+58	s	By setting the last 32 values of `z`, we achieve the boundary conditions.
+59	s	We could do this by adding the following commands to the program: ⟦z(33:64) = .5;⟧ or more elaborately we might use functions: ⟦z(33:48) = x(33:48).^2 - .5*y(33:48).^2; ⏎ z(49:64) = .2*cos(y(49:64));⟧
+60	x	Generate an interesting or useful 2-d object and a well-distributed triangulation of it.
+61	x	Make it have at least 2 interior nodes and have it list the interior nodes before the boundary nodes.
+62	x	Plot the region.
+63	x	Plot one interior finite element.
+64	x	Plot one boundary finite element.
+65	x	Assign values to the boundary using a function (or functions) and plot the region with the boundary values.
+66	x	Turn in your code and the four plots.

@@ -1,0 +1,50 @@
+1	s	As we saw in experiments using myheat.m, the solution can become unbounded unless the time steps are small.
+2	s	In this lecture we consider why.
+3	s	If we use the boundary conditions $u(0) = u(L) = 0$ then the explicit method of the previous section has the form $u_{i,j+1} = r u_{i-1,j} + (1 - 2r) u_{i,j} + r u_{i+1,j} \quad\text{for}\quad 1 \le i \le m-1\quad\text{and}\quad 0 \le j \le n-1 \,,$ where $u_{0,j} = 0$ and $u_{m,j} =0$.
+4	s	This is equivalent to the matrix equation $\ub_{j+1} = A \ub_j \,,$ where $\ub_j$ is the column vector $(u_{1,j}, u_{2,j}, \ldots, u_{m,j})'$ representing the state at the $j$th time step and $A$ is the matrix $A = \left( \begin{array}{ccccc} 1-2r & r & 0 & \cdots & 0 \\ r & 1-2r & r & \ddots & \vdots \\ 0 & \ddots & \ddots & \ddots & 0 \\ \vdots & \ddots & r & 1-2r & r \\ 0 & \cdots & 0 & r & 1-2r \end{array} \right).$.
+5	s	Unfortunately, this matrix can have a property which is very bad in this context.
+6	s	Namely, it can cause exponential growth of error unless $r$ is small.
+7	s	To see how this happens, suppose that $\Ub_j$ is the vector of correct values of $u$ at time step $t_j$ and $\Eb_j$ is the error of the approximation $\ub_j$, then $\ub_j = \Ub_j + \Eb_j.$.
+8	s	From (ref), the approximation at the next time step will be $\ub_{j+1} = A \Ub_j + A \Eb_j,$ and if we continue for $k$ steps, $\ub_{j+k} = A^k \Ub_j + A^k \Eb_j.$.
+9	s	The problem with this is the term $A^k \Eb_j$.
+10	s	This term is exactly what we would do in the power method for finding the eigenvalue of $A$ with the largest absolute value.
+11	s	If the matrix $A$ has eigenvalues with absolute value greater than $1$, then this term will grow exponentially.
+12	s	Figure (ref) shows the largest absolute value of an eigenvalue of $A$ as a function of the parameter $r$ for various sizes of the matrix $A$.
+13	s	As you can see, for $r> 1/2$ the largest absolute eigenvalue grows rapidly for any $m$ and quickly becomes greater than $1$.
+14	s	Maximum absolute eigenvalue as a function of $r$ for the matrix $A$ from the explicit method for the heat equation calculated for matrices $A$ of sizes $m = 2 \ldots 10$.
+15	s	Whenever the maximum absolute eigenvalue is greater than 1 the method is unstable, i.e. errors grow exponentially with each step.
+16	s	When using the explicit method $r < 1/2$ is a safe choice.
+17	s	Recall that $r = ck/h^2$.
+18	s	Since this must be less than 1/2, we have $k < \frac{h^2}{2c}.$.
+19	s	The first consequence is obvious: $k$ must be relatively small.
+20	s	The second is that $h$ cannot be too small.
+21	s	Since $h^2$ appears in the formula, making $h$ small would force $k$ to be extremely small!
+22	s	A third consequence is that we have a converse of this analysis.
+23	s	Suppose $r < .5$.
+24	s	Then all the eigenvalues will be less than one.
+25	s	Recall that the error terms satisfy $\ub_{j+k} = A^k \Ub_j + A^k \Eb_j.$.
+26	s	If all the eigenvalues of $A$ are less than $1$ in absolute value then $A^k \Eb_j$ grows smaller and smaller as $k$ increases.
+27	s	This is really good.
+28	s	Rather than building up, the effect of any error diminishes as time passes!
+29	s	From this we arrive at the following principle: If the explicit numerical solution for a parabolic equation does not blow up, then errors from previous steps fade away!
+30	s	Finally, we note that if we have non-zero boundary conditions then instead of equation (ref) we have $\ub_{j+1} = A \ub_j + r \bb_j,$ where the first and last entries of $\bb_j$ contain the boundary conditions and all the other entries are zero.
+31	s	In this case the errors behave just as before, if $r> 1/2$ then the errors grow and if $r<1/2$ the errors fade away.
+32	s	We can write a function program myexpmatrix.m that produces the matrix $A$ in (ref), for given inputs $m$ and $r$.
+33	s	Without using loops we can use the `diag` command to set up the matrix: ⟦myexpmatrix.m⟧ Test this using $m=6$ and $r=.4, .6$.
+34	s	Check the eigenvalues and eigenvectors of the resulting matirices: ⟦A = myexpmatrix(6,.6) ⏎ [v e] = eig(A)⟧
+35	s	What is the "mode" represented by the eigenvector with the largest absolute eigenvalue?
+36	s	How is that reflected in the unstable solutions?
+37	x	Let $L=\pi$, $T = 20$, $f(x) = .1\sin(x)$, $g_1(t) = 0$, $g_2(t) = 0$, $c = .5$, and $m = 20$, as used in the program myheat.m.
+38	x	What value of $n$ corresponds to $r = 1/2$?
+39	x	Try different $n$ in myheat.m to find precisely when the method works and when it fails.
+40	x	Is $r = 1/2$ the boundary between failure and success?
+41	x	Hand in a plot of the last success and the first failure.
+42	x	Include the values of $n$ and $r$ in each.
+43	x	Write a well-commented Matlab script program that produces the graph in Figure (ref) for $m = 4$.
+44	x	Your program should:
+45	x	define $r$ values from $0$ to $1$,
+46	x	for each $r$
+47	x	create the matrix $A$ by calling `myexpmatrix`,
+48	x	calculate the eigenvalues of $A$,
+49	x	find the max of the absolute values, and
+50	x	plot these numbers versus $r$.

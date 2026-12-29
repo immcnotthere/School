@@ -1,0 +1,16 @@
+1	s	\addcontentsline{toc}{chapter}{Review of Part IV} \markboth{REVIEW OF PART IV}{}
+2	s	For an $n$-th order equation that can be solved for the $n$-th derivative $x^{(n)} = f\left(t,x,\dot{x},\ddot{x}, \ldots, \frac{d^{n-1}x}{dt^{n-1}}\right)$ use the standard change of variables: $\begin{split} y_1 &= x\\ y_2 &= \dot{x}\\ & \vdots \\ y_n & = x^{(n-1)} = \frac{d^{n-1}x}{dt^{n-1}}. \end{split}$.
+3	s	Differentiating results in a first-order system: $\begin{split} \dot{y}_1 &= \dot{x} = y_2\\ \dot{y}_2 &= \ddot{x} = y_3\\ & \vdots \\ \dot{y}_n &= x^{(n)} = f(t,y_1,y_2,\ldots,y_n). \end{split}$.
+4	s	$\begin{split} \mathbf{k}_1 &= h f(t_i,\yb_i)\\ \mathbf{k}_2 &= h f(t_i+h, \yb_i + \mathbf{k}_1)\\ \yb_{i+1} &= \yb_i + \frac{1}{2} \left(\mathbf{k}_1 + \mathbf{k}_2 \right) \end{split}$
+5	s	Replace the Differential Equation by Difference Equations on a grid.\\ Review the lecture on Numerical Differentiation.
+6	s	$u_t \mapsto \frac{u_{i,j+1} - u_{ij}}{k} \quad\text{and} \quad u_{xx} \mapsto \frac{u_{i-1,j} - 2 u_{ij} + u_{i+1,j} }{h^2}$ leads to $u_{i,j+1} = r u_{i-1,j} + (1 - 2r) u_{i,j} + r u_{i+1,j},$ where $h = L/m$, $k = T/n$, and $r = {ck}/{h^2}$.
+7	s	The stability condition is $r<1/2$.
+8	s	$u_t \mapsto \frac{u_{i,j+1} - u_{ij}}{k} \quad\text{and} \quad u_{xx} \mapsto \frac{u_{i+1,j+1} - 2 u_{i,j+1} + u_{i-1,j+1} }{h^2}$ leads to $u_{i,j} = -r u_{i-1,j+1} + (1+2r) u_{i,j+1} - r u_{i+1,j+1},$ which is always stable and has truncation error $O(h^2+k)$.
+9	s	$-r u_{i-1,j+1} + 2(1+r) u_{i,j+1} - r u_{i+1,j+1} = r u_{i-1,j} + 2(1-r) u_{i,j} + r u_{i+1,j},$ which is always stable and has truncation error $O(h^2+k^2)$.
+10	s	$u_{xx} + u_{yy} = f(x,y) \mapsto \frac{u_{i+1,j} - 2u_{ij} + u_{i-1,j}}{h^2} + \frac{u_{i,j+1} - 2u_{ij} + u_{i,j-1}}{k^2} = f(x_i,y_j) = f_{ij},$
+11	s	Based on triangles instead of rectangles.\\ Can be used for irregularly shaped objects.\\ An element: Pyramid shaped function at a node.\\ A finite element solution is a linear combination of finite element functions: $U(x,y) = \sum_{j=1}^n C_j \Phi_j(x,y),$ where $n$ is the number of nodes, and where $U$ is an approximation of the true solution. \\ $C_j$ is the value of the solution at node $j$. \\ $C_j$ at the boundary nodes are given by boundary conditions.\\ $C_j$ at interior nodes are determined by variation principles.\\ The last step in determining $C_j$'s is solving a linear system of equations.\\
+12	s	Initial value problem solver that uses the Runge-Kutta 45 method, which has error $O(h^5)$ .
+13	s	The input $y0$ is the initial vector and `tspan` is the time span.
+14	s	You can either make $f$ a vector valued anonymous function and do ⟦df = @(t,y)[-y(2);y(1)] ⏎ [T Y ] = ode45(dy,tspan,y0)⟧ or make a function program that outputs a vector ⟦function dy = myf(t,y) ⏎ dy = [-y(2);y(1)]; ⏎ end⟧ and then do ⟦[T Y ] = ode45(@myf,tspan,y0)⟧
+15	s	The program `ode45` and other Matlab IVP solvers use adaptive step size to achieve a desired local and global accuracy, with a default of `tol` $=10^{-6}$ for the global error.
+16	s	The chief benefit of higher order methods and variable step size is that they allow a program to take only as few steps as necessary.

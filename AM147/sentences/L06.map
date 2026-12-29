@@ -1,0 +1,47 @@
+1 g 404
+2 c 445 | Newton follows the tangent line at one point; these two follow the line through two points of the graph.
+3 c 449
+4 e 445
+5 c 445 | This is the straight line through the two points: its slope is the change in y divided by the change in x.
+6 c 447
+7 c 446
+8 g
+9 g
+10 e 404
+11 e 449
+12 e 446
+13 e 446
+14 e 446
+15 e 446
+16 g 206
+17 c 448 449 206
+18 g
+19 c 450 < 432
+20 c 450
+21 c 451
+22 c 452
+23 e 452
+24 c 415 414
+25 c 453
+26 c 453
+27 c 454
+28 c 455
+29 g 456
+30 c 456
+31 c 456 | Implicitly means that the values of f are fixed by an equation, without a formula that begins "f(x) =".
+32 g 407
+33 c 407
+34 c 457
+35 x 446
+36 x
+37 x 421 423
+38 x 453
+39 x 141 245
+40 x 441
+41 x 449 446
+42 x
+43 x 427 201
+44 x 200 169
+45 x 186
+46 x 200
+47 x

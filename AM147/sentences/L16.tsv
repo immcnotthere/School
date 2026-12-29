@@ -1,0 +1,73 @@
+1	s	As mentioned above, the eigenvalues and eigenvectors of an $n \times n$ matrix where $n \ge 4$ must be found numerically instead of by hand.
+2	s	The numerical methods that are used in practice depend on the geometric meaning of eigenvalues and eigenvectors which is equation (ref).
+3	s	The essence of all these methods is captured in the Power method, which we now introduce.
+4	s	In the command window of Matlab enter ⟦A = hilb(5) ⏎ x = ones(5,1) ⏎ x = A*x ⏎ el = max(x) ⏎ x = x/el⟧
+5	s	Compare the new value of `x` with the original.
+6	s	Repeat the last three lines (you can use the scroll up button).
+7	s	Compare the newest value of `x` with the previous one and the original.
+8	s	Notice that there is less change between the second two.
+9	s	Repeat the last three commands over and over until the values stop changing.
+10	s	You have completed what is known as the Power Method.
+11	s	Now try the command ⟦[v e] = eig(A)⟧
+12	s	The last entry in `e` should be the final `el` we computed.
+13	s	The last column in `v` is `x/norm(x)`.
+14	s	Below we explain why our commands gave this eigenvalue and eigenvector.
+15	s	For illustration consider a $2 \times 2$ matrix whose eigenvalues are $1/3$ and $-2$ and whose corresponding eigenvectors are $\vb_1$ and $\vb_2$.
+16	s	Let $\xb_0$ be any vector which is a combination of $\vb_1$ and $\vb_2$, e.g., $\xb_0 = \vb_1 + \vb_2.$.
+17	s	Now let $\xb_1$ be $A$ times $\xb_0$.
+18	s	It follows from (ref) that $\begin{split} \xb_1 &= A \vb_1 + A \vb_2 \\ &= \frac{1}{3} \vb_1 + -2 \vb_2. \end{split}$.
+19	s	Thus the $\vb_1$ part is shrunk while the $\vb_2$ is stretched.
+20	s	If we repeat this process $k$ times then $\begin{split} \xb_k &= A \xb_{k-1} \\ &= A^k \xb_0 \\ &= \left(\frac{1}{3}\right)^k \vb_1 + (-2)^k \vb_2. \end{split}$.
+21	s	Clearly, $\xb_k$ grows in the direction of $\vb_2$ and shrinks in the direction of $\vb_1$.
+22	s	This is the principle of the Power Method, vectors multiplied by $A$ are stretched most in the direction of the eigenvector whose eigenvalue has the largest absolute value.
+23	s	The eigenvalue with the largest absolute value is called the dominant eigenvalue.
+24	s	In many applications this quantity will necessarily be positive for physical reasons.
+25	s	When this is the case, the Matlab code above will work since `max(v)` will be the element with the largest absolute value.
+26	s	In applications where the dominant eigenvalue may be negative, the program must use flow control to determine the correct number.
+27	s	Summarizing the Power Method:
+28	s	Repeatedly multiply $\xb$ by $A$ and divide by the element with the largest absolute value.
+29	s	The element of largest absolute value converges to largest absolute eigenvalue.
+30	s	The vector converges to the corresponding eigenvector.
+31	s	Note that this logic only works when the eigenvalue largest in magnitude is real.
+32	s	If the matrix and starting vector are real then the power method can never give a result with an imaginary part.
+33	s	Eigenvalues with imaginary part mean the matrix has a rotational component, so the eigenvector would not settle down either.
+34	s	Try ⟦A = randn(15,15); ⏎ e = eig(A)⟧
+35	s	You can see that for a random square matrix, many of the eigenvalues are complex.
+36	s	However, matrices in applications are not just random.
+37	s	They have structure, and this can lead to real eigenvalues as seen in the next section.
+38	s	As noted in the previous paragraph, the power method can fail if $A$ has complex eigenvalues.
+39	s	One class of matrices that appear often in applications and for which the eigenvalues are always real are called the symmetric matrices.
+40	s	A matrix is symmetric if $A' = A,$ i.e. $A$ is symmetric with respect to reflections about its diagonal.
+41	s	Try ⟦A = rand(5,5) ⏎ C = A'*A ⏎ e = eig(C)⟧
+42	s	You can see that the eigenvalues of these symmetric matrices are real.
+43	s	Next we consider an even more specialized class for which the eigenvalues are not only real, but positive.
+44	s	A symmetric matrix is called positive definite if for all vectors $\vb \neq \mathbf{0}$ the following holds: $A \vb \cdot \vb > 0.$.
+45	s	Geometrically, $A$ does not rotate any vector by more than $\pi/2$.
+46	s	In summary:
+47	s	If $A$ is symmetric then its eigenvalues are real.
+48	s	If $A$ is symmetric positive definite, then its eigenvalues are positive numbers.
+49	s	Notice that the $B$ matrices in the previous section were symmetric and the eigenvalues were all real.
+50	s	Notice that the Hilbert and Pascal matrices are symmetric.
+51	s	If $\vb$ and $\lambda$ are an eigenvector-eigenvalue pair for $A$, then they are supposed to satisfy the equations: $A \vb = \lambda \vb$.
+52	s	Thus a scalar residual for approximate $\vb$ and $\lambda$ would be $r = \| A \vb - \lambda \vb \|.$.
+53	s	In the application of vibration analysis, the mode (eigenvector) with the lowest frequency (eigenvalue) is the most dangerous for the machine or structure.
+54	s	The Power Method gives us instead the largest eigenvalue, which is the least important frequency.
+55	s	In this section we introduce a method, the Inverse Power Method which produces exactly what is needed.
+56	s	The following facts are at the heart of the Inverse Power Method:
+57	s	If $\lambda$ is an eigenvalue of $A$ then $1/\lambda$ is an eigenvalue for $A^{-1}$.
+58	s	The eigenvectors for $A$ and $A^{-1}$ are the same.
+59	s	Thus if we apply the Power Method to $A^{-1}$ we will obtain the largest absolute eigenvalue of $A^{-1}$, which is exactly the reciprocal of the smallest absolute eigenvalue of $A$.
+60	s	We will also obtain the corresponding eigenvector, which is an eigenvector for both $A^{-1}$ and $A$.
+61	s	Recall that in the application of vibration mode analysis, the smallest eigenvalue and its eigenvector correspond exactly to the frequency and mode that we are most interested in, i.e. the one that can do the most damage.
+62	s	Here as always, we do not really want to calculate the inverse of $A$ directly if we can help it.
+63	s	Fortunately, multiplying $\xb_i$ by $A^{-1}$ to get $\xb_{i+1}$ is equivalent to solving the system $A \xb_{i+1} = \xb_i\,$, which can be done efficiently and accurately.
+64	s	Since iterating this process involves solving a linear system with the same $A$ but many different right hand sides, it is a perfect time to use the LU decomposition to save computations.
+65	s	The following function program does $n$ steps of the Inverse Power Method.
+66	s	⟦function [x e] = myipm(A,n) ⏎ % Performs the inverse power method. ⏎ % Inputs: A -- a square matrix ⏎ % n -- number of iterations. ⏎ % Outputs: x -- estimated eigenvector ⏎ % e -- estimated smallest eigenvalue. ⏎ [L U P] = lu(A); % LU decomposition of A with pivoting ⏎ m = size(A,1); % determine the size of A ⏎ x = ones(m,1); % make an initial vector with ones ⏎ for i = 1:n ⏎ px = P*x; % Apply pivot ⏎ y = L\px; % solve via LU ⏎ x = U\y; ⏎ % find the maximum entry in absolute value, retaining its sign ⏎ M = max(x); ⏎ m = min(x); ⏎ if abs(M) >= abs(m) ⏎ el = M; ⏎ else ⏎ el = m; ⏎ end ⏎ x = x/el; % divide by the estimated eigenvalue of the inverse of A ⏎ end ⏎ e = 1/el; % reciprocate to get an eigenvalue of A ⏎ end⟧
+67	s	Create a $5 \times 5$ Hilbert matrix $H$ and use the program to find its smallest eigenvalue and corresponding eigenvector.
+68	s	Also do ` [V, E] = eig(H) ` and compare.
+69	x	For each of the matrices $A =\left[\begin{array}{cc} 1&2\\ 3&4 \end{array}\right] \quad \text{and} \quad B =\left[\begin{array}{ccc} -2&1&0\\ 1&-2&1\\ 0&1&-3 \end{array}\right] \,,$ perform two iterations of the power method by hand starting with a vector of all ones.
+70	x	State the resulting approximations of the eigenvalue and eigenvector.
+71	x	Write a well-commented Matlab function program `mypm.m` that inputs a matrix and a tolerance, applies the power method until the scalar residual is less than the tolerance, and outputs the estimated eigenvalue and eigenvector, the number of steps, and the scalar residual.
+72	x	Test your program on the matrices $A$ and $B$ in the previous exercise and check that you get the same results as your hand calculations for the first 2 iterations.
+73	x	Turn in your program only.

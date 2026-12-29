@@ -1,0 +1,69 @@
+1	s	In these notes ⟦⟧ will indicate commands to be entered at the Matlab prompt $\gg$ in the command window.
+2	s	You do not type the symbol $\gg$.
+3	s	In Matlab, the basic objects are matrices, i.e. arrays of numbers.
+4	s	Vectors can be thought of as special matrices.
+5	s	A row vector is recorded as a $1 \times n$ matrix and a column vector is recorded as a $m \times 1$ matrix.
+6	s	To enter a row vector in Matlab, type the following in the command window: ⟦v = [0 1 2 3]⟧ and press enter.
+7	s	Matlab will print out the row vector.
+8	s	To enter a column vector type ⟦u = [9; 10; 11; 12; 13]⟧
+9	s	You can access an entry in a vector with ⟦u(2)⟧ and change the value of that entry with ⟦u(2)=47⟧
+10	s	You can extract a slice out of a vector with ⟦u(2:4)⟧
+11	s	You can change a row vector into a column vector, and vice versa, easily in Matlab using ⟦w = v'⟧ (This is called transposing the vector and we call `'` the transpose operator.)
+12	s	There are also useful shortcuts to make vectors such as ⟦x = -1:.1:1 ⏎ y = linspace(0,1,11)⟧
+13	s	To make Matlab put fewer blank lines in its output, enter ⟦format compact ⏎ pi ⏎ x⟧
+14	s	To make Matlab display more digits, enter ⟦format long ⏎ pi⟧
+15	s	Note that this does not change the number of digits Matlab is using in its calculations; it only changes what is displayed.
+16	s	Consider the data in Table (ref).
+17	s	(Adapted from Ayyup &McCuen 1996, p.174.)
+18	s	Viscosity of a liquid as a function of temperature.
+19	s	We can enter this data into Matlab with the following commands entered in the command window: ⟦x = [ 5 20 30 50 55 ] ⏎ y = [ 0.08 0.015 0.009 0.006 0.0055]⟧
+20	s	Entering the name of the variable retrieves its current values.
+21	s	For instance ⟦x ⏎ y⟧
+22	s	We can plot data in the form of vectors using the plot command: ⟦plot(x,y)⟧
+23	s	This will produce a graph with the data points connected by lines.
+24	s	If you would prefer that the data points be represented by symbols you can do so.
+25	s	For instance ⟦plot(x,y,'*') ⏎ plot(x,y,'o') ⏎ plot(x,y,'.')⟧
+26	s	A major theme in this course is that often we are interested in a certain function $y = f(x)$, but the only information we have about this function is a discrete set of data $\{(x_i,y_i)\}$.
+27	s	Plotting the data, as we did above, can be thought of envisioning the function using just the data.
+28	s	We will find later that we can also do other things with the function, like differentiating and integrating, just using the available data.
+29	s	Numerical methods, the topic of this course, means doing mathematics by computer.
+30	s	Since a computer can only store a finite amount of information, we will almost always be working with a finite, discrete set of values of the function (data), rather than a formula for the function.
+31	s	If we wish to deal with formulas for functions, Matlab contains a number of built-in functions, including all the usual functions, such as `sin( )`, `exp( )`, etc..
+32	s	The meaning of most of these is clear.
+33	s	The dependent variable (input) always goes in parentheses in Matlab.
+34	s	For instance ⟦sin(pi)⟧ should return the value of $\sin \pi$, which is of course $0$ and ⟦exp(0)⟧ will return $e^0$, which is $1$.
+35	s	More importantly, the built-in functions can operate not only on single numbers but on vectors.
+36	s	For example ⟦x = linspace(0,2*pi,41) ⏎ y = sin(x) ⏎ plot(x,y)⟧ will return a plot of $\sin x$ on the interval $[0,2 \pi]$
+37	s	Some of the built-in functions in Matlab include: `cos( )`, `tan( )`, `sinh( )`, `cosh( )`, `log( )` (natural logarithm), `log10( )` (log base 10), `asin( )` (inverse sine), `acos( )`, `atan( )`.
+38	s	To find out more about a function, use the `help` command; try ⟦help plot⟧
+39	s	If we wish to deal with a function that is a combination of the built-in functions, Matlab has a couple of ways for the user to define functions.
+40	s	One that we will use a lot is the anonymous function, which is a way to define a function in the command window.
+41	s	The following is a typical anonymous function: ⟦f = @(x) 2*x.^2 - 3*x + 1⟧
+42	s	This produces the function $f(x) = 2 x^2 -3x+1$.
+43	s	To obtain a single value of this function enter ⟦y = f(2.23572)⟧
+44	s	Just as for built-in functions, the function $f$ as we defined it can operate not only on single numbers but on vectors.
+45	s	Try the following: ⟦x = -2:.2:2 ⏎ y = f(x)⟧
+46	s	This is an example of vectorization, i.e. putting several numbers into a vector and treating the vector all at once, rather than one component at a time, and is one of the strengths of Matlab.
+47	s	The reason $f(x)$ works when $x$ is a vector is because we represented $x^2$ by `x.^2`.
+48	s	The `.` turns the exponent operator `^` into entry-wise exponentiation, so that `[-2 -1.8 -1.6].^2` means $[(-2)^2, (-1.8)^2, (-1.6)^2]$ and yields `[4 3.24 2.56]`.
+49	s	In contrast, `[-2 -1.8 -1.6]^2` means the matrix product $[-2, -1.8,-1.6][-2, -1.8,-1.6]$ and yields only an error.
+50	s	The `.` is needed in `.^`, `.*`, and `./`.
+51	s	It is not needed when you `*` or `/` by a scalar or for `+`.
+52	s	The results can be plotted using the `plot` command, just as for data: ⟦plot(x,y)⟧
+53	s	Notice that before plotting the function, we in effect converted it into data.
+54	s	Plotting on any machine always requires this step.
+55	x	Recall that `.*`, `./`, `.^` are component-wise operations.
+56	x	Make row vectors $\mathbf{a} = 0:1:3$ and $\mathbf{b} = [-1 \ \ 0 \ \ 1 \ \ 2]$.
+57	x	Try the following commands and report the answer (or error) they produce.
+58	x	Are any of the results surprising?
+59	x	Find a table of data in an engineering or science textbook or website.
+60	x	Input it as vectors and plot it, using symbols at the data points.
+61	x	Use the insert icon to label the axes and add a title to your graph.
+62	x	Turn in the graph.
+63	x	Indicate what the data is and properly reference where it came from.
+64	x	Find a non-linear function formula in an engineering or science textbook or website.
+65	x	Make an anonymous function that produces that function.
+66	x	Plot it with a smooth curve on a physically relevant domain.
+67	x	Label the axes and add a title to your graph.
+68	x	Turn in the graph and include the Matlab command for the anonymous function.
+69	x	Indicate what the function means and properly reference where it came from.

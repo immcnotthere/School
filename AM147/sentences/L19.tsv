@@ -1,0 +1,92 @@
+1	s	In a chemical reaction the concentration level $y$ of the product at time $t$ was measured every half hour.
+2	s	The following results were found:\\ t & 0 & .5 & 1.0 & 1.5 & 2.0 \ \hline y & 0 & .19 & .26 & .29 & .31
+3	s	We can input this data into Matlab as ⟦t1 = 0:.5:2 ⏎ y1 = [ 0 .19 .26 .29 .31 ]⟧ and plot the data with ⟦plot(t1,y1)⟧
+4	s	Matlab automatically connects the data with line segments, so the graph has corners.
+5	s	What if we want a smoother graph?
+6	s	Try ⟦plot(t1,y1,'*')⟧ which will produce just asterisks at the data points.
+7	s	Next click on `Tools`, then click on the `Basic Fitting` option.
+8	s	This should produce a small window with several fitting options.
+9	s	Begin clicking them one at a time, clicking them off before clicking the next.
+10	s	Which ones produce a good-looking fit?
+11	s	You should note that the spline, the shape-preserving interpolant, and the 4th degree polynomial produce very good curves.
+12	s	The others do not.
+13	s	Suppose we have $n$ data points $\{(x_i,y_i)\}_{i=1}^n$.
+14	s	A interpolant is a function $f(x)$ such that $y_i=f(x_i)$ for $i=1,\dots,n$.
+15	s	The most general polynomial with degree $d$ is $p_d(x) = a_d x^d + a_{d-1} x^{d-1} + \ldots + a_1 x + a_0\,,$ which has $d+1$ coefficients.
+16	s	A polynomial interpolant with degree $d$ thus must satisfy $y_i=p_d(x_i) = a_d x_i^d + a_{d-1} x_i^{d-1} + \ldots + a_1 x_i + a_0 \quad\text{for \(i=1,\dots,n\).}$ This system is a linear system in the unknowns $a_0, \ldots, a_n$ and solving linear systems is what computers do best.
+17	s	If $n=d+1$, then the system of equations has $n$ equations and $n$ unknowns, so in general there is a unique solution.
+18	s	This is the case in the example above: there are 5 data points so there is exactly one 4th degree polynomial that interpolates the data.
+19	s	If $n < d+1$ then the system is underdetermined and so in general will have an infinite number of solutions.
+20	s	When we tried to use a 5th or higher degree polynomial above, Matlab returned a warning that the polynomial is not unique since "degree $>=$ number of data points".
+21	s	If the data $\{(x_i,y_i)\}_{i=1}^n$ has repeated $x$-values with distinct $y$-values, then the system of equations is inconsistent and there will be no solution.
+22	s	If $n > d+1$ then the system has more equations than unknowns, so it is overdetermined and in general will have no solution.
+23	s	In these cases Matlab does produce a function, but it does not satisfy $p(x_i)=y_i$ for $i=1,\dots,n$ and so is not an interpolant.
+24	s	Instead it is a least-squares fit, which we will study in Lecture (ref).
+25	s	Suppose we want to use the data to extrapolate into the future.
+26	s	Set the plot to the 4th degree polynomial.
+27	s	Then click the `Edit` button and select the `Axes Properties` option.
+28	s	A box should appear that allows you to adjust the domain of the $x$ axes.
+29	s	Change the upper limit of the $x$-axis from $2$ to $4$.
+30	s	Based on the 4th degree polynomial, what will the chemical reaction do in the future?
+31	s	Is this reasonable?
+32	s	Next change from 4th degree polynomial to spline interpolant.
+33	s	According to the spline, what will the chemical reaction do in the future?
+34	s	Try the shape-preserving interpolant also.
+35	s	From our (limited) knowledge of chemical reactions, what should be the behavior as time goes on?
+36	s	It should reach a limiting value (chemical equilibrium).
+37	s	Could we use the data to predict this equilibrium value?
+38	s	Yes, we could and it is done all the time in many different contexts, but to do so we need to know that there is an equilibrium to predict.
+39	s	This requires that we understand the chemistry of the problem.
+40	s	Thus we have the following principle: To extrapolate beyond the data, one must have some knowledge of the process.
+41	s	Generally one would think that more data is better.
+42	s	Input the following data vectors: ⟦t2 = [ 0 .1 .4 .5 .6 1.0 1.4 1.5 1.6 1.9 2.0] ⏎ y2 = [ 0 .06 .17 .19 .21 .26 .29 .29 .30 .31 .31]⟧
+43	s	There are 11 data points, so a 10-th degree polynomial will fit the data.
+44	s	However, this does not give a good graph.
+45	s	Thus: Polynomial interpolation is better for small data sets.
+46	s	Input the following data set: ⟦x = -4:1:5 ⏎ y = [ 0 0 0 1 1 1 0 0 0 0]⟧ and plot it: ⟦plot(x,y,'*')⟧
+47	s	There are 10 data points, so there is a unique 9 degree polynomial that fits the data.
+48	s	Under `Tools` and `Basic Fitting` select the 9th degree polynomial fit.
+49	s	How does it look?
+50	s	De-select the 9th degree polynomial and select the spline interpolant.
+51	s	This should produce a much more satisfactory graph and the shape-preserving spline should be even better.
+52	s	The general idea of a spline is this: on each interval between data points, represent the graph with a simple function.
+53	s	The simplest spline is something very familiar to you; it is obtained by connecting the data with lines.
+54	s	Since linear is the most simple function of all, linear interpolation is the simplest form of spline.
+55	s	The next simplest function is quadratic.
+56	s	If we put a quadratic function on each interval then we should be able to make the graph a lot smoother.
+57	s	If we were really careful then we should be able to make the curve smooth at the data points themselves by matching up the derivatives.
+58	s	This can be done and the result is called a quadratic spline.
+59	s	Using cubic functions or 4th degree functions should be smoother still.
+60	s	So, where should we stop?
+61	s	There is an almost universal consensus that cubic is the optimal degree for splines and so we focus the rest of the lecture on cubic splines.
+62	s	Again, the basic idea of the cubic spline is that we represent the function by a different cubic function on each interval between data points.
+63	s	That is, if there are $n$ data points, then the spline $S(x)$ is the function $S(x) = \left\{ \begin{array}{ll} C_1(x), & \quad x_0 \le x \le x_1 \\ C_i(x), & \quad x_{i-1} \le x \le x_i \\ C_n(x), & \quad x_{n-1} \le x \le x_n \end{array} \right.$. where each $C_i$ is a cubic function.
+64	s	The most general cubic function has the form $C_i(x) = a_i + b_i x + c_i x^2 + d_i x^3.$.
+65	s	To determine the spline we must determine the coefficients, $a_i$, $b_i$, $c_i$, and $d_i$ for each $i$.
+66	s	Since there are $n$ intervals, there are $4n$ coefficients to determine.
+67	s	First we require that the spline interpolate by requiring $C_i(x_{i-1}) = y_{i-1} \quad \text{and} \quad C_i(x_i) = y_i,$ at every data point.
+68	s	In other words, $a_i + b_i x_{i-1} + c_i x_{i-1}^2 + d_i x_{i-1}^3 = y_{i-1} \quad \text{and} \quad a_i + b_i x_i + c_i x_i^2 + d_i x_i^3 = y_i.$.
+69	s	Notice that there are $2n$ of these conditions.
+70	s	Then to make $S(x)$ as smooth as possible we require $\begin{split} C'_i(x_i) &= C'_{i+1}(x_i)\quad\text{and} \\ C''_i(x_i) &= C''_{i+1}(x_i) \end{split}$ at all the internal points, i.e. $x_1$, $x_2, x_3, \ldots, x_{n-1}$.
+71	s	In terms of the points these conditions can be written as $\begin{split} b_i + 2 c_i x_i + 3 d_i x_i^2 &= b_{i+1} + 2 c_{i+1} x_i + 3 d_{i+1} x_i^2 \quad\text{and}\\ 2 c_i + 6 d_i x_i &= 2 c_{i+1} + 6 d_{i+1} x_i. \end{split}$.
+72	s	There are $2(n-1)$ of these conditions.
+73	s	Since each $C_i$ is cubic, there are a total of $4n$ coefficients in the formula for $S(x)$.
+74	s	So far we have $4n - 2$ equations, so we are 2 equations short of being able to determine all the coefficients.
+75	s	At this point we have to make a choice.
+76	s	The usual choice is to require $C''_1(x_0) = C''_n(x_n) = 0.$.
+77	s	These are called natural or simple boundary conditions.
+78	s	The other common option is called clamped boundary conditions: $C'_1(x_0) = C'_n(x_n) = 0.$.
+79	s	The terminology used here is obviously parallel to that used for beams.
+80	s	That is not the only parallel between beams and cubic splines.
+81	s	It is an interesting fact that a cubic spline is exactly the shape of a (linear) beam restrained to match the data by simple supports.
+82	s	Note that the equations above are all linear equations with respect to the unknowns (coefficients).
+83	s	This feature makes splines easy to calculate since solving linear systems is what computers do best.
+84	x	You are given the following data: ⟦t = [ 0 .1 .499 .5 .6 1.0 1.4 1.5 1.899 1.9 2.0 ] ⏎ y = [ 0 .06 .17 .19 .21 .26 .29 .29 .30 .31 .31 ]⟧
+85	x	Plot the data, using `'*'` at the data points, then try a polynomial fit of the correct degree to interpolate this number of data points.
+86	x	What do you observe?
+87	x	Look closely at the data and identify the points that force the interpolating polynomial to have large derivative.
+88	x	What would happen if the `t` value of $1.899$ was rounded to $1.9$?
+89	x	Is the problem of converting this data to its interpolating polynomial well conditioned or badly conditioned?
+90	x	Plot the data along with a spline interpolant.
+91	x	How does this compare with the plot above?
+92	x	What is a way to make the plot better?

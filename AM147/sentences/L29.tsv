@@ -1,0 +1,52 @@
+1	s	Consider the motion of an ideal pendulum that consists of a mass $m$ attached to an arm of length $\ell$.
+2	s	If we ignore friction, then Newton's laws of motion tell us $m \ddot{\theta} = - \frac{mg}{\ell} \sin \theta,$ where $\theta$ is the angle of displacement.
+3	s	A pendulum.
+4	s	If we also incorporate moving friction and sinusoidal forcing then the equation takes the form $m \ddot{\theta} + \gamma \dot{\theta} + \frac{mg}{\ell} \sin \theta = A \sin \Omega t.$.
+5	s	Here $\gamma$ is the coefficient of friction and $A$ and $\Omega$ are the amplitude and frequency of the forcing.
+6	s	Usually, this equation would be rewritten by dividing through by $m$ to produce $\ddot{\theta} + c \dot{\theta} + \omega \sin \theta = a \sin \Omega t,$ where $c = \gamma/m$.
+7	s	$\omega = g/\ell$ and $a = A/m$.
+8	s	This is a second order ODE because the second derivative with respect to time $t$ is the highest derivative.
+9	s	It is nonlinear because it has the term $\sin \theta$ and which is a nonlinear function of the dependent variable $\theta$.
+10	s	A solution of the equation would be a function $\theta(t)$.
+11	s	To get a specific solution we need side conditions.
+12	s	Because it is second order, 2 conditions are needed, and the usual conditions are initial conditions $\theta(0) = \theta_0 \qquad \text{and} \qquad \dot{\theta}(0) = v_0.$.
+13	s	All of the standard methods for solving ordinary differential equations are intended for first order equations.
+14	s	For this reason, it is inconvenient to solve higher order equations numerically.
+15	s	However, most higher-order differential equations that occur in applications can be converted to a system of first order equations and that is what is usually done in practice.
+16	s	Suppose that an $n$-th order equation can be solved for the $n$-th derivative, i.e. it can be written in the form $x^{(n)} = f\left(t,x,\dot{x},\ddot{x}, \ldots, \frac{d^{n-1}x}{dt^{n-1}}\right).$.
+17	s	Then it can be converted to a first-order system by this standard change of variables: $\begin{split} y_1 &= x\\ y_2 &= \dot{x}\\ & \vdots \\ y_n & = x^{(n-1)} = \frac{d^{n-1}x}{dt^{n-1}}. \end{split}$.
+18	s	The resulting first-order system is $\begin{split} \dot{y}_1 &= \dot{x} = y_2\\ \dot{y}_2 &= \ddot{x} = y_3\\ & \vdots \\ \dot{y}_n &= x^{(n)} = f(t,y_1,y_2,\ldots,y_n). \end{split}$.
+19	s	In vector form this is simply $\dot{\yb}=\fb(t,\yb)$ with $f_i(t,\yb)=y_{i+1}$ for $i<n$ and $f_n(t,\yb)=f(t,y_1,y_2,\ldots,y_n)$.
+20	s	For the example of the pendulum (ref) the change of variables has the form $\begin{split} y_1 &= \theta\\ y_2 &= \dot{\theta}, \end{split}$ and the resulting equations are $\begin{split} \dot{y}_1 &= y_2\\ \dot{y}_2 &= -c y_2 - \omega \sin(y_1) + a \sin(\Omega t). \end{split}$.
+21	s	In vector form this is $\dot{\yb}=\left(\begin{array}{c}y_2 \\ -c y_2 - \omega \sin(y_1) + a \sin(\Omega t) \end{array} \right).$.
+22	s	The initial conditions are converted to $\yb(0) = \left(\begin{array}{c} y_1(0) \\ y_2(0) \end{array} \right) = \left(\begin{array}{c} \theta_0 \\ v_0 \end{array} \right).$.
+23	s	As stated above, the main reason we wish to change a higher order equation into a system of equations is that this form is convenient for solving the equation numerically.
+24	s	Most general software for solving ODEs (including Matlab) requires that the ODE be input in the form of a first-order system.
+25	s	In addition, there is a conceptual reason to make the change.
+26	s	In a system described by a higher order equation, knowing the position is not enough to know what the system is doing.
+27	s	In the case of a second order equation, such as the pendulum, one must know both the angle and the angular velocity to know what the pendulum is really doing.
+28	s	We call the pair $(\theta, \dot{\theta})$ the state of the system.
+29	s	Generally in applications the vector $\yb$ is the state of the system described by the differential equation.
+30	s	In Matlab there are several commands that can be used to solve an initial value problem for a system of differential equations.
+31	s	Each of these correspond to different solving methods.
+32	s	The standard one is `ode45`, which uses the algorithm "Runge-Kutta 4 5".
+33	s	We will learn about this algorithm later.
+34	s	To use `ode45` for a system, we have to input the vector function $f$ that defines the system, the time span we want to consider and the initial value of the vector `y`.
+35	s	Suppose we want to solve the pendulum system with $\omega=a=\Omega=1$ and $c = .1$ for $t\in [0,20]$ with initial condition $(\theta(0),\theta'(0))=(1,-1.5)$.
+36	s	One way to use `ode45` is to enter ⟦dy = @(t,y)[y(2);-.1*y(2)-sin(y(1))+sin(t)] ⏎ [T Y] = ode45(dy,[0 20],[1;-1.5]);⟧
+37	s	Alternatively, we could create a function program ⟦function dy = mypendulum(t,y) ⏎ dy = [y(2);-.1*y(2)-sin(y(1))+sin(t)] ⏎ end⟧ and then enter ⟦[T Y] = ode45(@mypendulum,[0 20],[1;-1.5]);⟧
+38	s	The output `T` contains times and `Y` contains values of the vector $\yb$ at those times.
+39	s	Try ⟦size(T) ⏎ T(1:10) ⏎ size(Y) ⏎ Y(1:10,:)⟧
+40	s	Since the first coordinate of the vector is the position (angle), we are mainly interested in its values: ⟦theta = Y(:,1) ⏎ plot(T,theta)⟧
+41	s	In the next two sections we will learn enough about numerical methods for initial value problems to understand roughly how Matlab produces this approximate solution.
+42	x	Consider the pendulum system but with no friction or forcing, i.e. $\gamma = A = 0$.
+43	x	What would equation (ref) become in this case?
+44	x	Use the last example to solve the system with the initial condition $[\theta_0,0]'$ for $\theta_0 = .1\pi$.
+45	x	Use the plot of the solution to find the frequency of the pendulum with this initial condition.
+46	x	Do the same for $\theta_0 = .5\pi$ and $.9 \pi$.
+47	x	How does the frequency depend on the amplitude of a pendulum?
+48	x	Transform the ODE $\dddot{x} + \ddot{x}^2 - 3\dot{x}^3 + \cos^2{x} = e^{-t} \sin(3t)$ into a first order system.
+49	x	Suppose the initial conditions for the ODE are $x(1) = 1$, $\dot{x}(1) = 2$, and $\ddot{x}(1) = 0$.
+50	x	Find a numerical solution of this IVP using `ode45` and plot the first coordinate ($x$).
+51	x	Try time intervals
+52	x	`[1 2]` and `[1 2.1]` and explain what you observe.

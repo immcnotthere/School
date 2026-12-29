@@ -1,0 +1,40 @@
+1	s	If $f(x_1, x_2, \ldots, x_n)$ is a real-valued function of $n$ variables, i.e. $x_1$, $x_2$, \ldots, $x_n$, then the gradient of $f$ is the vector: $\nabla f(\mathbf{x} ) = \left( \begin{array}{c} \frac{ \partial f}{ \partial x_1} (\mathbf{x} ) \\ \frac{ \partial f}{ \partial x_2} (\mathbf{x} ) \\ \vdots \\ \frac{ \partial f}{ \partial x_n} (\mathbf{x} ) \end{array} \right),$ where we use the vector notation $\mathbf{x} = (x_1, x_2, \ldots, x_n)'$.
+2	s	For example, if $f(x_1,x_2) = x_1e^{-x_1^2-x_2^2+\sin(x_1x_2)}$, then $\nabla f(\mathbf{x}) = \left( \begin{array}{c} (1+x_1(-2x_1+\cos(x_1x_2)x_2)) e^{-x_1^2-x_2^2+\sin(x_1x_2)}\\ x_1(-2x_2+\cos(x_1x_2)x_1) e^{-x_1^2-x_2^2+\sin(x_1x_2)} \end{array} \right).$.
+3	s	Note that the gradient is a vector-valued function of multiple variables.
+4	s	This type of function is often called a vector field.
+5	s	The gradient vector has important features with geometric meaning.
+6	s	The gradient vector points in the direction in which $f$ is increasing the most.
+7	s	The length of the gradient vector is equal to the derivative of $f$ in that direction.
+8	s	The gradient vector is perpendicular to the level curve through that point.
+9	s	We can visualize a gradient (or other vector field) using the {\textsc Matlab} command ` quiver ` (makes arrows).
+10	s	⟦[x1,x2] = meshgrid(-2:0.2:2); ⏎ z = x1.*exp(-x1.^2-x2.^2+sin(x1.*x2)); % function then partial derivatives ⏎ dz_dx1 = (1+x1.*(-2*x1+cos(x1.*x2).*x2)).*exp(-x1.^2-x2.^2+sin(x1.*x2)); ⏎ dz_dx2 = x1.*(-2*x2+cos(x1.*x2).*x1).*exp(-x1.^2-x2.^2+sin(x1.*x2)); ⏎ contour(x1,x2,z,10) ⏎ hold on ⏎ quiver(x1,x2,dz_dx1,dz_dx2) ⏎ hold off⟧
+11	s	Compare this to the surface plot: ⟦figure() ⏎ surf(x1,x2,z)⟧
+12	s	If a differentiable function of multiple variables, $f$, has a maximum or minimum at point $\mathbf{x}^*$, then we will have: $\nabla f(\mathbf{x}^*) = \mathbf{0} \quad \textrm{ the zero vector.}$ Thus one way to locate max or min points for a specific function is to solve $\nabla f(\mathbf{x}^*) = \mathbf{0}$.
+13	s	This will often lead to systems of non-linear equations as we encountered in Lecture (ref).
+14	s	For example, for $f(x_1,x_2) = x_1e^{-x_1^2-x_.^2+\sin(x_1x_2)}$,
+15	s	to attempt to find critical point we would need to try to solve: $(1+x_1(-2x_1+\cos(x_1x_2)x_2)) e^{-x_1^2-x_.^2+\sin(x_1x_2)} =0 \quad \textrm{ and } \quad x_1(-2x_2+\cos(x_1x_2)x_1) e^{-x_1^2-x_.^2+\sin(x_1x_2)} =0.$.
+16	s	That, obviously, is going to be very hard and in fact is impossible using algebra.
+17	s	Thus we will have to use numerical methods to find any maximum or minimum points.
+18	s	The multiple variable Newton's method that we learned in Lecture (ref) would be one option.
+19	s	In the next section we introduce another common algorithm.
+20	s	We will take advantage of the fact that the gradient vector points in the direction of greatest increase in the function $f$.
+21	s	If $f$ is a function of $x$ and $y$, then we can think of the graph of $z = f(x,y)$ as a landscape and the gradient points "uphill".
+22	s	That gives us a very handy way to find maximum points, just follow the gradient vectors as they will take you toward higher values of $z$.
+23	s	See Figure (ref).
+24	s	Gradient ascent on $f(x_1,x_2) = x_1e^{-x_1^2-x_.^2+\sin(x_1x_2)}$.
+25	s	Since the gradient vector field may change from point to point, we can only "follow" it numerically in finite steps.
+26	s	That is, starting from an initial guess $\mathbf{x}_0$, we generate a sequence of points by the formula $\mathbf{x}_{n+1} = \mathbf{x}_n + \epsilon \nabla f(\mathbf{x}_n).$.
+27	s	The hope then is that $\mathbf{x}_n \rightarrow \mathbf{x}^*.$.
+28	s	The number $\epsilon$ is often called the "learning rate".
+29	s	It should not be too small or too large.
+30	s	If it is too small the algorithm will be slow.
+31	s	If it is too large, the steps might skip over a critical point.
+32	s	There is ongoing research about how to choose it optimally.
+33	s	Notice the similarities between this method and the Newton's method for nonlinear systems in Lecture (ref).
+34	s	In both cases we have a function of a vector and generate a sequence of vectors $\mathbf{x}_0,\mathbf{x}_1,\dots$.
+35	x	Find by hand the gradient of the function $f(x_1,x_2) = \sin(x_1) \ e^{-x_1^2 - x_2^2}$.
+36	x	Plot it on the rectangle $-3 \le x_1 \le 3$, $-2 \le x_2 \le 2$ using `meshgrid` and `quiver`.
+37	x	On the same figure, add the contour plot of $f$.
+38	x	Write a well-commented script program that uses the gradient descent method to find a minimum point for the function $f(x_1,x_2) = \sin(x_1) \ e^{-x_1^2 - x_2^2}$, starting from $\mathbf{x}_0 = [-1;-2]$.
+39	x	Compare with the plot in exercise (ref).(ref) to check that it worked.
+40	x	(Hint: Review the program `mymultnewton` in Lecture (ref) for examples of making functions of vectors.)

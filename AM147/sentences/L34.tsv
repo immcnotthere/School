@@ -1,0 +1,28 @@
+1	s	If we again consider the heat in a metal bar of length $L$, but this time consider the effect of radiation as well as conduction, then the steady state equation has the form $u_{xx} - d (u^4 - u_b^4) = - g(x),$ where $u_b$ is the temperature of the background, $d$ incorporates a coefficient of radiation and $g(x)$ is the heat source.
+2	s	If we again replace the continuous problem by its discrete approximation then we get $\frac{u_{i+1} - 2 u_i + u_{i-1}}{h^2} - d(u_i^4 - u_b^4) = - g_i = -g(x_i).$.
+3	s	This equation is nonlinear in the unknowns, thus we no longer have a system of linear equations to solve, but a system of nonlinear equations.
+4	s	One way to solve these equations would be by the multivariable Newton method in Lecture (ref).
+5	s	Instead, we introduce another iterative method.
+6	s	We can rewrite equation (ref) as $u_{i+1} - 2 u_i + u_{i-1} = h^2 d(u_i^4 - u_b^4) - h^2 g_i.$.
+7	s	From this we can solve for $u_i$ in terms of the other quantities: $2 u_i = u_{i+1} + u_{i-1} - h^2 d(u_i^4 - u_b^4) + h^2 g_i.$.
+8	s	Next we add $u_i$ to both sides of the equation to obtain $3 u_i = u_{i+1} + u_i + u_{i-1} - h^2 d(u_i^4 - u_b^4) + h^2 g_i,$ and then divide by 3 to get $u_i = \frac{1}{3} \left( u_{i+1} + u_i + u_{i-1} \right) - \frac{h^2}{3} \left( d(u_i^4 - u_b^4) - g_i \right).$.
+9	s	Now for the main idea, we will begin with an initial guess for the value of $u_i$ for each $i$, which we can represent as a vector $\ub^0$.
+10	s	Then we will use the above equation to get better estimates, $\ub^1$, $\ub^2$, \ldots, and hope that they converge to the correct answer.
+11	s	If we let $\ub^j = (u_0^j, u_1^j, u_2^j, \ldots, u_{n-1}^j, u_n^j)$ denote the $j$th approximation, then we can obtain that $j+1$st estimate from the formula $u^{j+1}_i = \frac{1}{3} \left( u^j_{i+1} + u^j_i + u^j_{i-1} \right) - \frac{h^2}{3} \left( d((u^j_i)^4 - u_b^4) - g_i \right).$.
+12	s	Notice that $g_i$ and $u_b$ do not change.
+13	s	In the resulting equation, we have $u_i$ at each successive step depending on its previous value and the equation itself.
+14	s	In the following program we solve the finite difference equations (ref) with the boundary conditions $u(0) = 0$ and $u(L) = 0$.
+15	s	We let $L = 4$, $n=4$, $d = 1$, and $g(x) = \sin(\pi x/4)$.
+16	s	Notice that the vector `u` always contains the current estimate of the values of $\ub$. ⟦mynonlinheat.m⟧ If you run this program with the given `n` and `steps` the result will not seem reasonable.
+17	s	We can plot the initial guess by adding the command `plot(x,u)` right before the `for` loop.
+18	s	We can also plot successive iterations by moving the last `plot(x,u)` before the `end`.
+19	s	Now we can experiment and see if the iteration is converging.
+20	s	Try various values of $steps$ and $n$ to produce a good plot.
+21	s	You will notice that this method converges quite slowly.
+22	s	In particular, as we increase $n$, we need to increase $steps$ like $n^2$, i.e. if $n$ is large then steps needs to be really large.
+23	x	Modify the script program `mynonlinheat` to plot the initial guess and all intermediate approximations.
+24	x	Add complete comments to the program.
+25	x	Print the program and a plot using $n = 12$ and `steps` large enough to see convergence.
+26	x	Modify your improved `mynonlinheat` to `mynonlinheattwo` that has the boundary conditions $u(0) = 5 \quad\text{and}\quad u(L) = 10.$.
+27	x	Fix the comments to reflect the new boundary conditions.
+28	x	Print the program and a plot using $n= 50$ and large enough `steps` to see convergence.

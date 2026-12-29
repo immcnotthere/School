@@ -1,0 +1,35 @@
+1	s	One application of eigenvalues and eigenvectors is in the analysis of vibration problems.
+2	s	A simple nontrivial vibration problem is the motion of two objects with equal masses $m$ attached to each other and fixed outer walls by equal springs with spring constants $k$, as shown in Figure (ref).
+3	s	Two equal masses attached to each other and fixed walls by equal springs.
+4	s	Let $x_1$ denote the displacement of the first mass and $x_2$ the displacement of the second, and note the displacement of the walls is zero.
+5	s	Each mass experiences forces from the adjacent springs proportional to the stretch or compression of the spring.
+6	s	Ignoring any friction, Newton's law of motion $ma = F$, leads to $\begin{array}{rlcclrrl} m \ddot{x}_1 &= -k(x_1-0)&+k(x_2-x_1)& &=& -2k x_1 &+ k x_2 &\text{and}\\ m \ddot{x}_2 &= &-k(x_2-x_1)&+k(0-x_2) &=& k x_1 &- 2 k x_2&.\\ \end{array}$.
+7	s	Dividing both sides by $m$ we can write these equations in matrix form $\ddot{\xb} = - A \xb,$ where $A = \left(\begin{array}{cc} 2 \frac{k}{m} & -1 \frac{k}{m} \\ -1 \frac{k}{m} & 2 \frac{k}{m} \end{array} \right).$.
+8	s	For this type of equation, the general solution is $\xb(t) = c_1 \vb_1 \sin\left(\sqrt{\lambda_1}\; t + \phi_1\right) + c_2 \vb_2 \sin\left(\sqrt{\lambda_2}\; t + \phi_2\right)$ where $\lambda_1$ and $\lambda_2$ are eigenvalues of $A$ with corresponding eigenvectors $\vb_1$ and $\vb_2$.
+9	s	One can check that this is a solution by substituting it into the equation (ref).
+10	s	The eigenvalues of $A$ are the squares of the frequencies of oscillation.
+11	s	Let's set $m =1$ and $k=1$ in $A$.
+12	s	We can find the eigenvalues and eigenvectors of $A$ using Matlab: ⟦A = [2 -1 ; -1 2] ⏎ [v e] = eig(A)⟧
+13	s	This should produce a matrix `v` whose columns are the eigenvectors of $A$ and a diagonal matrix $e$ whose entries are the eigenvalues of $A$.
+14	s	In the first eigenvector, $\vb_1$, the two entries are equal.
+15	s	This represents the mode of oscillation where the two masses move in sync with each other.
+16	s	The second eigenvector, $\vb_2$, has the same entries but opposite signs.
+17	s	This represents the mode where the two masses oscillate in anti-synchronization.
+18	s	See Figure (ref).
+19	s	Notice that the frequency for anti-sync motion is $\sqrt{3}$ times that of synchronous motion.
+20	s	Two vibrational modes of a simple oscillating system.
+21	s	In the left mode the weights move together and in the right mode they move opposite.
+22	s	Note that the two modes actually move at different speeds.
+23	s	Which of the two modes is the most dangerous for a structure or machine?
+24	s	It is the one with the lowest frequency because that mode can have the largest displacement.
+25	s	Sometimes this mode is called the fundamental mode.
+26	s	We can do the same for three equal masses.
+27	s	With $m=1$, $k=1$ the corresponding matrix $A$ would be $A = \left(\begin{array}{ccc} 2 & -1 & 0 \\ -1& 2 & -1 \\ 0& -1 & 2 \end{array} \right).$.
+28	s	Find the eigenvectors and eigenvalues as above.
+29	s	There are three different modes.
+30	s	Interpret them from the eigenvectors.
+31	x	Find the modes and their frequencies for 4 equal masses with $m=3$ kg and equal springs with $k=10$ N/m.
+32	x	Describe the modes (a sketch will suffice).
+33	x	Find the modes and their frequencies for three unequal masses $m_1 = 2$ kg, $m_2 = 3$ kg and $m_3 = 4$ kg connected by 4 equal springs with $k = 5$ N/m.
+34	x	How do unequal masses affect the modes?
+35	x	(You must start with the equations of motion to do this correctly.)

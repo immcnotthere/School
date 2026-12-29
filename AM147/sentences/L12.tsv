@@ -1,0 +1,48 @@
+1	s	In many applications where linear systems appear, one needs to solve $A \xb = \bb$ for many different vectors $\bb$.
+2	s	For instance, a structure must be tested under several different loads, not just one.
+3	s	As in the example of a truss (ref), the loading in such a problem is usually represented by the vector $\bb$.
+4	s	Gaussian elimination with pivoting is the most efficient and accurate way to solve a linear system.
+5	s	Most of the work in this method is spent on the matrix $A$ itself.
+6	s	If we need to solve several different systems with the same $A$, and $A$ is big, then we would like to avoid repeating the steps of Gaussian elimination on $A$ for every different $\bb$.
+7	s	This can be accomplished by the LU decomposition, which in effect records the steps of Gaussian elimination.
+8	s	The main idea of the LU decomposition is to record the steps used in Gaussian elimination on A in the places where the zero is produced.
+9	s	Consider the matrix $A = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right).$.
+10	s	The first step of Gaussian elimination is to subtract $2$ times the first row from the second row.
+11	s	In order to record what we have done, we will put the multiplier, $2$, into the place it was used to make a zero, i.e. the second row, first column.
+12	s	In order to make it clear that it is a record of the step and not an element of $A$, we will put it in parentheses.
+13	s	This leads to $\left(\begin{array}{ccc} 1 & -2 & 3 \\ (2) & -1 & 6 \\ 0 & 2 & -10 \end{array}\right).$.
+14	s	There is already a zero in the lower left corner, so we don't need to eliminate anything there.
+15	s	We record this fact with a $(0)$.
+16	s	To eliminate the third row, second column, we need to subtract $-2$ times the second row from the third row.
+17	s	Recording the $-2$ in the spot it was used we have $\left(\begin{array}{ccc} 1 & -2 & 3 \\ (2) & -1 & 6 \\ (0) & (-2) & 2 \end{array}\right).$.
+18	s	Let $U$ be the upper triangular matrix produced, and let $L$ be the lower triangular matrix with the records and ones on the diagonal, i.e. $L = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & -2 & 1 \end{array}\right) \quad\text{and}\quad U = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 0 & -1 & 6 \\ 0 & 0 & 2 \end{array}\right),$ then we have the following wonderful property: $LU = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & -2 & 1 \end{array}\right) \left(\begin{array}{ccc} 1 & -2 & 3 \\ 0 & -1 & 6 \\ 0 & 0 & 2 \end{array}\right) = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right) = A.$.
+19	s	Thus we see that $A$ is actually the product of $L$ and $U$.
+20	s	Here $L$ is lower triangular and $U$ is upper triangular.
+21	s	When a matrix can be written as a product of simpler matrices, we call that a decomposition of $A$ and this one we call the LU decomposition.
+22	s	If we also include pivoting, then an LU decomposition for $A$ consists of three matrices $P$, $L$ and $U$ such that $PA = LU.$.
+23	s	The pivot matrix $P$ is the identity matrix, with the same rows switched as the rows of $A$ are switched in the pivoting.
+24	s	For instance, $P = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array}\right),$ would be the pivot matrix if the second and third rows of $A$ are switched by pivoting.
+25	s	Matlab will produce an $LU$ decomposition with pivoting for a matrix $A$ with the command\\ ` > [L U P] = lu(A)`\\ where `P` is the pivot matrix.
+26	s	To use this information to solve $A \xb = \bb$ we first pivot both sides by multiplying by the pivot matrix: $PA \xb = P \bb \equiv \mathbf{d}.$.
+27	s	Substituting $LU$ for $PA$ we get $LU \xb = \mathbf{d} .$.
+28	s	Then we define $\yb=U \xb$, which is unknown since $\xb$ is unknown.
+29	s	Using forward-substitution, we can (easily) solve $L \yb = \mathbf{d}$ for $\yb$ and then using back-substitution we can (easily) solve $U \xb = \yb$ for $\xb$.
+30	s	In Matlab this would work as follows: ⟦A = rand(5,5) ⏎ [L U P] = lu(A) ⏎ b = rand(5,1) ⏎ d = P*b ⏎ y = L\d ⏎ x = U\y ⏎ rnorm = norm(A*x - b) % Check the result⟧
+31	s	We can then solve for any other $\bb$ without redoing the LU step.
+32	s	Repeat the sequence for a new right hand side: `c = randn(5,1)`; you can start at the third line.
+33	s	While this may not seem like a big savings, it would be if $A$ were a large matrix from an actual application.
+34	s	The LU decomposition is an example of Matrix Decomposition which means taking a general matrix $A$ and breaking it down into components with simpler properties.
+35	s	Here $L$ and $U$ are simpler because they are lower and upper triangular.
+36	s	There are many other matrix decompositions that are useful in various contexts.
+37	s	Some of the most useful of these are the QR decomposition, the Singular Value decomposition and Cholesky decomposition.
+38	s	Often a decomposition is associated with an algorithm, e.g., finding the LU decomposition is equivalent to completing Gaussian Elimination.
+39	x	Solve the systems below by hand using Gaussian elimination and back substitution (exactly as above) on the augmented matrix.
+40	x	As a by-product, give the LU decomposition of A.
+41	x	Pivot wherever appropriate (the number being eliminated should be smaller than the number eliminating it).
+42	x	Check by hand that $LU=PA$ and $A\xb = \bb$ and compare with Matlab.
+43	x	$\displaystyle{ A = \left(\begin{array}{cc} 0.5 & 4 \\ 2 & 4 \end{array} \right), \qquad \bb = \left(\begin{array}{c} 0 \\ -3 \end{array} \right)}$
+44	x	$\displaystyle{ A = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 1 & 1 \\ 2 & 3 & 9 \end{array} \right), \qquad \bb = \left(\begin{array}{c} 2 \\ 1 \\ 1 \end{array} \right)}$
+45	x	Finish the following Matlab function program: ⟦function [x1, r1, x2, r2] = mysolve(A,b) ⏎ % Solves linear systems using the LU decomposition with pivoting ⏎ % and also with the built-in solve function A\b. ⏎ % Inputs: A -- the matrix ⏎ % b -- the right-hand vector ⏎ % Outputs: x1 -- the solution using the LU method ⏎ % r1 -- the scalar residual using the LU method ⏎ % x2 -- the solution using the built-in method ⏎ % r2 -- the scalar residual using the ⏎ % built-in method⟧
+46	x	Using `format long`, test the program on both random matrices (`randn(n,n)`) and Hilbert matrices (`hilb(n)`) with $n$ large (as big as you can make it and the program still run).
+47	x	Print your program and summarize your observations.
+48	x	(Do not print any random matrices or vectors.)

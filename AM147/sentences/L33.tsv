@@ -1,0 +1,52 @@
+1	s	If we consider the movement of heat in a long thin object (like a metal bar), it is known that the temperature, $u(x,t)$, at a location $x$ and time $t$ satisfies the partial differential equation $u_t - u_{xx} = g(x,t),$ where $g(x,t)$ is the effect of any external heat source.
+2	s	The same equation also describes the diffusion of a chemical in a one-dimensional environment.
+3	s	For example the environment might be a canal, and then $g(x,t)$ would represent how a chemical is introduced.
+4	s	Sometimes we are interested only in the steady state of the system, supposing $g(x,t) = g(x)$ and $u(x,t) = u(x)$.
+5	s	In this case $u_{xx} = -g(x).$.
+6	s	This is a linear second-order ordinary differential equation.
+7	s	We could find its solution exactly if $g(x)$ is not too complicated.
+8	s	If the environment or object we consider has length $L$, then typically one would have conditions on each end of the object, such as $u(0) = 0$, $u(L) = 0$.
+9	s	Thus instead of an initial value problem, we have a boundary value problem or BVP.
+10	s	Consider a simply supported beam with modulus of elasticity $E$, moment of inertia $I$, a uniform load $w$, and end tension $T$ (see Figure (ref).
+11	s	If $y(x)$ denotes the deflection at each point $x$ in the beam, then $y(x)$ satisfies the differential equation $\frac{y''}{(1 + (y')^2)^{3/2}} - \frac{T}{EI} y = \frac{wx(L-x)}{2EI},$ with boundary conditions $y(0) = y(L) = 0$.
+12	s	This equation is nonlinear and there is no hope to solve it exactly.
+13	s	If the deflection is small then $(y')^2$ is negligible compared to 1 and the equation approximately simplifies to $y'' - \frac{T}{EI} y = \frac{wx(L-x)}{2EI}.$.
+14	s	This is a linear equation and we can find the exact solution.
+15	s	We can rewrite the equation as $y'' - \alpha y = \beta x(L-x),$ where $\alpha = \frac{T}{EI} \quad \text{ and } \quad \beta= \frac{w}{2EI},$ and then the exact solution is $y(x) = \frac{2\beta}{\alpha^2} \frac{e^{\sqrt{\alpha}L}}{e^{\sqrt{\alpha}L}+1} e^{-\sqrt{\alpha}x} + \frac{2\beta}{\alpha^2} \frac{1}{e^{\sqrt{\alpha}L}+1} e^{\sqrt{\alpha}x} + \frac{\beta}{\alpha} x^2 - \frac{\beta L}{\alpha} x + \frac{2\beta}{\alpha^2}.$.
+16	s	A simply supported beam with a uniform load $w$ and end tension $T$.
+17	s	A finite difference equation is an equation obtained from a differential equation by replacing the variables by their discrete versions and derivatives by difference formulas.
+18	s	First we will consider equation (ref).
+19	s	Suppose that the beam is a W12x22 structural steel I-beam.
+20	s	Then $L = 120$ in., $E = 29 \times 10^6 \textrm{lb.}/\textrm{in.}^2$ and $I = 121 \textrm{in.}^4$.
+21	s	Suppose that the beam is carrying a uniform load of $100,000$ lb. so that $w = 120,000/120 = 10,000$ and a tension of $T = 10,000$ lb..
+22	s	We calculate from (ref) $\alpha = 2.850 \times 10^{-6}$ and $\beta = 1.425 \times 10^{-6}$.
+23	s	Thus we have the following BVP: $y'' = 2.850 \times 10^{-6} y + 1.425 \times 10^{-6}x(120-x), \qquad y(0) = y(120) = 0.$.
+24	s	First subdivide the interval $[0,120]$ into four equal subintervals.
+25	s	The nodes of this subdivion are $x_0 = 0$, $x_1 = 30$, $x_2 = 60$, \ldots, $x_4 = 120$.
+26	s	We will then let $y_0, y_1, \ldots, y_4$ denote the deflections at the nodes.
+27	s	From the boundary conditions we have immediately: $y_0 = y_4 = 0.$.
+28	s	To determine the deflections at the interior points we will rely on the differential equation.
+29	s	Recall the central difference formula $y''(x_i) \approx \frac{y_{i+1} - 2 y_i + y_{i-1}}{h^2}.$.
+30	s	In this case we have $h = (b-a)/n =(120-0)/4= 30$.
+31	s	Replacing all the variables in the equation (ref) by their discrete versions we get $y_{i+1} - 2 y_i + y_{i-1} = h^2 \alpha y_i + h^2 \beta x_i (L-x_i).$.
+32	s	Substituting in for $\alpha$, $\beta$ and $h$ we obtain: $\begin{split} y_{i+1} - 2 y_i + y_{i-1} &= 900 \times 2.850 \times 10^{-6} y_i + 900 \times 1.425 \times 10^{-6} x_i(120 - x_i) \\ &= 2.565 \times 10^{-3} y_i + 1.2825 \times 10^{-3} x_i(120 - x_i). \end{split}$.
+33	s	This equation makes sense for $i = 1,2,3$.
+34	s	At $x_1 = 30$, the equation becomes: $\begin{split} y_2 - 2y_1 + y_0 &= 2.565 \times 10^{-3} y_1+ 1.2825 \times 10^{-3} \times 30(90)\\ \Leftrightarrow y_2 - 2.002565 y_1 & = 3.46275. \end{split}$.
+35	s	Note that this equation is linear in the unknowns $y_1$ and $y_2$.
+36	s	At $x_2 = 60$ we have: $\begin{split} y_3 - 2 y_2 + y_1 &= .002565 y_2 + 1.2825 \times 10^{-3} \times 60^2\\ \Leftrightarrow y_3 - 2.002565 y_2 + y_1 & = 4.617. \end{split}$.
+37	s	At $x_3 = 90$ we have (since $y_4=0$) $\begin{split} - 2.002565 y_3 + y_2 &= 3.46275. \end{split}$.
+38	s	Thus $(y_1,y_2,y_3)$ is the solution of the linear system: $\left( \begin{array}{ccc|c} -2.002565 & 1 & 0 & 3.46275 \\ 1 & -2.002565 & 1 & 4.617 \\ 0 & 1 & -2.002565 & 3.46275 \end{array} \right).$.
+39	s	We can easily find the solution of this system in Matlab: ⟦A = [ -2.002565 1 0 ; 1 -2.002565 1 ; 0 1 -2.002565] ⏎ b = [ 3.46275 4.617 3.46275 ]' ⏎ y = A\b⟧
+40	s	To graph the solution, we need define the $x$ values and add on the values at the endpoints: ⟦x = 0:30:120 ⏎ y = [0 ; y ; 0] ⏎ plot(x,y,'d')⟧
+41	s	Adding a spline will result in an excellent graph.
+42	s	The exact solution of this BVP is given in (ref).
+43	s	That equation, with the parameter values for the W12x22 I-beam as in the example, is in the program myexactbeam.m.
+44	s	We can plot the true solution on the same graph: ⟦hold on ⏎ myexactbeam⟧
+45	s	Thus our numerical solution is extremely good considering how few subintervals we used and how very large the deflection is.
+46	s	An amusing exercise is to set $T=0$ in the program myexactbeam.m; the program fails because the exact solution is no longer valid.
+47	s	Also try $T=.1$ for which you will observe loss of precision.
+48	s	On the other hand the finite difference method still works when we set $T=0$.
+49	x	Derive the finite difference equations for the BVP (ref) on the same domain ($[0,120]$), but with eight subintervals and solve (using Matlab) as in the example.
+50	x	Plot your result, together on the same plot with the exact solution (ref) from the program myexactbeam.m.
+51	x	By replacing $y''$ and $y'$ with central differences, derive the finite difference equation for the boundary value problem $y'' + y' - y = x\quad\text{on $[0,1]$} \quad\text{with}\quad y(0) = y(1) = 0$ using 5 subintervals.
+52	x	Solve them and plot the solution using Matlab.

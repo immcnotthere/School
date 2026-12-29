@@ -1,0 +1,22 @@
+1	s	\addcontentsline{toc}{chapter}{Review of Part II} \markboth{REVIEW OF PART II}{}
+2	s	Identity matrix: $A I = A$, $I A = A$, and $I \vb = \vb$ \\ Inverse matrix: $A A^{-1} = I$ and $A^{-1} A = I$\\ Norm of a matrix: $\|A\| \equiv \max_{\|\vb\|=1} \|A\vb\|$\\ A matrix may be singular or nonsingular.
+3	s	See Lecture 10.
+4	s	Learn the exact Gaussian Elimination algorithm:\\ Row $j$ $\mapsto$ Row $j$ - (ratio) Row $i$ \\ Gaussian Elimination this way produces LU decomposition\\ Row Pivoting (bigger absolute number on top) \\ Back Substitution
+5	s	$\textrm{cond}(A) \equiv \max \left( \frac{ \|\delta \xb\|/\|\xb\|} { \frac{\|\delta A\|}{\|A\|} + \frac{\|\delta \bb\|}{\|\bb\|} } \right) = \max \left( \frac{\text{Relative error of output}} {\text{Relative error of inputs}} \right).$.
+6	s	A big condition number is bad; in engineering it usually results from poor design.
+7	s	The LU factorization is a by-product of Gaussian Elimination (if done with the correct algorithm).
+8	s	$PA = LU.$.
+9	s	Solving steps:\\ Multiply by P: $\mathbf{d}= P \bb$ \\ Forwardsolve: $L \yb = \mathbf{d}$ \\ Backsolve: $U \xb = \yb$
+10	s	A nonzero vector $\vb$ is an eigenvector and a number $\lambda$ is its eigenvalue if $A \vb = \lambda \vb.$.
+11	s	Characteristic equation: $\det(A - \lambda I) = 0$ \\ Equation of the eigenvector: $(A - \lambda I) \vb = \mathbf{0}$\\ Residual for an approximate eigenvector-eigenvalue pair: $r = \| A \vb - \lambda \vb \|$
+12	s	Occur in conjugate pairs: $\lambda_{1,2} = \alpha \pm i \beta$\\ and eigenvectors must also come in conjugate pairs: $\wb = \ub \pm i \vb$.
+13	s	Eigenvalues are frequencies squared.
+14	s	Eigenvectors represent modes.
+15	s	- Repeatedly multiply $\xb$ by $A$ and divide by the element with the largest absolute value.\\ - The element of largest absolute value converges to largest absolute eigenvalue.\\ - The vector converges to the corresponding eigenvector.\\ - Convergence assured for a real symmetric matrix, but not for an arbitrary matrix, which may not have real eigenvalues at all.
+16	s	- Apply power method to $A^{-1}$.\\ - Use solving rather than the inverse.\\ - If $\lambda$ is an eigenvalue of $A$ then $1/\lambda$ is an eigenvalue for $A^{-1}$.\\ - The eigenvectors for $A$ and $A^{-1}$ are the same.
+17	s	- Symmetric: $A = A'$.\\ - If $A$ is symmetric its eigenvalues are real.\\ - Positive definite: $A\xb \cdot \xb >0$.\\ - If $A$ is positive definite, then its eigenvalues are positive.
+18	s	- Transform $A$ into $H$ the Hessian form of $A$.\\ - Decompose $H$ in $QR$.\\ - Multiply $Q$ and $R$ together in reverse order to form a new $H$.\\ - Repeat\\ - The diagonal of $H$ will converge to the eigenvalues of $A$.
+19	s	`A = [ 1 3 -2 5 ; -1 -1 5 4 ; 0 1 -9 0]` \dotfill Manually enter a matrix. \\ `u = [ 1 2 3 4]'`\\ `A*u `\\ `B = [3 2 1; 7 6 5; 4 3 2]`\\ `B*A` \dotfill multiply $B$ times $A$.\\ `2*A` \dotfill multiply a matrix by a scalar.\\ `A + A` \dotfill add matrices. \\ `A + 3` \dotfill add 3 to every entry of a matrix. \\ `B.*B` \dotfill component-wise multiplication. \\ `B.^3` \dotfill component-wise exponentiation.
+20	s	`I = eye(3)` \dotfill identity matrix\\ `D = ones(5,5)`\\ `O = zeros(10,10)`\\ `C = rand(5,5)` \dotfill random matrix with uniform distribution in $[0,1]$.\\ `C = randn(5,5)` \dotfill random matrix with normal distribution.\\ `hilb(6)`\\ `pascal(5)`
+21	s	`size(C)` \dotfill gives the dimensions ($m \times n$) of $A$.\\ `norm(C)` \dotfill gives the norm of the matrix.\\ `det(C)` \dotfill the determinant of the matrix.\\ `max(C)` \dotfill the maximum of each row.\\ `min(C)` \dotfill the minimum in each row.\\ `sum(C)` \dotfill sums each row.\\ `mean(C)` \dotfill the average of each row.\\ `diag(C)` \dotfill just the diagonal elements. \\ `inv(C)` \dotfill inverse of the matrix.\\ `C'` \dotfill transpose of the matrix.
+22	s	`[L U P] = lu(C)`\\ `[Q R] = qr(C)`\\ `H = hess(C)` \dotfill transform into a Hessian tri-diagonal matrix, which has the same eigenvalues as $A$.

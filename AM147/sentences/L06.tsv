@@ -1,0 +1,47 @@
+1	s	In this lecture we introduce two additional methods to find numerical solutions of the equation $f(x) = 0$.
+2	s	Both of these methods are based on approximating the function by secant lines just as Newton's method was based on approximating the function by tangent lines.
+3	s	The secant method requires two initial approximations $x_0$ and $x_1$, preferably both reasonably close to the solution $x^*$.
+4	s	From $x_0$ and $x_1$ we can determine that the points $(x_0,y_0=f(x_0))$ and $(x_1,y_1=f(x_1))$ both lie on the graph of $f$.
+5	s	Connecting these points gives the (secant) line $y - y_1 = \frac{y_1 - y_0}{x_1 - x_0}(x-x_1) \,.$.
+6	s	Since we want $f(x)=0$, we set $y=0$, solve for $x$, and use that as our next approximation.
+7	s	Repeating this process gives us the iteration $x_{i+1} = x_i - \frac{x_i - x_{i-1}}{y_i - y_{i-1}} y_i$ with $y_i=f(x_i)$.
+8	s	See Figure (ref) for an illustration.
+9	s	The secant method in the case where the root is bracketed.
+10	s	For example, suppose $f(x) = x^4-5$, which has a solution $x^* = \sqrt[4]{5}\approx 1.5$.
+11	s	Choose $x_0=1$ and $x_1 = 2$ as initial approximations.
+12	s	Next we have that $y_0 = f(1) = -4$ and $y_1 = f(2) = 11$.
+13	s	We may then calculate $x_2$ from the formula (ref): $x_2 = 2 - \frac{2-1}{11-(-4)} \, 11 = \frac{19}{15} \approx 1.2666... .$.
+14	s	Pluggin $x_2 = 19/15$ into $f(x)$ we obtain $y_2 = f(19/15) \approx -2.425758...$.
+15	s	In the next step we would use $x_1 = 2$ and $x_2 = 19/15$ in the formula (ref) to find $x_3$ and so on.
+16	s	Below is a program for the secant method (available to download as mysecant.m).
+17	s	Notice that it requires two input guesses $x_0$ and $x_1$, but it does not require the derivative to be input. ⟦mysecant.m⟧
+18	s	The Regula Falsi method is a combination of the secant method and bisection method.
+19	s	As in the bisection method, we have to start with two approximations $a$ and $b$ for which $f(a)$ and $f(b)$ have different signs.
+20	s	As in the secant method, we follow the secant line to get a new approximation, which gives a formula similar to (ref), $x = b - \frac{b - a}{f(b) - f(a)} f(b) \,.$.
+21	s	Then, as in the bisection method, we check the sign of $f(x)$; if it is the same as the sign of $f(a)$ then $x$ becomes the new $a$ and otherwise let $x$ becomes the new $b$.
+22	s	Note that in general either $a\rightarrow x^*$ or $b\rightarrow x^*$ but not both, so $b-a \not\rightarrow 0$.
+23	s	For example, for the function in Figure (ref), $a\rightarrow x^*$ but $b$ would never move.
+24	s	If we can begin with a good choice $x_0$, then Newton's method will converge to $x^*$ rapidly.
+25	s	The secant method is a little slower than Newton's method and the Regula Falsi method is slightly slower than that.
+26	s	However, both are still much faster than the bisection method.
+27	s	If we do not have a good starting point or interval, then the secant method, just like Newton's method, can fail altogether.
+28	s	The Regula Falsi method, just like the bisection method, always works because it keeps the solution inside a definite interval.
+29	s	Although Newton's method converges faster than any other method, there are contexts when it is not convenient, or even impossible.
+30	s	One obvious situation is when it is difficult to calculate a formula for $f'(x)$ even though one knows the formula for $f(x)$.
+31	s	This is often the case when $f(x)$ is not defined explicitly, but implicitly.
+32	s	There are other situations, which are very common in engineering and science, where even a formula for $f(x)$ is not known.
+33	s	This happens when $f(x)$ is the result of experiment or simulation rather than a formula.
+34	s	In such situations, the secant method is usually the best choice.
+35	x	Perform 3 iterations of the secant method on the function $f(x) = x^2-5$, with starting points $x_{-1} = 1$ and $x_0 =3$.
+36	x	(By hand, but use a calculator.)
+37	x	Calculate the errors and percentage errors of $x_1$, $x_2$, and $x_3$.
+38	x	Compare the errors with those in exercise (ref).(ref) and (ref).(ref).
+39	x	Create and graph the function ` g = @(x) log(x)+x.^2 `.
+40	x	In the plot window, use the Tools menu to zoom in on the root (there is only one) to 2 decimal places.
+41	x	From this determine good starting points `a0` and `b0` and use the program mysecant.m to approximate the root $x^*$ to 15 decimal places.
+42	x	Turn in your zoomed-in plot and your approximation.
+43	x	Modify the program mysecant.m to iterate until the absolute value of the residual is less than a given tolerance.
+44	x	(Let `tol` be an input instead of `n`.)
+45	x	Modify the comments appropriately.
+46	x	Test program on the two functions in the exercises above with `tol` $= 10^{-10}$.
+47	x	Turn in the results and the program.

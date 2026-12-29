@@ -1,0 +1,67 @@
+1 g 486
+2 g
+3 g
+4 g
+5 g
+6 g
+7 g
+8 c 486
+9 e 486
+10 g
+11 g
+12 g
+13 g 486
+14 g
+15 g
+16 c 487
+17 g
+18 g
+19 c 491
+20 g 491
+21 c 487 488
+22 c 488
+23 g
+24 g 493 496
+25 e 488
+26 c 490
+27 c 490
+28 e 488
+29 c 489
+30 e 489
+31 e 493
+32 e 493
+33 e 493
+34 e 493
+35 e 493
+36 c 493
+37 c 492
+38 g 496
+39 e 488
+40 c 494 497
+41 c 495
+42 e 494
+43 e 496
+44 e 497 494 | Subtracting −2 times the second row is the same as adding 2 times the second row.
+45 e 493
+46 c 119
+47 c 119
+48 g
+49 c 498
+50 e 119
+51 e 119
+52 c 215
+53 e 215
+54 e 477 326
+55 c 328 | This A has no inverse (its rows depend on each other), so `inv` is especially unreliable here.
+56 c 328
+57 x 487
+58 x 487 76
+59 x 119
+60 x 229
+61 x 229
+62 x
+63 x 488
+64 x 496 493
+65 x 119
+66 x 486
+67 x 486

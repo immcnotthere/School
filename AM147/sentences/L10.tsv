@@ -1,0 +1,54 @@
+1	s	In the last lecture we learned how to solve a linear system using Matlab.
+2	s	Input the following: ⟦A = ones(4,4) ⏎ b = randn(4,1) ⏎ x = A \ b⟧
+3	s	As you will find, there is no solution to the equation $A \xb = \bb$.
+4	s	This unfortunate circumstance is mostly the fault of the matrix, $A$, which is too simple, its columns (and rows) are all the same.
+5	s	Now try ⟦b = ones(4,1) ⏎ x = [ 1 0 0 0]' ⏎ A*x⟧
+6	s	So the system $A \xb = \bb$ does have a solution.
+7	s	Still unfortunately, that is not the only solution.
+8	s	Try ⟦x = [ 0 1 0 0]' ⏎ A*x⟧
+9	s	We see that this $x$ is also a solution.
+10	s	Next try ⟦x = [ -4 5 2.27 -2.27]' ⏎ A*x⟧
+11	s	This $x$ is a solution!
+12	s	It is not hard to see that there are endless possibilities for solutions of this equation.
+13	s	The most basic theoretical fact about linear systems is
+14	s	A linear system $A\xb = \bb$ may have 0, 1, or infinitely many solutions.
+15	s	In most (but not all!) engineering applications we would want to have exactly one solution.
+16	s	The following two theorems tell us exactly when we can and cannot expect this.
+17	s	Suppose $A$ is a square ($n \times n$) matrix.
+18	s	The following are all equivalent:
+19	s	The equation $A\xb = \bb$ has exactly one solution for any $\bb$.
+20	s	$det(A) \ne 0$.
+21	s	$A$ has an inverse.
+22	s	The only solution of $A\xb = \mathbf{0}$ is $\xb = \mathbf{0}$.
+23	s	The columns of $A$ are linearly independent (as vectors).
+24	s	The rows of $A$ are linearly independent.
+25	s	If $A$ has these properties then it is called non-singular.
+26	s	On the other hand, a matrix that does not have these properties is called singular.
+27	s	Suppose $A$ is a square matrix.
+28	s	The following are all equivalent:
+29	s	The equation $A\xb = \bb$ has 0 or $\infty$ many solutions depending on $\bb$.
+30	s	$A$ does not have an inverse.
+31	s	The equation $A\xb = \mathbf{0}$ has solutions other than $\xb = \mathbf{0}$.
+32	s	The columns of $A$ are linearly dependent as vectors.
+33	s	The rows of $A$ are linearly dependent.
+34	s	To see how the two theorems work, define two matrices (type in `A1` then scroll up and modify to make `A2`) : $`A1` = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{array}\right), \qquad `A2` = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 8 \end{array}\right),$ and two vectors: $`b1` = \left(\begin{array}{c} 0 \\ 3 \\ 6 \end{array}\right), \qquad `b2` = \left(\begin{array}{c} 1 \\ 3 \\ 6 \end{array}\right).$.
+35	s	First calculate the determinants of the matrices: ⟦det(A1) ⏎ det(A2)⟧
+36	s	Then attempt to find the inverses: ⟦inv(A1) ⏎ inv(A2)⟧
+37	s	Which matrix is singular and which is non-singular?
+38	s	Finally, attempt to solve all the possible equations $A \xb = \bb$: ⟦x = A1 \ b1 ⏎ x = A1 \ b2 ⏎ x = A2 \ b1 ⏎ x = A2 \ b2⟧
+39	s	As you can see, equations involving the non-singular matrix have one and only one solution, but equation involving a singular matrix are more complicated.
+40	s	Recall that the residual for an approximate solution $x$ of an equation $f(x) =0$ is defined as $r = \|f(x)\|$.
+41	s	It is a measure of how close the equation is to being satisfied.
+42	s	For a linear system of equations we define the residual vector of an approximate solution $\xb$ by $\rb = A \xb - \bb.$.
+43	s	If the solution vector $\xb$ were exactly correct, then $\rb$ would be exactly the zero vector.
+44	s	The size (norm) of $\rb$ is an indication of how close we have come to solving $A \xb = \bb$.
+45	s	We will refer to this number as the scalar residual or just the residual of the approximation solution: $r = \| A \xb - \bb \|.$.
+46	x	By hand, find all the solutions (if any) of the following linear system using the augmented matrix and Gaussian elimination (following exactly the algorithm in the notes): $\begin{split} x_1 + 2 x_2 + 3 x_3 & = 4, \\ 4 x_1 + 5 x_2 + 6 x_3 & = 10, \\ 7 x_1 + 8 x_2 + 9 x_3 & = 14 \,. \end{split}$.
+47	x	Try solving this system in Matlab using the command `x = A \ b`.
+48	x	What happens?
+49	x	Turn in your hand work.
+50	x	Write a well-commented Matlab function program `mysolvecheck` with input a number `n` that makes a random $n \times n$ matrix $A$ and a random vector $\bb$, solves the linear system $A \xb = \bb$, calculates the scalar residual $r = \|A \xb - \bb\|$, and outputs that number as $r$.
+51	x	Write a well-commented Matlab script program that calls `mysolvecheck` 10 times each for $n =$ 5, 10, 20, 40, 80, and 160, then records and averages the results and makes a log-log plot of the average $r$ vs. $n$.
+52	x	Once your program is running correctly, increase the maximum $n$ (by factors of $2$) until the program stops running within 5 minutes.
+53	x	Turn in the plot and the two programs.
+54	x	(Do not print any large random matrices.)

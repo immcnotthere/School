@@ -1,0 +1,75 @@
+1	s	In many of the previous sections we have considered fixed boundary conditions, i.e. $u(0) = a$, $u(L) = b$.
+2	s	We implemented these simply by assigning $u_0^j =a$ and $u_n^j = b$ for all $j$.
+3	s	We also considered variable boundary conditions, such as $u(0,t) = g_1( t)$.
+4	s	For example, we might have $u(0,t) = \sin( t)$ which could represent periodic heating and cooling of the end at $x=0$.
+5	s	A third important type of boundary condition is called the insulated boundary condition.
+6	s	It is so named because it mimics an insulator at the boundary.
+7	s	Physically, the effect of insulation is that no heat flows across the boundary.
+8	s	This means that the temperature gradient is zero, which implies that we should require the mathematical boundary condition $u'(L) = 0$.
+9	s	To use it in a program, we must replace $u'(L) = 0$ by a discrete version.
+10	s	Recall that in our discrete equations we usually have $L = x_n$.
+11	s	Recall from the section on numerical derivatives, that there are three different ways to replace a derivative by a difference equation, left, right and central differences.
+12	s	The three of them at $x_n$ would be $u'(x_n) \approx \frac{u_n - u_{n-1}}{h} \approx \frac{u_{n+1} - u_n}{h} \approx \frac{u_{n+1} - u_{n-1}}{2 h}.$.
+13	s	If $x_n$ is the last node of our grid, then it is clear that we cannot use the right or central difference, but are stuck with the first of these.
+14	s	Setting that expression to zero implies $u_n = u_{n-1}.$.
+15	s	This restriction can be easily implemented in a program simply by putting a statement `u(n+1)=u(n)` inside the loop that updates values of the profile.
+16	s	However, since this method replaces $u'(L) =0$ by an expression that is only accurate to first order, it is not very accurate and is usually avoided.
+17	s	Instead we want to use the most accurate version, the central difference.
+18	s	For that we should have $u'(L) = u'(x_n) = \frac{u_{n+1} - u_{n-1}}{2h} = 0.$. or simply $u_{n+1} = u_{n-1}.$.
+19	s	However, $u_{n+1}$ would represent $u(x_{n+1})$ and $x_{n+1}$ would be $L+h$, which is outside the domain.
+20	s	This, however, is not an obstacle in a program.
+21	s	We can simply extend the grid to one more node, $x_{n+1}$, and let $u_{n+1}$ always equal $u_{n-1}$ by copying $u_{n-1}$ into $u_{n+1}$ whenever $u_{n-1}$ changes.
+22	s	The point $x_{n+1}$ is "fictional", but a computer does not know the difference between fiction and reality!
+23	s	This idea is carried out in the calculations of the next section and illustrated in Figure (ref).
+24	s	Illustation of an insulated boundary condition using a fictional point $x_{n+1}$ with $u_{n+1}=u_{n-1}$.
+25	s	A way to think of an insulated boundary that makes sense of the point $L+h$ is to think of two bars joined end to end, where you let the second bar be mirror image of the first bar.
+26	s	If you do this, then no heat will flow across the joint, which is exactly the same effect as insulating.
+27	s	Another practical way to implement an insulated boundary is to let the grid points straddle the boundary.
+28	s	For example suppose we want to impose insulated boundary at the left end of a bar, i.e. $u'(0) =0$, then you could let the first two grid points be at $x_0 = -h/2$ and $x_1 = h/2$.
+29	s	Then you can let $u_0 = u_1.$.
+30	s	This will again force the central difference at $x=0$ to be $0$.
+31	s	Consider the BVP $u_{xx} = -1\quad\text{with}\quad u(0) = 5\quad\text{and}\quad u'(1) = 0.$.
+32	s	This represents the steady state temperature of a bar with a uniformly applied heat source, with one end held at a fixed temperature and the other end insulated.
+33	s	If we use 4 equally spaced intervals, then $m=4\quad\text{and}\quad L=1 \quad \Rightarrow \quad h = \frac{L}{m} = \frac{1}{4},$ and $x_0 = 0,\, x_1 = .25,\, x_2 = .5,\, x_3 = .75,\, x_4 = 1,\, \text{ and } x_5 = 1.25.$.
+34	s	The point $x_5 = 1.25$ is outside the region and thus fictional.
+35	s	The boundary condition at $x_0 = 0$ is implemented as $u_0 = 5.$.
+36	s	For the insulated condition, we will require $u_5 = u_3.$.
+37	s	This makes the central difference for $u'(x_4)$ be zero.
+38	s	We can write the differential equation as a difference equation $\frac{u_{i-1} -2 u_i + u_{i+1}}{h^2} = -1$ or $u_{i-1} -2 u_i + u_{i+1} = -0.0625, \quad i = 1,2,3,4.$.
+39	s	For $i = 1$, recalling that $u_0 = 5$, we have $5 - 2 u_1 + u_2 = -.0625 \quad \textrm{ or } \quad - 2 u_1 + u_2 = -5.0625.$.
+40	s	For $i=2$ and $i=3$ we have $u_1 - 2 u_2 + u_3 = -.0625 \quad \textrm{ and } \quad u_2 -2 u_3 + u_4 = -.0625.$.
+41	s	For $i=4$ we have $u_3 - 2 u_4 + u_5 = -.0625\,.$.
+42	s	Note that we now have 5 unknowns in our problem: $u_1, \ldots, u_5$.
+43	s	However, from the boundary condition $u_5 = u_3$ and so we can eliminate $u_5$ from our $i=4$ equation and write $2 u_3 - 2 u_4 = -.0625\,.$.
+44	s	Summarizing, we can put the unknown quantities in a vector $\ub = (u_1,u_2,u_3,u_4)'$ and write the equations as a matrix equation $A \ub = \bb$ where $A = \left( \begin{array}{cccc} -2 & 1 & 0 & 0 \\ 1 & -2 & 1 & 0 \\ 0 & 1 & -2 & 1 \\ 0 & 0 & 2 & -2 \end{array} \right)$ and $\bb = (-5.0625, -.0625, -.0625, -.0625)'$.
+45	s	Solve this system and plot the results: ⟦u = A\b ⏎ u = [5 ; u] ⏎ x = 0:.25:1 ⏎ plot(x,u,'d')⟧
+46	s	Then interpolate with a spline.
+47	s	The exact solution of this BVP is: $U(x) = 5 + x - .5 x^2.$.
+48	s	Use ` hold on ` and plot this function on the same graph to compare: ⟦xx = 0:.01:1; ⏎ uu = 5 + xx - .5*xx.^2; ⏎ hold on ⏎ plot(xx,uu,'r')⟧
+49	s	You should see that our approximate solution is almost perfect!
+50	s	To implement the insulated boundary condition in an explicit difference equation with time, we need to copy values from inside the region to fictional points just outside the region.
+51	s	Note that you copy the new value from inside the region to the false point during each time step, i.e. inside the loop, but after the values are updated at the real points.
+52	s	See Figure (ref) for an illustration.
+53	s	Illustration of information flow for the explicit method near the right boundary at $x=L$.
+54	s	The top figure shows a fixed boundary condition, where $u_{m,j}$ is set to be $g_2(t_j)$.
+55	s	The bottom figure shows an insulating boundary condition.
+56	s	Now $u_{m,j}$ is updated in the same way as the general $u_{i,j}$ and an additional entry $u_{m+1,j}$ is used with its value set by copying $u_{m-1,j}$.
+57	s	The steady state temperature $u(r)$ (given in polar coordinates) of a disk subjected to a radially symmetric heat load $g(r)$ and cooled by conduction to the rim of the disk and radiation to its environment is determined by the boundary value problem $\frac{\partial^2 u}{\partial r^2}+ \frac{1}{r} \frac{\partial u}{\partial r} = d (u^4 - u_b^4) - g(r) \quad\text{with}\quad u(R) = u_R \quad\text{and}\quad u'(0) = 0.$.
+58	s	Here $u_b$ is the (fixed) background temperature and $u_R$ is the (fixed) temperature at the rim of the disk.
+59	s	The program myheatdisk.m implements these equations for parameter values $R = 5$, $d = .1$, $u_R = u_b = 10$ and $g(r) = (r-5)^2$.
+60	s	Notice that the equations have a singularity (discontinuity) at $r=0$.
+61	s	How does the program avoid this problem?
+62	s	How does the program implement $u_R=10$ and $u'(0) = 0$?
+63	s	Run the program.
+64	x	Redo the calculations for the BVP (ref) except do not include the fictional point $x_5$.
+65	x	Instead, let $x_4$ be the last point and impose the insulated boundary by requiring $u_4 = u_3$.
+66	x	(Keep $m=4$ and $h=1/4$.
+67	x	Your system of equations should be $3 \times 3$.)
+68	x	Compare this solution with the true solution and the better approximation in the lecture.
+69	x	Illustrate this comparison on a single plot.
+70	x	Modify the program myheat.m to have an insulated boundary at $x=L$ (rather than $u(L,t) = g_2(t)$).
+71	x	You will need to change the domain to: `x = 0:h:L+h`, change the dimensions of all the other objects to fit this domain and implement the insulation (copy) step inside the loop (see the section `Insulated boundary conditions in time-dependent problems' and the figure).
+72	x	Run the program with $L = 2\pi$, $T=20$, $c = .6$, $g_1(t) = \sin(t)$ and $f(x) = -\sin(x/4)$.
+73	x	Set $m=20$ and experiment with $n$.
+74	x	Get a plot when the program is stable.
+75	x	Turn in your program and plot.

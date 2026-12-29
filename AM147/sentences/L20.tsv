@@ -1,0 +1,98 @@
+1	s	Suppose we have $n$ data points $\{(x_i,y_i)\}_{i=1}^n$.
+2	s	In the previous section we learned about interpolation, where the fitting function $f(x)$ is required to satisfy $y_i=f(x_i)$ for $i=1,\dots,n$.
+3	s	Very often data has a significant amount of noise, so it makes more sense to only ask for $y_i\approx f(x_i)$.
+4	s	The least squares fitting method produces such an $f$.
+5	s	The next illustration shows the effects noise can have and how least squares is used.
+6	s	Suppose you are interested in the time it takes to travel on a certain section of highway for the sake of planning.
+7	s	According to theory, assuming up to a moderate amount of traffic, the time should be approximately $T(x) = ax + b$ where $b$ is the travel time when there is no other traffic and $x$ is the current number of cars on the road (in hundreds).
+8	s	To determine the coefficients $a$ and $b$ you could run several experiments which consist of driving the highway at different times of day and also estimating the number of cars on the road using a counter.
+9	s	Of course both of these measurements will contain noise, i.e. random fluctuations.
+10	s	We could simulate such data in Matlab as follows: ⟦x = 1:.1:6; ⏎ T = .1*x + 1; ⏎ Tn = T + .1*randn(size(x)); ⏎ plot(x,Tn,'.')⟧
+11	s	The data should look like it lies on a line, but with noise.
+12	s	Click on the `Tools` button and choose `Basic fitting`.
+13	s	Then choose a `linear` fit.
+14	s	The resulting line should go through the data in what looks like a very reasonable way.
+15	s	Click on `show equations`.
+16	s	Compare the equation with $T(x) = .1 x + 1$.
+17	s	The coefficients should be pretty close considering the amount of noise in the plot.
+18	s	Next, try to fit the data with a spline.
+19	s	The result should be ugly.
+20	s	We can see from this example that splines are not suited to noisy data.
+21	s	How does Matlab obtain a very nice line to approximate noisy data?
+22	s	The answer is a very standard numerical/statistical method known as least squares.
+23	s	The least squares method requires you to first select what type of $f$ to consider (sometimes called a model) and what parameters it depends on.
+24	s	For example, you might choose $f(x) = a_1 \exp({a_2 x})+a_0 \quad\text{or}\quad f(x) = a_2 x^2 + a_1 x +a_0\,.$.
+25	s	Given data $\{(x_i,y_i)\}_{i=1}^n$, we can then determine the error at each point as $e_i = y_i - f(x_i)$.
+26	s	To make $f$ reasonable, we wish to simultaneously minimize all the errors $\{e_1,e_2, \ldots, e_n\}$.
+27	s	There are many possible ways one could go about this, but the standard one is to try to minimize the sum of the squares of the errors.
+28	s	That is, we denote by $\mathcal{E}$ the sum of the squares $\mathcal{E} = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n \left( y_i - f(x_i) \right)^2 \,.$.
+29	s	Since $f$ depends on some parameters, $\mathcal{E}$ is a function of those parameters.
+30	s	To minimize $\mathcal{E}$, we can compute the partial derivatives of it with respect to each of the parameters, set the results equal to zero, and solve the resulting system of equations.
+31	s	If we choose $f$ to depend linearly on the parameters, then the resulting system of equations will be a linear system, which is easy to solve.
+32	s	This does not mean we have to choose $f$ to be a line.
+33	s	For example, the function $f(x) = a_2 x^2 + a_1 x +a_0$ is a quadratic in $x$, but depends linearly on each of $a_2$, $a_1$, and $a_0$.
+34	s	To illustrate the linear least squares process, we will go through it using this quadratic $f$.
+35	s	The error is $\mathcal{E}(a_0,a_1,a_2) =\sum_{i=1}^n \left( y_i - (a_2 x_i^2 + a_1 x_i +a_0) \right)^2 \,,$ which has partial derivatives $\frac{ \partial \mathcal{E}}{\partial a_0} & = -2 \sum_{i=1}^n \left( y_i - (a_2 x_i^2 + a_1 x_i +a_0) \right)\,,\\ \frac{ \partial \mathcal{E}}{\partial a_1} & = -2 \sum_{i=1}^n \left( y_i - (a_2 x_i^2 + a_1 x_i +a_0) \right)x_i\,,\quad\text{and}\\ \frac{ \partial \mathcal{E}}{\partial a_2} & = -2 \sum_{i=1}^n \left( y_i - (a_2 x_i^2 + a_1 x_i +a_0) \right)x_i^2 \,.$.
+36	s	Setting these equal to zero and rearranging yields the linear system $\begin{pmatrix} \displaystyle\sum_{i=1}^n 1 & \displaystyle\sum_{i=1}^n x_i & \displaystyle\sum_{i=1}^n x_i^2\\ \displaystyle\sum_{i=1}^n x_i & \displaystyle\sum_{i=1}^n x_i^2& \displaystyle\sum_{i=1}^n x_i^3\\ \displaystyle\sum_{i=1}^n x_i^2& \displaystyle\sum_{i=1}^n x_i^3& \displaystyle\sum_{i=1}^n x_i^4\\ \end{pmatrix} \begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix} = \begin{pmatrix} \displaystyle\sum_{i=1}^n y_i \\ \displaystyle\sum_{i=1}^n y_ix_i \\ \displaystyle\sum_{i=1}^n y_i x_i^2 \end{pmatrix} \,.$.
+37	s	The entries in the matrix are determined from simple formulas using the data.
+38	s	Since this is a linear system, it is easily solved.
+39	s	The process is quick and easily automated, which is one reason it is very standard.
+40	s	Matlab's basic fitting tool uses this process to obtain a $d$ degree polynomial fit whenever the number of data points is more than $d+1$.
+41	s	\hide{ Consider in the previous example that we wish to fit a line to a lot of data that does not exactly lie on a line.
+42	s	For the equation of the line we have only two free coefficients, but we have many data points.
+43	s	We can not possibly make the line go through every data point, we can only wish for it to come reasonably close to as many data points as possible.
+44	s	Thus, our line must have an error with respect to each data point.
+45	s	If $\ell(x)$ is our line and $\{(x_i,y_i)\}$ are the data, then $e_i = y_i - \ell(x_i)$ is the error of $\ell$ with respect to each $(x_i,y_i)$.
+46	s	To make $\ell(x)$ reasonable, we wish to simultaneously minimize all the errors: $\{e_1,e_2, \ldots, e_n\}$.
+47	s	There are many possible ways one could go about this, but the standard one is to try to minimize the sum of the squares of the errors.
+48	s	That is, we denote by $\mathcal{E}$ the sum of the squares: $\mathcal{E} = \sum_{i=1}^n \left( y_i - \ell(x_i) \right)^2 = \sum_{i=1}^n \left( y_i - a x_i - b \right)^2 .$.
+49	s	In the above expression $x_i$ and $y_i$ are given, but we are free to choose $a$ and $b$, so we can think of $\mathcal{E}$ as a function of $a$ and $b$, i.e. $\mathcal{E}(a,b)$.
+50	s	In calculus, when one wishes to find a minimum value of a function of two variables, we set the partial derivatives equal to zero: $\begin{split} \frac{ \partial \mathcal{E}}{\partial a} & = -2 \sum_{i=1}^n \left( y_i - a x_i -b \right) x_i = 0 \\ \frac{ \partial \mathcal{E}}{\partial b} & = -2 \sum_{i=1}^n \left( y_i - a x_i -b \right) = 0 . \end{split}$.
+51	s	We can simplify these equations to obtain $\begin{split} \left( \sum_{i=1}^n x_i^2 \right) a + \left( \sum_{i=1}^n x_i \right) b &= \sum_{i=1}^n x_i y_i \quad\text{and}\\ \left( \sum_{i=1}^n x_i \right) a + n b &= \sum_{i=1}^n y_i . \end{split}$.
+52	s	Thus, the whole problem reduces to a 2 by 2 linear system to find the coefficients $a$ and $b$.
+53	s	The entries in the matrix are determined from simple formulas using the data.
+54	s	The process is quick and easily automated, which is one reason it is very standard.
+55	s	We could use the same process to obtain a quadratic or higher polynomial fit to data.
+56	s	If we try to fit an $n$ degree polynomial, the software has to solve an $n \times n$ linear system, which is easily done. }
+57	s	Drag due to air resistance is proportional to the square of the velocity, i.e. $d= kv^2$.
+58	s	In a wind tunnel experiment the velocity $v$ can be varied by setting the speed of the fan and the drag can be measured directly (it is the force on the object).
+59	s	In this and every experiment some random noise will occur.
+60	s	The following sequence of commands replicates the data one might receive from a wind tunnel: ⟦v = 0:1:60; ⏎ d = .1234*v.^2; ⏎ dn = d + .4*v.*randn(size(v)); ⏎ plot(v,dn,'*')⟧
+61	s	The plot should look like a quadratic, but with some noise.
+62	s	Using the tools menu, add a quadratic fit and enable the "show equations" option.
+63	s	What is the coefficient of $x^2$?
+64	s	How close is it to $0.1234$?
+65	s	Note that whenever you select a polynomial in Matlab with a degree less than $n-1$ Matlab will produce a least squares fit.
+66	s	You will notice that the quadratic fit includes both a constant and linear term.
+67	s	We know from the physical situation that these should not be there; they are remnants of noise and the fitting process.
+68	s	Since we know the curve should be $k v^2$, we can do better by employing that knowledge.
+69	s	For instance, we know that the graph of $d$ versus $v^2$ should be a straight line.
+70	s	We can produce this easily: ⟦z = v.^2; ⏎ plot(z,dn,'*')⟧
+71	s	By changing the independent variable from $v$ to $z=v^2$ we produced a plot that looks like a line with noise.
+72	s	Add a linear fit.
+73	s	What is the linear coefficient?
+74	s	This should be closer to $0.1234$ than using a quadratic fit.
+75	s	The second fit still has a constant term, which we know should not be there.
+76	s	If there was no noise, then at every data point we would have $k = d/v^2$.
+77	s	We can express this as a linear system `z'*k = dn'`, which is badly overdetermined since there are more equations than unknowns.
+78	s	Since there is noise, each point will give a different estimate for $k$.
+79	s	In other words, the overdetermined linear system is also inconsistent.
+80	s	When Matlab encounters such systems, it automatically gives a least squares solution of the matrix problem, i.e. one that minimizes the sum of the squared errors, which is exactly what we want.
+81	s	To get the least squares estimate for $k$, do ⟦k = z'\dn'⟧
+82	s	This will produce a number close to .1234.
+83	s	Note that this is an application where we have physical knowledge.
+84	s	In this situation extrapolation would be meaningful.
+85	s	For instance we could use the plot to find the predicted drag at 80 mph.
+86	x	Find two tables of data in an engineering textbook or engineering website.
+87	x	Plot each (with `'*'` at data points) and decide if the data is best represented by a polynomial interpolant, spline interpolant, or least squares fit polynomial.
+88	x	Label the axes and include a title.
+89	x	Turn in the best plot of each.
+90	x	Indicate the source and meaning of the data.
+91	x	The following table contains information from a chemistry experiment in which the concentration of a product was measured at one minute intervals:
+92	x	Time & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline Concentration & 3.033 & 3.306 & 3.672 & 3.929 & 4.123 & 4.282 & 4.399 & 4.527
+93	x	Plot this data.
+94	x	Suppose it is known that this chemical reaction should follow the law: $c = a - b \exp(-0.2 t)$.
+95	x	Following the example in the notes about the drag coefficients, change one of the variables so that the law is a linear function.
+96	x	Then plot the new variables and use the linear fit option to estimate $a$ and $b$.
+97	x	What will be the eventual concentration?
+98	x	Finally, plot the graph of $a - b \exp(-0.2 t)$ on the interval [0,15] (as a solid curve), along with the data from the table (using `'*'`).

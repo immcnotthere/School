@@ -1,0 +1,48 @@
+1	s	In the previous lecture we considered only integrals over rectangular regions.
+2	s	In practice, regions of interest are rarely rectangles and so in this lecture we consider two strategies for evaluating integrals over other regions.
+3	s	Calculus tells us that if the region can be described by simple functions, then we might be able to use iterated integrals.
+4	s	For instance, suppose that $R$ is the region inside of a circle of radius $2$.
+5	s	Since the boundary of that circle is given by $x^2 + y^2 = 2^2$, we could express the integral of $f(x,y)$ on this region by: $\int_{-2}^2 \int_{-\sqrt{4-x^2}}^{ \sqrt{4-x^2}} f(x,y) \, dy dx.$.
+6	s	Of course this integral may be complicated, even if $f(x,y)$ is simple.
+7	s	If $f(x,y) = x^2 y^2$, then $\begin{split} \int_{-2}^2 \int_{-\sqrt{4-x^2}}^{ \sqrt{4-x^2}} x^2 y^2 \, dy dx &= \int_{-2}^2 \left. x^2 \frac{y^3}{3} \right|_{-\sqrt{4-x^2}}^{ \sqrt{4-x^2}} \, dx \\ &= \frac{2}{3} \int_{-2}^2 x^2 (4 - x^2)^\frac{3}{2} \, dx. \end{split}$.
+8	s	At this point we would need to do a trig substitution to find the value of the integral.
+9	s	One strategy is to redefine the function so that it is zero outside the region of interest, then integrate over a rectangle that includes the region.
+10	s	For example, suppose we need to approximate the value of $I = \iint_T \sin^3 (xy) \, dx \, dy$ where $T$ is the triangle with corners at $(0,0)$, $(1,0)$ and $(0,2)$.
+11	s	Then we could let $R$ be the rectangle $[0,1] \times [0,2]$ which contains the triangle $T$.
+12	s	Notice that the hypotenuse of the triangle has the equation $2x + y = 2$.
+13	s	Then make $f(x) = \sin^3 (xy)$ if $2x +y \le 2$ and $f(x) = 0$ if $2x+y > 2$.
+14	s	In Matlab we can make this function with the command ⟦f = @(x,y) sin(x.*y).^3.*(2*x + y <= 2)⟧
+15	s	In this command `<=` is a logical\/ command.
+16	s	The term in parentheses is then a logical statement\/ and is given the value 1 if the statement is true and 0 if it is false.
+17	s	We can then integrate the modified `f` on $[0,1] \times [0,2]$ using the command ⟦I = integral2(f,0,1,0,2)⟧
+18	s	As another example, suppose we need to integrate the function $f(x,y) = 10+(x-1)(y-2)$ inside the circle of radius 2 centered at $(1,2)$.
+19	s	The equation for this circle is $(x-1)^2 + (y-2)^2 = 4$.
+20	s	Note that the inside of the circle is $(x-1)^2 + (y-2)^2 \le 4$ and that the circle is contained in the rectangle $[-1,3] \times [0,4]$.
+21	s	Thus we can create the right function, plot it, and integrate it by ⟦f = @(x,y) (10+(x-1).*(y-2)).*((x-1).^2 + (y-2).^2 <= 4) ⏎ [X Y] = meshgrid(-4:0.01:4,-3:0.01:5); ⏎ Z = f(X,Y); ⏎ mesh(X,Y,Z) ⏎ I = integral2(f,-1,3,0,4)⟧
+22	s	The second approach to integrating over non-rectangular regions is based on subdividing the region into triangles.
+23	s	Such a subdivision is called a triangulation.
+24	s	On regions where the boundary consists of line segments, this can be done exactly.
+25	s	Even on regions where the boundary contains curves, this can be done approximately.
+26	s	This is a very important idea for several reasons, the most important of which is that the finite elements method is based on it.
+27	s	Another reason this is important is that often the values of $f$ are not given by a formula, but from data.
+28	s	For example, suppose you are surveying on a construction site and you want to know how much fill will be needed to bring the level up to the plan.
+29	s	You would proceed by taking elevations at numerous points across the site.
+30	s	However, if the site is irregularly shaped or if there are obstacles on the site, then you cannot make these measurements on an exact rectangular grid.
+31	s	In this case, you can use triangles by connecting your points with triangles.
+32	s	Many software packages will even choose the triangles for you (Matlab will do it using the command `delaunay`).
+33	s	The basic idea of integrals based on triangles is exactly the same as that for rectangles; the integral is approximated by a sum where each term is a value times an area $I \approx \sum_{i=1}^n f(x^*_i) A_i \,,$ where $n$ is the number of triangles, $A_i$ is the area of the triangle and $x^*$ a point in the triangle.
+34	s	However, rather than considering the value of $f$ at just one point people often consider an average of values at several points.
+35	s	The most convenient of these is of course the corner points.
+36	s	We can represent this sum by $T_n = \sum_{i=1}^n \bar{f}_i A_i \,,$ where $\bar{f}$ is the average of $f$ at the corners.
+37	s	If the triangle has vertices $(x_1,y_1)$, $(x_2,y_2)$ and $(x_3,y_3)$, the formula for area is $A = \frac{1}{2}\left| \text{det}\left( \begin{array}{ccc} x_1 &x_2 &x_3\\ y_1 &y_2 &y_3\\ 1 &1 &1\\ \end{array} \right) \right| .$.
+38	s	The function mythreecorners.m below implements this method. ⟦mythreecorners.m⟧
+39	s	Another idea would be to use the center point (centroid) of each triangle.
+40	s	If the triangle has vertices $(x_1,y_1)$, $(x_2,y_2)$ and $(x_3,y_3)$, then the centroid is given by the simple formulas $\bar{x} = \frac{x_1 + x_2 + x_3}{3} \quad\text{and}\quad \bar{y} = \frac{y_1 + y_2 + y_3}{3}.$.
+41	x	Download the program mywasher.m.
+42	x	Plot $f(x,y) = \frac{x+y}{x^2+y^2}$ on the region produced by mywasher.m and use the program mythreecorners.m to calculate the integral of $f$ on the washer.
+43	x	Is this accurate?
+44	x	How do you know?
+45	x	Download the program mywedge.m.
+46	x	Plot $g(x,y) = \sin(x) + \sqrt{y}$ on the region produced by mywedge.m use mythreecorners.m to calculate the integral of $g$ on this wedge.
+47	x	Modify the program mythreecorners.m to a new program `mycenters.m` that does the centerpoint method for triangles.
+48	x	Run the program on the region produced by mywasher.m with the function $f(x,y) = \frac{x+y}{x^2+y^2}$ and on the region produced by mywedge.m with the function $g(x,y) = \sin(x) + \sqrt{y}$.

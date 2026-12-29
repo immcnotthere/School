@@ -1,0 +1,69 @@
+1	s	You should review the vector operations in Lecture (ref).
+2	s	Recall how to multiply a matrix $A$ times a vector $\vb$: $A \vb = \left( \begin{array}{cc} 1 & 2 \\ 3 & 4 \\ \end{array} \right) \left( \begin{array}{c} -1 \\ 2 \\ \end{array} \right) = \left( \begin{array}{c} 1 \cdot (-1) + 2 \cdot 2 \\ 3 \cdot (-1) + 4 \cdot 2 \\ \end{array} \right) = \left( \begin{array}{c} 3 \\ 5 \\ \end{array} \right).$.
+3	s	This is a special case of matrix multiplication.
+4	s	To multiply two matrices, $A$ and $B$ you proceed as follows: $A B = \left( \begin{array}{cc} 1 & 2 \\ 3 & 4 \\ \end{array} \right) \left( \begin{array}{cc} -1 & -2 \\ 2 & 1\\ \end{array} \right) = \left( \begin{array}{cc} -1 + 4 & -2 + 2 \\ -3 + 8 & -6 + 4 \\ \end{array} \right) = \left( \begin{array}{cc} 3 & 0 \\ 5 & -2 \\ \end{array} \right).$.
+5	s	Here both $A$ and $B$ are $2 \times 2$ matrices.
+6	s	Matrices can be multiplied together in this way provided that the number of columns of $A$ match the number of rows of $B$.
+7	s	We always list the size of a matrix by rows, then columns, so a $3 \times 5$ matrix would have 3 rows and 5 columns.
+8	s	So, if $A$ is $m \times n$ and $B$ is $p \times q$, then we can multiply $AB$ if and only if $n = p$.
+9	s	A column vector can be thought of as a $p \times 1$ matrix and a row vector as a $1 \times q$ matrix.
+10	s	Unless otherwise specified we will assume a vector $\vb$ to be a column vector and so $A\vb$ makes sense as long as the number of columns of $A$ matches the number of entries in $\vb$.
+11	s	Printing matrices on the screen takes up a lot of space, so you may want to use ⟦format compact⟧
+12	s	Enter a matrix into Matlab either as ⟦A = [ 1 3 -2 5 ; -1 -1 5 4 ; 0 1 -9 0]⟧ or ⟦A = [1,3,-2,5; -1,-1,5,4; 0,1,-9,0]⟧
+13	s	Also enter a vector $\ub$: ⟦u = [ 1 2 3 4]'⟧
+14	s	To multiply a matrix times a vector $A\mathbf{u}$ use `*`: ⟦A*u⟧
+15	s	Since $A$ is 3 by 4 and $\ub$ is 4 by 1 this multiplication is valid and the result is a 3 by 1 vector.
+16	s	Now enter another matrix $B$ using ⟦B = [3 2 1; 7 6 5; 4 3 2]⟧
+17	s	You can multiply $B$ times $A$ with ⟦B*A⟧ but $A$ times $B$ is not defined and ⟦A*B⟧ will result in an error message.
+18	s	You can multiply a matrix by a scalar: ⟦2*A⟧
+19	s	Adding matrices $A + A$ will give the same result: ⟦A + A⟧
+20	s	You can even add a number to a matrix: ⟦A + 3 % add 3 to every entry of A⟧
+21	s	Just as for vectors, adding a ``.`' before ``*`', ``/`', or ``^`' produces entry-wise multiplication, division and exponentiation.
+22	s	If you enter ⟦B*B⟧ the result will be $BB$, i.e. matrix multiplication of $B$ times itself.
+23	s	But, if you enter ⟦B.*B⟧ the entries of the resulting matrix will contain the squares of the same entries of $B$.
+24	s	Similarly if you want $B$ multiplied by itself 3 times then enter ⟦B^3⟧ but, if you want to cube all the entries of B then enter ⟦B.^3⟧
+25	s	Note that `B*B` and `B^3` only make sense if $B$ is square, but `B.*B` and `B.^3` make sense for any size matrix.
+26	s	The $n \times n$ identity matrix is a square matrix with ones on the diagonal and zeros everywhere else.
+27	s	It is called the identity because it plays the same role that $1$ plays in multiplication, i.e. $A I = A, \qquad I A = A, \qquad I \vb = \vb$ for any matrix $A$ or vector $\vb$ where the sizes match.
+28	s	An identity matrix in Matlab is produced by the command ⟦I = eye(3)⟧
+29	s	A square matrix $A$ can have an inverse which is denoted by $A^{-1}$.
+30	s	The definition of the inverse is that $A A^{-1} = I \qquad \text{and} \qquad A^{-1} A = I.$.
+31	s	In theory an inverse is very important, because if you have an equation $A \xb = \bb$ where $A$ and $\bb$ are known and $\xb$ is unknown (as we will see, such problems are very common and important) then the theoretical solution is $\xb = A^{-1} \bb.$.
+32	s	We will see later that this is not a practical way to solve an equation, and $A^{-1}$ is only important for the purpose of derivations.
+33	s	In Matlab we can calculate a matrix's inverse very conveniently: ⟦C = randn(5,5) ⏎ inv(C)⟧
+34	s	However, not all square matrices have inverses: ⟦D = ones(5,5) ⏎ inv(D)⟧
+35	s	For a vector, the "norm" means the same thing as the length (geometrically, not the number of entries).
+36	s	Another way to think of it is how far the vector is from being the zero vector.
+37	s	We want to measure a matrix in much the same way and the norm is such a quantity.
+38	s	The usual definition of the norm of a matrix is
+39	s	Suppose $A$ is a $m \times n$ matrix.
+40	s	The norm of $A$ is $\|A\| \equiv \max_{\|\vb\|=1} \|A\vb\|.$.
+41	s	The maximum in the definition is taken over all vectors with length $1$ (unit vectors), so the definition means the largest factor that the matrix stretches (or shrinks) a unit vector.
+42	s	This definition seems cumbersome at first, but it turns out to be the best one.
+43	s	For example, with this definition we have the following inequality for any vector $\vb$: $\|A\vb\| \le \|A\| \|\vb\|.$.
+44	s	In Matlab the norm of a matrix is obtained by the command ⟦norm(A)⟧
+45	s	For instance the norm of an identity matrix is $1$: ⟦norm(eye(100))⟧ and the norm of a zero matrix is $0$: ⟦norm(zeros(50,50))⟧
+46	s	For a matrix the norm defined above and calculated by Matlab is not the square root of the sum of the square of its entries.
+47	s	That quantity is called the Froebenius norm, which is also sometimes useful, but we will not need it.
+48	s	`C = rand(5,5)` \dotfill random matrix with uniform distribution in $[0,1]$.\\ `size(C)` \dotfill gives the dimensions ($m\times n$) of $C$.\\ `det(C)` \dotfill the determinant of the matrix.\\ `max(C)` \dotfill the maximum of each column.\\ `min(C)` \dotfill the minimum in each column.\\ `sum(C)` \dotfill sums each column.\\ `mean(C)` \dotfill the average of each column.\\ `diag(C)` \dotfill just the diagonal elements.\\ `C'` \dotfill tranpose the matrix.
+49	s	In addition to `ones`, `eye`, `zeros`, `rand` and `randn`, Matlab has several other commands that automatically produce special matrices:
+50	s	\\ `hilb(6)`\\ `pascal(5)`
+51	x	Enter the matrix $A$ by ⟦A = [3 2 1; 6 5 4; 9 8 7]⟧ and also the matrix $B = \left[ {\begin{array}{rrr} 7 & 8 & 9 \\ 4 & 5 & 6 \\ 1 & 2 & 3 \end{array}} \right]\,.$.
+52	x	Find (a) `A*A`, (b) `A^2`, (c) `A.^2`, (d) `A.*B`, (e) `A*B`.
+53	x	Turn in the output.
+54	x	By hand, calculate $A \vb$, $AB$, and $BA$ for: $A = \left( \begin{array}{ccc} 2 & 4 & -1 \\ -2 & 1 & 9 \\ -1 & -1 & 0 \\ \end{array} \right), \quad B = \left( \begin{array}{ccc} 0 & -1 & -1 \\ 1 & 0 & 2 \\ -1 & -2 & 0 \\ \end{array} \right), \quad \vb = \left( \begin{array}{c} 3 \\ 1 \\ -1 \\ \end{array} \right).$.
+55	x	Check the results using Matlab.
+56	x	Think about how fast computers are.
+57	x	Turn in your hand work.
+58	x	Write a well-commented Matlab function program `myinvcheck` that
+59	x	makes a $n \times n$ random matrix (normally distributed, `A = randn(n,n)`),
+60	x	calculates its inverse (`B = inv(A)`),
+61	x	multiplies the two back together,
+62	x	calculates the residual (difference between $AB$ and `eye(n)`), and
+63	x	returns the scalar residual (norm of the difference).
+64	x	Turn in your program.
+65	x	Write a well-commented Matlab script program `myinvcheckplot` that calls `myinvcheck` for $n=10,20,40,\ldots,2^i10$ for $i$ as large as possible, records the results of each trial, and plots the scalar residual versus `n` using a log plot.
+66	x	(See `help loglog`.)
+67	x	What happens to the scalar residual as $n$ gets big?
+68	x	Turn in the program, the plot, and a very brief report on the results of your experiments.
+69	x	(Do not print any large random matrices.)

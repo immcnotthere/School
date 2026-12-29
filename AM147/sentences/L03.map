@@ -1,0 +1,63 @@
+1 c 404
+2 c 406 405
+3 c 407
+4 c 404
+5 g
+6 g 408
+7 g
+8 c 411
+9 c 413
+10 c 408
+11 c 412 409 191
+12 c 414 410
+13 g 191
+14 c 188
+15 g 191
+16 c 157 192 193 167
+17 e 178
+18 e 157
+19 e 157
+20 c 189 81
+21 c 190
+22 c 155
+23 g 188
+24 c 188
+25 g 191 412
+26 c 208 169
+27 c 170 409
+28 e 167 412 | The program keeps only one `x` and overwrites it each pass, because the in-between values are not needed.
+29 e 224 223
+30 e 141 405 112
+31 e 208 139
+32 e 410 191
+33 e 404
+34 e 421
+35 c 415
+36 g
+37 e 404 405 | Here the graph is vertical at the root, so its slope there is infinite.
+38 c 416
+39 e 404 405
+40 c 417
+41 c 418
+42 g 191
+43 c 418
+44 c 418
+45 x 224
+46 x 412 408
+47 x 410
+48 x 421
+49 x 404 | "Residual" is the value f(x) at the answer; Lecture 4 explains it.
+50 g
+51 x 421
+52 x 412
+53 x 412
+54 x
+55 x 421 | A percentage error is the error divided by the true value, times 100.
+56 x 421
+57 x
+58 x 177 462 157 192
+59 x 224
+60 x
+61 x
+62 g
+63 x 157 192

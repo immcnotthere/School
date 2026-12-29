@@ -1,0 +1,48 @@
+1	s	Suppose that $A$ is a square ($n \times n$) matrix.
+2	s	We say that a nonzero vector $\vb$ is an eigenvector and a number $\lambda$ is its eigenvalue if $A \vb = \lambda \vb.$.
+3	s	Geometrically this means that $A\vb$ is in the same direction as $\vb$, since multiplying a vector by a number changes its length, but not its direction.\\
+4	s	Matlab has a built-in routine for finding eigenvalues and eigenvectors: ⟦A = pascal(4) ⏎ [v e] = eig(A)⟧
+5	s	The results are a matrix `v` that contains eigenvectors as columns and a diagonal matrix `e` that contains eigenvalues on the diagonal.
+6	s	We can check this by ⟦v1 = v(:,1) ⏎ A*v1 ⏎ e(1,1)*v1⟧
+7	s	If $A$ is $2\times 2$ or $3\times3$ then we can find its eigenvalues and eigenvectors by hand.
+8	s	Notice that Equation (ref) can be rewritten as $A \vb - \lambda \vb = \mathbf{0}.$.
+9	s	It would be nice to factor out the $\vb$ from the right-hand side of this equation, but we can't because $A$ is a matrix and $\lambda$ is a number.
+10	s	However, since $I \vb = \vb$, we can do the following: $\begin{split} A\vb - \lambda \vb &= A \vb - \lambda I \vb \\ &= (A - \lambda I) \vb \\ &= \mathbf{0} \end{split}$ If $\vb$ is nonzero, then by Theorem (ref) in Lecture (ref) the matrix $(A - \lambda I)$ must be singular.
+11	s	By the same theorem, we must have $\det(A - \lambda I) = 0.$.
+12	s	This is called the characteristic equation.
+13	s	For a $2 \times 2$ matrix, $A - \lambda I$ is calculated as in the following example: $\begin{split} A - \lambda I &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) - \lambda \left(\begin{array}{cc} 1 & 0 \\ 0 & 1 \end{array} \right) \\ &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) - \left(\begin{array}{cc} \lambda & 0 \\ 0 & \lambda \end{array} \right) \\ &= \left(\begin{array}{cc} 1 -\lambda & 4 \\ 3 & 5 - \lambda \end{array} \right) \,. \end{split}$.
+14	s	The determinant of $A - \lambda I$ is then $\begin{split} \det(A - \lambda I) &= (1 - \lambda)(5 - \lambda) - 4 \cdot 3 \\ &= -7 - 6 \lambda + \lambda^2 . \end{split}$.
+15	s	The characteristic equation $\det(A - \lambda I) = 0$ is simply a quadratic equation: $\lambda^2 - 6 \lambda - 7 = 0.$.
+16	s	The roots of this equation are $\lambda_1 = 7$ and $\lambda_2 = -1$.
+17	s	These are the eigenvalues of the matrix $A$.
+18	s	Now to find the corresponding eigenvectors we return to the equation $(A - \lambda I) \vb = \mathbf{0}$.
+19	s	For $\lambda_1 = 7$, the equation for the eigenvector $(A - \lambda I) \vb = \mathbf{0}$ is equivalent to the augmented matrix $\left(\begin{array}{cc|c} -6 & 4 & 0\\ 3 & -2 & 0 \end{array} \right) .$.
+20	s	Notice that the first and second rows of this matrix are multiples of one another.
+21	s	Thus Gaussian elimination would produce all zeros on the bottom row.
+22	s	Thus this equation has infinitely many solutions, i.e. infinitely many eigenvectors.
+23	s	Since only the direction of the eigenvector matters, this is okay, we only need to find one of the eigenvectors.
+24	s	Since the second row of the augmented matrix represents the equation $3 x - 2 y = 0,$ we can let $\vb_1 = \left(\begin{array}{c} 2 \\ 3 \end{array} \right).$.
+25	s	This comes from noticing that $(x,y) = (2,3)$ is a solution of $3x -2y =0$.
+26	s	For $\lambda_2 = -1$, $(A - \lambda I) \vb = \mathbf{0}$ is equivalent to the augmented matrix $\left(\begin{array}{cc|c} 2 & 4 & 0\\ 3 & 6 & 0 \end{array} \right) .$.
+27	s	Once again the first and second rows of this matrix are multiples of one another.
+28	s	For simplicity we can let $\vb_2 = \left(\begin{array}{c} -2 \\ 1 \end{array} \right).$.
+29	s	One can always check an eigenvector and eigenvalue by multiplying: $A \vb_1 &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) \left(\begin{array}{c} 2 \\ 3 \end{array} \right) = \left(\begin{array}{c} 14 \\ 21 \end{array} \right) = 7 \left(\begin{array}{c} 2 \\ 3 \end{array} \right) =7 \vb_1 \quad\text{and}\\ A \vb_2 &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) \left(\begin{array}{c} -2 \\ 1 \end{array} \right) = \left(\begin{array}{c} 2 \\ -1 \end{array} \right) = -1 \left(\begin{array}{c} -2 \\ 1 \end{array} \right) = -1 \vb_2 \,.$.
+30	s	For a $3 \times 3$ matrix we could complete the same process.
+31	s	The $\det(A -\lambda I)=0$ would be a cubic polynomial and we would expect to usually get 3 roots, which are the eigenvalues.
+32	s	For a $n \times n$ matrix with $n \ge 4$ this process is too long and cumbersome to complete by hand.
+33	s	Further, this process is not well suited even to implementation on a computer program since it involves determinants and solving a $n$-degree polynomial.
+34	s	For $n \ge 4$ we need more ingenious methods.
+35	s	These methods rely on the geometric meaning of eigenvectors and eigenvalues rather than solving algebraic equations.
+36	s	We will overview these methods in Lecture (ref).
+37	s	It turns out that the eigenvalues of some matrices are complex numbers, even when the matrix only contains real numbers.
+38	s	When this happens the complex eigenvalues must occur in conjugate pairs, i.e. $\lambda_{1,2} = \alpha \pm i \beta.$.
+39	s	The corresponding eigenvectors must also come in conjugate pairs: $\wb = \ub \pm i \vb.$.
+40	s	In applications, the imaginary part of the eigenvalue, $\beta$, often is related to the frequency of an oscillation.
+41	s	This is because of Euler's formula $e^{\alpha + i \beta} = e^\alpha(\cos \beta + i \sin \beta).$.
+42	s	Certain kinds of matrices that arise in applications can only have real eigenvalues and eigenvectors.
+43	s	The most common such type of matrix is the symmetric matrix.
+44	s	A matrix is symmetric if it is equal to its own transpose, i.e. it is symmetric across the diagonal.
+45	s	For example, $\left(\begin{array}{cc} 1 & 3 \\ 3 & -5 \end{array} \right)$ is symmetric and so we know beforehand that its eigenvalues will be real, not complex.
+46	x	Find the eigenvalues and eigenvectors of the following matrix by hand: $A = \left(\begin{array}{cc} 2 & 1 \\ 1 & 2 \end{array} \right).$.
+47	x	Find the eigenvalues and eigenvectors of the following matrix by hand: $B = \left(\begin{array}{cc} 1 & -3 \\ 3 & 1 \end{array} \right).$.
+48	x	Can you guess the eigenvalues of the matrix $C = \left(\begin{array}{cc} a & -b \\ b & a \end{array} \right)?$

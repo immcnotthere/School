@@ -1,0 +1,54 @@
+1 g
+2 e 320 323 119
+3 e 499
+4 g 505
+5 e 320 88
+6 e 499
+7 e 499
+8 e 474
+9 e 499
+10 e 474
+11 e 499
+12 e 499
+13 g
+14 c 499
+15 g 499
+16 g
+17 g 8
+18 g | "Equivalent" means: if one of the next lines is true, all of them are; if one is false, all are.
+19 c 500
+20 c 501
+21 c 502
+22 c 503
+23 c 505 504
+24 c 506
+25 c 500
+26 c 507
+27 g 8
+28 g | Again: these lines are all true together or all false together.
+29 c 508
+30 c 507
+31 c 509
+32 c 510 < 505
+33 c 510 < 506
+34 e 76
+35 e 329
+36 e 326
+37 e 501
+38 e 119 508
+39 c 500 508
+40 c 425 427
+41 c 426
+42 c 511
+43 c 511
+44 c 512
+45 c 512
+46 x 488 496 508
+47 x 119
+48 x 508
+49 x
+50 x 512 323 119
+51 x 157 294
+52 x
+53 x
+54 x 133

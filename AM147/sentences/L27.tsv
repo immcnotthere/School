@@ -1,0 +1,48 @@
+1	s	Suppose that a variable $y$ depends on another variable $x$, i.e. $y = f(x)$, but we only know the values of $f$ at a finite set of points, e.g., as data from an experiment or a simulation: $(x_1,y_1), (x_2,y_2), \ldots, (x_n,y_n).$.
+2	s	Suppose then that we need information about the derivative of $f(x)$.
+3	s	One obvious idea would be to approximate $f'(x_i)$ by the Forward Difference $f'(x_i) = y'_i \approx \frac{y_{i+1} - y_i}{x_{i+1}-x_i}.$.
+4	s	This formula follows directly from the definition of the derivative in Calculus.
+5	s	An alternative would be to use a Backward Difference $f'(x_i) \approx \frac{y_i - y_{i-1}}{x_i-x_{i-1}}.$.
+6	s	Since the errors for the forward difference and backward difference tend to have opposite signs, it would seem likely that averaging the two methods would give a better result than either alone.
+7	s	If the points are evenly spaced, i.e. $x_{i+1}-x_i = x_i-x_{i-1} = h$, then averaging the forward and backward differences leads to a symmetric expression called the Central Difference $f'(x_i) = y'_i \approx \frac{y_{i+1} - y_{i-1}}{2h}.$.
+8	s	See Figure (ref) for an illustration of these three differences.
+9	s	The three difference approximations of $y'_i$.
+10	s	The following code plots the function $y = \sin(x) + .5\sin(1.5x)$, its derivative, and the central difference approximation to the derivative.
+11	s	⟦x = linspace(0,2*pi,51); ⏎ h = x(2)-x(1); ⏎ mid = (x(1:end-1)+x(2:end))/2; ⏎ y = sin(x) + .5*sin(1.5*x); ⏎ dy1 = (y(2:end)-y(1:end-1))/h; ⏎ dy2 = cos(x) + .75*cos(1.5*x); ⏎ plot(x,y,'k',mid,dy1,'b*',x,dy2,'r')⟧
+12	s	We can use Taylor polynomials to derive the accuracy of the forward, backward, and central difference formulas.
+13	s	For example the usual form of the Taylor polynomial with remainder (sometimes called Taylor's Theorem) is $f(x+h) = f(x) + h f'(x) + \frac{h^2}{2} f''(c)\,,$ where $c$ is some (unknown) number between $x$ and $x+h$.
+14	s	Letting $x = x_i$, $x+h = x_{i+1}$ and solving for $f'(x_i)$ leads to $f'(x_i) = \frac{f(x_{i+1})-f(x_i)}{h} - \frac{h}{2} f''(c).$.
+15	s	Notice that the quotient in this equation is exactly the forward difference formula.
+16	s	Thus the error of the forward difference is $- (h/2) f''(c)$ which means it is $O(h)$.
+17	s	Replacing $h$ in the above calculation by $-h$ gives the error for the backward difference formula; it is also $O(h)$.
+18	s	For the central difference, the error can be found from the third degree Taylor polynomials with remainder $f(x_{i+1}) &= f(x_i + h) = f(x_i) + hf'(x_i)+ \frac{h^2}{2} f''(x_i) + \frac{h^3}{3!} f'''(c_1) \quad\text{and}\\ f(x_{i-1}) &= f(x_i - h) = f(x_i) - hf'(x_i)+ \frac{h^2}{2} f''(x_i) - \frac{h^3}{3!} f'''(c_2) \,,$ where $x_i \le c_1 \le x_{i+1}$ and $x_{i-1} \le c_2 \le x_i$.
+19	s	Subtracting these two equations and solving for $f'(x_i)$ leads to $f'(x_i) = \frac{f(x_{i+1})-f(x_{i-1})}{2h} - \frac{h^2}{3!} \frac{f'''(c_1) + f'''(c_2)}{2}.$.
+20	s	This shows that the error for the central difference formula is $O(h^2)$.
+21	s	Thus, central differences are significantly better and so: It is best to use central differences whenever possible.
+22	s	There are also central difference formulas for higher order derivatives.
+23	s	These all have error of order $O(h^2)$: $f''(x_i) &= y''_i \approx \frac{y_{i+1} - 2 y_i + y_{i-1}}{h^2},\\ f'''(x_i) &= y'''_i \approx \frac{1}{2 h^3} \left[y_{i+2} - 2y_{i+1} + 2y_{i-1} - y_{i-2} \right] ,\quad\text{and}\\ f^{(4)}(x_i) &= y^{(4)}_i \approx \frac{1}{h^4} \left[y_{i+2} - 4y_{i+1} + 6y_i - 4y_{i-1} + y_{i-2} \right] .$.
+24	s	Suppose $u = u(x,y)$ is a function of two variables that we only know at grid points $(x_i,y_j)$.
+25	s	We will use the notation $u_{i,j} = u(x_i,y_j)$ frequently throughout the rest of the lectures.
+26	s	We can suppose that the grid points are evenly spaced, with an increment of $h$ in the $x$ direction and $k$ in the $y$ direction.
+27	s	The central difference formulas for the partial derivatives would be $u_x(x_i,y_j) &\approx \frac{1}{2h} \left( u_{i+1,j} - u_{i-1,j} \right) \quad\text{and}\\ u_y(x_i,y_j) &\approx \frac{1}{2k} \left( u_{i,j+1} - u_{i,j-1} \right).$.
+28	s	The second partial derivatives are $u_{xx}(x_i,y_j) &\approx \frac{1}{h^2} \left( u_{i+1,j} -2u_{i,j} + u_{i-1,j} \right) \quad\text{and}\\ u_{yy}(x_i,y_j) &\approx \frac{1}{k^2} \left( u_{i,j+1} -2u_{i,j} + u_{i,j-1} \right) ,$ and the mixed partial derivative is $u_{xy}(x_i,y_j) \approx \frac{1}{4hk} \left( u_{i+1,j+1} - u_{i+1,j-1} - u_{i-1,j+1} + u_{i-1,j-1} \right) .$.
+29	s	Caution: Notice that we have indexed $u_{ij}$ so that as a matrix each row represents the values of $u$ at a certain $x_i$ and each column contains values at $y_j$.
+30	s	The arrangement in the matrix does not coincide with the usual orientation of the $xy$-plane.
+31	s	Let's consider an example.
+32	s	Let the values of $u$ at $(x_i,y_j)$ be recorded in the matrix $(u_{ij}) = \left( \begin{array}{ccccc} 5.1 & 6.5 & 7.5 & 8.1 & 8.4 \\ 5.5 & 6.8 & 7.8 & 8.3 & 8.9 \\ 5.5 & 6.9 & 9.0 & 8.4 & 9.1 \\ 5.4 & 9.6 & 9.1 & 8.6 & 9.4 \end{array} \right)$ Assume the indices begin at 1, $i$ is the index for rows and $j$ the index for columns.
+33	s	Suppose that $h = .5$ and $k = .2$.
+34	s	Then $u_y(x_2,y_4)$ would be approximated by the central difference $u_y(x_2,y_4) \approx \frac{u_{2,5} - u_{2,3}}{2k} \approx \frac{8.9 - 7.8}{2 \cdot 0.2} = 2.75.$.
+35	s	The partial derivative $u_{xy}(x_2,y_4)$ is approximated by $u_{xy}(x_2,y_4) \approx \frac{u_{3,5} - u_{3,3} - u_{1,5} + u_{1,3}}{4hk} \approx \frac{9.1 - 9.0 - 8.4 + 7.5}{4\cdot .5 \cdot .2} = -2.$.
+36	x	Suppose you are given the data in the following table.\\ x & 0 & 5 & 10 & 15 & 20 \ \hline y & 0 & 19 & 26 & 29 & 31 \\ a.
+37	x	Give the forward, backward and central difference approximations of $f'(5)$.\\ b.
+38	x	Give the central difference approximations for $f''(10)$, $f'''(10)$ and $f^{(4)}(10)$.
+39	x	Suppose the position of a runner was recorded every half second and the results are given in the following table.
+40	x	Units of distance are meters.\\ t & 0 & .5 & 1.0 & 1.5 & 2.0 & 2.5 & 3.0 & 3.5 & 4.0 & 4.5 & 5.0 & 5.5 & 6.0 \ \hline y & 0 & .25 & 1 & 3 & 6 & 10 & 15 & 21 & 27 & 33 & 39 & 45 & 51 \\ Using central differences everywhere possible, and a forward or backward difference where a central difference is not possible, calculate and plot the velocity and the acceleration of the runner as a function of time for t=0 to 6.
+41	x	You may do the calculations by hand or by Matlab.
+42	x	Turn in your plots and calculations.
+43	x	Suppose values of $u(x,y)$ at points $(x_i,y_j)$ are given in the matrix (ref).
+44	x	Suppose that $h = .1$ and $k = .3$.
+45	x	Approximate the following derivatives by central differences:\\ a.
+46	x	$u_{xx}(x_2,y_2)$\\ c.
+47	x	$u_{yy}(x_3,y_4)$\\ d.
+48	x	$u_{xy}(x_3,y_3)$

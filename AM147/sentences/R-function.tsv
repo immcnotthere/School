@@ -1,0 +1,40 @@
+1	s	\addcontentsline{toc}{chapter}{Review of Part III} \markboth{REVIEW OF PART III}{}
+2	s	An exact fit to the data.\\ For $n$ data points it is a $n-1$ degree polynomial.\\ Only good for very few, accurate data points.\\ The coefficients are found by solving a linear system of equations.
+3	s	Fit a simple function between each pair of points.\\ Joining points by line segments is the most simple spline.\\ Cubic is by far the most common and important.\\ Cubic matches derivatives and second derivatives at data points.\\ Simply supported and clamped ends are available.\\ Good for more, but accurate points.\\ The coefficients are found by solving a linear system of equations.
+4	s	Makes a "close fit" of a simple function to all the data.\\ Minimizes the sum of the squares of the errors.\\ Good for noisy data.\\ The coefficients are found by solving a linear system of equations.
+5	s	Polynomials, Splines and Least Squares are generally used for Interpolation, fitting between the data.
+6	s	Extrapolation, i.e. making fits beyond the data, is much more tricky.
+7	s	To make predictions beyond the data, you must have knowledge of the underlying process, i.e. what the function should be.
+8	s	Left Endpoint: $L_n = \sum_{i=1}^n f(x_{i-1}) \Delta x_i$ Right Endpoint: $R_n = \sum_{i=1}^n f(x_i) \Delta x_i .$.
+9	s	Trapezoid Rule: $T_n = \sum_{i=1}^n \frac{f(x_{i-1}) + f(x_i)}{2} \Delta x_i .$.
+10	s	Midpoint Rule: $M_n = \sum_{i=1}^n f(\bar{x}_i) \Delta x_i \qquad \textrm{where} \qquad \bar{x}_i = \frac{ x_{i-1} + x_i}{2}.$.
+11	s	For even spacing: $\Delta x = \frac{b-a}{n}$ where $n$ is the number of subintervals, then: $L_n = \Delta x \sum_{i=0}^{n-1} y_i = \frac{b-a}{n} \sum_{i=0}^{n-1} f(x_i),$ $R_n = \Delta x \sum_{i=1}^{n} y_i = \frac{b-a}{n} \sum_{i=1}^n f(x_i),$ $T_n = \Delta x \bigl( y_0 + 2y_1 + \ldots + 2y_{n-1} + y_n \bigr) = \frac{b-a}{2n} \bigl( f(x_0) + 2f(x_1) + \ldots + 2f(x_{n-1}) + f(x_n) \bigr),$ $M_n = \Delta x \sum_{i=1}^{n} \bar{y}_i = \frac{b-a}{n} \sum_{i=1}^{n} f(\bar{x}_i),$
+12	s	$A = - \oint_{C} y \, dx,$ where $C$ is the counter-clockwise curve around the boundary of the region.
+13	s	We can represent such a curve, by consecutive points on it, i.e. $\bar{x} = (x_0, x_1, x_2, \ldots, x_{n-1}, x_n)$, and $\bar{y} = (y_0, y_1, y_2, \ldots, y_{n-1}, y_n)$ with $(x_n,y_n) = (x_0,y_0)$.
+14	s	Applying the trapezoid method to the integral (ref): $A = - \sum_{i=1}^n \frac{y_{i-1} + y_i}{2} \, (x_i -x_{i-1})$
+15	s	Right and Left endpoint are $O(\Delta x)$\\ Trapezoid and Midpoint are $O(\Delta x^2)$\\ Simpson is $O(\Delta x^4)$
+16	s	Centerpoint: $C_{mn} = \sum_{i,j=1,1}^{m,n} f(c_{ij}) A_{ij}.$. where $c_{ij} = \left( \frac{x_{i-1} + x_i}{2}, \frac{y_{i-1} + y_i}{2} \right).$.
+17	s	Centerpoint - Evenly spaced: $C_{mn} = \Delta x \Delta y \sum_{i,j=1,1}^{m,n} z_{ij} = \frac{(b-a)(d-c)}{mn} \sum_{i,j=1,1}^{m,n} f(c_{ij}).$.
+18	s	Four corners: $F_{mn} = \sum_{i,j=1,1}^{m,n} \frac{1}{4} \left( f(x_i,y_j) + f(x_i,y_{j+1}) + f(x_{i+1},y_i) + f(x_{i+1},y_{j+1}) \right) A_{ij},$ Four Corners - Evenly spaced: $\begin{split} F_{mn} &= \frac{A}{4} \left( \sum_{\text{corners}} f(x_i,y_j) + 2 \sum_{\text{edges}} f(x_i,y_j) + 4 \sum_{\text{interior}} f(x_i,y_j) \right)\\ &= \frac{(b-a)(d-c)}{4mn} \sum_{i,j = 1,1}^{m,n} W_{ij} f(x_i,y_j). \end{split}$. where $W = \left( \begin{array}{cccccccc} 1 & 2 & 2 & 2 & \cdots & 2 & 2 & 1 \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ \vdots & \vdots & \vdots & \vdots & \cdots & \vdots & \vdots & \vdots \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ 1 & 2 & 2 & 2 & \cdots & 2 & 2 & 1 \\ \end{array} \right).$.
+19	s	Double Simpson: $S_{mn} = \frac{(b-a)(d-c)}{9mn} \sum_{i,j = 1,1}^{m,n} W_{ij} f(x_i,y_j).$. where $W = \left( \begin{array}{cccccccc} 1 & 4 & 2 & 4 & \cdots & 2 & 4 & 1 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ 2 & 8 & 4 & 8 & \cdots & 4 & 8 & 2 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ \vdots & \vdots & \vdots & \vdots & \cdots & \vdots & \vdots & \vdots \\ 2 & 8 & 4 & 8 & \cdots & 4 & 8 & 2 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ 1 & 4 & 2 & 4 & \cdots & 2 & 4 & 1 \\ \end{array} \right).$.
+20	s	- Triangulation: Dividing a region up into triangles.\\ - Triangles are suitable for odd-shaped regions.\\ - A triangulation is better if the triangles are nearly equilateral.\\ Three corners: $T_n = \sum_{i=1}^n \bar{f}_i A_i$ where $\bar{f}$ is the average of $f$ at the corners of the $i$-th triangle.\\ Area of a triangle with corners $(x_1,y_1)$, $(x_2,y_2)$, $(x_3,y_3)$: $A = \frac{1}{2}\left| \text{det}\left( \begin{array}{ccc} x_1 &x_2 &x_3\\ y_1 &y_2 &y_3\\ 1 &1 &1\\ \end{array} \right) \right| .$.
+21	s	Centerpoint: $C = \sum_{i=1}^n f(\bar{x}_i,\bar{y}_i) A_i, \quad\text{with}$ $\bar{x} = \frac{x_1 + x_2 + x_3}{3} \quad\text{and}\quad \bar{y} = \frac{y_1 + y_2 + y_3}{3} \,.$.
+22	s	Forward Difference: $f'(x_i) = y'_i \approx \frac{y_{i+1} - y_i}{x_{i+1}-x_i}.$.
+23	s	Backward Difference: $f'(x_i) \approx \frac{y_i - y_{i-1}}{x_i-x_{i-1}}.$.
+24	s	Central Difference: $f'(x_i) = y'_i \approx \frac{y_{i+1} - y_{i-1}}{2h}.$.
+25	s	Higher order central differences: $f''(x_i) &= y''_i \approx \frac{y_{i+1} - 2 y_i + y_{i-1}}{h^2},\\ f'''(x_i) &= y'''_i \approx \frac{1}{2 h^3} \left[y_{i+2} - 2y_{i+1} + 2y_{i-1} - y_{i-2} \right] ,\\ f^{(4)}(x_i) &= y^{(4)}_i \approx \frac{1}{h^4} \left[y_{i+2} - 4y_{i+1} + 6y_i - 4y_{i-1} + y_{i-2} \right] .$.
+26	s	Partial Derivatives: Denote $u_{i,j} = u(x_i,y_j)$.
+27	s	$u_x(x_i,y_j) &\approx \frac{1}{2h} \left( u_{i+1,j} - u_{i-1,j} \right),\\ u_y(x_i,y_j) &\approx \frac{1}{2k} \left( u_{i,j+1} - u_{i,j-1} \right),\\ u_{xx}(x_i,y_j) &\approx \frac{1}{h^2} \left( u_{i+1,j} -2u_{i,j} + u_{i-1,j} \right) ,\\ u_{yy}(x_i,y_j) &\approx \frac{1}{k^2} \left( u_{i,j+1} -2u_{i,j} + u_{i,j-1} \right) ,\\ u_{xy}(x_i,y_j) &\approx \frac{1}{4hk} \left( u_{i+1,j+1} - u_{i+1,j-1} - u_{i-1,j+1} + u_{i-1,j-1} \right) .$.
+28	s	Truncation - the method is an approximation.\\ Roundoff - double precision arithmetic uses $\approx 15$ significant digits.\\ Loss of precision - an amplification of roundoff error due to cancellations.\\ Bad conditioning - the problem is sensitive to input errors.\\ Error can build up after multiple calculations.\\
+29	s	See Table (ref).
+30	s	Use the plot command `plot(x,y,'*')` to plot the data.\\ Use the Basic Fitting tool to make an interpolation or spline.\\ If you choose an $n-1$ degree polynomial with $n$ data points the result will be the exact polynomial interpolation.\\ If you select a polynomial degree less than $n-1$, then Matlab will produce a least squares approximation.
+31	s	` f = @(x,y) sin(x.*y)./sqrt(x+y) ` \dotfill make an anonymous function of $x$ and $y$.\\ ` [X Y] = meshgrid(-1:.01:2, 0:.01:3) ` \dotfill make a 2-d grid of points.\\ ` Z = f(X,Y) ` \dotfill evaluate the function at all points on the grid.\\ ` mesh(X,Y,Z) ` or ` surf(X,Y,Z) ` \dotfill plot the function on the grid.
+32	s	`integral(f,a,b)` \dotfill Numerical integral of $f(x)$ on $[a,b]$.\\ `integral2(f,a,b,c,d)` \dotfill Integral of $f(x,y)$ on $[a,b]\times[c,d]$.\\ Example: ⟦f = @(x,y) sin(x.*y)/sqrt(x+y) ⏎ I = integral2(f,0,1,0,2)⟧
+33	s	Matlab uses an advanced form of Simpson's method.
+34	s	Redefine the function to be zero outside the region.
+35	s	For example: ⟦f = @(x,y) sin(x.*y).^3.*(2*x + y <= 2) ⏎ I = integral2(f,0,1,0,2)⟧
+36	s	Integrates $f(x,y) = \sin^3(xy)$ on the triangle with corners $(0,0)$, $(0,2)$, and $(1,0)$.\\
+37	s	Triangles:\\ Matlab stores triangulations as a matrix of vertices `V` and triangles `T`.
+38	s	\\ `T = delaunay(V)` (or ` delaunay(x,y)`) \dotfill Produces triangles from vertices.\\ `trimesh(T,x,y) `\\ `trimesh(T,x,y,z) `\\ `trisurf(T,x,y) `\\ `trisurf(T,x,y,z) `
+39	s	`(2*x + y <= 2)`, `(x.^2+y.^2<=1)` are examples of logical expressions.\\ If a logical expression is true it is given the value $1$.
+40	s	If false, then it is assigned the value $0$.

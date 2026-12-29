@@ -1,0 +1,53 @@
+1 g
+2 g
+3 g
+4 g
+5 g
+6 e 539
+7 g
+8 g
+9 g
+10 c 540
+11 c 539
+12 c 538
+13 c 539
+14 c 408
+15 c 541
+16 c 541
+17 g 413 411
+18 c 543
+19 c 542
+20 c 542
+21 e 543 | This asks: where is the linear approximation zero? That point becomes the next guess.
+22 e 543 53 | "Dividing by the derivative" becomes multiplying by the inverse of the matrix of derivatives.
+23 g 412
+24 g 328
+25 g
+26 c 544
+27 c 544
+28 c 545
+29 g
+30 c 544
+31 c 545
+32 e 539
+33 e 539
+34 e 441
+35 g
+36 e 404
+37 c 539 < 538
+38 e 472
+39 e 542
+40 c 364 < 144
+41 x 178
+42 g 364 | `fsolve` stops as soon as its own tolerance is met.
+43 g
+44 g 544
+45 e 544 545 157 144
+46 e 410 238
+47 g 415 | Here the exact derivatives are given, so the number of correct digits doubles each step.
+48 x 539
+49 x 472 542
+50 x 544 545
+51 x 546
+52 x 546
+53 x 546 541

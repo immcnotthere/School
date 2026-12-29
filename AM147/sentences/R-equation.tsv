@@ -1,0 +1,28 @@
+1	s	\addcontentsline{toc}{chapter}{Review of Part I} \markboth{REVIEW OF PART I}{}
+2	s	- an equation we wish to solve.
+3	s	- a true solution.
+4	s	- starting approximation.
+5	s	- approximation after $n$ steps.
+6	s	- error of $n$-th step.
+7	s	- residual at step $n$.
+8	s	Often $|r_n|$ is sufficient.
+9	s	$f(a)$ and $f(b)$ must have different signs.\\ $x = (a+b)/2$\\ Choose $a = x$ or $b = x$, depending on signs.\\ $x^*$ is always inside $[a,b]$.\\ $e < (b-a)/2$, current maximum error.
+10	s	- a hybrid between secant and bisection methods.
+11	s	$x = b - \frac{b - a}{f(b) - f(a)} f(b)$ Choose $a = x$ or $b = x$, depending on signs.
+12	s	Bisection is very slow.\\ Newton is very fast.\\ Secant methods are intermediate in speed.\\ Bisection and Regula Falsi never fail to converge.\\ Newton and Secant can fail if $x_0$ is not close to $x^*$.
+13	s	Use knowledge of the problem to begin with a reasonable domain.\\ Systematically search for sign changes of $f(x)$.\\ Choose $x_0$ between sign changes using bisection or secant.
+14	s	For Newton's method one must have formulas for $f(x)$ and $f'(x)$.\\ Secant methods are better for experiments and simulations.\\ Bisection and Regula Falsi are slower, but keep the root within the current bounds.
+15	s	`v = [0 1 2 3]` \dotfill Make a row vector.\\ `u = [0; 1; 2; 3]` \dotfill Make a column vector.\\ `w = v'` \dotfill Transpose: row vector $\leftrightarrow$ column vector \\ `x = linspace(0,1,11)` \dotfill Make an evenly spaced vector of length 11.\\ `x = -1:.1:1` \dotfill Make an evenly spaced vector, with increments $0.1$.\\ `y = x.^2` \dotfill Square all entries.\\ `plot(x,y) ` \dotfill plot y vs. x.\\ `f = @(x) 2*x.^2 - 3*x + 1 ` \dotfill Make an anonymous function.\\ `y = f(x) ` \dotfill A function can act on a vector.\\ `plot(x,y,'*','red')` \dotfill A plot with options.\\ `Control-c ` \dotfill Stops a computation.
+16	s	`for ... end` example: ⟦for i=1:20 ⏎ S = S + i; ⏎ end⟧ `if ... end` example: ⟦if y == 0 ⏎ disp('An exact solution has been found') ⏎ end⟧ `while ... end` example: ⟦while i <= 20 ⏎ S = S + i; ⏎ i = i + 1; ⏎ end⟧ `if ... else ... end` example: ⟦if c*y>0 ⏎ a = x; ⏎ else ⏎ b = x; ⏎ end⟧
+17	s	Begin with the word `function`.
+18	s	There are inputs and outputs.
+19	s	The outputs, name of the function and the inputs must appear in the first line.\\ i.e. `function x = mynewton(f,x0,n)`
+20	s	The body of the program must assign values to the outputs.
+21	s	Internal variables are not visible outside the function.
+22	s	A function program may not use variables in the current workspace unless they are inputs.
+23	s	There are no inputs and outputs.
+24	s	A script program may use, create, change and even delete variables in the current workspace.
+25	s	`syms x y`\\ `f = 2*x^2 - sqrt(3*x)`\\ `subs(f,sym(pi)) `\\ `double(ans)`\\ `g = log(abs(y))` \dotfill Matlab uses `log` for natural logarithm.\\ `h(x) = compose(g,f)`\\ `k(x,y) = f*g `\\ `fplot(f)`\\ `fplot(g,-10,10)`\\ `ezsurf(k)`\\
+26	s	`f1 = diff(f,'x')` \\ `F = int(f,'x')` \dotfill indefinite integral (antiderivative)\\ `int(f,0,2*pi)` \dotfill definite integral\\
+27	s	`poly = x*(x - 3)*(x-2)*(x-1)*(x+1)`\\ `polyex = expand(poly)`\\ `polysi = simple(polyex)`\\
+28	s	`solve(f)`\\ `solve(g)`\\ `solve(polyex)`

@@ -1,0 +1,792 @@
+L01.1	2	g		A165 A164		In these notes ⟦⟧ will indicate commands to be entered at the Matlab prompt $\gg$ in the command window.
+L01.2	2	c	A165			You do not type the symbol $\gg$.
+L01.3	2	c	A168			In Matlab, the basic objects are matrices, i.e. arrays of numbers.
+L01.4	2	c	A398			Vectors can be thought of as special matrices.
+L01.5	2	c	A005 A006			A row vector is recorded as a $1 \times n$ matrix and a column vector is recorded as a $m \times 1$ matrix.
+L01.6	2	c	A073 A164			To enter a row vector in Matlab, type the following in the command window: ⟦v = [0 1 2 3]⟧ and press enter.
+L01.7	2	e		A073 A134		Matlab will print out the row vector.
+L01.8	2	c	A075			To enter a column vector type ⟦u = [9; 10; 11; 12; 13]⟧
+L01.9	2	c	A089 A091			You can access an entry in a vector with ⟦u(2)⟧ and change the value of that entry with ⟦u(2)=47⟧
+L01.10	2	c	A092			You can extract a slice out of a vector with ⟦u(2:4)⟧
+L01.11	2	c	A036 A033		`w = v'` lays the row down as a column. For real numbers `'` and `.'` do the same.	You can change a row vector into a column vector, and vice versa, easily in Matlab using ⟦w = v'⟧ (This is called transposing the vector and we call `'` the transpose operator.)
+L01.12	2	c	A082 A260			There are also useful shortcuts to make vectors such as ⟦x = -1:.1:1 ⏎ y = linspace(0,1,11)⟧
+L01.13	3	c	A223			To make Matlab put fewer blank lines in its output, enter ⟦format compact ⏎ pi ⏎ x⟧
+L01.14	3	c	A224 A237			To make Matlab display more digits, enter ⟦format long ⏎ pi⟧
+L01.15	3	c	A219			Note that this does not change the number of digits Matlab is using in its calculations; it only changes what is displayed.
+L01.16	3	g				Consider the data in Table (ref).
+L01.17	3	g				(Adapted from Ayyup &McCuen 1996, p.174.)
+L01.18	3	g				Viscosity of a liquid as a function of temperature.
+L01.19	3	e		A073 A105		We can enter this data into Matlab with the following commands entered in the command window: ⟦x = [ 5 20 30 50 55 ] ⏎ y = [ 0.08 0.015 0.009 0.006 0.0055]⟧
+L01.20	3	c	A135			Entering the name of the variable retrieves its current values.
+L01.21	3	e		A135		For instance ⟦x ⏎ y⟧
+L01.22	3	c	A274			We can plot data in the form of vectors using the plot command: ⟦plot(x,y)⟧
+L01.23	3	c	A274			This will produce a graph with the data points connected by lines.
+L01.24	3	c	A276 A275			If you would prefer that the data points be represented by symbols you can do so.
+L01.25	3	c	A277 A278 A279			For instance ⟦plot(x,y,'*') ⏎ plot(x,y,'o') ⏎ plot(x,y,'.')⟧
+L01.26	4	c	A402			A major theme in this course is that often we are interested in a certain function $y = f(x)$, but the only information we have about this function is a discrete set of data $\{(x_i,y_i)\}$.
+L01.27	4	e		A402 A274		Plotting the data, as we did above, can be thought of envisioning the function using just the data.
+L01.28	4	g		A402		We will find later that we can also do other things with the function, like differentiating and integrating, just using the available data.
+L01.29	4	c	A401			Numerical methods, the topic of this course, means doing mathematics by computer.
+L01.30	4	c	A403			Since a computer can only store a finite amount of information, we will almost always be working with a finite, discrete set of values of the function (data), rather than a formula for the function.
+L01.31	4	c	A171 A247 A244			If we wish to deal with formulas for functions, Matlab contains a number of built-in functions, including all the usual functions, such as `sin( )`, `exp( )`, etc..
+L01.32	4	g				The meaning of most of these is clear.
+L01.33	4	c	A139 A169		The book says "dependent variable"; the input is usually called the independent variable.	The dependent variable (input) always goes in parentheses in Matlab.
+L01.34	4	e		A247 A244 A139		For instance ⟦sin(pi)⟧ should return the value of $\sin \pi$, which is of course $0$ and ⟦exp(0)⟧ will return $e^0$, which is $1$.
+L01.35	4	c	A172			More importantly, the built-in functions can operate not only on single numbers but on vectors.
+L01.36	4	e		A260 A172 A274		For example ⟦x = linspace(0,2*pi,41) ⏎ y = sin(x) ⏎ plot(x,y)⟧ will return a plot of $\sin x$ on the interval $[0,2 \pi]$
+L01.37	4	c	A248 A249 A254 A255 A245 A246 A251 A252 A253			Some of the built-in functions in Matlab include: `cos( )`, `tan( )`, `sinh( )`, `cosh( )`, `log( )` (natural logarithm), `log10( )` (log base 10), `asin( )` (inverse sine), `acos( )`, `atan( )`.
+L01.38	4	c	A221			To find out more about a function, use the `help` command; try ⟦help plot⟧
+L01.39	4	g		A171		If we wish to deal with a function that is a combination of the built-in functions, Matlab has a couple of ways for the user to define functions.
+L01.40	4	c	A141			One that we will use a lot is the anonymous function, which is a way to define a function in the command window.
+L01.41	4	e		A141		The following is a typical anonymous function: ⟦f = @(x) 2*x.^2 - 3*x + 1⟧
+L01.42	4	e		A141		This produces the function $f(x) = 2 x^2 -3x+1$.
+L01.43	4	c	A142			To obtain a single value of this function enter ⟦y = f(2.23572)⟧
+L01.44	4	c	A172 A142			Just as for built-in functions, the function $f$ as we defined it can operate not only on single numbers but on vectors.
+L01.45	4	e		A082 A142		Try the following: ⟦x = -2:.2:2 ⏎ y = f(x)⟧
+L01.46	5	c	A173			This is an example of vectorization, i.e. putting several numbers into a vector and treating the vector all at once, rather than one component at a time, and is one of the strengths of Matlab.
+L01.47	5	c	A115 A145			The reason $f(x)$ works when $x$ is a vector is because we represented $x^2$ by `x.^2`.
+L01.48	5	e		A115		The `.` turns the exponent operator `^` into entry-wise exponentiation, so that `[-2 -1.8 -1.6].^2` means $[(-2)^2, (-1.8)^2, (-1.6)^2]$ and yields `[4 3.24 2.56]`.
+L01.49	5	c	A114			In contrast, `[-2 -1.8 -1.6]^2` means the matrix product $[-2, -1.8,-1.6][-2, -1.8,-1.6]$ and yields only an error.
+L01.50	5	c	A117 A013 A116			The `.` is needed in `.^`, `.*`, and `./`.
+L01.51	5	c	A118 A109 A110			It is not needed when you `*` or `/` by a scalar or for `+`.
+L01.52	5	e		A274		The results can be plotted using the `plot` command, just as for data: ⟦plot(x,y)⟧
+L01.53	5	c	A174			Notice that before plotting the function, we in effect converted it into data.
+L01.54	5	c	A174			Plotting on any machine always requires this step.
+L01.55	5	x		A117		Recall that `.*`, `./`, `.^` are component-wise operations.
+L01.56	5	x		A073 A081		Make row vectors $\mathbf{a} = 0:1:3$ and $\mathbf{b} = [-1 \ \ 0 \ \ 1 \ \ 2]$.
+L01.57	5	x		A011 A116 A115		Try the following commands and report the answer (or error) they produce.
+L01.58	5	x				Are any of the results surprising?
+L01.59	5	x		A402		Find a table of data in an engineering or science textbook or website.
+L01.60	5	x		A274 A275		Input it as vectors and plot it, using symbols at the data points.
+L01.61	5	x		A296		Use the insert icon to label the axes and add a title to your graph.
+L01.62	5	x				Turn in the graph.
+L01.63	5	x				Indicate what the data is and properly reference where it came from.
+L01.64	5	x				Find a non-linear function formula in an engineering or science textbook or website.
+L01.65	5	x		A141		Make an anonymous function that produces that function.
+L01.66	5	x		A274 A260		Plot it with a smooth curve on a physically relevant domain.
+L01.67	5	x				Label the axes and add a title to your graph.
+L01.68	5	x		A141		Turn in the graph and include the Matlab command for the anonymous function.
+L01.69	5	x				Indicate what the function means and properly reference where it came from.
+L02.1	6	c	A147 A175			In Matlab, programs may be written and saved in files with a suffix `.m` called M-files.
+L02.2	6	c	A176 A177			There are two types of M-file programs: functions and scripts.
+L02.3	6	g				Begin by clicking on the new document icon in the top left of the Matlab window (it looks like an empty sheet of paper).
+L02.4	6	e		A148 A154		In the document window type the following: ⟦function y = myfunc(x) ⏎ y = 2*x.^2 - 3*x + 1; ⏎ end⟧
+L02.5	6	c	A149 A179			Save this file as: `myfunc.m` in your working directory.
+L02.6	6	c	A176 A139			This file can now be used in the command window just like any predefined Matlab function; in the command window enter: ⟦x = -2:.1:2; % Produces a vector of x values ⏎ y = myfunc(x); % Produces a vector of y values ⏎ plot(x,y)⟧
+L02.7	6	c	A458			Note that the fact we used `x` and `y` in both the function program and in the command window was just a coincidence.
+L02.8	6	c	A459			In fact, it is the name of the file `myfunc.m` that actually mattered, not what anything in it was called.
+L02.9	6	e		A458 A148		We could just as well have made the function ⟦function nonsense = yourfunc(inputvector) ⏎ nonsense = 2*inputvector.^2 - 3*inputvector + 1; ⏎ end⟧
+L02.10	6	g				Look back at the program.
+L02.11	6	g				All function programs are like this one, the essential elements are:
+L02.12	6	c	A148			Begin with the word `function`.
+L02.13	6	c	A169 A170			There is an input and an output.
+L02.14	6	c	A148			The output, name of the function and the input must appear in the first line.
+L02.15	6	c	A184			The body of the program must assign a value to the output variable(s).
+L02.16	6	c	A181 A180			The program cannot access variables in the current workspace unless they are input.
+L02.17	7	c	A182			Internal variables inside a function do not appear in the current workspace.
+L02.18	7	c	A150			Functions can have multiple inputs, which are separated by commas.
+L02.19	7	e		A150		For example: ⟦function y = myfunc2d(x,p) ⏎ y = 2*x.^p - 3*x + 1; ⏎ end⟧
+L02.20	7	c	A151			Functions can have multiple outputs, which are collected into a vector.
+L02.21	7	e		A151		Open a new document and type: ⟦function [x2 x3 x4] = mypowers(x) ⏎ x2 = x.^2; ⏎ x3 = x.^3; ⏎ x4 = x.^4; ⏎ end⟧
+L02.22	7	e		A149		Save this file as `mypowers.m`.
+L02.23	7	c	A152 A289 A286			In the command window, we can use the results of the program to make graphs: ⟦x = -1:.1:1 ⏎ [x2 x3 x4] = mypowers(x); ⏎ plot(x,x,'black',x,x2,'blue',x,x3,'green',x,x4,'red')⟧
+L02.24	7	c	A133			Notice that in the examples above, lines ending with a semicolon ";" did not print their results.
+L02.25	7	e		A225 A111		Try the following: ⟦myfunc(3) ⏎ ans^2⟧
+L02.26	7	e		A225		Although `myfunc` returned a value, we did not capture it.
+L02.27	7	c	A225			By default Matlab captured it as `ans` so we can use it in our next computation.
+L02.28	7	c	A391			However, Matlab always uses `ans` (for answer), so the result is likely to get overwritten.
+L02.29	7	c	A461			Then try: ⟦z = 0 ⏎ z = myfunc(2) ⏎ z^2⟧ `myfunc` returned a value that it internally called `y` and we captured the result in `z`.
+L02.30	7	e		A461 A166		We can now use `z` for other calculations.
+L02.31	7	c	A153 A134			Now make a program ⟦function myfuncnoreturn(x) ⏎ y = 2*x.^2 - 3*x + 1 ⏎ end⟧ and try: ⟦myfuncnoreturn(4) ⏎ ans^2 ⏎ y^2⟧
+L02.32	8	c	A460			Although the value of `y` was printed within the function, it was not returned, so neither the value of `y` nor the value of `ans` was changed.
+L02.33	8	e		A460		Thus we cannot use the result from the function.
+L02.34	8	c	A461			In general, the best way to use a function is to capture the result it returns and then use or print this result.
+L02.35	8	c	A460 A185			Printing within functions is bad form; however, for understanding what is happening within a function it is useful to print, so many functions in this book do print.
+L02.36	8	g		A177		Matlab uses a second type of program that differs from a function program in several ways, namely:
+L02.37	8	c	A177			There are no inputs and outputs.
+L02.38	8	c	A183			A script program may use, create and change variables in the current workspace (the variables used by the command window).
+L02.39	8	e		A177 A183		Below is a script program that accomplishes the same thing as the function program plus the commands in the previous section: ⟦x2 = x.^2; ⏎ x3 = x.^3; ⏎ x4 = x.^4; ⏎ plot(x,x,'black',x,x2,'blue',x,x3,'green',x,x4,'red')⟧
+L02.40	8	e		A147		Type this program into a new document and save it as `mygraphs.m`.
+L02.41	8	c	A178			In the command window enter: ⟦x = -1:.1:1; ⏎ mygraphs⟧
+L02.42	8	e		A183		Note that the program used the variable `x` in its calculations, even though `x` was defined in the command window, not in the program.
+L02.43	8	c	A463			Many people use script programs for routine calculations that would require typing more than one command in the command window.
+L02.44	8	c	A463			They do this because correcting mistakes is easier in a program than in the command window.
+L02.45	8	c	A462			For programs that have more than a couple of lines it is important to include comments.
+L02.46	8	c	A462			Comments allow other people to know what your program does and they also remind yourself what your program does if you set it aside and come back to it later.
+L02.47	8	c	A462			It is best to include comments not only at the top of a program, but also with each section.
+L02.48	8	c	A137			In Matlab anything that comes in a line after a `%` is a comment.
+L02.49	9	c	A186			For a function program, the comments should at least give the purpose, inputs, and outputs.
+L02.50	9	e		A186		A properly commented version of the function with which we started this section is: ⟦function y = myfunc(x) ⏎ % Computes the function 2x^2 -3x +1 ⏎ % Input: x -- a number or vector; ⏎ % for a vector the computation is elementwise ⏎ % Output: y -- a number or vector of the same size as x ⏎ y = 2*x.^2 - 3*x + 1; ⏎ end⟧
+L02.51	9	c	A187			For a script program, there should be an initial comment stating the purpose of the script.
+L02.52	9	c	A187			It is also helpful to include the name of the program at the beginning.
+L02.53	9	e		A187 A280 A281 A283 A284 A285		For example: ⟦% mygraphs ⏎ % plots the graphs of x, x^2, x^3, and x^4 ⏎ % on the interval [-1,1] ⏎ % fix the domain and evaluation points ⏎ x = -1:.1:1; ⏎ % calculate powers ⏎ % x1 is just x ⏎ x2 = x.^2; ⏎ x3 = x.^3; ⏎ x4 = x.^4; ⏎ % plot each of the graphs ⏎ plot(x,x,'+-',x,x2,'x-',x,x3,'o-',x,x4,'--')⟧
+L02.54	9	c	A222			The Matlab command `help` prints the first block of comments from a file.
+L02.55	9	e		A222		If we save the above as `mygraphs.m` and then do ⟦help mygraphs⟧ it will print into the command window: ⟦mygraphs ⏎ plots the graphs of x, x^2, x^3, and x^4 ⏎ on the interval [-1,1]⟧
+L02.56	9	x		A148 A186 A115		Write a well-commented function program for the function $x^2 e^{-x^2}$, using component-wise operations (such as `.*` and `.^`).
+L02.57	9	x		A244		To get $e^x$ use `exp(x)`.
+L02.58	9	x		A274 A260		Plot the function on $[-5,5]$ using enough points to make the graph smooth.
+L02.59	9	x				Turn in the program and the graph.
+L02.60	9	x		A187 A289 A247		Write a well-commented script program that graphs the functions $\sin x$, $\sin 2x$, $\sin 3x$, $\sin 4x$, $\sin 5x$ and $\sin 6x$ on the interval $[0, 2\pi]$ on one plot.
+L02.61	9	x		A237		($\pi$ is `pi` in Matlab.)
+L02.62	9	x		A082		Use a sufficiently small step size to make all the graphs smooth.
+L02.63	9	x				Turn in the program and the graph.
+L03.1	10	c	A404			For the next few lectures we will focus on the problem of solving an equation: $f(x) = 0.$.
+L03.2	10	c	A406 A405			As you learned in calculus, the final step in many optimization problems is to solve an equation of this form where $f$ is the derivative of a function, $F$, that you want to maximize or minimize.
+L03.3	10	c	A407			In real engineering problems the functions, $f$, you wish to find roots for can come from a large variety of sources, including formulas, solutions of differential equations, experiments, or simulations.
+L03.4	10	c	A404			We will denote an actual solution of equation (ref) by $x^*$.
+L03.5	10	g				There are three methods that you may have discussed in Calculus: the bisection method, the secant method and Newton's method.
+L03.6	10	g		A408		All three depend on beginning close (in some sense) to an actual solution $x^*$.
+L03.7	10	g				Recall Newton's method.
+L03.8	10	c	A411			You should know that the basis for Newton's method is approximation of a function by its linearization at a point, i.e. $f(x) \approx f(x_0) + f'(x_0)(x-x_0).$.
+L03.9	10	c	A413			Since we wish to find $x$ so that $f(x) =0$, set the left hand side ($f(x)$) of this approximation equal to $0$ and solve for $x$ to obtain: $x \approx x_0 - \frac{f(x_0)}{f'(x_0)}.$.
+L03.10	10	c	A408			We begin the method with the initial guess $x_0$, which we hope is fairly close to $x^*$.
+L03.11	10	c	A412 A409 A191			Then we define a sequence of points $\{x_0, x_1, x_2, x_3, \ldots \}$ from the formula: $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)},$ which comes from (ref).
+L03.12	10	c	A414 A410			If $f(x)$ is reasonably well-behaved near $x^*$ and $x_0$ is close enough to $x^*$, then it is a fact that the sequence will converge to $x^*$ and will do it very quickly.
+L03.13	10	g		A191		In order to do Newton's method, we need to repeat the calculation in (ref) a number of times.
+L03.14	10	c	A188			This is accomplished in a program using a loop, which means a section of a program which is repeated.
+L03.15	11	g		A191		The simplest way to accomplish this is to count the number of times through.
+L03.16	11	c	A157 A192 A193 A167			In Matlab, a `for ... end` statement makes a loop as in the following simple function program: ⟦% mysum ⏎ % Gives the sum of the first n integers ⏎ % ⏎ n = 100 ⏎ S = 0; % start at zero ⏎ % The loop: ⏎ for i = 1:n % do n times ⏎ S = S + i; % add the current integer ⏎ end % end of the loop ⏎ S⟧
+L03.17	11	e		A178		Save this program as a script named ` mysum ` and run it by typing ` mysum ` in the command window.
+L03.18	11	e		A157		The result will be the sum of the first 100 integers.
+L03.19	11	e		A157		Next change $n$ to 1,000,000 and run the program again.
+L03.20	11	c	A189 A081			All `for ... end` loops have the same format, it begins with `for`, followed by an index (`i`) and a range of numbers (`1:n`).
+L03.21	11	c	A190			Then come the commands that are to be repeated.
+L03.22	11	c	A155			Last comes the `end` command.
+L03.23	11	g		A188		Loops are one of the main ways that computers are made to do calculations that humans cannot.
+L03.24	11	c	A188			Any calculation that involves a repeated process is easily done by a loop.
+L03.25	11	g		A191 A412		Now let's do a program that does n steps (iterations) of Newton's method.
+L03.26	11	c	A208 A169			We will need to input the function, its derivative, the initial guess, and the number of steps.
+L03.27	11	c	A170 A409			The output will be the final value of $x$, i.e. $x_n$.
+L03.28	11	e		A167 A412	The program keeps only one `x` and overwrites it each pass, because the in-between values are not needed.	If we are only interested in the final approximation, not the intermediate steps, which is usually the case in the real world, then we can use a single variable `x` in the program mynewton.m and change it at each step: ⟦mynewton.m⟧
+L03.29	11	e		A224 A223		In the command window set to print more digits via ⟦format long⟧ and to not print blank lines via ⟦format compact⟧
+L03.30	11	e		A141 A405 A112		Then define a function: $f(x) = x^3 - 5$ i.e. ⟦f = @(x) x^3 - 5⟧ and define $f1$ to be its derivative, i.e. ⟦f1 = @(x) 3*x^2⟧
+L03.31	11	e		A208 A139		Then run `mynewton` on this function.
+L03.32	12	e		A410 A191		By trial and error, what is the lowest value of `n` for which the program converges (stops changing).
+L03.33	12	e		A404		By simple algebra, the true root of this function is $\sqrt[3]{5}$.
+L03.34	12	e		A421		How close is the program's answer to the true value?
+L03.35	12	c	A415			Newton's method converges rapidly when $f'(x^*)$ is nonzero and finite, and $x_0$ is close enough to $x^*$ that the linear approximation (ref) is valid.
+L03.36	12	g				Let us take a look at what can go wrong.
+L03.37	12	e		A404 A405	Here the graph is vertical at the root, so its slope there is infinite.	For $f(x)=x^{1/3}$ we have $x^*=0$ but $f'(x^*)=\infty$.
+L03.38	12	c	A416			If you try ⟦f = @(x) x^(1/3) ⏎ f1 = @(x) (1/3)*x^(-2/3) ⏎ x = mynewton(f,f1,0.1,10)⟧ then $x$ explodes.
+L03.39	12	e		A404 A405		For $f(x)=x^2$ we have $x^*=0$ but $f'(x^*)=0$.
+L03.40	12	c	A417			If you try ⟦f = @(x) x^2 ⏎ f1 = @(x) 2*x ⏎ x = mynewton(f,f1,1,10)⟧ then $x$ does converge to $0$, but not that rapidly.
+L03.41	12	c	A418			If $x_0$ is not close enough to $x^*$ that the linear approximation (ref) is valid, then the iteration (ref) gives some $x_1$ that may or may not be any better than $x_0$.
+L03.42	12	g		A191		If we keep iterating, then either
+L03.43	12	c	A418			$x_n$ will eventually get close to $x^*$ and the method will then converge (rapidly), or
+L03.44	12	c	A418			the iterations will not approach $x^*$.
+L03.45	12	x		A224		Enter: `format long`.
+L03.46	13	x		A412 A408		Use mynewton.m on the function $f(x) = x^5 - 2$, with $x_0 = 1$.
+L03.47	13	x		A410		By trial and error, what is the lowest value of `n` for which the program converges (stops changing).
+L03.48	13	x		A421		Compute the error, which is how close the program's answer is to the true value.
+L03.49	13	x		A404	"Residual" is the value f(x) at the answer; Lecture 4 explains it.	Compute the residual, which is the program's answer plugged into $f$.
+L03.50	13	g				(See the next section for discussion.)
+L03.51	13	x		A421		Are the error and residual zero?
+L03.52	13	x		A412		For $f(x) = x^2 - 5$, perform 3 iterations of Newton's method with starting point $x_0 = 2$.
+L03.53	13	x		A412		(By hand, but use a calculator.)
+L03.54	13	x				Show all steps.
+L03.55	13	x		A421	A percentage error is the error divided by the true value, times 100.	Calculate the solution ($x^* = \sqrt{5}$) on a calculator and find the errors and percentage errors of $x_0$, $x_1$, $x_2$ and $x_3$.
+L03.56	13	x		A421		Use enough digits so that you do not falsely conclude the error is zero.
+L03.57	13	x				Suppose a ball is dropped from a height of 3 meters onto a hard surface and the coefficient of restitution of the collision is .91 (see Wikipedia for an explanation).
+L03.58	13	x		A177 A462 A157 A192		Write a well-commented script program to calculate the total distance the ball has traveled when it hits the surface for the `n`-th time.
+L03.59	13	x		A224		Enter: `format long`.
+L03.60	13	x				By trial and error approximate how large `n` must be so that total distance stops changing.
+L03.61	13	x				Turn in the program and a brief summary of the results.
+L03.62	13	g				(This program does not use Newton's method.
+L03.63	13	x		A157 A192		It should be modeled on `mysum.m`.)
+L04.1	14	g		A404		If we are trying to find a numerical solution of an equation $f(x) = 0$, then there are a few different ways we can measure the error of our approximation.
+L04.2	14	c	A421			The most direct way to measure the error would be as $\{ \text{Error at step $n$} \} = e_n = x_n - x^*$ where $x_n$ is the $n$-th approximation and $x^*$ is the true value.
+L04.3	14	c	A422			However, we usually do not know the value of $x^*$, or we wouldn't be trying to approximate it.
+L04.4	14	c	A422			This makes it impossible to know the error directly, and so we must be more clever.
+L04.5	14	c	A419			One possible strategy, which often works, is to run a program until the approximation $x_n$ stops changing.
+L04.6	14	g		A419		The problem with this is that it sometimes doesn't work.
+L04.7	14	c	A420			Just because the program stop changing does not necessarily mean that $x_n$ is close to the true solution.
+L04.8	14	c	A424			For Newton's method we have the following principle: At each step the number of significant digits roughly doubles.
+L04.9	14	g		A424		While this is an important statement about the error (since it means Newton's method converges really quickly), it is somewhat hard to use in a program.
+L04.10	14	c	A426			Rather than measure how close $x_n$ is to $x^*$, in this and many other situations it is much more practical to measure how close the equation is to being satisfied, in other words, how close $y_n = f(x_n)$ is to $0$.
+L04.11	14	c	A425			We will use the quantity $r_n = f(x_n)-0$, called the residual, in many different situations.
+L04.12	14	c	A427			Most of the time we only care about the size of $r_n$, so we use the absolute value of the residual as a measure of how close the solution is to solving the problem: $|r_n|=|f(x_n)|.$.
+L04.13	14	c	A159 A200 A235 A242			If we have a certain tolerance for $|r_n| = |f(x_n)|$, then we can incorporate that into our Newton method program using an `if ... end` statement: ⟦function x = mynewton(f,f1,x0,n,tol) ⏎ % Solves f(x) = 0 by doing n steps of Newton's method starting at x0. ⏎ % Inputs: f -- the function ⏎ % f1 -- it's derivative ⏎ % x0 -- starting guess, a number ⏎ % tol -- desired tolerance, prints a warning if |f(x)|>tol ⏎ % Output: x -- the approximate solution ⏎ x = x0; % set x equal to the initial guess x0 ⏎ for i = 1:n % Do n times ⏎ x = x - f(x)/f1(x) % Newton's formula ⏎ end ⏎ r = abs(f(x)) ⏎ if r > tol ⏎ warning('The desired accuracy was not attained') ⏎ end ⏎ end⟧
+L04.14	15	c	A197 A122			In this program `if` checks if `abs(y) > tol` is true or not.
+L04.15	15	c	A159			If it is true then it does everything between there and `end`.
+L04.16	15	c	A159			If not true, then it skips ahead to `end`.
+L04.17	15	e		A141		In the command window define a function and its derivative: ⟦f = @(x) x^3-5 ⏎ f1 = @(x) 3*x^2⟧
+L04.18	15	e		A200		Then use the program with $n=3$, $tol = .01$, and $x_0=2$.
+L04.19	15	e		A200 A080		Next, change $tol$ to $10^{-10}$ and repeat.
+L04.20	15	g		A428		While the previous program will tell us if it worked or not, we still have to input `n`, the number of steps to take.
+L04.21	15	c	A428			Even for a well-behaved problem, if we make `n` too small then the tolerance will not be attained and we will have to go back and increase it, or, if we make `n` too big, then the program will take more steps than necessary.
+L04.22	15	c	A201 A427			One way to control the number of steps taken is to iterate until the residual $|r_n| = |f(x)| = |y|$ is small enough.
+L04.23	15	c	A158			In Matlab this is easily accomplished with a `while ... end` loop.
+L04.24	15	e		A158 A412		⟦function x = mynewtontol(f,f1,x0,tol) ⏎ % Solves f(x) = 0 using Newton's method until |f(x)| < tol. ⏎ % Inputs: f -- the function ⏎ % f1 -- it's derivative ⏎ % x0 -- starting guess, a number ⏎ % tol -- desired tolerance, runs until |f(x)|<tol ⏎ % Output: x -- the approximate solution ⏎ x = x0; % set x equal to the initial guess x0 ⏎ y = f(x); ⏎ while abs(y) > tol % Do until the tolerence is reached. ⏎ x = x - y/f1(x) % Newton's formula ⏎ y = f(x) ⏎ end ⏎ end⟧
+L04.25	15	c	A196 A158			The statement `while ... end` is a loop, similar to `for ... end`, but instead of going through the loop a fixed number of times it keeps going as long as the statement `abs(y) > tol ` is true.
+L04.26	15	c	A202			One obvious drawback of the program is that `abs(y)` might never get smaller than `tol`.
+L04.27	15	c	A202			If this happens, the program would continue to run over and over until we stop it.
+L04.28	15	c	A429			Try this by setting the tolerance to a really small number: ⟦tol = 10^(-100)⟧ then run the program again for $f(x) = x^3 - 5$.
+L04.29	16	c	A226			(You can use `Ctrl-c` to stop a program when it is stuck.)
+L04.30	16	c	A194 A203			One way to avoid an infinite loop is add a counter variable, say ` i ` and a maximum number of iterations to the programs.
+L04.31	16	c	A203 A128 A194			Using the ` while ` statement, this can be accomplished as: ⟦function x = mynewtontol(f,f1,x0,tol) ⏎ % Solves f(x) = 0 using Newton's method until |f(x)| < tol. ⏎ % Safety stop after 1000 iterations ⏎ % Inputs: f -- the function ⏎ % f1 -- it's derivative ⏎ % x0 -- starting guess, a number ⏎ % tol -- desired tolerance, runs until |f(x)|<tol ⏎ % Output: x -- the approximate solution ⏎ x = x0; % set x equal to the initial guess x0. ⏎ i=0; % set counter to zero ⏎ y = f(x); ⏎ while abs(y) > tol & i < 1000 ⏎ % Do until the tolerence is reached or max iter. ⏎ x = x - y/f1(x) % Newton's formula ⏎ y = f(x) ⏎ i = i+1; % increment counter ⏎ end ⏎ end⟧
+L04.32	17	c	A430			In Calculus we learn that a geometric series has an exact sum $\sum_{i=0}^\infty r^i = \frac{1}{1-r} \,,$ provided that $|r|<1$.
+L04.33	17	e		A430		For instance, if $r = .5$ then the sum is exactly $2$.
+L04.34	17	x		A205		Below is a script program that lacks one line as written.
+L04.35	17	x		A205 A430		Put in the missing command and then use the program to verify the result above.
+L04.36	17	x		A194		How many steps does it take?
+L04.37	17	x		A421		How close is the answer to $2$?
+L04.38	17	x		A158 A205		⟦% Computes a geometric series until it seems to converge ⏎ format long ⏎ format compact ⏎ r = .5; ⏎ Snew = 0; % start sum at 0 ⏎ Sold = -1; % set Sold to trick while the first time ⏎ i = 0; % count iterations ⏎ while Snew > Sold % is the sum still changing? ⏎ Sold = Snew; % save previous value to compare to ⏎ Snew = Snew + r^i; ⏎ i=i+1; ⏎ Snew % prints the final value. ⏎ i % prints the # of iterations.⟧
+L04.39	17	x		A421		Add a line at the end of the program to compute the error of `Snew` (with respect to the exact value from the formula above).
+L04.40	17	x		A430		Run the script for $r=0.9$, 0.99, 0.999, 0.9999, 0.99999, and 0.999999.
+L04.41	17	x				Turn in your program and a table showing the approximate sum, number of iterations needed and the error for each $r$.
+L04.42	17	x		A158 A201		Modify your program from exercise (ref).(ref) to compute the total distance traveled by the ball while its bounces are at least $0.01$ millimeter high.
+L04.43	17	x		A158		Use a `while` loop (instead of `for`) to decide when to stop summing (do not use a `for` loop or trial and error).
+L04.44	17	x				Turn in your modified program and a brief summary of the results.
+L05.1	18	g				Recall the bisection method.
+L05.2	18	g		A404		Suppose that $c = f(a) < 0$ and $d = f(b) > 0$.
+L05.3	18	c	A432 A431			If $f$ is continuous, then obviously it must be zero at some $x^*$ between $a$ and $b$.
+L05.4	18	c	A433			The bisection method then consists of looking half way between $a$ and $b$ for the zero of $f$, i.e. let $x = (a+b)/2$ and evaluate $y = f(x)$.
+L05.5	18	g		A434		Unless this is zero, then from the signs of $c$, $d$ and $y$ we can decide which new interval to subdivide.
+L05.6	18	c	A434			In particular, if $c$ and $y$ have the same sign, then $[x,b]$ should be the new interval, but if $c$ and $y$ have different signs, then $[a,x]$ should be the new interval.
+L05.7	18	g				(See Figure (ref).)
+L05.8	18	g				The bisection method.
+L05.9	18	c	A440			Deciding to do different things in different situations in a program is called flow control.
+L05.10	18	c	A160 A199			The most common way to do this is the `if ... else ... end` statement which is an extension of the `if ... end` statement we have used already.
+L05.11	18	c	A435			One good thing about the bisection method, which we do not have with Newton's method, is that we always know that the actual solution $x^*$ is inside the current interval $[a,b]$, since $f(a)$ and $f(b)$ have different signs.
+L05.12	18	g		A436		This allows us to be sure about what the maximum error can be.
+L05.13	18	c	A436			Precisely, the error is always less than half of the length of the current interval $[a,b]$, i.e. $\{ \text{Absolute Error} \} = | x - x^* | < (b - a)/2,$ where $x$ is the center point between the current $a$ and $b$.
+L05.14	19	e		A433 A236 A207 A204 A161	The program also checks that f(a) and f(b) have different signs before it starts.	The following function program (available to download as mybisect.m) does $n$ iterations of the bisection method and returns not only the final value, but also the maximum possible error: ⟦mybisect.m⟧
+L05.15	19	c	A438			Another important aspect of bisection is that it always works.
+L05.16	19	c	A414			We saw that Newton's method can fail to converge to $x^*$ if $x_0$ is not close enough to $x^*$.
+L05.17	19	c	A437 A438			In contrast, the current interval $[a,b]$ will always be decreased by a factor of 2 at each step and so it will always eventually shrink down as small as you wish.
+L05.18	19	g		A439		The bisection method and Newton's method are both used to obtain closer and closer approximations of a solution, but both require starting places.
+L05.19	19	c	A439			The bisection method requires two points $a$ and $b$ that have a root between them, and Newton's method requires one point $x_0$ which is reasonably close to a root.
+L05.20	19	g				How do you come up with these starting points?
+L05.21	19	g				It depends.
+L05.22	20	c	A441			If you are solving an equation once, then the best thing to do first is to just graph it.
+L05.23	20	c	A441			From an accurate graph you can see approximately where the graph crosses zero.
+L05.24	20	g				There are other situations where you are not just solving an equation once, but have to solve the same equation many times, but with different coefficients.
+L05.25	20	g				This happens often when you are developing software for a specific application.
+L05.26	20	c	A442			In this situation the first thing you want to take advantage of is the natural domain of the problem, i.e. on what interval is a solution physically reasonable.
+L05.27	20	c	A443			If that is known, then it is easy to get close to the root by simply checking the sign of the function at a fixed number of points inside the interval.
+L05.28	20	c	A443 A432			Whenever the sign changes from one point to the next, there is a root between those points.
+L05.29	20	e		A443		The following program will look for the roots of a function $f$ on a specified interval $[a_0,b_0]$.
+L05.30	20	e		A084 A085 A209 A212 A263 A235 A124		⟦function [a,b] = myrootfind(f,a0,b0) ⏎ % function [a,b] = myrootfind(f,a0,b0) ⏎ % Looks for subintervals where the function changes sign ⏎ % Inputs: f -- a function ⏎ % a0 -- the left edge of the domain ⏎ % b0 -- the right edge of the domain ⏎ % Outputs: a -- an array, giving the left edges of subintervals ⏎ % on which f changes sign ⏎ % b -- an array, giving the right edges of the subintervals ⏎ n = 1001; % number of test points to use ⏎ a = []; % start empty array ⏎ b = []; ⏎ % split the interval into n-1 intervals and evaluate at the break points ⏎ x = linspace(a0,b0,n); ⏎ y = f(x); ⏎ % loop through the intervals ⏎ for i = 1:(n-1) ⏎ if y(i)*y(i+1) <= 0 % The sign changed, record it ⏎ a = [a x(i)]; ⏎ b = [b x(i+1)]; ⏎ end ⏎ end ⏎ if size(a,1) == 0 ⏎ warning('no roots were found') ⏎ end ⏎ end⟧
+L05.31	20	e		A443 A274		To see this program in action try the following: ⟦f = @(x) sin(x)-2*x.^4+0.5 ⏎ x = -1:.01:1; ⏎ y = f(x); ⏎ plot(x,y) % see that there are two roots ⏎ [a,b] = myrootfind(f,-1,1) % observe that it finds two roots⟧
+L05.32	20	g				The final situation is writing a program that will look for roots with no given information.
+L05.33	20	g				This is a difficult problem and one that is not often encountered in actual applications.
+L05.34	20	e		A439		Once a root has been located on an interval $[a,b]$, these $a$ and $b$ can serve as the beginning points for the bisection and secant methods (see the next section).
+L05.35	20	c	A444			For Newton's method one would want to choose $x_0$ between $a$ and $b$.
+L05.36	21	c	A444 A433			One obvious choice would be to let $x_0$ be the bisector of $a$ and $b$, i.e. $x_0 = (a+b)/2$.
+L05.37	21	g		A444		An even better choice would be to use the secant method to choose $x_0$.
+L05.38	21	x		A436 A200		Modify `mybisect` to solve until the absolute error is bounded by a given tolerance.
+L05.39	21	x		A158		Use a `while` loop to do this.
+L05.40	21	x		A433		Run your program on the function $f(x) = 2x^3 + 3x -1$ with starting interval $[0,1]$ and a tolerance of $10^{-8}$.
+L05.41	21	x		A194		How many steps does the program use to achieve this tolerance?
+L05.42	21	x		A194		(You can count the steps by adding $1$ to a counting variable `i` in the loop of the program.)
+L05.43	21	x		A425		How big is the final residual $f(x)$?
+L05.44	21	x				Turn in your program and a brief summary of the results.
+L05.45	21	x		A433 A434		Perform 3 iterations of the bisection method on the function $f(x) = x^2-5$, with starting interval $[1,3]$.
+L05.46	21	x				(By hand, but use a calculator.)
+L05.47	21	x		A421 A423		Calculate the errors and percentage errors of $x_0$, $x_1$, $x_2$, and $x_3$.
+L05.48	21	x		A421		Compare the errors with those in exercise (ref).(ref).
+L06.1	22	g		A404		In this lecture we introduce two additional methods to find numerical solutions of the equation $f(x) = 0$.
+L06.2	22	c	A445		Newton follows the tangent line at one point; these two follow the line through two points of the graph.	Both of these methods are based on approximating the function by secant lines just as Newton's method was based on approximating the function by tangent lines.
+L06.3	22	c	A449			The secant method requires two initial approximations $x_0$ and $x_1$, preferably both reasonably close to the solution $x^*$.
+L06.4	22	e		A445		From $x_0$ and $x_1$ we can determine that the points $(x_0,y_0=f(x_0))$ and $(x_1,y_1=f(x_1))$ both lie on the graph of $f$.
+L06.5	22	c	A445		This is the straight line through the two points: its slope is the change in y divided by the change in x.	Connecting these points gives the (secant) line $y - y_1 = \frac{y_1 - y_0}{x_1 - x_0}(x-x_1) \,.$.
+L06.6	22	c	A447			Since we want $f(x)=0$, we set $y=0$, solve for $x$, and use that as our next approximation.
+L06.7	22	c	A446			Repeating this process gives us the iteration $x_{i+1} = x_i - \frac{x_i - x_{i-1}}{y_i - y_{i-1}} y_i$ with $y_i=f(x_i)$.
+L06.8	22	g				See Figure (ref) for an illustration.
+L06.9	22	g				The secant method in the case where the root is bracketed.
+L06.10	23	e		A404		For example, suppose $f(x) = x^4-5$, which has a solution $x^* = \sqrt[4]{5}\approx 1.5$.
+L06.11	23	e		A449		Choose $x_0=1$ and $x_1 = 2$ as initial approximations.
+L06.12	23	e		A446		Next we have that $y_0 = f(1) = -4$ and $y_1 = f(2) = 11$.
+L06.13	23	e		A446		We may then calculate $x_2$ from the formula (ref): $x_2 = 2 - \frac{2-1}{11-(-4)} \, 11 = \frac{19}{15} \approx 1.2666... .$.
+L06.14	23	e		A446		Pluggin $x_2 = 19/15$ into $f(x)$ we obtain $y_2 = f(19/15) \approx -2.425758...$.
+L06.15	23	e		A446		In the next step we would use $x_1 = 2$ and $x_2 = 19/15$ in the formula (ref) to find $x_3$ and so on.
+L06.16	23	g		A206		Below is a program for the secant method (available to download as mysecant.m).
+L06.17	23	c	A448 A449 A206			Notice that it requires two input guesses $x_0$ and $x_1$, but it does not require the derivative to be input. ⟦mysecant.m⟧
+L06.18	23	g				The Regula Falsi method is a combination of the secant method and bisection method.
+L06.19	23	c	A450	A432		As in the bisection method, we have to start with two approximations $a$ and $b$ for which $f(a)$ and $f(b)$ have different signs.
+L06.20	23	c	A450			As in the secant method, we follow the secant line to get a new approximation, which gives a formula similar to (ref), $x = b - \frac{b - a}{f(b) - f(a)} f(b) \,.$.
+L06.21	23	c	A451			Then, as in the bisection method, we check the sign of $f(x)$; if it is the same as the sign of $f(a)$ then $x$ becomes the new $a$ and otherwise let $x$ becomes the new $b$.
+L06.22	23	c	A452			Note that in general either $a\rightarrow x^*$ or $b\rightarrow x^*$ but not both, so $b-a \not\rightarrow 0$.
+L06.23	23	e		A452		For example, for the function in Figure (ref), $a\rightarrow x^*$ but $b$ would never move.
+L06.24	24	c	A415 A414			If we can begin with a good choice $x_0$, then Newton's method will converge to $x^*$ rapidly.
+L06.25	24	c	A453			The secant method is a little slower than Newton's method and the Regula Falsi method is slightly slower than that.
+L06.26	24	c	A453			However, both are still much faster than the bisection method.
+L06.27	24	c	A454			If we do not have a good starting point or interval, then the secant method, just like Newton's method, can fail altogether.
+L06.28	24	c	A455			The Regula Falsi method, just like the bisection method, always works because it keeps the solution inside a definite interval.
+L06.29	24	g		A456		Although Newton's method converges faster than any other method, there are contexts when it is not convenient, or even impossible.
+L06.30	24	c	A456			One obvious situation is when it is difficult to calculate a formula for $f'(x)$ even though one knows the formula for $f(x)$.
+L06.31	24	c	A456		Implicitly means that the values of f are fixed by an equation, without a formula that begins "f(x) =".	This is often the case when $f(x)$ is not defined explicitly, but implicitly.
+L06.32	24	g		A407		There are other situations, which are very common in engineering and science, where even a formula for $f(x)$ is not known.
+L06.33	24	c	A407			This happens when $f(x)$ is the result of experiment or simulation rather than a formula.
+L06.34	24	c	A457			In such situations, the secant method is usually the best choice.
+L06.35	24	x		A446		Perform 3 iterations of the secant method on the function $f(x) = x^2-5$, with starting points $x_{-1} = 1$ and $x_0 =3$.
+L06.36	24	x				(By hand, but use a calculator.)
+L06.37	24	x		A421 A423		Calculate the errors and percentage errors of $x_1$, $x_2$, and $x_3$.
+L06.38	24	x		A453		Compare the errors with those in exercise (ref).(ref) and (ref).(ref).
+L06.39	24	x		A141 A245		Create and graph the function ` g = @(x) log(x)+x.^2 `.
+L06.40	24	x		A441		In the plot window, use the Tools menu to zoom in on the root (there is only one) to 2 decimal places.
+L06.41	24	x		A449 A446		From this determine good starting points `a0` and `b0` and use the program mysecant.m to approximate the root $x^*$ to 15 decimal places.
+L06.42	24	x				Turn in your zoomed-in plot and your approximation.
+L06.43	24	x		A427 A201		Modify the program mysecant.m to iterate until the absolute value of the residual is less than a given tolerance.
+L06.44	24	x		A200 A169		(Let `tol` be an input instead of `n`.)
+L06.45	24	x		A186		Modify the comments appropriately.
+L06.46	24	x		A200		Test program on the two functions in the exercises above with `tol` $= 10^{-10}$.
+L06.47	24	x				Turn in the results and the program.
+L07.1	25	c	A220 A216			The focus of this course is on {numerical} computations, i.e. calculations, usually approximations, with floating point numbers.
+L07.2	25	c	A220			However, Matlab can also do symbolic computations, which means exact calculations using symbols as in Algebra or Calculus.
+L07.3	25	c	A464			Note: To do symbolic computations in Matlab one must have the Symbolic Toolbox.
+L07.4	25	c	A342			Before doing any symbolic computation, one must declare the variables used to be symbolic: ⟦syms x y⟧
+L07.5	25	c	A344			An expression representing a function may be defined by simply typing the formula: ⟦f = cos(x) + 3*x^2⟧
+L07.6	25	c	A465			Note that coefficients must be multiplied using `*`.
+L07.7	25	c	A345			To find specific values, you must use the command `subs`: ⟦subs(f,pi)⟧
+L07.8	25	c	A345			This command stands for substitute, it substitutes $\pi$ for $x$ in the formula for $f$.
+L07.9	25	c	A348 A042			If we define another function: ⟦g = exp(-y^2)⟧ then we can compose the functions: ⟦h = compose(g,f)⟧ i.e. $h(x) = g(f(x))$.
+L07.10	25	e		A344		We can also form new functions by multiplying: ⟦yg = y*g⟧
+L07.11	25	c	A349 A351 A352 A466			We can do simple calculus operations, like differentiation: ⟦f1 = diff(f) ⏎ h1 = diff(h)⟧ indefinite integrals (antiderivatives): ⟦F = int(f)⟧ and definite integrals: ⟦int(f,0,2*pi)⟧
+L07.12	26	c	A353 A217			To change a symbolic answer into a numerical answer, use the `double` command, which stands for double precision (not times 2): ⟦double(ans)⟧
+L07.13	26	c	A467			Note that some antiderivatives cannot be found in terms of elementary functions; for some of these the antiderivative can be expressed in terms of special functions: ⟦G = int(g)⟧ and for others Matlab does the best it can: ⟦int(h)⟧
+L07.14	26	c	A468			For definite integrals that cannot be evaluated exactly, Matlab does nothing and prints a warning: ⟦int(h,0,1)⟧
+L07.15	26	c	A469			We will see later that even functions that don't have an antiderivative can be integrated numerically.
+L07.16	26	e		A353		You can change the last answer to a numerical answer using: ⟦double(ans)⟧
+L07.17	26	c	A297 A298			Plotting a symbolic function can be done as follows: ⟦fplot(f)⟧ or the domain can be specified: ⟦fplot(g,[-10,10]) ⏎ fplot(g,[-2,2])⟧
+L07.18	26	c	A174			It is important to keep in mind that even though we have defined our variables to be symbolic variables, plotting can only plot a finite set of points.
+L07.19	26	c	A470			For intance: ⟦fplot(cos(x^5))⟧ will produce a plot with some small mistakes, because it does not plot enough points.
+L07.20	27	c	A471			Since $f = \cos(x) + 3x^2$ and $g = \exp(-y^2)$ are functions of different variables, their product is a function of two variables: $k(x,y) = f(x) g(y) = ( \cos(x) + 3 x^2) \exp(-y^2)$ In Matlab, set ⟦k = f*g⟧
+L07.21	27	c	A346			To evaluate, we need to specify which value goes in which variable: ⟦subs(k,[x,y],[0,1])⟧
+L07.22	27	c	A299			To plot a symbolic function of two variables use: ⟦ezsurf(k)⟧
+L07.23	27	c	A350			If we want to differentiate a function with more than one variable in Matlab, we must specify which variable we are differentiating with respect to: ⟦k1x = diff(k,x)⟧
+L07.24	27	e		A350		Here we have differentiated with respect to $x$.
+L07.25	27	c	A473			This is called the partial derivative with respect to $x$ and we use the symbol ${\displaystyle \frac{\partial k}{\partial x}}$ to denote it.
+L07.26	27	e		A350 A473		There is also a partial derivative with respect to $y$, i.e. ${\displaystyle \frac{\partial k}{\partial y}}$: ⟦k1y = diff(k,y)⟧
+L07.27	27	c	A472			To calculate a partial derivative by hand you differentiate as normal with respect to one variable, but treat the other variables as if they were constants.
+L07.28	27	e		A472		For example if $f(x,y) = x y^2$, then $\frac{\partial f}{ \partial x} = y^2 \quad \text{ and } \quad \frac{\partial f}{ \partial y} = 2 xy.$.
+L07.29	27	g				Matlab allows you to do simple algebra.
+L07.30	27	c	A354 A355			For instance: ⟦poly = (x - 3)^5 ⏎ polyex = expand(poly) ⏎ polysi = simplify(polyex)⟧
+L07.31	27	c	A356 A404			To find the symbolic solutions of an equation, $f(x) = 0$, use: ⟦solve(f) ⏎ solve(g) ⏎ solve(polyex)⟧
+L07.32	27	c	A347			Another useful property of symbolic functions is that you can substitute numerical vectors for the variables: ⟦X = 2:0.1:4; ⏎ Y = subs(polyex,X); ⏎ plot(X,Y)⟧
+L07.33	28	c	A163			Matlab recently expanded it notation for symbolic computations: ⟦syms x ⏎ f(x) = x^2; ⏎ f(2)⟧
+L07.34	28	c	A163			The function must be given as $f(x)$.
+L07.35	28	c	A399			If given as $f = x^2$ this will not work.
+L07.36	28	c	A399			Then we have to use ⟦subs(f,2)⟧
+L07.37	28	e		A163 A471		It works for multivariable functions also: ⟦syms x y a b ⏎ f(x,y) = x + 2*y; ⏎ f(a,b)⟧
+L07.38	29	x		A344 A412 A208		Starting from `mynewton` write a well-commented function program `mysymnewton` that takes as its input a symbolic function $f$ and the ordinary variables $x_0$ and $n$.
+L07.39	29	x		A349		Let the program take the symbolic derivative $f'$.
+L07.40	29	x		A345		You will need to use the command `subs` to obtain values of $f(x)$ and $f'(x)$.
+L07.41	29	x		A412		Test it on $f(x)=x^3-4$ starting with $x_0=2$.
+L07.42	29	x				Turn in the program and a brief summary of the results.
+L07.43	29	x				Find a complicated function in an engineering or science textbook or website.
+L07.44	29	x		A344 A349 A351		Make a well-commented script program that defines a symbolic version of this function and takes its derivative and indefinite integral symbolically (if possible).
+L07.45	29	x		A298		Plot the function on the domain that is relevant for the application.
+L07.46	29	x		A462		In the comments of the script describe what the function is and properly reference where you got it.
+L07.47	29	x				Turn in your script and the plot.
+L07.48	29	x		A472		Calculate all the partial derivative for the functions below.
+L07.49	29	x		A472 A350		Do them by hand, then check them using the symbolic toolbox.
+L07.50	29	x		A472		(a) ${\displaystyle f(x,y) = \sqrt{xy} + x^2 \sin^2{y} }$ \qquad \qquad (b) ${\displaystyle g(u,v) = \frac{uv}{u+v}}$.
+L08.1	36	g				You should review the vector operations in Lecture (ref).
+L08.2	36	c	A474			Recall how to multiply a matrix $A$ times a vector $\vb$: $A \vb = \left( \begin{array}{cc} 1 & 2 \\ 3 & 4 \\ \end{array} \right) \left( \begin{array}{c} -1 \\ 2 \\ \end{array} \right) = \left( \begin{array}{c} 1 \cdot (-1) + 2 \cdot 2 \\ 3 \cdot (-1) + 4 \cdot 2 \\ \end{array} \right) = \left( \begin{array}{c} 3 \\ 5 \\ \end{array} \right).$.
+L08.3	36	c	A474	A016		This is a special case of matrix multiplication.
+L08.4	36	c	A016			To multiply two matrices, $A$ and $B$ you proceed as follows: $A B = \left( \begin{array}{cc} 1 & 2 \\ 3 & 4 \\ \end{array} \right) \left( \begin{array}{cc} -1 & -2 \\ 2 & 1\\ \end{array} \right) = \left( \begin{array}{cc} -1 + 4 & -2 + 2 \\ -3 + 8 & -6 + 4 \\ \end{array} \right) = \left( \begin{array}{cc} 3 & 0 \\ 5 & -2 \\ \end{array} \right).$.
+L08.5	36	e		A008		Here both $A$ and $B$ are $2 \times 2$ matrices.
+L08.6	36	c	A014			Matrices can be multiplied together in this way provided that the number of columns of $A$ match the number of rows of $B$.
+L08.7	36	c	A004			We always list the size of a matrix by rows, then columns, so a $3 \times 5$ matrix would have 3 rows and 5 columns.
+L08.8	36	c	A014			So, if $A$ is $m \times n$ and $B$ is $p \times q$, then we can multiply $AB$ if and only if $n = p$.
+L08.9	36	c	A005 A006			A column vector can be thought of as a $p \times 1$ matrix and a row vector as a $1 \times q$ matrix.
+L08.10	36	c	A475 A014			Unless otherwise specified we will assume a vector $\vb$ to be a column vector and so $A\vb$ makes sense as long as the number of columns of $A$ matches the number of entries in $\vb$.
+L08.11	36	e		A223		Printing matrices on the screen takes up a lot of space, so you may want to use ⟦format compact⟧
+L08.12	36	c	A074 A076 A078			Enter a matrix into Matlab either as ⟦A = [ 1 3 -2 5 ; -1 -1 5 4 ; 0 1 -9 0]⟧ or ⟦A = [1,3,-2,5; -1,-1,5,4; 0,1,-9,0]⟧
+L08.13	36	c	A088			Also enter a vector $\ub$: ⟦u = [ 1 2 3 4]'⟧
+L08.14	36	c	A017			To multiply a matrix times a vector $A\mathbf{u}$ use `*`: ⟦A*u⟧
+L08.15	37	c	A015			Since $A$ is 3 by 4 and $\ub$ is 4 by 1 this multiplication is valid and the result is a 3 by 1 vector.
+L08.16	37	e		A076		Now enter another matrix $B$ using ⟦B = [3 2 1; 7 6 5; 4 3 2]⟧
+L08.17	37	c	A014		B is 3 × 3 and A is 3 × 4: B·A fits, A·B does not, because 4 ≠ 3.	You can multiply $B$ times $A$ with ⟦B*A⟧ but $A$ times $B$ is not defined and ⟦A*B⟧ will result in an error message.
+L08.18	37	c	A109 A010			You can multiply a matrix by a scalar: ⟦2*A⟧
+L08.19	37	c	A107			Adding matrices $A + A$ will give the same result: ⟦A + A⟧
+L08.20	37	c	A108			You can even add a number to a matrix: ⟦A + 3 % add 3 to every entry of A⟧
+L08.21	37	c	A013 A115 A116			Just as for vectors, adding a ``.`' before ``*`', ``/`', or ``^`' produces entry-wise multiplication, division and exponentiation.
+L08.22	37	e		A017		If you enter ⟦B*B⟧ the result will be $BB$, i.e. matrix multiplication of $B$ times itself.
+L08.23	37	c	A013 A011			But, if you enter ⟦B.*B⟧ the entries of the resulting matrix will contain the squares of the same entries of $B$.
+L08.24	37	c	A113 A115			Similarly if you want $B$ multiplied by itself 3 times then enter ⟦B^3⟧ but, if you want to cube all the entries of B then enter ⟦B.^3⟧
+L08.25	37	c	A476			Note that `B*B` and `B^3` only make sense if $B$ is square, but `B.*B` and `B.^3` make sense for any size matrix.
+L08.26	38	c	A051			The $n \times n$ identity matrix is a square matrix with ones on the diagonal and zeros everywhere else.
+L08.27	38	c	A052			It is called the identity because it plays the same role that $1$ plays in multiplication, i.e. $A I = A, \qquad I A = A, \qquad I \vb = \vb$ for any matrix $A$ or vector $\vb$ where the sizes match.
+L08.28	38	c	A319			An identity matrix in Matlab is produced by the command ⟦I = eye(3)⟧
+L08.29	38	c	A054			A square matrix $A$ can have an inverse which is denoted by $A^{-1}$.
+L08.30	38	c	A053			The definition of the inverse is that $A A^{-1} = I \qquad \text{and} \qquad A^{-1} A = I.$.
+L08.31	38	c	A477			In theory an inverse is very important, because if you have an equation $A \xb = \bb$ where $A$ and $\bb$ are known and $\xb$ is unknown (as we will see, such problems are very common and important) then the theoretical solution is $\xb = A^{-1} \bb.$.
+L08.32	38	g		A477		We will see later that this is not a practical way to solve an equation, and $A^{-1}$ is only important for the purpose of derivations.
+L08.33	38	c	A326 A323			In Matlab we can calculate a matrix's inverse very conveniently: ⟦C = randn(5,5) ⏎ inv(C)⟧
+L08.34	38	c	A327 A320			However, not all square matrices have inverses: ⟦D = ones(5,5) ⏎ inv(D)⟧
+L08.35	38	c	A478 A330			For a vector, the "norm" means the same thing as the length (geometrically, not the number of entries).
+L08.36	38	c	A479			Another way to think of it is how far the vector is from being the zero vector.
+L08.37	38	g		A480		We want to measure a matrix in much the same way and the norm is such a quantity.
+L08.38	38	g				The usual definition of the norm of a matrix is
+L08.39	38	g		A004		Suppose $A$ is a $m \times n$ matrix.
+L08.40	38	c	A480			The norm of $A$ is $\|A\| \equiv \max_{\|\vb\|=1} \|A\vb\|.$.
+L08.41	38	c	A481			The maximum in the definition is taken over all vectors with length $1$ (unit vectors), so the definition means the largest factor that the matrix stretches (or shrinks) a unit vector.
+L08.42	38	g				This definition seems cumbersome at first, but it turns out to be the best one.
+L08.43	38	c	A482			For example, with this definition we have the following inequality for any vector $\vb$: $\|A\vb\| \le \|A\| \|\vb\|.$.
+L08.44	38	c	A331			In Matlab the norm of a matrix is obtained by the command ⟦norm(A)⟧
+L08.45	39	c	A483 A484 A321			For instance the norm of an identity matrix is $1$: ⟦norm(eye(100))⟧ and the norm of a zero matrix is $0$: ⟦norm(zeros(50,50))⟧
+L08.46	39	c	A392			For a matrix the norm defined above and calculated by Matlab is not the square root of the sum of the square of its entries.
+L08.47	39	c	A485			That quantity is called the Froebenius norm, which is also sometimes useful, but we will not need it.
+L08.48	39	c	A322 A262 A329 A269 A271 A267 A272 A332 A036			`C = rand(5,5)` \dotfill random matrix with uniform distribution in $[0,1]$.\\ `size(C)` \dotfill gives the dimensions ($m\times n$) of $C$.\\ `det(C)` \dotfill the determinant of the matrix.\\ `max(C)` \dotfill the maximum of each column.\\ `min(C)` \dotfill the minimum in each column.\\ `sum(C)` \dotfill sums each column.\\ `mean(C)` \dotfill the average of each column.\\ `diag(C)` \dotfill just the diagonal elements.\\ `C'` \dotfill tranpose the matrix.
+L08.49	39	g				In addition to `ones`, `eye`, `zeros`, `rand` and `randn`, Matlab has several other commands that automatically produce special matrices:
+L08.50	39	c	A324 A325			\\ `hilb(6)`\\ `pascal(5)`
+L08.51	40	x		A076		Enter the matrix $A$ by ⟦A = [3 2 1; 6 5 4; 9 8 7]⟧ and also the matrix $B = \left[ {\begin{array}{rrr} 7 & 8 & 9 \\ 4 & 5 & 6 \\ 1 & 2 & 3 \end{array}} \right]\,.$.
+L08.52	40	x		A017 A113 A115 A013		Find (a) `A*A`, (b) `A^2`, (c) `A.^2`, (d) `A.*B`, (e) `A*B`.
+L08.53	40	x				Turn in the output.
+L08.54	40	x		A474 A016		By hand, calculate $A \vb$, $AB$, and $BA$ for: $A = \left( \begin{array}{ccc} 2 & 4 & -1 \\ -2 & 1 & 9 \\ -1 & -1 & 0 \\ \end{array} \right), \quad B = \left( \begin{array}{ccc} 0 & -1 & -1 \\ 1 & 0 & 2 \\ -1 & -2 & 0 \\ \end{array} \right), \quad \vb = \left( \begin{array}{c} 3 \\ 1 \\ -1 \\ \end{array} \right).$.
+L08.55	40	x				Check the results using Matlab.
+L08.56	40	x				Think about how fast computers are.
+L08.57	40	x				Turn in your hand work.
+L08.58	40	x		A176		Write a well-commented Matlab function program `myinvcheck` that
+L08.59	40	x		A323		makes a $n \times n$ random matrix (normally distributed, `A = randn(n,n)`),
+L08.60	40	x		A326		calculates its inverse (`B = inv(A)`),
+L08.61	40	x		A053		multiplies the two back together,
+L08.62	40	x		A107 A319		calculates the residual (difference between $AB$ and `eye(n)`), and
+L08.63	40	x		A331		returns the scalar residual (norm of the difference).
+L08.64	40	x				Turn in your program.
+L08.65	40	x		A157 A294		Write a well-commented Matlab script program `myinvcheckplot` that calls `myinvcheck` for $n=10,20,40,\ldots,2^i10$ for $i$ as large as possible, records the results of each trial, and plots the scalar residual versus `n` using a log plot.
+L08.66	40	x		A221 A294		(See `help loglog`.)
+L08.67	40	x		A480		What happens to the scalar residual as $n$ gets big?
+L08.68	40	x				Turn in the program, the plot, and a very brief report on the results of your experiments.
+L08.69	40	x		A133		(Do not print any large random matrices.)
+L09.1	41	g		A486		Linear systems of equations naturally occur in many places in engineering, such as structural analysis, dynamics and electric circuits.
+L09.2	41	g				Computers have made it possible to quickly and accurately solve larger and larger systems of equations.
+L09.3	41	g				Not only has this allowed engineers to handle more and more complex problems where linear systems naturally occur, but has also prompted engineers to use linear systems to solve problems where they do not naturally occur such as thermodynamics, internal stress-strain analysis, fluids and chemical processes.
+L09.4	41	g				It has become standard practice in many areas to analyze a problem by transforming it into a linear systems of equations and then solving those equation by computer.
+L09.5	41	g				In this way, computers have made linear systems of equations the most frequently used tool in modern engineering.
+L09.6	41	g				In Figure (ref) we show a truss with equilateral triangles.
+L09.7	41	g				In Statics you may use the "method of joints" to write equations for each node of the truss (See http://en.wikipedia.org/wiki/Truss or http://en.wikibooks.org/wiki/Statics for reference.).
+L09.8	41	c	A486			This set of equations is an example of a linear system.
+L09.9	41	e		A486		Making the approximation $\sqrt{3}/2 \approx .8660$, the equations for this truss are $\begin{split} .5 \, T_1 + T_2 & = R_1 = f_1 \\ .866 \, T_1 & = - R_2 = -.433 \, f_1 - .5 \, f_2 \\ -.5 \, T_1 + .5 \, T_3 + T_4 &= - f_1 \\ .866 \, T_1 + .866 \, T_3 &= 0 \\ -T_2 - .5 \, T_3 + .5 \, T_5 + T_6 &= 0 \\ .866 \, T_3 + .866 \, T_5 &= f_2 \\ -T_4 - .5 \, T_5 + .5 \, T_7 &=0, \\ \end{split}$ where $T_i$ represents the tension in the $i$-th member of the truss.
+L09.10	41	g				An equilateral truss.
+L09.11	42	g				Joints or nodes are labeled alphabetically, $A$, $B$, \ldots and Members (edges) are labeled numerically: $1$, $2$, \ldots.
+L09.12	42	g				The forces $f_1$ and $f_2$ are applied loads and $R_1$, $R_2$ and $R_3$ are reaction forces applied by the supports.
+L09.13	42	g		A486		You could solve this system by hand with a little time and patience; systematically eliminating variables and substituting.
+L09.14	42	g				Obviously, it would be a lot better to put the equations on a computer and let the computer solve it.
+L09.15	42	g				In the next few lectures we will learn how to use a computer effectively to solve linear systems.
+L09.16	42	c	A487			The first key to dealing with linear systems is to realize that they are equivalent to matrices, which contain numbers, not variables.
+L09.17	42	g				As we discuss various aspects of matrices, we wish to keep in mind that the matrices that come up in engineering systems are really large.
+L09.18	42	g				It is not unusual in real engineering to use matrices whose dimensions are in the thousands!
+L09.19	42	c	A491			It is frequently the case that a method that is fine for a $2 \times 2$ or $3 \times 3$ matrix is totally inappropriate for a $2000 \times 2000$ matrix.
+L09.20	42	g		A491		We thus want to emphasize methods that work for large matrices.
+L09.21	42	c	A487 A488			The system of linear equations $\begin{split} x_1 - 2 x_2 + 3 x_3 & = 4 \\ 2 x_1 - 5x_2 + 12 x_3 & = 15 \\ 2 x_2 - 10 x_3 & = -10 \end{split}$ is equivalent to the matrix equation $\left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right) \left(\begin{array}{c} x_1 \\ x_2 \\ x_3 \end{array} \right) = \left(\begin{array}{c} 4\\ 15 \\ -10 \end{array} \right),$ which is equivalent to the augmented matrix $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 2 & -5 & 12 & 15 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+L09.22	42	c	A488			The advantage of the augmented matrix, is that it contains only numbers, not variables.
+L09.23	42	g				The reason this is better is because computers are much better in dealing with numbers than variables.
+L09.24	42	g		A493 A496		To solve this system, the main steps are called Gaussian elimination and back substitution.
+L09.25	42	e		A488		The augmented matrix for the equilateral truss equations (ref) is given by $\left(\begin{array}{ccccccc|c} .5 & 1 & 0 & 0 & 0 & 0 & 0 & f_1 \\ .866 & 0 & 0 & 0 & 0 & 0 & 0 & -.433 f_1 - .5 \, f_2 \\ -.5 & 0 & .5 & 1 & 0 & 0 & 0 & - f_1 \\ .866 & 0 & .866 & 0 & 0 & 0 & 0 & 0 \\ 0 & -1 & - .5 & 0 & .5 & 1 & 0 & 0 \\ 0 & 0 & .866 & 0 & .866 & 0 & 0 & f_2 \\ 0 & 0 & 0 & -1 & - .5 &0 & .5 & 0 \\ \end{array}\right).$.
+L09.26	42	c	A490			Notice that a lot of the entries are $0$.
+L09.27	42	c	A490			Matrices like this, called sparse, are common in applications and there are methods specifically designed to efficiently handle sparse matrices.
+L09.28	43	e		A488		Consider a linear system whose augmented matrix happens to be $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 0 & 2 & 4 \end{array}\right).$.
+L09.29	43	c	A489			Recall that each row represents an equation and each column a variable.
+L09.30	43	e		A489		The last row represents the equation $2 x_3 = 4$.
+L09.31	43	e		A493		The equation is easily solved, i.e. $x_3 = 2$.
+L09.32	43	e		A493		The second row represents the equation $- x_2 + 6 x_3 = 7$, but since we know $x_3 = 2$, this simplifies to: $- x_2 + 12 = 7$.
+L09.33	43	e		A493		This is easily solved, giving $x_2 = 5$.
+L09.34	43	e		A493		Finally, since we know $x_2$ and $x_3$, the first row simplifies to: $x_1 - 10 + 6 = 4$.
+L09.35	43	e		A493		Thus we have $x_1 = 8$ and so we know the whole solution vector: $\xb = \langle 8 , 5, 2 \rangle$.
+L09.36	43	c	A493			The process we just did is called back substitution, which is both efficient and easily programmed.
+L09.37	43	c	A492			The property that made it possible to solve the system so easily is that $A$ in this case is upper triangular.
+L09.38	43	g		A496		In the next section we show an efficient way to transform an augmented matrix into an upper triangular matrix.
+L09.39	43	e		A488		Consider the matrix $A = \left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 2 & -5 & 12 & 15 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+L09.40	43	c	A494 A497			The first step of Gaussian elimination is to get rid of the 2 in the (2,1) position by subtracting $2$ times the first row from the second row, i.e. {\sf (new 2nd = old 2nd - (2) 1st)}.
+L09.41	43	c	A495			We can do this because it is essentially the same as adding equations, which is a valid algebraic operation.
+L09.42	43	e		A494		This leads to $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+L09.43	43	e		A496		There is already a zero in the lower left corner, so we don't need to eliminate anything there.
+L09.44	43	e		A497 A494	Subtracting −2 times the second row is the same as adding 2 times the second row.	To eliminate the third row, second column, we need to subtract $-2$ times the second row from the third row, {\sf (new 3rd = old 3rd - (-2) 2nd)}, to obtain $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 0 & 2 & 4 \end{array}\right).$.
+L09.45	43	e		A493		This is now just exactly the matrix in equation (ref), which we can now solve by back substitution.
+L09.46	43	c	A119			In Matlab the standard way to solve a system $A \xb = \bb$ is by the command ⟦x = A \ b⟧
+L09.47	43	c	A119			This syntax is meant to suggest dividing by $A$ from the left as in $A \xb = \bb \quad \Leftrightarrow\quad A\backslash A \xb = A\backslash \bb \quad \Leftrightarrow\quad \xb = A\backslash \bb \,.$.
+L09.48	44	g				Such division is not meaningful mathematically, but it helps for remembering the syntax.
+L09.49	44	c	A498			This command carries out Gaussian elimination and back substitution.
+L09.50	44	e		A119		We can do the above computations as follows: ⟦A = [1 -2 3 ; 2 -5 12 ; 0 2 -10] ⏎ b = [4 15 -10]' ⏎ x = A \ b⟧
+L09.51	44	e		A119		Next, use the Matlab commands above to solve $A \xb = \bb$ when the augmented matrix for the system is $\left(\begin{array}{ccc|c} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \end{array}\right),$ by entering ⟦x1 = A \ b⟧
+L09.52	44	c	A215			Check the result by entering ⟦A*x1 - b⟧
+L09.53	44	e		A215		You will see that the resulting answer satisfies the equation exactly.
+L09.54	44	e		A477 A326		Next try solving using the inverse of $A$: ⟦x2 = inv(A)*b⟧
+L09.55	44	c	A328		This A has no inverse (its rows depend on each other), so `inv` is especially unreliable here.	This answer can be seen to be inaccurate by checking ⟦A*x2 - b⟧
+L09.56	44	c	A328			Thus we see one of the reasons why the inverse is never used for actual computations, only for theory.
+L09.57	44	x		A487		Set $f_1 = 1000N$ and $f_2 = 5000N$ in the equations (ref) for the equailateral truss.
+L09.58	44	x		A487 A076		Input the coefficient matrix $A$ and the right hand side vector $b$ in (ref) into Matlab.
+L09.59	44	x		A119		Solve the system using the command `\` to find the tension in each member of the truss.
+L09.60	44	x		A229		Save the matrix $A$ as `A_equil_truss` and keep it for later use.
+L09.61	44	x		A229		(Enter ` save A_equil_truss A`.)
+L09.62	44	x				Print out and turn in $A$, $\bb$ and the solution $\xb$.
+L09.63	44	x		A488		Write each system of equations as an augmented matrix.
+L09.64	44	x		A496 A493		By hand, find the solutions using Gaussian elimination and back substitution (i.e. the exact algorithm in this chapter).
+L09.65	44	x		A119		Check your solutions using Matlab.
+L09.66	44	x		A486		$\begin{split} x_1 + x_2 & = 2 \\ 4 x_1 + 5 x_2 & = 10 \end{split}$
+L09.67	44	x		A486		$\begin{split} x_1 + 2 x_2 + 3 x_3 & = -1 \\ 4 x_1 + 7 x_2 + 14 x_3 & = 3 \\ x_1 + 4 x_2 + 4 x_3 & = 1 \end{split}$
+L10.1	45	g				In the last lecture we learned how to solve a linear system using Matlab.
+L10.2	45	e		A320 A323 A119		Input the following: ⟦A = ones(4,4) ⏎ b = randn(4,1) ⏎ x = A \ b⟧
+L10.3	45	e		A499		As you will find, there is no solution to the equation $A \xb = \bb$.
+L10.4	45	g		A505		This unfortunate circumstance is mostly the fault of the matrix, $A$, which is too simple, its columns (and rows) are all the same.
+L10.5	45	e		A320 A088		Now try ⟦b = ones(4,1) ⏎ x = [ 1 0 0 0]' ⏎ A*x⟧
+L10.6	45	e		A499		So the system $A \xb = \bb$ does have a solution.
+L10.7	45	e		A499		Still unfortunately, that is not the only solution.
+L10.8	45	e		A474		Try ⟦x = [ 0 1 0 0]' ⏎ A*x⟧
+L10.9	45	e		A499		We see that this $x$ is also a solution.
+L10.10	45	e		A474		Next try ⟦x = [ -4 5 2.27 -2.27]' ⏎ A*x⟧
+L10.11	45	e		A499		This $x$ is a solution!
+L10.12	45	e		A499		It is not hard to see that there are endless possibilities for solutions of this equation.
+L10.13	45	g				The most basic theoretical fact about linear systems is
+L10.14	45	c	A499			A linear system $A\xb = \bb$ may have 0, 1, or infinitely many solutions.
+L10.15	45	g		A499		In most (but not all!) engineering applications we would want to have exactly one solution.
+L10.16	45	g				The following two theorems tell us exactly when we can and cannot expect this.
+L10.17	45	g		A008		Suppose $A$ is a square ($n \times n$) matrix.
+L10.18	45	g			"Equivalent" means: if one of the next lines is true, all of them are; if one is false, all are.	The following are all equivalent:
+L10.19	46	c	A500			The equation $A\xb = \bb$ has exactly one solution for any $\bb$.
+L10.20	46	c	A501			$det(A) \ne 0$.
+L10.21	46	c	A502			$A$ has an inverse.
+L10.22	46	c	A503			The only solution of $A\xb = \mathbf{0}$ is $\xb = \mathbf{0}$.
+L10.23	46	c	A505 A504			The columns of $A$ are linearly independent (as vectors).
+L10.24	46	c	A506			The rows of $A$ are linearly independent.
+L10.25	46	c	A500			If $A$ has these properties then it is called non-singular.
+L10.26	46	c	A507			On the other hand, a matrix that does not have these properties is called singular.
+L10.27	46	g		A008		Suppose $A$ is a square matrix.
+L10.28	46	g			Again: these lines are all true together or all false together.	The following are all equivalent:
+L10.29	46	c	A508			The equation $A\xb = \bb$ has 0 or $\infty$ many solutions depending on $\bb$.
+L10.30	46	c	A507			$A$ does not have an inverse.
+L10.31	46	c	A509			The equation $A\xb = \mathbf{0}$ has solutions other than $\xb = \mathbf{0}$.
+L10.32	46	c	A510	A505		The columns of $A$ are linearly dependent as vectors.
+L10.33	46	c	A510	A506		The rows of $A$ are linearly dependent.
+L10.34	46	e		A076		To see how the two theorems work, define two matrices (type in `A1` then scroll up and modify to make `A2`) : $`A1` = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{array}\right), \qquad `A2` = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 8 \end{array}\right),$ and two vectors: $`b1` = \left(\begin{array}{c} 0 \\ 3 \\ 6 \end{array}\right), \qquad `b2` = \left(\begin{array}{c} 1 \\ 3 \\ 6 \end{array}\right).$.
+L10.35	46	e		A329		First calculate the determinants of the matrices: ⟦det(A1) ⏎ det(A2)⟧
+L10.36	46	e		A326		Then attempt to find the inverses: ⟦inv(A1) ⏎ inv(A2)⟧
+L10.37	46	e		A501		Which matrix is singular and which is non-singular?
+L10.38	46	e		A119 A508		Finally, attempt to solve all the possible equations $A \xb = \bb$: ⟦x = A1 \ b1 ⏎ x = A1 \ b2 ⏎ x = A2 \ b1 ⏎ x = A2 \ b2⟧
+L10.39	47	c	A500 A508			As you can see, equations involving the non-singular matrix have one and only one solution, but equation involving a singular matrix are more complicated.
+L10.40	47	c	A425 A427			Recall that the residual for an approximate solution $x$ of an equation $f(x) =0$ is defined as $r = \|f(x)\|$.
+L10.41	47	c	A426			It is a measure of how close the equation is to being satisfied.
+L10.42	47	c	A511			For a linear system of equations we define the residual vector of an approximate solution $\xb$ by $\rb = A \xb - \bb.$.
+L10.43	47	c	A511			If the solution vector $\xb$ were exactly correct, then $\rb$ would be exactly the zero vector.
+L10.44	47	c	A512			The size (norm) of $\rb$ is an indication of how close we have come to solving $A \xb = \bb$.
+L10.45	47	c	A512			We will refer to this number as the scalar residual or just the residual of the approximation solution: $r = \| A \xb - \bb \|.$.
+L10.46	47	x		A488 A496 A508		By hand, find all the solutions (if any) of the following linear system using the augmented matrix and Gaussian elimination (following exactly the algorithm in the notes): $\begin{split} x_1 + 2 x_2 + 3 x_3 & = 4, \\ 4 x_1 + 5 x_2 + 6 x_3 & = 10, \\ 7 x_1 + 8 x_2 + 9 x_3 & = 14 \,. \end{split}$.
+L10.47	47	x		A119		Try solving this system in Matlab using the command `x = A \ b`.
+L10.48	47	x		A508		What happens?
+L10.49	47	x				Turn in your hand work.
+L10.50	47	x		A512 A323 A119		Write a well-commented Matlab function program `mysolvecheck` with input a number `n` that makes a random $n \times n$ matrix $A$ and a random vector $\bb$, solves the linear system $A \xb = \bb$, calculates the scalar residual $r = \|A \xb - \bb\|$, and outputs that number as $r$.
+L10.51	47	x		A157 A294		Write a well-commented Matlab script program that calls `mysolvecheck` 10 times each for $n =$ 5, 10, 20, 40, 80, and 160, then records and averages the results and makes a log-log plot of the average $r$ vs. $n$.
+L10.52	47	x				Once your program is running correctly, increase the maximum $n$ (by factors of $2$) until the program stops running within 5 minutes.
+L10.53	47	x				Turn in the plot and the two programs.
+L10.54	47	x		A133		(Do not print any large random matrices.)
+L11.1	48	g				In this lecture we will discuss two separate issues of accuracy in solving linear systems.
+L11.2	48	g		A515		The first, pivoting, is a method that ensures that Gaussian elimination proceeds as accurately as possible.
+L11.3	48	g		A519		The second, condition number, is a measure of how bad a matrix is.
+L11.4	48	g		A519		We will see that if a matrix has a bad condition number, the solutions are unstable with respect to small changes in data.
+L11.5	48	c	A216			All computers store numbers as finite strings of binary floating point digits (bits).
+L11.6	48	c	A218 A513			This limits numbers to a fixed number of significant digits and implies that after even the most basic calculations, rounding must happen.
+L11.7	48	g				Consider the following exaggerated example.
+L11.8	48	e		A513 A488		Suppose that our computer can only store 2 significant digits and it is asked to do Gaussian elimination on $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 1 & 2 & 5 \end{array}\right).$.
+L11.9	48	e		A494 A514	The multiplier is 1/.001 = 1000: 2 − 1000 = −998 and 5 − 3000 = −2995.	Doing the elimination exactly would produce $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 0 & -998 & -2995 \end{array}\right),$ but rounding to 2 digits, our computer would store this as $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 0 & -1000 & -3000 \end{array}\right).$.
+L11.10	48	e		A493		Backsolving this reduced system gives $x_1 = 0 \quad\text{and}\quad x_2 = 3.$.
+L11.11	48	c	A514			This seems fine until you realize that backsolving the unrounded system gives $x_1 = -1 \quad\text{and}\quad x_2 = 3.001.$.
+L11.12	48	c	A515			A way to fix the problem is to use pivoting, which means to switch rows of the matrix.
+L11.13	48	c	A516			Since switching rows of the augmented matrix just corresponds to switching the order of the equations, no harm is done: $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ .001 & 1 & 3 \end{array}\right).$.
+L11.14	49	e		A494		Exact elimination would produce $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & .998 & 2.995 \end{array}\right).$.
+L11.15	49	e		A513		Storing this result with only 2 significant digits gives $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & 1 & 3 \end{array}\right).$.
+L11.16	49	e		A493 A515		Now backsolving produces $x_1 = -1 \quad\text{and}\quad x_2 = 3,$ which is the true solution (rounded to 2 significant digits).
+L11.17	49	c	A514			The reason this worked is because $1$ is bigger than $0.001$.
+L11.18	49	c	A515			To pivot we switch rows so that the largest entry in a column is the one used to eliminate the others.
+L11.19	49	c	A515			In bigger matrices, after each column is completed, compare the diagonal element of the next column with all the entries below it.
+L11.20	49	c	A515			Switch it (and the entire row) with the one with greatest absolute value.
+L11.21	49	e		A515		For example in the following matrix, the first column is finished and before doing the second column, pivoting should occur since $|-2|>|1|$: $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & 1 & 6 & 7 \\ 0 & -2 & -10 & -10 \end{array}\right).$.
+L11.22	49	e		A515		Pivoting the 2nd and 3rd rows would produce $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -2 & -10 & -10\\ 0 & 1 & 6 & 7 \end{array}\right).$.
+L11.23	49	c	A518			In some systems, problems occur even without rounding.
+L11.24	49	e		A488		Consider the following augmented matrices: $\left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 1/2 & 1/3 & 1 \\ \end{array}\right) \quad \text{and} \quad \left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 1/2 & 1/3 & 5/6\\ \end{array}\right).$.
+L11.25	49	e		A518		Here we have the same $A$, but two different input vectors: $\bb_1 = (3/2,1)' \quad \textrm{and} \quad \bb_2 = (3/2,5/6)'$ which are pretty close to one another.
+L11.26	49	g		A518		You would expect then that the solutions $\xb_1$ and $\xb_2$ would also be close.
+L11.27	49	e		A515		Notice that this matrix does not need pivoting.
+L11.28	49	e		A496		Eliminating exactly we get $\left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 0 & 1/12 & 1/4 \\ \end{array}\right) \quad \text{and} \quad \left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 0 & 1/12 & 1/12\\ \end{array}\right).$.
+L11.29	49	e		A518	b changed by 1/6 in one entry and the solution moved from (0, 3) to (1, 1).	Now solving we find $\xb_1 = (0,3)' \quad \textrm{and} \quad \xb_2 = (1,1)'$ which are not close at all despite the fact that we did the calculations exactly.
+L11.30	49	c	A518			This poses a new problem: some matrices are very sensitive to small changes in input data.
+L11.31	49	c	A519			The extent of this sensitivity is measured by the condition number.
+L11.32	50	c	A519		δ in front of a letter means "a small change in".	The definition of condition number is: consider all small changes $\delta A$ and $\delta \bb$ in $A$ and $\bb$ and the resulting change, $\delta \xb$, in the solution $\xb$.
+L11.33	50	c	A519 A517		Read the fraction as: how much the answer changed, in proportion, divided by how much the data changed, in proportion.	Then $\textrm{cond}(A) \equiv \max \left( \frac{ \|\delta \xb\|/\|\xb\|} { \frac{\|\delta A\|}{\|A\|} + \frac{\|\delta \bb\|}{\|\bb\|} } \right) = \max \left( \frac{\text{Relative error of output}} {\text{Relative error of inputs}} \right).$.
+L11.34	50	c	A520			Put another way, changes in the input data get multiplied by the condition number to produce changes in the outputs.
+L11.35	50	c	A520			Thus a high condition number is bad.
+L11.36	50	c	A520			It implies that small errors in the input can cause large errors in the output.
+L11.37	50	c	A521			It is not obvious from our definition above, but one can prove that the condition number of a matrix is at least 1.
+L11.38	50	e		A324		In Matlab enter ⟦H = hilb(2)⟧ which should result in the matrix above.
+L11.39	50	c	A335			Matlab produces the condition number of a matrix with the command ⟦cond(H)⟧
+L11.40	50	e		A520		Thus for this matrix small errors in the input can get magnified by 19 in the output.
+L11.41	50	e		A335		Next try the matrix ⟦A = [ 1.2969 0.8648 ; .2161 .1441] ⏎ cond(A)⟧
+L11.42	50	e		A520		For this matrix small errors in the input can get magnified by $2.5 \times 10^8$ in the output!
+L11.43	50	g				(We will see this happen in the exercise.)
+L11.44	50	g		A520		This is obviously not very good for engineering where all measurements, constants and inputs are approximate.
+L11.45	50	g				Is there a solution to the problem of bad condition numbers?
+L11.46	50	c	A522			Usually, bad condition numbers in engineering contexts result from poor design.
+L11.47	50	c	A522			So, the engineering solution to bad conditioning is redesign.
+L11.48	50	e		A329		Finally, find the determinant of the matrix $A$ above: ⟦det(A)⟧ which will be small.
+L11.49	50	c	A501 A507			If $\det(A) = 0$ then the matrix is singular, which is bad because it implies there will not be a unique solution.
+L11.50	50	c	A523			The case here, $\det(A) \approx 0$, is also bad, because it means the matrix is almost singular.
+L11.51	50	c	A523 A524			Although $\det(A) \approx 0$ generally indicates that the condition number will be large, they are actually independent things.
+L11.52	50	e		A524		To see this, find the determinant and condition number of the matrix `[1e-10,0;0,1e-10]` and the matrix `[1e+10,0;0,1e-10]`.
+L11.53	50	x		A076		Let $A = \left[ {\begin{array}{cc} 1.2969 & .8648 \\ .2161 & .1441 \end{array}} \right]\,.$.
+L11.54	51	x		A335 A329 A326		Find the condition number, determinant and inverse of $A$ (using Matlab).
+L11.55	51	x		A513		Let $B$ be the matrix obtained from $A$ by rounding off to three decimal places ($1.2969\mapsto 1.297$).
+L11.56	51	x		A326		Find the inverse of $B$.
+L11.57	51	x				How do $A^{-1}$ and $B^{-1}$ differ?
+L11.58	51	x		A520		Explain how this happened.
+L11.59	51	x		A119		Set `b1 = [1.2969; 0.2161] ` and do `x = A \ b1 `.
+L11.60	51	x		A513		Repeat the process but with a vector `b2` obtained from `b1` by rounding off to three decimal places.
+L11.61	51	x		A520		Explain exactly what happened.
+L11.62	51	x		A119		Why was the first answer so simple?
+L11.63	51	x		A520		Why do the two answers differ by so much?
+L11.64	51	x		A343 A357		To see how to solve linear systems symbolically, try ⟦B = [sin(sym(1)) sin(sym(2)); sin(sym(3)) sin(sym(4))] ⏎ c = [1; 2] ⏎ x = B \ c ⏎ pretty(x)⟧
+L11.65	51	x		A343		Now input the matrix $\textsf{Cs = }\left[ \begin{array}{rr} 1 & 2 \\ 2 & 4 \end{array} \right]$ symbolically as above by wrapping each number in `sym`.
+L11.66	51	x		A353		Create a numerical version via `Cn = double(Cs)` and define the two vectors ` d1 = [4; 8] ` and ` d2 = [1; 1]`.
+L11.67	51	x		A119 A508		Solve the systems (as in the third line of code above) `Cs*x = d1`, `Cn*x = d1`, `Cs*x = d2`, and `Cn*x = d2`.
+L11.68	51	x		A507 A220		Explain the results.
+L11.69	51	x		A220		Does the symbolic or non-symbolic way give more information?
+L12.1	52	g		A487		In many applications where linear systems appear, one needs to solve $A \xb = \bb$ for many different vectors $\bb$.
+L12.2	52	g				For instance, a structure must be tested under several different loads, not just one.
+L12.3	52	g				As in the example of a truss (ref), the loading in such a problem is usually represented by the vector $\bb$.
+L12.4	52	c	A515		Pivoting makes elimination accurate; for a general system the pair is the standard method.	Gaussian elimination with pivoting is the most efficient and accurate way to solve a linear system.
+L12.5	52	c	A525			Most of the work in this method is spent on the matrix $A$ itself.
+L12.6	52	g		A525		If we need to solve several different systems with the same $A$, and $A$ is big, then we would like to avoid repeating the steps of Gaussian elimination on $A$ for every different $\bb$.
+L12.7	52	g		A527		This can be accomplished by the LU decomposition, which in effect records the steps of Gaussian elimination.
+L12.8	52	c	A529			The main idea of the LU decomposition is to record the steps used in Gaussian elimination on A in the places where the zero is produced.
+L12.9	52	e		A076		Consider the matrix $A = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right).$.
+L12.10	52	e		A494		The first step of Gaussian elimination is to subtract $2$ times the first row from the second row.
+L12.11	52	c	A529 A497			In order to record what we have done, we will put the multiplier, $2$, into the place it was used to make a zero, i.e. the second row, first column.
+L12.12	52	g				In order to make it clear that it is a record of the step and not an element of $A$, we will put it in parentheses.
+L12.13	52	e		A529		This leads to $\left(\begin{array}{ccc} 1 & -2 & 3 \\ (2) & -1 & 6 \\ 0 & 2 & -10 \end{array}\right).$.
+L12.14	52	g				There is already a zero in the lower left corner, so we don't need to eliminate anything there.
+L12.15	52	e		A529		We record this fact with a $(0)$.
+L12.16	52	e		A494		To eliminate the third row, second column, we need to subtract $-2$ times the second row from the third row.
+L12.17	52	e		A529		Recording the $-2$ in the spot it was used we have $\left(\begin{array}{ccc} 1 & -2 & 3 \\ (2) & -1 & 6 \\ (0) & (-2) & 2 \end{array}\right).$.
+L12.18	52	c	A528 A529 A527 A526			Let $U$ be the upper triangular matrix produced, and let $L$ be the lower triangular matrix with the records and ones on the diagonal, i.e. $L = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & -2 & 1 \end{array}\right) \quad\text{and}\quad U = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 0 & -1 & 6 \\ 0 & 0 & 2 \end{array}\right),$ then we have the following wonderful property: $LU = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & -2 & 1 \end{array}\right) \left(\begin{array}{ccc} 1 & -2 & 3 \\ 0 & -1 & 6 \\ 0 & 0 & 2 \end{array}\right) = \left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right) = A.$.
+L12.19	53	c	A527			Thus we see that $A$ is actually the product of $L$ and $U$.
+L12.20	53	c	A527			Here $L$ is lower triangular and $U$ is upper triangular.
+L12.21	53	c	A530 A527			When a matrix can be written as a product of simpler matrices, we call that a decomposition of $A$ and this one we call the LU decomposition.
+L12.22	53	c	A531			If we also include pivoting, then an LU decomposition for $A$ consists of three matrices $P$, $L$ and $U$ such that $PA = LU.$.
+L12.23	53	c	A532			The pivot matrix $P$ is the identity matrix, with the same rows switched as the rows of $A$ are switched in the pivoting.
+L12.24	53	e		A532		For instance, $P = \left(\begin{array}{ccc} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{array}\right),$ would be the pivot matrix if the second and third rows of $A$ are switched by pivoting.
+L12.25	53	c	A336			Matlab will produce an $LU$ decomposition with pivoting for a matrix $A$ with the command\\ ` > [L U P] = lu(A)`\\ where `P` is the pivot matrix.
+L12.26	53	c	A533			To use this information to solve $A \xb = \bb$ we first pivot both sides by multiplying by the pivot matrix: $PA \xb = P \bb \equiv \mathbf{d}.$.
+L12.27	53	c	A533			Substituting $LU$ for $PA$ we get $LU \xb = \mathbf{d} .$.
+L12.28	53	c	A535			Then we define $\yb=U \xb$, which is unknown since $\xb$ is unknown.
+L12.29	53	c	A535 A536 A534			Using forward-substitution, we can (easily) solve $L \yb = \mathbf{d}$ for $\yb$ and then using back-substitution we can (easily) solve $U \xb = \yb$ for $\xb$.
+L12.30	53	e		A336 A533 A535 A536 A512		In Matlab this would work as follows: ⟦A = rand(5,5) ⏎ [L U P] = lu(A) ⏎ b = rand(5,1) ⏎ d = P*b ⏎ y = L\d ⏎ x = U\y ⏎ rnorm = norm(A*x - b) % Check the result⟧
+L12.31	54	c	A537			We can then solve for any other $\bb$ without redoing the LU step.
+L12.32	54	e		A537		Repeat the sequence for a new right hand side: `c = randn(5,1)`; you can start at the third line.
+L12.33	54	g		A537		While this may not seem like a big savings, it would be if $A$ were a large matrix from an actual application.
+L12.34	54	c	A530			The LU decomposition is an example of Matrix Decomposition which means taking a general matrix $A$ and breaking it down into components with simpler properties.
+L12.35	54	e		A530 A526 A492		Here $L$ and $U$ are simpler because they are lower and upper triangular.
+L12.36	54	g				There are many other matrix decompositions that are useful in various contexts.
+L12.37	54	g				Some of the most useful of these are the QR decomposition, the Singular Value decomposition and Cholesky decomposition.
+L12.38	54	c	A528			Often a decomposition is associated with an algorithm, e.g., finding the LU decomposition is equivalent to completing Gaussian Elimination.
+L12.39	54	x		A496 A493 A488		Solve the systems below by hand using Gaussian elimination and back substitution (exactly as above) on the augmented matrix.
+L12.40	54	x		A527 A528 A529		As a by-product, give the LU decomposition of A.
+L12.41	54	x		A515		Pivot wherever appropriate (the number being eliminated should be smaller than the number eliminating it).
+L12.42	54	x		A531		Check by hand that $LU=PA$ and $A\xb = \bb$ and compare with Matlab.
+L12.43	54	x		A515		$\displaystyle{ A = \left(\begin{array}{cc} 0.5 & 4 \\ 2 & 4 \end{array} \right), \qquad \bb = \left(\begin{array}{c} 0 \\ -3 \end{array} \right)}$
+L12.44	54	x		A515		$\displaystyle{ A = \left(\begin{array}{ccc} 1 & 2 & 3 \\ 4 & 1 & 1 \\ 2 & 3 & 9 \end{array} \right), \qquad \bb = \left(\begin{array}{c} 2 \\ 1 \\ 1 \end{array} \right)}$
+L12.45	54	x		A336 A512 A533 A535 A536		Finish the following Matlab function program: ⟦function [x1, r1, x2, r2] = mysolve(A,b) ⏎ % Solves linear systems using the LU decomposition with pivoting ⏎ % and also with the built-in solve function A\b. ⏎ % Inputs: A -- the matrix ⏎ % b -- the right-hand vector ⏎ % Outputs: x1 -- the solution using the LU method ⏎ % r1 -- the scalar residual using the LU method ⏎ % x2 -- the solution using the built-in method ⏎ % r2 -- the scalar residual using the ⏎ % built-in method⟧
+L12.46	54	x		A323 A324		Using `format long`, test the program on both random matrices (`randn(n,n)`) and Hilbert matrices (`hilb(n)`) with $n$ large (as big as you can make it and the program still run).
+L12.47	54	x				Print your program and summarize your observations.
+L12.48	54	x		A133		(Do not print any random matrices or vectors.)
+L13.1	55	g				The LORAN (LOng RAnge Navigation) system calculates the position of a boat at sea using signals from fixed transmitters.
+L13.2	55	g				From the time differences of the incoming signals, the boat obtains differences of distances to the transmitters.
+L13.3	55	g				This leads to two equations each representing hyperbolas defined by the differences of distance of two points (foci).
+L13.4	55	g				An example of such equations (E.
+L13.5	55	g				Johnston, J.
+L13.6	55	e		A539		Mathews, Calculus, Addison-Wesley, 2001) are $\begin{split} \frac{x^2}{186^2} - \frac{y^2}{300^2 - 186^2} &= 1 \quad\text{and}\\ \frac{(y-500)^2}{279^2} - \frac{(x-300)^2}{500^2 - 279^2} &= 1 \,. \end{split}$.
+L13.7	55	g				Solving two quadratic equations with two unknowns would require solving a 4 degree polynomial equation.
+L13.8	55	g				We could do this by hand, but for a navigational system to work well, it must do the calculations automatically and numerically.
+L13.9	55	g				We note that the Global Positioning System (GPS) works on similar principles and must do similar computations.
+L13.10	55	c	A540			In general, we can usually find solutions to a system of equations when the number of unknowns matches the number of equations.
+L13.11	55	c	A539			Thus, we wish to find solutions to systems that have the form $\begin{split} f_1(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ f_2(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ f_3(x_1, x_2, x_3, \ldots , x_n) & = 0 \\ \vdots & \\ f_n(x_1, x_2, x_3, \ldots , x_n) & = 0. \\ \end{split}$.
+L13.12	55	c	A538			For convenience we can think of $(x_1, x_2, x_3, \ldots , x_n)$ as a vector $\xb$ and $(f_1, f_2, \ldots, f_n)$ as a vector-valued function $\fb$.
+L13.13	55	c	A539			With this notation, we can write the system of equations (ref) simply as $\fb(\xb) = \mathbf{0},$ i.e. we wish to find a vector that makes the vector function equal to the zero vector.
+L13.14	56	c	A408			As in Newton's method for one variable, we need to start with an initial guess $\xb_0$.
+L13.15	56	c	A541			In theory, the more variables one has, the harder it is to find a good initial guess.
+L13.16	56	c	A541			In practice, this must be overcome by using physically reasonable assumptions about the possible values of a solution, i.e. take advantage of engineering knowledge of the problem.
+L13.17	56	g		A413 A411		In the single variable case, Newton's method was derived by considering the linear approximation of the function $f$ at the initial guess $\xb_0$.
+L13.18	56	c	A543			From Calculus, the following is the linear approximation of $\fb$ at $\xb_0$, for vectors and vector-valued functions: $\fb(\xb) \approx \fb(\xb_0) + D\fb(\xb_0) (\xb - \xb_0).$.
+L13.19	56	c	A542			Here $D\fb(\xb_0)$ is an $n \times n$ matrix whose entries are the various partial derivative of the components of $\fb$, evaluated at $\xb_0$.
+L13.20	56	c	A542			Specifically, $D\fb(\xb_0) = \left( \begin{array}{ccccc} \frac{\partial f_1}{\partial x_1}(\xb_0) & \frac{\partial f_1}{\partial x_2}(\xb_0) & \frac{\partial f_1}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_1}{\partial x_n}(\xb_0) \vspace*{.3cm} \\ \frac{\partial f_2}{\partial x_1}(\xb_0) & \frac{\partial f_2}{\partial x_2}(\xb_0) & \frac{\partial f_2}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_2}{\partial x_n}(\xb_0) \vspace*{.15cm}\\ \vdots & \vdots & \vdots & \ddots & \vdots \vspace*{.15cm}\\ \frac{\partial f_n}{\partial x_1}(\xb_0) & \frac{\partial f_n}{\partial x_2}(\xb_0) & \frac{\partial f_n}{\partial x_3}(\xb_0) & \ldots & \frac{\partial f_n}{\partial x_n}(\xb_0) \end{array} \right).$.
+L13.21	56	e		A543	This asks: where is the linear approximation zero? That point becomes the next guess.	We wish to find $\xb$ that makes $\fb$ equal to the zero vectors, so let's choose $\xb_1$ so that $\fb(\xb_0) + D\fb(\xb_0) (\xb_1 -\xb_0) = \mathbf{0}.$.
+L13.22	56	e		A543 A053	"Dividing by the derivative" becomes multiplying by the inverse of the matrix of derivatives.	Since $D\fb(\xb_0)$ is a square matrix, we can solve this equation by $\xb_1 = \xb_0 - (D\fb(\xb_0))^{-1} \fb(\xb_0),$ provided that the inverse exists.
+L13.23	56	g		A412		The formula is the vector equivalent of the Newton's method formula we learned before.
+L13.24	56	g		A328		However, in practice we never use the inverse of a matrix for computations, so we cannot use this formula directly.
+L13.25	56	g				Rather, we can do the following.
+L13.26	56	c	A544			First solve the equation $D\fb(\xb_0) \Delta \xb = -\fb(\xb_0)\,,$ where we want to have $\Delta \xb = \xb_1 - \xb_0.$.
+L13.27	56	c	A544			Since $D\fb(\xb_0)$ is a known matrix and $-\fb(\xb_0)$ is a known vector, this equation is just a system of linear equations, which can be solved efficiently and accurately.
+L13.28	56	c	A545			Once we have the solution vector $\Delta \xb$, we can obtain our improved estimate $\xb_1$ by $\xb_1 = \xb_0 + \Delta \xb.$.
+L13.29	56	g				For subsequent steps, we have the following process:
+L13.30	56	c	A544			Solve $D\fb(\xb_i) \Delta \xb = -\fb(\xb_i)$ for $\Delta \xb$.
+L13.31	56	c	A545			Let $\xb_{i+1} = \xb_i + \Delta \xb$
+L13.32	57	e		A539		We will solve the following set of equations: $\begin{split} x^3 + y &= 1 \\ y^3 - x & = -1. \end{split}$.
+L13.33	57	e		A539		You can easily check that $(x,y) = (1,0)$ is a solution of this system.
+L13.34	57	e		A441		By graphing both of the equations you can also see that $(1,0)$ is the only solution (Figure (ref).
+L13.35	57	g				Graphs of the equations $x^3 + y = 1$ and $y^3 - x = -1$.
+L13.36	57	e		A404		There is one and only one intersection; at $(x,y) = (1,0)$.
+L13.37	57	c	A539	A538		We can put these equations into vector-function form (ref) by letting $x_1 = x$, $x_2 = y$ and $\begin{split} f_1(x_1,x_2) &= x_1^3 + x_2 - 1 \\ f_2(x_1,x_2) &= x_2^3 - x_1 + 1\,, \end{split}$ or, equivalently, $\fb(\xb) = \left(\begin{array}{c} x_1^3 + x_2 - 1 \\ x_2^3 - x_1 + 1 \end{array} \right).$.
+L13.38	57	e		A472		The partial derivatives are $\frac{\partial f_1}{\partial x_1} = 3 x_1^2, \quad \frac{\partial f_1}{\partial x_2} = 1, \quad \frac{\partial f_2}{\partial x_1} = -1, \quad\text{and}\quad \frac{\partial f_2}{\partial x_2} = 3 x_2^2.$.
+L13.39	57	e		A542		Thus, $D \mathbf{f} = \left(\begin{array}{cc} 3x_1^2 & 1 \\ -1 & 3x_2^2 \end{array} \right).$.
+L13.40	58	c	A364	A144		Now that we have the equations in vector-function form, we can write the following script program: ⟦format long; ⏎ f = @(x)[ x(1)^3+x(2)-1 ; x(2)^3-x(1)+1 ] ⏎ x = [.5;.5] ⏎ x = fsolve(f,x)⟧
+L13.41	58	x		A178		Save this program as `myfsolve.m` and run it.
+L13.42	58	g		A364	`fsolve` stops as soon as its own tolerance is met.	You will see that the internal Matlab solving command `fsolve` approximates the solution, but only to about 7 decimal places.
+L13.43	58	g				While that would be close enough for most applications, one would expect that we could do better on such a simple problem.
+L13.44	58	g		A544		Next we will implement Newton's method for this problem.
+L13.45	58	e		A544 A545 A157 A144		Modify your `myfsolve` program to: ⟦% mymultnewton - solve an example nonlinear system ⏎ format long; ⏎ n=8 % set some number of iterations, may need adjusting ⏎ f = @(x)[x(1)^3+x(2)-1 ; x(2)^3-x(1)+1] % the vector function ⏎ % the matrix of partial derivatives ⏎ Df = @(x)[3*x(1)^2, 1 ; -1, 3*x(2)^2] ⏎ x = [.5;.5] % starting guess ⏎ for i = 1:n ⏎ Dx = -Df(x)\f(x); % solve for increment ⏎ x = x + Dx % add on to get new guess ⏎ f(x) % see if f(x) is really zero ⏎ end⟧
+L13.46	58	e		A410 A238		Save and run this program (as `mymultnewton`) and you will see that it finds the root exactly (to machine precision) in only 6 iterations.
+L13.47	58	g		A415	Here the exact derivatives are given, so the number of correct digits doubles each step.	Why is this simple program able to do better than Matlab's built-in program?
+L13.48	58	x		A539		Put the LORAN equations (ref) into the function form (ref).
+L13.49	58	x		A472 A542		Calculate (by hand) the partial derivatives of $\mathbf{f}$ and construct the matrix $D\fb$ (see (ref) and (ref)).
+L13.50	58	x		A544 A545		Adapt the `mymultnewton` program to find a solution for these equations.
+L13.51	58	x		A546		By trying different starting vectors, find at least three different solutions.
+L13.52	58	x		A546		(There are actually four solutions.)
+L13.53	58	x		A546 A541		Think of at least one way that the navigational system could determine the correct solution.
+L14.1	59	g		A008		Suppose that $A$ is a square ($n \times n$) matrix.
+L14.2	59	c	A064 A065			We say that a nonzero vector $\vb$ is an eigenvector and a number $\lambda$ is its eigenvalue if $A \vb = \lambda \vb.$.
+L14.3	59	c	A067 A386		With a negative λ the arrow points the opposite way, still on the same line.	Geometrically this means that $A\vb$ is in the same direction as $\vb$, since multiplying a vector by a number changes its length, but not its direction.\\
+L14.4	59	c	A339			Matlab has a built-in routine for finding eigenvalues and eigenvectors: ⟦A = pascal(4) ⏎ [v e] = eig(A)⟧
+L14.5	59	c	A339			The results are a matrix `v` that contains eigenvectors as columns and a diagonal matrix `e` that contains eigenvalues on the diagonal.
+L14.6	59	e		A552 A098		We can check this by ⟦v1 = v(:,1) ⏎ A*v1 ⏎ e(1,1)*v1⟧
+L14.7	59	g				If $A$ is $2\times 2$ or $3\times3$ then we can find its eigenvalues and eigenvectors by hand.
+L14.8	59	c	A068			Notice that Equation (ref) can be rewritten as $A \vb - \lambda \vb = \mathbf{0}.$.
+L14.9	59	g			A − λ has no meaning when A is a matrix and λ a number; λI does.	It would be nice to factor out the $\vb$ from the right-hand side of this equation, but we can't because $A$ is a matrix and $\lambda$ is a number.
+L14.10	59	c	A068 A548	A052 A503		However, since $I \vb = \vb$, we can do the following: $\begin{split} A\vb - \lambda \vb &= A \vb - \lambda I \vb \\ &= (A - \lambda I) \vb \\ &= \mathbf{0} \end{split}$ If $\vb$ is nonzero, then by Theorem (ref) in Lecture (ref) the matrix $(A - \lambda I)$ must be singular.
+L14.11	59	c	A069	A501		By the same theorem, we must have $\det(A - \lambda I) = 0.$.
+L14.12	59	c	A069			This is called the characteristic equation.
+L14.13	60	e		A069		For a $2 \times 2$ matrix, $A - \lambda I$ is calculated as in the following example: $\begin{split} A - \lambda I &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) - \lambda \left(\begin{array}{cc} 1 & 0 \\ 0 & 1 \end{array} \right) \\ &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) - \left(\begin{array}{cc} \lambda & 0 \\ 0 & \lambda \end{array} \right) \\ &= \left(\begin{array}{cc} 1 -\lambda & 4 \\ 3 & 5 - \lambda \end{array} \right) \,. \end{split}$.
+L14.14	60	e		A547		The determinant of $A - \lambda I$ is then $\begin{split} \det(A - \lambda I) &= (1 - \lambda)(5 - \lambda) - 4 \cdot 3 \\ &= -7 - 6 \lambda + \lambda^2 . \end{split}$.
+L14.15	60	c	A549			The characteristic equation $\det(A - \lambda I) = 0$ is simply a quadratic equation: $\lambda^2 - 6 \lambda - 7 = 0.$.
+L14.16	60	e		A549		The roots of this equation are $\lambda_1 = 7$ and $\lambda_2 = -1$.
+L14.17	60	e		A065		These are the eigenvalues of the matrix $A$.
+L14.18	60	c	A550			Now to find the corresponding eigenvectors we return to the equation $(A - \lambda I) \vb = \mathbf{0}$.
+L14.19	60	e		A550 A488		For $\lambda_1 = 7$, the equation for the eigenvector $(A - \lambda I) \vb = \mathbf{0}$ is equivalent to the augmented matrix $\left(\begin{array}{cc|c} -6 & 4 & 0\\ 3 & -2 & 0 \end{array} \right) .$.
+L14.20	60	e		A506		Notice that the first and second rows of this matrix are multiples of one another.
+L14.21	60	e		A496		Thus Gaussian elimination would produce all zeros on the bottom row.
+L14.22	60	e		A508		Thus this equation has infinitely many solutions, i.e. infinitely many eigenvectors.
+L14.23	60	c	A551			Since only the direction of the eigenvector matters, this is okay, we only need to find one of the eigenvectors.
+L14.24	60	e		A550 A489		Since the second row of the augmented matrix represents the equation $3 x - 2 y = 0,$ we can let $\vb_1 = \left(\begin{array}{c} 2 \\ 3 \end{array} \right).$.
+L14.25	60	e		A550		This comes from noticing that $(x,y) = (2,3)$ is a solution of $3x -2y =0$.
+L14.26	60	e		A550		For $\lambda_2 = -1$, $(A - \lambda I) \vb = \mathbf{0}$ is equivalent to the augmented matrix $\left(\begin{array}{cc|c} 2 & 4 & 0\\ 3 & 6 & 0 \end{array} \right) .$.
+L14.27	60	e		A506		Once again the first and second rows of this matrix are multiples of one another.
+L14.28	60	e		A550		For simplicity we can let $\vb_2 = \left(\begin{array}{c} -2 \\ 1 \end{array} \right).$.
+L14.29	60	c	A552			One can always check an eigenvector and eigenvalue by multiplying: $A \vb_1 &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) \left(\begin{array}{c} 2 \\ 3 \end{array} \right) = \left(\begin{array}{c} 14 \\ 21 \end{array} \right) = 7 \left(\begin{array}{c} 2 \\ 3 \end{array} \right) =7 \vb_1 \quad\text{and}\\ A \vb_2 &= \left(\begin{array}{cc} 1 & 4 \\ 3 & 5 \end{array} \right) \left(\begin{array}{c} -2 \\ 1 \end{array} \right) = \left(\begin{array}{c} 2 \\ -1 \end{array} \right) = -1 \left(\begin{array}{c} -2 \\ 1 \end{array} \right) = -1 \vb_2 \,.$.
+L14.30	60	g				For a $3 \times 3$ matrix we could complete the same process.
+L14.31	60	c	A553			The $\det(A -\lambda I)=0$ would be a cubic polynomial and we would expect to usually get 3 roots, which are the eigenvalues.
+L14.32	61	c	A554			For a $n \times n$ matrix with $n \ge 4$ this process is too long and cumbersome to complete by hand.
+L14.33	61	c	A554 A553			Further, this process is not well suited even to implementation on a computer program since it involves determinants and solving a $n$-degree polynomial.
+L14.34	61	g				For $n \ge 4$ we need more ingenious methods.
+L14.35	61	g		A067		These methods rely on the geometric meaning of eigenvectors and eigenvalues rather than solving algebraic equations.
+L14.36	61	g				We will overview these methods in Lecture (ref).
+L14.37	61	c	A555			It turns out that the eigenvalues of some matrices are complex numbers, even when the matrix only contains real numbers.
+L14.38	61	c	A556			When this happens the complex eigenvalues must occur in conjugate pairs, i.e. $\lambda_{1,2} = \alpha \pm i \beta.$.
+L14.39	61	c	A557			The corresponding eigenvectors must also come in conjugate pairs: $\wb = \ub \pm i \vb.$.
+L14.40	61	c	A559			In applications, the imaginary part of the eigenvalue, $\beta$, often is related to the frequency of an oscillation.
+L14.41	61	c	A558			This is because of Euler's formula $e^{\alpha + i \beta} = e^\alpha(\cos \beta + i \sin \beta).$.
+L14.42	61	g				Certain kinds of matrices that arise in applications can only have real eigenvalues and eigenvectors.
+L14.43	61	c	A561			The most common such type of matrix is the symmetric matrix.
+L14.44	61	c	A560			A matrix is symmetric if it is equal to its own transpose, i.e. it is symmetric across the diagonal.
+L14.45	61	e		A560 A561		For example, $\left(\begin{array}{cc} 1 & 3 \\ 3 & -5 \end{array} \right)$ is symmetric and so we know beforehand that its eigenvalues will be real, not complex.
+L14.46	61	x		A549 A550		Find the eigenvalues and eigenvectors of the following matrix by hand: $A = \left(\begin{array}{cc} 2 & 1 \\ 1 & 2 \end{array} \right).$.
+L14.47	61	x		A549 A550 A555		Find the eigenvalues and eigenvectors of the following matrix by hand: $B = \left(\begin{array}{cc} 1 & -3 \\ 3 & 1 \end{array} \right).$.
+L14.48	61	x		A556		Can you guess the eigenvalues of the matrix $C = \left(\begin{array}{cc} a & -b \\ b & a \end{array} \right)?$

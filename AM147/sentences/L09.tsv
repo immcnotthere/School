@@ -1,0 +1,67 @@
+1	s	Linear systems of equations naturally occur in many places in engineering, such as structural analysis, dynamics and electric circuits.
+2	s	Computers have made it possible to quickly and accurately solve larger and larger systems of equations.
+3	s	Not only has this allowed engineers to handle more and more complex problems where linear systems naturally occur, but has also prompted engineers to use linear systems to solve problems where they do not naturally occur such as thermodynamics, internal stress-strain analysis, fluids and chemical processes.
+4	s	It has become standard practice in many areas to analyze a problem by transforming it into a linear systems of equations and then solving those equation by computer.
+5	s	In this way, computers have made linear systems of equations the most frequently used tool in modern engineering.
+6	s	In Figure (ref) we show a truss with equilateral triangles.
+7	s	In Statics you may use the "method of joints" to write equations for each node of the truss (See http://en.wikipedia.org/wiki/Truss or http://en.wikibooks.org/wiki/Statics for reference.).
+8	s	This set of equations is an example of a linear system.
+9	s	Making the approximation $\sqrt{3}/2 \approx .8660$, the equations for this truss are $\begin{split} .5 \, T_1 + T_2 & = R_1 = f_1 \\ .866 \, T_1 & = - R_2 = -.433 \, f_1 - .5 \, f_2 \\ -.5 \, T_1 + .5 \, T_3 + T_4 &= - f_1 \\ .866 \, T_1 + .866 \, T_3 &= 0 \\ -T_2 - .5 \, T_3 + .5 \, T_5 + T_6 &= 0 \\ .866 \, T_3 + .866 \, T_5 &= f_2 \\ -T_4 - .5 \, T_5 + .5 \, T_7 &=0, \\ \end{split}$ where $T_i$ represents the tension in the $i$-th member of the truss.
+10	s	An equilateral truss.
+11	s	Joints or nodes are labeled alphabetically, $A$, $B$, \ldots and Members (edges) are labeled numerically: $1$, $2$, \ldots.
+12	s	The forces $f_1$ and $f_2$ are applied loads and $R_1$, $R_2$ and $R_3$ are reaction forces applied by the supports.
+13	s	You could solve this system by hand with a little time and patience; systematically eliminating variables and substituting.
+14	s	Obviously, it would be a lot better to put the equations on a computer and let the computer solve it.
+15	s	In the next few lectures we will learn how to use a computer effectively to solve linear systems.
+16	s	The first key to dealing with linear systems is to realize that they are equivalent to matrices, which contain numbers, not variables.
+17	s	As we discuss various aspects of matrices, we wish to keep in mind that the matrices that come up in engineering systems are really large.
+18	s	It is not unusual in real engineering to use matrices whose dimensions are in the thousands!
+19	s	It is frequently the case that a method that is fine for a $2 \times 2$ or $3 \times 3$ matrix is totally inappropriate for a $2000 \times 2000$ matrix.
+20	s	We thus want to emphasize methods that work for large matrices.
+21	s	The system of linear equations $\begin{split} x_1 - 2 x_2 + 3 x_3 & = 4 \\ 2 x_1 - 5x_2 + 12 x_3 & = 15 \\ 2 x_2 - 10 x_3 & = -10 \end{split}$ is equivalent to the matrix equation $\left(\begin{array}{ccc} 1 & -2 & 3 \\ 2 & -5 & 12 \\ 0 & 2 & -10 \end{array}\right) \left(\begin{array}{c} x_1 \\ x_2 \\ x_3 \end{array} \right) = \left(\begin{array}{c} 4\\ 15 \\ -10 \end{array} \right),$ which is equivalent to the augmented matrix $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 2 & -5 & 12 & 15 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+22	s	The advantage of the augmented matrix, is that it contains only numbers, not variables.
+23	s	The reason this is better is because computers are much better in dealing with numbers than variables.
+24	s	To solve this system, the main steps are called Gaussian elimination and back substitution.
+25	s	The augmented matrix for the equilateral truss equations (ref) is given by $\left(\begin{array}{ccccccc|c} .5 & 1 & 0 & 0 & 0 & 0 & 0 & f_1 \\ .866 & 0 & 0 & 0 & 0 & 0 & 0 & -.433 f_1 - .5 \, f_2 \\ -.5 & 0 & .5 & 1 & 0 & 0 & 0 & - f_1 \\ .866 & 0 & .866 & 0 & 0 & 0 & 0 & 0 \\ 0 & -1 & - .5 & 0 & .5 & 1 & 0 & 0 \\ 0 & 0 & .866 & 0 & .866 & 0 & 0 & f_2 \\ 0 & 0 & 0 & -1 & - .5 &0 & .5 & 0 \\ \end{array}\right).$.
+26	s	Notice that a lot of the entries are $0$.
+27	s	Matrices like this, called sparse, are common in applications and there are methods specifically designed to efficiently handle sparse matrices.
+28	s	Consider a linear system whose augmented matrix happens to be $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 0 & 2 & 4 \end{array}\right).$.
+29	s	Recall that each row represents an equation and each column a variable.
+30	s	The last row represents the equation $2 x_3 = 4$.
+31	s	The equation is easily solved, i.e. $x_3 = 2$.
+32	s	The second row represents the equation $- x_2 + 6 x_3 = 7$, but since we know $x_3 = 2$, this simplifies to: $- x_2 + 12 = 7$.
+33	s	This is easily solved, giving $x_2 = 5$.
+34	s	Finally, since we know $x_2$ and $x_3$, the first row simplifies to: $x_1 - 10 + 6 = 4$.
+35	s	Thus we have $x_1 = 8$ and so we know the whole solution vector: $\xb = \langle 8 , 5, 2 \rangle$.
+36	s	The process we just did is called back substitution, which is both efficient and easily programmed.
+37	s	The property that made it possible to solve the system so easily is that $A$ in this case is upper triangular.
+38	s	In the next section we show an efficient way to transform an augmented matrix into an upper triangular matrix.
+39	s	Consider the matrix $A = \left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 2 & -5 & 12 & 15 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+40	s	The first step of Gaussian elimination is to get rid of the 2 in the (2,1) position by subtracting $2$ times the first row from the second row, i.e. {\sf (new 2nd = old 2nd - (2) 1st)}.
+41	s	We can do this because it is essentially the same as adding equations, which is a valid algebraic operation.
+42	s	This leads to $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 2 & -10 & -10 \end{array}\right).$.
+43	s	There is already a zero in the lower left corner, so we don't need to eliminate anything there.
+44	s	To eliminate the third row, second column, we need to subtract $-2$ times the second row from the third row, {\sf (new 3rd = old 3rd - (-2) 2nd)}, to obtain $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -1 & 6 & 7 \\ 0 & 0 & 2 & 4 \end{array}\right).$.
+45	s	This is now just exactly the matrix in equation (ref), which we can now solve by back substitution.
+46	s	In Matlab the standard way to solve a system $A \xb = \bb$ is by the command ⟦x = A \ b⟧
+47	s	This syntax is meant to suggest dividing by $A$ from the left as in $A \xb = \bb \quad \Leftrightarrow\quad A\backslash A \xb = A\backslash \bb \quad \Leftrightarrow\quad \xb = A\backslash \bb \,.$.
+48	s	Such division is not meaningful mathematically, but it helps for remembering the syntax.
+49	s	This command carries out Gaussian elimination and back substitution.
+50	s	We can do the above computations as follows: ⟦A = [1 -2 3 ; 2 -5 12 ; 0 2 -10] ⏎ b = [4 15 -10]' ⏎ x = A \ b⟧
+51	s	Next, use the Matlab commands above to solve $A \xb = \bb$ when the augmented matrix for the system is $\left(\begin{array}{ccc|c} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \end{array}\right),$ by entering ⟦x1 = A \ b⟧
+52	s	Check the result by entering ⟦A*x1 - b⟧
+53	s	You will see that the resulting answer satisfies the equation exactly.
+54	s	Next try solving using the inverse of $A$: ⟦x2 = inv(A)*b⟧
+55	s	This answer can be seen to be inaccurate by checking ⟦A*x2 - b⟧
+56	s	Thus we see one of the reasons why the inverse is never used for actual computations, only for theory.
+57	x	Set $f_1 = 1000N$ and $f_2 = 5000N$ in the equations (ref) for the equailateral truss.
+58	x	Input the coefficient matrix $A$ and the right hand side vector $b$ in (ref) into Matlab.
+59	x	Solve the system using the command `\` to find the tension in each member of the truss.
+60	x	Save the matrix $A$ as `A_equil_truss` and keep it for later use.
+61	x	(Enter ` save A_equil_truss A`.)
+62	x	Print out and turn in $A$, $\bb$ and the solution $\xb$.
+63	x	Write each system of equations as an augmented matrix.
+64	x	By hand, find the solutions using Gaussian elimination and back substitution (i.e. the exact algorithm in this chapter).
+65	x	Check your solutions using Matlab.
+66	x	$\begin{split} x_1 + x_2 & = 2 \\ 4 x_1 + 5 x_2 & = 10 \end{split}$
+67	x	$\begin{split} x_1 + 2 x_2 + 3 x_3 & = -1 \\ 4 x_1 + 7 x_2 + 14 x_3 & = 3 \\ x_1 + 4 x_2 + 4 x_3 & = 1 \end{split}$

@@ -1,0 +1,59 @@
+1	s	Suppose that we need to find the integral of a function, $f(x,y)$, on a rectangle $R = \{(x,y): a\le x \le b, c \le y \le d\}.$.
+2	s	Calculus tells us to do this by an iterated integral $I = \iint_R f \, dA = \int_a^b \int_c^d f(x,y) \, dy dx = \int_c^d \int_a^b f(x,y) \, dx dy.$.
+3	s	For instance, if $R$ is the rectangle $0 \le x \le 2$, $1 \le y \le 3$, then $\begin{split} \iint_R x^2 y \, dA &= \int_0^2 \left(\int_1^3 x^2 y \, dy \right) \, dx \\ &= \int_0^2 x^2 \left(\left. \frac{y^2}{2} \right|_1^3 \right) \, dx \\ &= \int_0^2 x^2 \left( \frac{9}{2} - \frac{1}{2} \right) \, dx \\ &= 4 \int_0^2 x^2 \, dx\\ &= 4 \cdot \frac{8}{3} = \frac{32}{3} = 10.66... . \end{split}$.
+4	s	Calculus also tells us that the integral is the limit of the Riemann sums of the function as the size of the subrectangles goes to zero.
+5	s	This means that the Riemann sums are approximations of the integral, which is precisely what we need for numerical methods.
+6	s	For a rectangle $R$, we begin by subdividing into smaller subrectangles $\{R_{ij}\}$, in a systematic way.
+7	s	We will divide $[a,b]$ into $m$ subintervals and $[c,d]$ into $n$ subintervals.
+8	s	Then $R_{ij}$ will be the "intersection" of the $i$-th subinterval in $[a,b]$ with the $j$-th subinterval of $[c,d]$.
+9	s	In this way the entire rectangle is subdivided into $mn$ subrectangles, numbered as in Figure (ref).
+10	s	Subdivision of the rectangle $R = [a,b] \times [c,d]$ into subrectangles $R_{ij}$.
+11	s	Note that the arrangement in the $x$-$y$ plane is completely different from the convention in a matrix.
+12	s	A Riemann sum using this subdivision would have the form $S = \sum_{i,j=1,1}^{m,n} f(x^*_{ij}) A_{ij} = \sum_{j=1}^n \left(\sum_{i=1}^m f(x^*_{ij}) A_{ij}\right)\,,$ where $A_{ij} = \Delta x_i \Delta y_j$ is the area of $R_{ij}$, and $x^*_{ij}$ is a point in $R_{ij}$.
+13	s	The theory of integrals tells us that if $f$ is continuous, then this sum will converge to the same number, no matter how we choose $x^*_{ij}$.
+14	s	For instance, we could choose $x^*_{ij}$ to be the point in the lower left corner of $R_{ij}$ and the sum would still converge as the size of the subrectangles goes to zero.
+15	s	However, in practice we wish to choose $x^*_{ij}$ in such a way to make $S$ as accurate as possible even when the subrectangles are not very small.
+16	s	The obvious choice for the best point in $R_{ij}$ would be the center point.
+17	s	The center point is most likely of all points to have a value of $f$ close to the average value of $f$.
+18	s	If we denote the center points by $c_{ij}$, then the sum becomes $C_{mn} = \sum_{i,j=1,1}^{m,n} f(c_{ij}) A_{ij}.$.
+19	s	Here $c_{ij} = \left( \frac{x_{i-1} + x_i}{2}, \frac{y_{i-1} + y_i}{2} \right).$.
+20	s	Note that if the subdivision is evenly spaced then $\Delta x \equiv (b-a)/m$ and $\Delta y \equiv (d-c)/n$, and so in that case $C_{mn} = \frac{(b-a)(d-c)}{mn} \sum_{i,j=1,1}^{m,n} f(c_{ij}).$.
+21	s	Another good idea would be to take the value of $f$ not only at one point, but as the average of the values at several points.
+22	s	An obvious choice would be to evaluate $f$ at all four corners of each $R_{ij}$ then average those.
+23	s	If we note that the lower left corner is $(x_i,y_j)$, the upper left is $(x_i,y_{j+1})$, the lower right is $(x_{i+1},y_i)$ and the upper right is $(x_{i+1},y_{i+1})$, then the corresponding sum will be $F_{mn} = \sum_{i,j=1,1}^{m,n} \frac{1}{4} \left( f(x_i,y_j) + f(x_i,y_{j+1}) + f(x_{i+1},y_i) + f(x_{i+1},y_{j+1}) \right) A_{ij},$ which we will call the four-corners method.
+24	s	If the subrectangles are evenly spaced, then we can simplify this expression.
+25	s	Notice that $f(x_i,y_j)$ gets counted multiple times depending on where $(x_i,y_j)$ is located.
+26	s	For instance if $(x_i,y_j)$ is in the interior of $R$ then it is the corner of $4$ subrectangles.
+27	s	Thus the sum becomes $F_{mn} = \frac{A}{4} \left( \sum_{\text{corners}} f(x_i,y_j) + 2 \sum_{\text{edges}} f(x_i,y_j) + 4 \sum_{\text{interior}} f(x_i,y_j) \right),$ where $A = \Delta x \, \Delta y$ is the area of the subrectangles.
+28	s	We can think of this as a weighted average of the values of $f$ at the grid points $(x_i,y_j)$.
+29	s	The weights used are represented in the matrix $W = \left( \begin{array}{cccccccc} 1 & 2 & 2 & 2 & \cdots & 2 & 2 & 1 \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ \vdots & \vdots & \vdots & \vdots & \cdots & \vdots & \vdots & \vdots \\ 2 & 4 & 4 & 4 & \cdots & 4 & 4 & 2 \\ 1 & 2 & 2 & 2 & \cdots & 2 & 2 & 1 \\ \end{array} \right).$.
+30	s	We could implement the four-corner method by forming a matrix $(f_{ij})$ of $f$ values at the grid points, then doing entry-wise multiplication of the matrix with the weight matrix.
+31	s	Then the integral would be obtained by summing all the entries of the resulting matrix and multiplying that by $A/4$.
+32	s	The formula would be $F_{mn} = \frac{(b-a)(d-c)}{4mn} \sum_{i,j = 1,1}^{m+1,n+1} W_{ij} f(x_i,y_j).$.
+33	s	Notice that the four-corners method coincides with applying the trapezoid rule in each direction.
+34	s	Thus it is in fact a double trapezoid\/ rule.
+35	s	The next improvement one might make would be to take an average of the center point sum $C_{mn}$ and the four corners sum $F_{mn}$.
+36	s	However, a more standard way to obtain a more accurate method is the Simpson double integral.
+37	s	It is obtained by applying Simpson's rule for single integrals to the iterated double integral.
+38	s	The resulting method requires that both $m$ and $n$ be even numbers and the grid be evenly spaced.
+39	s	If this is the case we sum up the values $f(x_i,y_j)$ with weights represented in the matrix $W = \left( \begin{array}{cccccccc} 1 & 4 & 2 & 4 & \cdots & 2 & 4 & 1 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ 2 & 8 & 4 & 8 & \cdots & 4 & 8 & 2 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ \vdots & \vdots & \vdots & \vdots & \cdots & \vdots & \vdots & \vdots \\ 2 & 8 & 4 & 8 & \cdots & 4 & 8 & 2 \\ 4 & 16 & 8 & 16 & \cdots & 8 & 16 & 4 \\ 1 & 4 & 2 & 4 & \cdots & 2 & 4 & 1 \\ \end{array} \right).$.
+40	s	The sum of the weighted values is multiplied by $A/9$ and the formula is $S_{mn} = \frac{(b-a)(d-c)}{9mn} \sum_{i,j = 1,1}^{m+1,n+1} W_{ij} f(x_i,y_j).$.
+41	s	Matlab has a built in command for double integrals on rectangles: `integral2(f,a,b,c,d)`.
+42	s	Here is an example: ⟦f = @(x,y) sin(x.*y)./sqrt(x+y) ⏎ I = integral2(f,0.5,1,0.5,2)⟧
+43	s	Note that here, as usual, operations are component-wise.
+44	s	Below is a Matlab function which will produce the matrix of weights needed for Simpson's rule for double integrals.
+45	s	It uses the function `mysimpweights` from Lecture 22.
+46	s	⟦mydblsimpweights.m⟧
+47	x	Download the program mylowerleft.m and test it.
+48	x	Find and fix the bug in it.
+49	x	Modify it to make a new program `mycenter` that does the center point method.
+50	x	Implement the change by changing the "meshgrid" to put the grid points at the centers of the subrectangles.
+51	x	Look at the mesh plot produced to make sure the program is putting the grid where you want it.
+52	x	Use both programs to approximate the integral $\int_0^2 \int_1^5 \sqrt{xy} \, dy \, dx,$ using $(m,n) = (10,18)$.
+53	x	Evaluate this integral exactly (by hand) and compare the accuracy of the two programs.
+54	x	Write a well-commented Matlab function program `mydblsimp` that computes the Simpson's rule approximation.
+55	x	Let it call the program `mydblsimpweights` (above) to make the weight matrix, $w$ (ref).
+56	x	Check the program on the integral in the previous problem using $(m,n) = (10,18)$ and $(m,n) = (100,100)$.
+57	x	Using `mysimpweights` and `mydblsimpweights` as models make well-commented Matlab function programs `mytrapweights` and `mydbltrapweights` that will produce the weights for the trapezoid rule and the weight matrix for the four corners (double trapezoid) method (ref).
+58	x	Use it to approximate the integral in the previous problem usings $(m,n) = (5,6)$ and $(m,n) = (100,100)$.
+59	x	Turn in the programs, the weights for a $5\times 6$ grid, and the results of your tests on the integral.

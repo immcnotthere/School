@@ -1,0 +1,51 @@
+1	s	Elliptic PDE's are equations with second derivatives in space and no time derivative.
+2	s	The most important examples are Laplace's equation $\Delta u = u_{xx} + u_{yy} + u_{zz} = 0$ and the Poisson equation $\Delta u = f(x,y,z).$.
+3	s	These equations are used in a large variety of steady-state physical situations such as: steady state heat problems, steady state chemical distributions, electrostatic potentials, elastic deformation and steady state fluid flows.
+4	s	For the sake of clarity we will only consider the two dimensional problem.
+5	s	A good model problem in this dimension is the elastic deflection of a membrane.
+6	s	Suppose that a membrane such as a sheet of rubber is stretched across a rectangular frame.
+7	s	If some of the edges of the frame are bent, or if forces are applied to the sheet then it will deflect by an amount $u(x,y)$ at each point $(x,y)$.
+8	s	This $u$ will satisfy the boundary value problem: $\begin{split} u_{xx} + u_{yy} &= f(x,y) \quad\text{for}\quad (x,y) \text{ in } R, \\ u(x,y) &= g(x,y) \quad\text{for}\quad (x,y) \text{ on } \partial R, \end{split}$ where $R$ is the rectangle, $\partial R$ is the edge of the rectangle, $f(x,y)$ is the force density (pressure) applied at each point and $g(x,y)$ is the deflection at the edge.
+9	s	Suppose the rectangle is described by $R = \{ a\le x \le b, c \le y \le d\}.$.
+10	s	We will divide $R$ in sub-rectangles.
+11	s	If we have $m$ subdivisions in the $x$ direction and $n$ subdivisions in the $y$ direction, then the step size in the $x$ and $y$ directions respectively are $h = \frac{b-a}{m} \quad \text{and} \quad k = \frac{d-c}{n}.$.
+12	s	We obtain the finite difference equations for (ref) by replacing $u_{xx}$ and $u_{yy}$ by their central differences to obtain $\frac{u_{i+1,j} - 2u_{ij} + u_{i-1,j}}{h^2} + \frac{u_{i,j+1} - 2u_{ij} + u_{i,j-1}}{k^2} = f(x_i,y_j) = f_{ij}$ for $1 \le i \le m-1$ and $1 \le j \le n-1$.
+13	s	See Figure (ref) for an illustration.
+14	s	The boundary conditions are introduced by $u_{0,j} = g(a,y_j), \quad u_{m,j} = g(b,y_j), \quad u_{i,0} = g(x_i,c), \quad\text{and}\quad u_{i,n} = g(x_i,d).$.
+15	s	The finite difference equation relates five neighboring values in a $+$ pattern.
+16	s	Notice that since the edge values are prescribed, there are $(m-1) \times (n-1)$ grid points where we need to determine the solution.
+17	s	Note also that there are exactly $(m-1) \times (n-1)$ equations in (ref).
+18	s	Finally, notice that the equations are all linear.
+19	s	Thus we could solve the equations exactly using matrix methods.
+20	s	To do this we would first need to express the $u_{ij}$'s as a vector, rather then a matrix.
+21	s	To do this there is a standard procedure: let $\ub$ be the column vector we get by placing one column after another from the columns of $(u_{ij})$.
+22	s	Thus we would list $u_{:,1}$ first then $u_{:,2}$, etc..
+23	s	Next we would need to write the matrix $A$ that contains the coefficients of the equations (ref) and incorporate the boundary conditions in a vector $\bb$.
+24	s	Then we could solve an equation of the form $A \ub = \bb.$.
+25	s	Setting up and solving this equation is called the direct method.
+26	s	An advantage of the direct method is that solving (ref) can be done relatively quickly and accurately.
+27	s	The drawback of the direct method is that one must set up $\ub$, $A$ and $\bb$, which is confusing.
+28	s	Further, the matrix $A$ has dimensions $(m-1)(n-1) \times (m-1)(n-1)$, which can be rather large.
+29	s	Although $A$ is large, many of its elements are zero.
+30	s	Such a matrix is called sparse and there are special methods intended for efficiently working with sparse matrices.
+31	s	A usually preferred alternative to the direct method described above is to solve the finite difference equations iteratively.
+32	s	To do this, first solve (ref) for $u_{ij}$, which yields $u_{ij} = \frac{1}{2(h^2+k^2)} \left( k^2 (u_{i+1,j} + u_{i-1,j}) + h^2 (u_{i,j+1} + u_{i,j-1}) - h^2 k^2 f_{ij} \right) .$.
+33	s	This method is another example of a relaxation method.
+34	s	Using this formula, along with (ref), we can update $u_{ij}$ from its neighbors, just as we did in the relaxation method for the nonlinear boundary value problem.
+35	s	If this method converges, then the result is an approximate solution.
+36	s	Download and read the script mypoisson.m, which implements the iterative solution.
+37	s	You will notice that `maxit` is set to $0$.
+38	s	Thus the program will not do any iteration, but will plot the initial guess.
+39	s	The initial guess in this case consists of the proper boundary values at the edges, and zero everywhere in the interior.
+40	s	To see the solution evolve, gradually increase `maxit`.
+41	x	Modify the script mypoisson.m to change the force $f(x,y)$ to a negative constant $-p$.
+42	x	Obtain plots for $p=5$ and $p=50$.
+43	x	You will need to adjust `maxit` to obtain convergence.
+44	x	Tell how many iterations are needed for convergence in each.
+45	x	Turn in your plots and the modified program.
+46	x	Further modify mypoisson.m to change the edge of the rectangle at $x = b \ (= 10)$ to be an insulated boundary, i.e. $u_x(b,y) =0$.
+47	x	You will need to expand both the grid and the matrix `u` to include a row of fictional points.
+48	x	Then you will need to adjust a lot of indices and enforce insulation inside the loop.
+49	x	Run it with $p = 20$.
+50	x	If it is working correctly, the plot will be smooth and the derivative $u_x$ on the edge $x = 10$ will appear to be zero.
+51	x	Turn in your plots and the modified program.

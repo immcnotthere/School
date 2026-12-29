@@ -1,0 +1,69 @@
+1	s	In this lecture we will discuss two separate issues of accuracy in solving linear systems.
+2	s	The first, pivoting, is a method that ensures that Gaussian elimination proceeds as accurately as possible.
+3	s	The second, condition number, is a measure of how bad a matrix is.
+4	s	We will see that if a matrix has a bad condition number, the solutions are unstable with respect to small changes in data.
+5	s	All computers store numbers as finite strings of binary floating point digits (bits).
+6	s	This limits numbers to a fixed number of significant digits and implies that after even the most basic calculations, rounding must happen.
+7	s	Consider the following exaggerated example.
+8	s	Suppose that our computer can only store 2 significant digits and it is asked to do Gaussian elimination on $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 1 & 2 & 5 \end{array}\right).$.
+9	s	Doing the elimination exactly would produce $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 0 & -998 & -2995 \end{array}\right),$ but rounding to 2 digits, our computer would store this as $\left(\begin{array}{cc|c} .001 & 1 & 3 \\ 0 & -1000 & -3000 \end{array}\right).$.
+10	s	Backsolving this reduced system gives $x_1 = 0 \quad\text{and}\quad x_2 = 3.$.
+11	s	This seems fine until you realize that backsolving the unrounded system gives $x_1 = -1 \quad\text{and}\quad x_2 = 3.001.$.
+12	s	A way to fix the problem is to use pivoting, which means to switch rows of the matrix.
+13	s	Since switching rows of the augmented matrix just corresponds to switching the order of the equations, no harm is done: $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ .001 & 1 & 3 \end{array}\right).$.
+14	s	Exact elimination would produce $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & .998 & 2.995 \end{array}\right).$.
+15	s	Storing this result with only 2 significant digits gives $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & 1 & 3 \end{array}\right).$.
+16	s	Now backsolving produces $x_1 = -1 \quad\text{and}\quad x_2 = 3,$ which is the true solution (rounded to 2 significant digits).
+17	s	The reason this worked is because $1$ is bigger than $0.001$.
+18	s	To pivot we switch rows so that the largest entry in a column is the one used to eliminate the others.
+19	s	In bigger matrices, after each column is completed, compare the diagonal element of the next column with all the entries below it.
+20	s	Switch it (and the entire row) with the one with greatest absolute value.
+21	s	For example in the following matrix, the first column is finished and before doing the second column, pivoting should occur since $|-2|>|1|$: $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & 1 & 6 & 7 \\ 0 & -2 & -10 & -10 \end{array}\right).$.
+22	s	Pivoting the 2nd and 3rd rows would produce $\left(\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\ 0 & -2 & -10 & -10\\ 0 & 1 & 6 & 7 \end{array}\right).$.
+23	s	In some systems, problems occur even without rounding.
+24	s	Consider the following augmented matrices: $\left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 1/2 & 1/3 & 1 \\ \end{array}\right) \quad \text{and} \quad \left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 1/2 & 1/3 & 5/6\\ \end{array}\right).$.
+25	s	Here we have the same $A$, but two different input vectors: $\bb_1 = (3/2,1)' \quad \textrm{and} \quad \bb_2 = (3/2,5/6)'$ which are pretty close to one another.
+26	s	You would expect then that the solutions $\xb_1$ and $\xb_2$ would also be close.
+27	s	Notice that this matrix does not need pivoting.
+28	s	Eliminating exactly we get $\left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 0 & 1/12 & 1/4 \\ \end{array}\right) \quad \text{and} \quad \left(\begin{array}{cc|c} 1 & 1/2 & 3/2 \\ 0 & 1/12 & 1/12\\ \end{array}\right).$.
+29	s	Now solving we find $\xb_1 = (0,3)' \quad \textrm{and} \quad \xb_2 = (1,1)'$ which are not close at all despite the fact that we did the calculations exactly.
+30	s	This poses a new problem: some matrices are very sensitive to small changes in input data.
+31	s	The extent of this sensitivity is measured by the condition number.
+32	s	The definition of condition number is: consider all small changes $\delta A$ and $\delta \bb$ in $A$ and $\bb$ and the resulting change, $\delta \xb$, in the solution $\xb$.
+33	s	Then $\textrm{cond}(A) \equiv \max \left( \frac{ \|\delta \xb\|/\|\xb\|} { \frac{\|\delta A\|}{\|A\|} + \frac{\|\delta \bb\|}{\|\bb\|} } \right) = \max \left( \frac{\text{Relative error of output}} {\text{Relative error of inputs}} \right).$.
+34	s	Put another way, changes in the input data get multiplied by the condition number to produce changes in the outputs.
+35	s	Thus a high condition number is bad.
+36	s	It implies that small errors in the input can cause large errors in the output.
+37	s	It is not obvious from our definition above, but one can prove that the condition number of a matrix is at least 1.
+38	s	In Matlab enter ⟦H = hilb(2)⟧ which should result in the matrix above.
+39	s	Matlab produces the condition number of a matrix with the command ⟦cond(H)⟧
+40	s	Thus for this matrix small errors in the input can get magnified by 19 in the output.
+41	s	Next try the matrix ⟦A = [ 1.2969 0.8648 ; .2161 .1441] ⏎ cond(A)⟧
+42	s	For this matrix small errors in the input can get magnified by $2.5 \times 10^8$ in the output!
+43	s	(We will see this happen in the exercise.)
+44	s	This is obviously not very good for engineering where all measurements, constants and inputs are approximate.
+45	s	Is there a solution to the problem of bad condition numbers?
+46	s	Usually, bad condition numbers in engineering contexts result from poor design.
+47	s	So, the engineering solution to bad conditioning is redesign.
+48	s	Finally, find the determinant of the matrix $A$ above: ⟦det(A)⟧ which will be small.
+49	s	If $\det(A) = 0$ then the matrix is singular, which is bad because it implies there will not be a unique solution.
+50	s	The case here, $\det(A) \approx 0$, is also bad, because it means the matrix is almost singular.
+51	s	Although $\det(A) \approx 0$ generally indicates that the condition number will be large, they are actually independent things.
+52	s	To see this, find the determinant and condition number of the matrix `[1e-10,0;0,1e-10]` and the matrix `[1e+10,0;0,1e-10]`.
+53	x	Let $A = \left[ {\begin{array}{cc} 1.2969 & .8648 \\ .2161 & .1441 \end{array}} \right]\,.$.
+54	x	Find the condition number, determinant and inverse of $A$ (using Matlab).
+55	x	Let $B$ be the matrix obtained from $A$ by rounding off to three decimal places ($1.2969\mapsto 1.297$).
+56	x	Find the inverse of $B$.
+57	x	How do $A^{-1}$ and $B^{-1}$ differ?
+58	x	Explain how this happened.
+59	x	Set `b1 = [1.2969; 0.2161] ` and do `x = A \ b1 `.
+60	x	Repeat the process but with a vector `b2` obtained from `b1` by rounding off to three decimal places.
+61	x	Explain exactly what happened.
+62	x	Why was the first answer so simple?
+63	x	Why do the two answers differ by so much?
+64	x	To see how to solve linear systems symbolically, try ⟦B = [sin(sym(1)) sin(sym(2)); sin(sym(3)) sin(sym(4))] ⏎ c = [1; 2] ⏎ x = B \ c ⏎ pretty(x)⟧
+65	x	Now input the matrix $\textsf{Cs = }\left[ \begin{array}{rr} 1 & 2 \\ 2 & 4 \end{array} \right]$ symbolically as above by wrapping each number in `sym`.
+66	x	Create a numerical version via `Cn = double(Cs)` and define the two vectors ` d1 = [4; 8] ` and ` d2 = [1; 1]`.
+67	x	Solve the systems (as in the third line of code above) `Cs*x = d1`, `Cn*x = d1`, `Cs*x = d2`, and `Cn*x = d2`.
+68	x	Explain the results.
+69	x	Does the symbolic or non-symbolic way give more information?

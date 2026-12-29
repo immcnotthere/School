@@ -1,0 +1,50 @@
+1	s	As seen in the previous section, a finite element solution of a boundary value problem boils down to finding the best values of the constants $\{C_j\}_{j=1}^n$, which are the values of the solution at the nodes.
+2	s	The interior nodes values are determined by variational principles.
+3	s	Variational principles usually amount to minimizing internal energy.
+4	s	It is a physical principle that systems seek to be in a state of minimal energy and this principle is used to find the internal node values.
+5	s	For the differential equations that describe many physical systems, the internal energy of the system is an integral.
+6	s	For instance, for the steady state heat equation $u_{xx}(x,y) + u_{yy}(x,y) = g(x,y)$ the internal energy is the integral $I[u] = \iint_R u_x^2(x,y) + u_y^2(x,y) + 2g(x,y) u(x,y) \,dA,$ where $R$ is the region on which we are working.
+7	s	It can be shown that $u(x,u)$ is a solution of (ref) if and only if it is minimizer of $I[u]$ in (ref).
+8	s	Recall that a finite element solution is a linear combination of finite element functions: $U(x,y) = \sum_{j=1}^n C_j \Phi_j(x,y),$ where $n$ is the number of nodes.
+9	s	To obtain the values at the internal nodes, we will plug $U(x,y)$ into the energy integral and minimize.
+10	s	That is, we find the minimum of $I[U]$ for all choices of $\{C_j\}_{j=1}^m$, where $m$ is the number of internal nodes.
+11	s	In this as with any other minimization problem, the way to find a possible minimum is to differentiate the quantity with respect to the variables and set the results to zero.
+12	s	In this case the free variables are $\{C_j\}_{j=1}^m$.
+13	s	Thus to find the minimizer we should try to solve $\frac{\partial I[U]}{\partial C_j} = 0 \qquad \textrm{for} \quad 1 \le j \le m.$.
+14	s	We call this set of equations the internal node equations.
+15	s	At this point we should ask whether the internal node equations can be solved, and if so, is the solution actually a minimizer (and not a maximizer).
+16	s	The following two facts answer these questions.
+17	s	These facts make the finite element method practical:
+18	s	For most applications the internal node equations are linear.
+19	s	For most applications the internal node equations give a minimizer.
+20	s	We can demonstrate the first fact using an example.
+21	s	If we plug the candidate finite element solution $U(x,y)$ into the energy integral for the heat equation (ref), we obtain $I[U] = \iint_R U_x(x,y)^2 + U_y(x,y)^2 + 2g(x,y) U(x,y) \,dA.$.
+22	s	Differentiating with respect to $C_j$ we obtain the internal node equations $0 = \iint_R 2 U_x \frac{\partial U_x}{\partial C_j} + 2 U_y \frac{\partial U_y}{\partial C_j} + 2 g(x,y) \frac{\partial U}{\partial C_j} \,dA \quad\text{for}\quad 1 \le j \le m.$.
+23	s	Now we have several simplifications.
+24	s	First note that since $U(x,y) = \sum_{j=1}^n C_j \Phi_j(x,y),$ we have $\frac{\partial U}{\partial C_j} = \Phi_j(x,y) \,.$.
+25	s	Also note that $U_x(x,y) = \sum_{j=1}^n C_j \frac{\partial}{\partial x} \Phi_j(x,y),$ and so $\frac{\partial U_x}{\partial C_j} = (\Phi_j)_x.$.
+26	s	Similarly, $\frac{\partial U_y}{\partial C_j} = (\Phi_j)_y$.
+27	s	The integral (ref) then becomes $0 = 2 \iint U_x (\Phi_j)_x + U_y (\Phi_j)_y + g(x,y) \Phi_j(x,y) \,dA \quad\text{for}\quad 1 \le j \le m.$.
+28	s	Next we use the fact that the region $R$ is subdivided into triangles $\{T_i\}_{i=1}^p$ and the functions in question have different definitions on each triangle.
+29	s	The integral then is a sum of the integrals: $0 = 2 \sum_{i=1}^p \iint_{T_i} U_x (\Phi_j)_x + U_y (\Phi_j)_y + g(x,y) \Phi_j(x,y) \,dA \quad\text{for}\quad 1 \le j \le m.$.
+30	s	Now note that the function $\Phi_j(x,y)$ is linear on triangle $T_i$ and so $\Phi_{ij}(x,y) = \Phi_j|_{T_i}(x,y) = a_{ij} + b_{ij} x + c_{ij} y.$.
+31	s	This gives us the simplifications $(\Phi_{ij})_x(x,y) = b_{ij} \quad \textrm{ and } \quad (\Phi_{ij})_y(x,y) = c_{ij}.$.
+32	s	Also, $U_x$ and $U_y$ restricted to $T_i$ have the form $U_x = \sum_{k=1}^n C_k b_{ik} \quad \textrm{ and } \quad U_y = \sum_{k=1}^n C_k c_{ik}.$.
+33	s	The internal node equations then reduce to $0 = \sum_{i=1}^p \iint_{T_i} \left( \sum_{k=1}^n C_k b_{ik} \right) b_{ij} + \left( \sum_{k=1}^n C_k c_{ik} \right) c_{ij} + g(x,y) \Phi_{ij}(x,y) \,dA \quad\text{for}\quad 1 \le j \le m.$.
+34	s	Now notice that $\left( \sum_{k=1}^n C_k b_{ik} \right) b_{ij}$ is just a constant on $T_i$, and, thus, we have $\iint_{T_i} \left( \sum_{k=1}^n C_k b_{ik} \right) b_{ij} + \left( \sum_{k=1}^n C_k c_{ik} \right) c_{ij} = \left[ \left( \sum_{k=1}^n C_k b_{ik} \right) b_{ij} + \left( \sum_{k=1}^n C_k c_{ik} \right) c_{ij} \right] A_i,$ where $A_i$ is just the area of $T_i$.
+35	s	Finally, we apply the Three Corners rule to make an approximation to the integral $\iint_{T_i} g(x,y) \Phi_{ij}(x,y) \,dA\,.$.
+36	s	Since $\Phi_{ij}(x_k,y_k)=0$ if $k\not=j$ and even $\Phi_{ij}(x_j,y_j)=0$ if $T_i$ does not have a corner at $(x_j,y_j)$, we get the approximation $\Phi_{ij}(x_j,y_j)g(x_j,y_j){A_i}/{3}.$.
+37	s	If $T_i$ does have a corner at $(x_j,y_j)$ then $\Phi_{ij}(x_j,y_j)=1$.
+38	s	Summarizing, the internal node equations are $0 = \sum_{i=1}^p \left[ \left( \sum_{k=1}^n C_k b_{ik} \right) b_{ij} + \left( \sum_{k=1}^n C_k c_{ik} \right) c_{ij} + \frac{1}{3} g(x_j,y_j)\Phi_{ij}(x_j,y_j) \right] A_i \quad\text{for}\quad 1 \le j \le m.$.
+39	s	While not pretty, these equations are in fact linear in the unknowns $\{C_j\}$.
+40	s	Download the program myfiniteelem.m.
+41	s	This program produces a finite element solution for the steady state heat equation without source term: $u_{xx} + u_{yy} = 0 \,.$.
+42	s	To use it, you first need to set up the region and boundary values by running a script such as mywasher.m or mywedge.m.
+43	s	Try different settings for the boundary values `z`.
+44	s	You will see that the program works no matter what you choose.
+45	x	For this exercise, use the region that you made in Exercise (ref).(ref).
+46	x	Set non-constant boundary values and plot.
+47	x	Then run myfiniteelem.m and plot.
+48	x	Does the second plot look like it satisfies a variational principle?
+49	x	Why or why not?
+50	x	Turn in the two plots and your answers to the questions.

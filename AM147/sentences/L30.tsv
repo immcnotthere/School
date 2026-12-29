@@ -1,0 +1,54 @@
+1	s	Suppose we wish to numerically solve the initial value problem $\dot{\yb} = \fb(t,\yb), \qquad \yb(a) = \yb_0,$ on an interval of time $[a,b]$.
+2	s	By a numerical solution, we must mean an approximation of the solution at a finite number of points, i.e. $(t_0,\yb_0), (t_1,\yb_1), (t_2,\yb_2), \ldots, (t_n,\yb_n),$ where $t_0 = a$ and $t_n = b$.
+3	s	The first of these points is exactly the initial value.
+4	s	If we take $n$ steps as above, and the steps are evenly spaced, then the time change in each step is $h = \frac{b-a}{n},$ and the times $t_i$ are given simply by $t_i = a + ih$.
+5	s	This leaves the most important part of finding a numerical solution: determining $\yb_1, \yb_2, \ldots, \yb_n$ in a way that is as consistent as possible with (ref).
+6	s	To do this, first write the differential equation in the indexed notation $\dot{\yb}_i \approx \fb(t_i,\yb_i),$ and then replace the derivative $\dot{\yb}$ by a difference.
+7	s	There are many ways we might carry this out and in the next section we study the simplest.
+8	s	The most straight forward approach is to replace $\dot{\yb}_i$ in (ref) by its forward difference approximation.
+9	s	This gives $\frac{\yb_{i+1} - \yb_i}{h} = \fb(t_i,\yb_i).$.
+10	s	Rearranging this gives us a way to obtain $\yb_{i+1}$ from $\yb_i$ known as Euler's method: $\yb_{i+1} = \yb_i + h \fb(t_i,\yb_i).$.
+11	s	With this formula, we can start from $(t_0,\yb_0)$ and compute all the subsequent approximations $(t_i,\yb_i)$.
+12	s	This is very easy to implement, as you can see from the following program (which can be downloaded as myeuler.m). ⟦myeuler.m⟧
+13	s	To use this program we need a function, such as the vector function for the pendulum: ⟦dy = @(t,y)[y(2);-.1*y(2)-sin(y(1))+sin(t)]⟧
+14	s	Save this and then type ⟦[T Y] = myeuler(dy,[0 20],[1;-1.5],5);⟧
+15	s	Here `[0 20]` is the time span you want to consider, `[1;-1.5]` is the initial value of the vector `y` and `5` is the number of steps.
+16	s	The output `T` contains times and `Y` contains values of the vector at the times.
+17	s	Try ⟦size(T) ⏎ size(Y)⟧
+18	s	Since the first coordinate of the vector is the angle, we only plot its values: ⟦theta = Y(:,1); ⏎ plot(T,theta)⟧
+19	s	In this plot it is clear that $n=5$ is not adequate to represent the function.
+20	s	Type ⟦hold on⟧ then redo the above with 5 replaced by 10.
+21	s	Next try 20, 40, 80, and 200.
+22	s	As you can see the graph becomes increasingly better as $n$ increases.
+23	s	We can compare these calculations with Matlab's built-in function with the commands ⟦[T Y]= ode45(dy,[0 20],[1;-1.5]); ⏎ theta = Y(:,1); ⏎ plot(T,theta,'r')⟧
+24	s	You can think of the Euler method as finding a linear approximate solution to the initial value problem on each time interval.
+25	s	An obvious shortcoming of the method is that it makes the approximation based on information at the beginning of the time interval only.
+26	s	This problem is illustrated well by the following IVP: $\ddot{x} + x = 0\quad\text{with}\quad x(0)=1\quad\text{and}\quad \dot{x}(0) = 0 \,.$.
+27	s	You can easily check that the exact solution of this IVP is $x(t) = \cos(t).$.
+28	s	If we make the standard change of variables $y_1 = x \quad\text{and}\quad y_2 = \dot{x},$ then we get $\dot{y}_1 = y_2 \quad\text{and}\quad \dot{y}_2 = - y_1.$.
+29	s	Then the solution should be $y_1(t) = \cos(t)$ and $y_2(t) = \sin(t)$.
+30	s	If we then plot the solution in the $(y_1,y_2)$ plane, we should get exactly a unit circle.
+31	s	We can solve this IVP with Euler's method: ⟦dy = @(t,y)[y(2);-y(1)] ⏎ [T Y] = myeuler(dy,[0 4*pi],[1;0],20) ⏎ y1 = Y(:,1); ⏎ y2 = Y(:,2); ⏎ plot(y1,y2)⟧
+32	s	As you can see the approximate solution goes far from the true solution.
+33	s	Even if you increase the number of steps, the Euler solution will eventually drift outward away from the circle because it does not take into account the curvature of the solution.
+34	s	An idea which is similar to the idea behind the trapezoid method would be to consider $f$ at both the beginning and end of the time step and take the average of the two.
+35	s	Doing this produces the Modified (or Improved) Euler method represented by the following equations: $\begin{split} \mathbf{k}_1 &= h \fb(t_i,\yb_i)\\ \mathbf{k}_2 &= h \fb(t_i+h, \yb_i + \mathbf{k}_1)\\ \yb_{i+1} &= \yb_i + \frac{1}{2} \left(\mathbf{k}_1 + \mathbf{k}_2 \right) \,. \end{split}$.
+36	s	Here $\mathbf{k}_1$ captures the information at the beginning of the time step (same as Euler), while $\mathbf{k}_2$ is the information at the end of the time step.
+37	s	A program that implements the Modified method can be downloaded as mymodeuler.m.
+38	s	Test this program on the IVP above: ⟦[T Ym] = mymodeuler(dy,[0 4*pi],[1;0],20) ⏎ ym1 = Ym(:,1); ⏎ ym2 = Ym(:,2); ⏎ plot(ym1,ym2)⟧
+39	s	You will find that the results are much better than for the plain Euler method.
+40	x	Download myeuler.m and mymodeuler.m.
+41	x	Type the following commands: ⟦dy = @(t,y) sin(t)*cos(y); ⏎ hold on ⏎ [T Y] = myeuler(dy,[0,12],.1,20); ⏎ plot(T,Y)⟧
+42	x	Position the plot window so that it can always be seen and type ⟦[T Y] = myeuler(dy,[0,12],.1,30); ⏎ plot(T,Y)⟧ (You can use the up button to reduce typing.)
+43	x	Continue to increase the last number in the above until the graph stops changing (as far as you can see).
+44	x	Record this number and print the final graph.
+45	x	Type `hold off` and kill the plot window.
+46	x	Follow the same procedure using mymodeuler.m .
+47	x	Describe what you observed.
+48	x	In particular compare how fast the two methods converge as $n$ is increased ($h$ is decreased).
+49	x	The equation of motion of a damped, unforced pendulum is $\ddot{\theta} + \frac{\gamma}{m} \dot{\theta} + \frac{g}{\ell} \sin \theta = 0.$.
+50	x	The total energy of the pendulum is $E = m \ell^2 \dot{\theta}^2/2 + m g \ell (1-\cos(\theta))$.
+51	x	Suppose a pendulum has $m = 2$, $g = 9.81$, $l = 3$, and coefficient of friction $\gamma = 0.5$, all in SI units.
+52	x	Write a well-commented script program that uses the Modified Euler's method with $h = 0.01$ to simulate the movement of the pendulum from a starting position of $(\theta(0),\dot{\theta}(0)) = (.9 \pi, 0)$ until the energy falls below 0.01 Joules (use a `while` loop).
+53	x	Record the steps in matrices Y and T and plot the motion.
+54	x	Turn in your program and plot.

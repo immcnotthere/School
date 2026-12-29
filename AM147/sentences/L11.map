@@ -1,0 +1,69 @@
+1 g
+2 g 515
+3 g 519
+4 g 519
+5 c 216
+6 c 218 513
+7 g
+8 e 513 488
+9 e 494 514 | The multiplier is 1/.001 = 1000: 2 − 1000 = −998 and 5 − 3000 = −2995.
+10 e 493
+11 c 514
+12 c 515
+13 c 516
+14 e 494
+15 e 513
+16 e 493 515
+17 c 514
+18 c 515
+19 c 515
+20 c 515
+21 e 515
+22 e 515
+23 c 518
+24 e 488
+25 e 518
+26 g 518
+27 e 515
+28 e 496
+29 e 518 | b changed by 1/6 in one entry and the solution moved from (0, 3) to (1, 1).
+30 c 518
+31 c 519
+32 c 519 | δ in front of a letter means "a small change in".
+33 c 519 517 | Read the fraction as: how much the answer changed, in proportion, divided by how much the data changed, in proportion.
+34 c 520
+35 c 520
+36 c 520
+37 c 521
+38 e 324
+39 c 335
+40 e 520
+41 e 335
+42 e 520
+43 g
+44 g 520
+45 g
+46 c 522
+47 c 522
+48 e 329
+49 c 501 507
+50 c 523
+51 c 523 524
+52 e 524
+53 x 76
+54 x 335 329 326
+55 x 513
+56 x 326
+57 x
+58 x 520
+59 x 119
+60 x 513
+61 x 520
+62 x 119
+63 x 520
+64 x 343 357
+65 x 343
+66 x 353
+67 x 119 508
+68 x 507 220
+69 x 220

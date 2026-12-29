@@ -1,0 +1,63 @@
+1	s	For the next few lectures we will focus on the problem of solving an equation: $f(x) = 0.$.
+2	s	As you learned in calculus, the final step in many optimization problems is to solve an equation of this form where $f$ is the derivative of a function, $F$, that you want to maximize or minimize.
+3	s	In real engineering problems the functions, $f$, you wish to find roots for can come from a large variety of sources, including formulas, solutions of differential equations, experiments, or simulations.
+4	s	We will denote an actual solution of equation (ref) by $x^*$.
+5	s	There are three methods that you may have discussed in Calculus: the bisection method, the secant method and Newton's method.
+6	s	All three depend on beginning close (in some sense) to an actual solution $x^*$.
+7	s	Recall Newton's method.
+8	s	You should know that the basis for Newton's method is approximation of a function by its linearization at a point, i.e. $f(x) \approx f(x_0) + f'(x_0)(x-x_0).$.
+9	s	Since we wish to find $x$ so that $f(x) =0$, set the left hand side ($f(x)$) of this approximation equal to $0$ and solve for $x$ to obtain: $x \approx x_0 - \frac{f(x_0)}{f'(x_0)}.$.
+10	s	We begin the method with the initial guess $x_0$, which we hope is fairly close to $x^*$.
+11	s	Then we define a sequence of points $\{x_0, x_1, x_2, x_3, \ldots \}$ from the formula: $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)},$ which comes from (ref).
+12	s	If $f(x)$ is reasonably well-behaved near $x^*$ and $x_0$ is close enough to $x^*$, then it is a fact that the sequence will converge to $x^*$ and will do it very quickly.
+13	s	In order to do Newton's method, we need to repeat the calculation in (ref) a number of times.
+14	s	This is accomplished in a program using a loop, which means a section of a program which is repeated.
+15	s	The simplest way to accomplish this is to count the number of times through.
+16	s	In Matlab, a `for ... end` statement makes a loop as in the following simple function program: ⟦% mysum ⏎ % Gives the sum of the first n integers ⏎ % ⏎ n = 100 ⏎ S = 0; % start at zero ⏎ % The loop: ⏎ for i = 1:n % do n times ⏎ S = S + i; % add the current integer ⏎ end % end of the loop ⏎ S⟧
+17	s	Save this program as a script named ` mysum ` and run it by typing ` mysum ` in the command window.
+18	s	The result will be the sum of the first 100 integers.
+19	s	Next change $n$ to 1,000,000 and run the program again.
+20	s	All `for ... end` loops have the same format, it begins with `for`, followed by an index (`i`) and a range of numbers (`1:n`).
+21	s	Then come the commands that are to be repeated.
+22	s	Last comes the `end` command.
+23	s	Loops are one of the main ways that computers are made to do calculations that humans cannot.
+24	s	Any calculation that involves a repeated process is easily done by a loop.
+25	s	Now let's do a program that does n steps (iterations) of Newton's method.
+26	s	We will need to input the function, its derivative, the initial guess, and the number of steps.
+27	s	The output will be the final value of $x$, i.e. $x_n$.
+28	s	If we are only interested in the final approximation, not the intermediate steps, which is usually the case in the real world, then we can use a single variable `x` in the program mynewton.m and change it at each step: ⟦mynewton.m⟧
+29	s	In the command window set to print more digits via ⟦format long⟧ and to not print blank lines via ⟦format compact⟧
+30	s	Then define a function: $f(x) = x^3 - 5$ i.e. ⟦f = @(x) x^3 - 5⟧ and define $f1$ to be its derivative, i.e. ⟦f1 = @(x) 3*x^2⟧
+31	s	Then run `mynewton` on this function.
+32	s	By trial and error, what is the lowest value of `n` for which the program converges (stops changing).
+33	s	By simple algebra, the true root of this function is $\sqrt[3]{5}$.
+34	s	How close is the program's answer to the true value?
+35	s	Newton's method converges rapidly when $f'(x^*)$ is nonzero and finite, and $x_0$ is close enough to $x^*$ that the linear approximation (ref) is valid.
+36	s	Let us take a look at what can go wrong.
+37	s	For $f(x)=x^{1/3}$ we have $x^*=0$ but $f'(x^*)=\infty$.
+38	s	If you try ⟦f = @(x) x^(1/3) ⏎ f1 = @(x) (1/3)*x^(-2/3) ⏎ x = mynewton(f,f1,0.1,10)⟧ then $x$ explodes.
+39	s	For $f(x)=x^2$ we have $x^*=0$ but $f'(x^*)=0$.
+40	s	If you try ⟦f = @(x) x^2 ⏎ f1 = @(x) 2*x ⏎ x = mynewton(f,f1,1,10)⟧ then $x$ does converge to $0$, but not that rapidly.
+41	s	If $x_0$ is not close enough to $x^*$ that the linear approximation (ref) is valid, then the iteration (ref) gives some $x_1$ that may or may not be any better than $x_0$.
+42	s	If we keep iterating, then either
+43	s	$x_n$ will eventually get close to $x^*$ and the method will then converge (rapidly), or
+44	s	the iterations will not approach $x^*$.
+45	x	Enter: `format long`.
+46	x	Use mynewton.m on the function $f(x) = x^5 - 2$, with $x_0 = 1$.
+47	x	By trial and error, what is the lowest value of `n` for which the program converges (stops changing).
+48	x	Compute the error, which is how close the program's answer is to the true value.
+49	x	Compute the residual, which is the program's answer plugged into $f$.
+50	x	(See the next section for discussion.)
+51	x	Are the error and residual zero?
+52	x	For $f(x) = x^2 - 5$, perform 3 iterations of Newton's method with starting point $x_0 = 2$.
+53	x	(By hand, but use a calculator.)
+54	x	Show all steps.
+55	x	Calculate the solution ($x^* = \sqrt{5}$) on a calculator and find the errors and percentage errors of $x_0$, $x_1$, $x_2$ and $x_3$.
+56	x	Use enough digits so that you do not falsely conclude the error is zero.
+57	x	Suppose a ball is dropped from a height of 3 meters onto a hard surface and the coefficient of restitution of the collision is .91 (see Wikipedia for an explanation).
+58	x	Write a well-commented script program to calculate the total distance the ball has traveled when it hits the surface for the `n`-th time.
+59	x	Enter: `format long`.
+60	x	By trial and error approximate how large `n` must be so that total distance stops changing.
+61	x	Turn in the program and a brief summary of the results.
+62	x	(This program does not use Newton's method.
+63	x	It should be modeled on `mysum.m`.)

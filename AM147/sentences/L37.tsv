@@ -1,0 +1,57 @@
+1	s	By approximating $u_{xx}$ and $u_t$ at $t_{j+1}$ rather than $t_j$, and using a backwards difference for $u_t$, the equation $u_t = c u_{xx}$ is approximated by $\frac{u_{i,j+1} - u_{i,j}}{k} = \frac{c}{h^2} ( u_{i-1,j+1} - 2 u_{i,j+1} + u_{i+1,j+1} ).$.
+2	s	Note that all the terms have index $j+1$ except one and isolating this term leads to $u_{i,j} = -r u_{i-1,j+1} + (1+2r) u_{i,j+1} - r u_{i+1,j+1} \quad\text{for}\quad 1 \le i \le m-1,$ where $r = ck/h^2$ as before.
+3	s	The entries involved in (ref) are illustrated in Figure (ref).
+4	s	The value at grid point $(i,j)$ depends on its future value and the future values of its nearest neighbors.
+5	s	Now we have $\ub_j$ given in terms of $\ub_{j+1}$.
+6	s	This seems like a problem, since $\ub_{j+1}$ is the solution at a later time than $\ub_j$, so we could never know $\ub_{j+1}$ before we knew $\ub_j$.
+7	s	However, the relationship between $\ub_{j+1}$ and $\ub_j$ is linear.
+8	s	Using matrix notation, we have $\ub_j = B \ub_{j+1} - r \bb_{j+1},$ where $\bb_{j+1}$ represents the boundary conditions.
+9	s	Thus to find $\ub_{j+1}$ from $\ub_j$, we need only solve the linear system $B \ub_{j+1} = \ub_j + r \bb_{j+1} \,,$ where $\ub_j$ and $\bb_{j+1}$ are given and $B = \left( \begin{array}{ccccc} 1+2r & -r & & & \\ -r & 1+2r & -r & & \\ & \ddots & \ddots & \ddots & \\ & & -r & 1+2r & -r\\ & & & -r & 1+2r \end{array} \right).$.
+10	s	(This is an example of how a sparse matrix occurs in applications.)
+11	s	Using this scheme is called the implicit method since $\ub_{j+1}$ is defined implicitly.
+12	s	Since we have to solve a linear system at each step, the implicit method requires more work per step than the explicit method.
+13	s	Since we are solving (ref), the most important quantity is the maximum absolute eigenvalue of $B^{-1}$, which is 1 divided by the smallest eigenvalue of $B$.
+14	s	Figure (ref) shows the maximum absolute eigenvalues of $B^{-1}$ as a function of $r$ for various size matrices.
+15	s	Maximum absolute eigenvalue as a function of $r$ for the matrix $B^{-1}$ from the implicit method for the heat equation calculated for matrices $B$ of sizes $m = 2 \ldots 10$.
+16	s	Whenever the maximum absolute eigenvalue is less than 1 the method is stable, i.e. it is always stable.
+17	s	Notice that this absolute maximum is always less than $1$.
+18	s	Thus errors are always diminished over time and so this method is always stable.
+19	s	For the same reason it is also always as accurate as the individual steps.
+20	s	Both this implicit method and the explicit method in the previous lecture make $O(h^2)$ error in approximating $u_{xx}$ and $O(k)$ error in approximating $u_t$, so they have total error $O(h^2+k)$.
+21	s	Thus although the stability condition allows the implicit method to use arbitrarily large $k$, to maintain accuracy we still need $k\sim h^2$.
+22	s	Now that we have two different methods for solving parabolic equation, it is natural to ask, "can we improve by taking an average of the two methods?"
+23	s	The answer is yes.
+24	s	We implement a weighted average of the two methods by considering an average of the approximations of $u_{xx}$ at $j$ and $j+1$.
+25	s	This leads to the equations $\frac{u_{i,j+1} - u_{i,j}}{k} = \frac{\lambda c}{h^2} ( u_{i-1,j+1} - 2 u_{i,j+1} + u_{i+1,j+1} ) + \frac{(1-\lambda) c}{h^2} ( u_{i-1,j} - 2 u_{i,j} + u_{i+1,j} ).$.
+26	s	The implicit method contained in these equations is called the Crank-Nicholson method.
+27	s	Gathering terms yields the equations $-r \la u_{i-1,j+1} + (1+2r\la) u_{i,j+1} - r\la u_{i+1,j+1} = r(1-\la) u_{i-1,j} + (1 - 2r(1-\la)) u_{i,j} + r(1-\la) u_{i+1,j}.$.
+28	s	In matrix notation this is $B_\la \ub_{j+1} = A_\la \ub_j + r\bb_{j+1},$ where $A_\la = \left( \begin{array}{ccccc} 1-2(1-\la)r & (1-\la)r & & & \\ (1-\la)r & 1-2(1-\la)r & (1-\la)r & & \\ & \ddots & \ddots & \ddots & \\ & & (1-\la)r & 1-2(1-\la)r & (1-\la)r \\ & & & (1-\la)r & 1-2(1-\la)r \end{array} \right)$ and $B_\la = \left( \begin{array}{ccccc} 1+2r\la & -r\la & & & \\ -r\la & 1+2r\la & -r\la & & \\ & \ddots & \ddots & \ddots & \\ & & -r\la & 1+2r\la & -r\la\\ & & & -r\la & 1+2r\la \end{array} \right).$.
+29	s	In this equation $\ub_j$ and $\bb_{j+1}$ are known, $A \ub_j$ can be calculated directly, and then the equation is solved for $\ub_{j+1}$.
+30	s	If we choose $\lambda=1/2$, then we are in effect doing a central difference for $u_t$, which has error $O(k^2)$.
+31	s	Our total error is then $O(h^2+k^2)$.
+32	s	With a bit of work, we can show that the method is always stable, and so we can use $k\sim h$ without a problem.
+33	s	To get optimal accuracy with a weighted average, it is always necessary to use the right weights.
+34	s	For the Crank-Nicholson method with a given $r$, we need to choose $\lambda = \frac{r - 1/6}{2r}.$.
+35	s	This choice will make the method have truncation error of order $O(h^4 + k^2)$, which is really good considering that the implicit and explicit methods each have truncation errors of order $O(h^2 + k)$.
+36	s	Surprisingly, we can do even better if we also require $r = \frac{\sqrt{5}}{10} \approx 0.22361,$ and, consequently, $\la = \frac{3 - \sqrt{5}}{6} \approx 0.12732.$.
+37	s	With these choices, the method has truncation error of order $O(h^6)$, which is absolutely amazing.
+38	s	To appreciate the implications, suppose that we need to solve a problem with 4 significant digits.
+39	s	If we use the explicit or implicit method alone then we will need $h^2 \approx k \approx 10^{-4}$.
+40	s	If $L=1$ and $T\approx 1$, then we need $m \approx 100$ and $n \approx 10,000$.
+41	s	Thus we would have a total of $1,000,000$ grid points, almost all in the interior.
+42	s	This is a lot.
+43	s	Next suppose we solve the same problem using the optimal Crank-Nicholson method.
+44	s	We would need $h^6 \approx 10^{-4}$ which would require us to take $m \approx 4.64$, so we would take $m = 5$ and have $h=1/5$.
+45	s	For $k$ we need $k = (\sqrt{5}/10) h^2/c$.
+46	s	If $c=1$, this gives $k = \sqrt{5}/250\approx 0.0089442$ so we would need $n\approx 112$ to get $T\approx 1$.
+47	s	This gives us a total of $560$ interior grid points, or, a factor of $1785$ fewer than the explicit or implicit method alone.
+48	x	Modify the program myexpmatrix.m from exercise 36.2 into a function program `myimpmatrix.m` that produces the matrix $B$ in (ref) for given inputs $m$ and $r$.
+49	x	Modify your script from exercise 36.2 to use $B^{-1}$ and to plot for $r\in[0,2]$; keep $m = 4$.
+50	x	It should produce a graph similar to that in Figure (ref) for $m = 4$.
+51	x	Turn in the programs and the plot.
+52	x	Modify the program `myheat` into a new program `myimplicitheat` that uses the implicit method to solve the boundary value problem $u_t = c u_{xx}, \quad u(t,0) = u(t,L) = 0, \quad u(0,x) = f(x)$ by repeatedly solving the system $B \ub_{j+1} = \ub_j$ for each time step.
+53	x	(Hints: Delete `g1` and `g2` from the program since they are always zero.
+54	x	Call $B$ using `myimpmatrix` before the loop and solve $B \ub_{j+1} = \ub_j$ inside the loop.)
+55	x	Run the program with $L=5$, $T=50$, $c=.1$ and $f(x) = \sin( \pi x/5)$ and at least 10 pairs of values of $m$ and $n$.
+56	x	Turn in the program and a list of the $m,n$ you tried and whether the simulation was stable or unstable.
+57	x	Are you convinced that it is always stable?

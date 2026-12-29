@@ -1,0 +1,48 @@
+1 g 8
+2 c 64 65
+3 c 67 386 | With a negative λ the arrow points the opposite way, still on the same line.
+4 c 339
+5 c 339
+6 e 552 98
+7 g
+8 c 68
+9 g | A − λ has no meaning when A is a matrix and λ a number; λI does.
+10 c 68 548 < 52 503
+11 c 69 < 501
+12 c 69
+13 e 69
+14 e 547
+15 c 549
+16 e 549
+17 e 65
+18 c 550
+19 e 550 488
+20 e 506
+21 e 496
+22 e 508
+23 c 551
+24 e 550 489
+25 e 550
+26 e 550
+27 e 506
+28 e 550
+29 c 552
+30 g
+31 c 553
+32 c 554
+33 c 554 553
+34 g
+35 g 67
+36 g
+37 c 555
+38 c 556
+39 c 557
+40 c 559
+41 c 558
+42 g
+43 c 561
+44 c 560
+45 e 560 561
+46 x 549 550
+47 x 549 550 555
+48 x 556

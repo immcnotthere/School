@@ -1,0 +1,48 @@
+1	s	Recall the bisection method.
+2	s	Suppose that $c = f(a) < 0$ and $d = f(b) > 0$.
+3	s	If $f$ is continuous, then obviously it must be zero at some $x^*$ between $a$ and $b$.
+4	s	The bisection method then consists of looking half way between $a$ and $b$ for the zero of $f$, i.e. let $x = (a+b)/2$ and evaluate $y = f(x)$.
+5	s	Unless this is zero, then from the signs of $c$, $d$ and $y$ we can decide which new interval to subdivide.
+6	s	In particular, if $c$ and $y$ have the same sign, then $[x,b]$ should be the new interval, but if $c$ and $y$ have different signs, then $[a,x]$ should be the new interval.
+7	s	(See Figure (ref).)
+8	s	The bisection method.
+9	s	Deciding to do different things in different situations in a program is called flow control.
+10	s	The most common way to do this is the `if ... else ... end` statement which is an extension of the `if ... end` statement we have used already.
+11	s	One good thing about the bisection method, which we do not have with Newton's method, is that we always know that the actual solution $x^*$ is inside the current interval $[a,b]$, since $f(a)$ and $f(b)$ have different signs.
+12	s	This allows us to be sure about what the maximum error can be.
+13	s	Precisely, the error is always less than half of the length of the current interval $[a,b]$, i.e. $\{ \text{Absolute Error} \} = | x - x^* | < (b - a)/2,$ where $x$ is the center point between the current $a$ and $b$.
+14	s	The following function program (available to download as mybisect.m) does $n$ iterations of the bisection method and returns not only the final value, but also the maximum possible error: ⟦mybisect.m⟧
+15	s	Another important aspect of bisection is that it always works.
+16	s	We saw that Newton's method can fail to converge to $x^*$ if $x_0$ is not close enough to $x^*$.
+17	s	In contrast, the current interval $[a,b]$ will always be decreased by a factor of 2 at each step and so it will always eventually shrink down as small as you wish.
+18	s	The bisection method and Newton's method are both used to obtain closer and closer approximations of a solution, but both require starting places.
+19	s	The bisection method requires two points $a$ and $b$ that have a root between them, and Newton's method requires one point $x_0$ which is reasonably close to a root.
+20	s	How do you come up with these starting points?
+21	s	It depends.
+22	s	If you are solving an equation once, then the best thing to do first is to just graph it.
+23	s	From an accurate graph you can see approximately where the graph crosses zero.
+24	s	There are other situations where you are not just solving an equation once, but have to solve the same equation many times, but with different coefficients.
+25	s	This happens often when you are developing software for a specific application.
+26	s	In this situation the first thing you want to take advantage of is the natural domain of the problem, i.e. on what interval is a solution physically reasonable.
+27	s	If that is known, then it is easy to get close to the root by simply checking the sign of the function at a fixed number of points inside the interval.
+28	s	Whenever the sign changes from one point to the next, there is a root between those points.
+29	s	The following program will look for the roots of a function $f$ on a specified interval $[a_0,b_0]$.
+30	s	⟦function [a,b] = myrootfind(f,a0,b0) ⏎ % function [a,b] = myrootfind(f,a0,b0) ⏎ % Looks for subintervals where the function changes sign ⏎ % Inputs: f -- a function ⏎ % a0 -- the left edge of the domain ⏎ % b0 -- the right edge of the domain ⏎ % Outputs: a -- an array, giving the left edges of subintervals ⏎ % on which f changes sign ⏎ % b -- an array, giving the right edges of the subintervals ⏎ n = 1001; % number of test points to use ⏎ a = []; % start empty array ⏎ b = []; ⏎ % split the interval into n-1 intervals and evaluate at the break points ⏎ x = linspace(a0,b0,n); ⏎ y = f(x); ⏎ % loop through the intervals ⏎ for i = 1:(n-1) ⏎ if y(i)*y(i+1) <= 0 % The sign changed, record it ⏎ a = [a x(i)]; ⏎ b = [b x(i+1)]; ⏎ end ⏎ end ⏎ if size(a,1) == 0 ⏎ warning('no roots were found') ⏎ end ⏎ end⟧
+31	s	To see this program in action try the following: ⟦f = @(x) sin(x)-2*x.^4+0.5 ⏎ x = -1:.01:1; ⏎ y = f(x); ⏎ plot(x,y) % see that there are two roots ⏎ [a,b] = myrootfind(f,-1,1) % observe that it finds two roots⟧
+32	s	The final situation is writing a program that will look for roots with no given information.
+33	s	This is a difficult problem and one that is not often encountered in actual applications.
+34	s	Once a root has been located on an interval $[a,b]$, these $a$ and $b$ can serve as the beginning points for the bisection and secant methods (see the next section).
+35	s	For Newton's method one would want to choose $x_0$ between $a$ and $b$.
+36	s	One obvious choice would be to let $x_0$ be the bisector of $a$ and $b$, i.e. $x_0 = (a+b)/2$.
+37	s	An even better choice would be to use the secant method to choose $x_0$.
+38	x	Modify `mybisect` to solve until the absolute error is bounded by a given tolerance.
+39	x	Use a `while` loop to do this.
+40	x	Run your program on the function $f(x) = 2x^3 + 3x -1$ with starting interval $[0,1]$ and a tolerance of $10^{-8}$.
+41	x	How many steps does the program use to achieve this tolerance?
+42	x	(You can count the steps by adding $1$ to a counting variable `i` in the loop of the program.)
+43	x	How big is the final residual $f(x)$?
+44	x	Turn in your program and a brief summary of the results.
+45	x	Perform 3 iterations of the bisection method on the function $f(x) = x^2-5$, with starting interval $[1,3]$.
+46	x	(By hand, but use a calculator.)
+47	x	Calculate the errors and percentage errors of $x_0$, $x_1$, $x_2$, and $x_3$.
+48	x	Compare the errors with those in exercise (ref).(ref).

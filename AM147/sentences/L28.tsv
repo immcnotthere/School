@@ -1,0 +1,71 @@
+1	s	Truncation error is defined as the error caused directly by an approximation method.
+2	s	For instance, all numerical integration methods are approximations and so there is error, even if the calculations are performed exactly.
+3	s	Numerical differentiation also has a truncation error, as will the differential equations methods we will study in Part IV, which are based on numerical differentiation formulas.
+4	s	There are two ways to minimize truncation error: (1) use a higher order method, and (2) use a finer grid so that points are closer together.
+5	s	Unless the grid is very small, truncation errors are usually much larger than roundoff errors.
+6	s	The obvious tradeoff is that a smaller grid requires more calculations, which in turn produces more roundoff errors and requires more running time.
+7	s	Roundoff error always occurs when a finite number of digits are recorded after an operation.
+8	s	Fortunately, this error is extremely small.
+9	s	The standard measure of how small is called machine epsilon.
+10	s	It is defined as the smallest number that can be added to $1$ to produce another number on the machine, i.e. if a smaller number is added the result will be rounded down to $1$.
+11	s	In IEEE standard double precision (used by Matlab and most serious software), machine epsilon is $2^{-52}$ or about $2.2 \times 10^{-16}$.
+12	s	A different, but equivalent, way of thinking about this is that the machine records $52$ floating binary digits or about $15$ floating decimal digits.
+13	s	Thus there are never more than $15$ significant digits in any calculation.
+14	s	This of course is more than adequate for any application.
+15	s	However, there are ways in which this very small error can cause problems.
+16	s	You can test that machine epsilon is $2^{-52}$: ⟦format long ⏎ (1 + 2^(-52)) - 1 ⏎ (1 + 2^(-53)) - 1⟧
+17	s	Matlab has a command that produces machine epsilon: ⟦eps⟧
+18	s	To see an unexpected occurence of round-off try ⟦(2^52+1) - 2^52 ⏎ (2^53+1) - 2^53⟧
+19	s	Thus roundoff isn't always small!
+20	s	It is just small compared with the scale of the numbers you are calculating.
+21	s	A number of magnitude $10^p$ will have roundoff of magnitude about $10^p\cdot 10^{-16}=10^{p-16}$.
+22	s	Suppose we had some way to compute $\pi$ that effectively did the calculation $(e\cdot10^{9}+\pi)-e\cdot10^{9}$.
+23	s	Rounding everything to 16 digits, we are computing $(2718281828.459045 +3.141592653589793) -2718281828.459045\,.$.
+24	s	The addition is performed first and the result rounded to 16 digits, giving $2718281831.600637 -2718281828.459045 \,.$.
+25	s	Although roundoff caused some error, it is about a factor of $10^{-16}$ smaller than the numbers shown.
+26	s	In other words, all but perhaps the last digit shown is correct.
+27	s	Next the subtraction is performed, giving $00 00 00 00 03.141592 \,.$.
+28	s	The leading zeros are not significant, so we lost 9 significant digits and have only 7 left.
+29	s	This type of error, where common leading significant digits cancel, is loss-of-precision (also called loss-of-significance) error.
+30	s	Computers will not display these leading zeros.
+31	s	Instead, the subtraction above yielded $3.141592025756836 \,.$.
+32	s	Although it is displayed with 16 digits, only the first 7 are correct.
+33	s	Usually, if you add two numbers of magnitude $10^p$ each with roundoff error $10^{p-16}$, then the result is also of magnitude $10^p$ and the relative error due to roundoff is $10^{p-16}/10^p=10^{-16}$.
+34	s	In this example, cancellation made the result of magnitude $10^{p-q}$, so the relative error due to roundoff is $10^{p-16}/10^{p-q}=10^{q-16}$, and so we lost $q=9$ digits of precision.
+35	s	This type of loss of precision\/ can happen by accident, with catastrophic results, if you are not careful.
+36	s	For example in $f'(x)\approx (f(x+h)-f(x))/h$ you will lose precision when $h$ gets too small.
+37	s	Try ⟦format long ⏎ format compact ⏎ f = @(x) x^2 ⏎ for i = 1:30 ⏎ h = 10^(-i) ⏎ df = (f(1+h)-f(1))/h ⏎ relerr = (2-df)/2 ⏎ end⟧
+38	s	At first the relative error decreases since truncation error is reduced.
+39	s	Then loss of precision takes over and the relative error increases to 1.
+40	s	This happens because when $f(1)$ and $f(1+h)$ become close, the subtraction "cancels" digits.
+41	s	We encountered bad conditioning in Part II, when we talked about solving linear systems.
+42	s	Bad conditioning means that the problem is unstable in the sense that small input errors can produce large output errors.
+43	s	This can be a problem in a couple of ways.
+44	s	First, the measurements used to get the inputs cannot be completely accurate.
+45	s	Second, the computations along the way have roundoff errors.
+46	s	Errors in the computations near the beginning especially can be magnified by a factor close to the condition number of the matrix.
+47	s	Thus what was a very small problem with roundoff can become a very big problem.
+48	s	It turns out that matrix equations are not the only place where condition numbers occur.
+49	s	In any problem one can define the condition number as the maximum ratio of the relative errors in the output versus input, i.e. $\textrm{condition \# of a problem} = \max \left( \frac{\text{Relative error of output}} {\text{Relative error of inputs}} \right).$.
+50	s	An easy example is solving a simple equation $f(x) = 0.$.
+51	s	Suppose that $f'$ is close to zero at the solution $x^*$.
+52	s	Then a very small change in $f$ (caused perhaps by an inaccurate measurement of some of the coefficients in $f$) can cause a large change in $x^*$.
+53	s	It can be shown that the condition number of this problem is $1/f'(x^*)$.
+54	s	A summary of the main sources of error.
+55	x	Identify the (main) source of error in each case and propose a way to reduce this error if possible.
+56	x	If we do $(\sqrt{3})^2$ we should get 3, but if we check ⟦mythree = (sqrt(3))^2 ⏎ mythree-3⟧ we find the error is `ans = -4.4409e-16`.
+57	x	Since it is a quarter of a circle of radius 2, we should have $\int_0^2 \sqrt{4-x^2}dx=\frac{1}{4}\pi2^2=\pi$.
+58	x	We try to use `mytrap` from Lecture (ref) and do ⟦x = 0:.2:2; ⏎ y = sqrt(4-x.^2); ⏎ mypi = mytrap(x,y) ⏎ mypi-pi⟧ and find the error is `ans = -0.0371`.
+59	x	(From Numerical Linear Algebra by L.
+60	x	Trefethen and D.
+61	x	Bau, SIAM, 1997.)
+62	x	The function $f(x)=(x-2)^9$ could be evaluated as written, or first expanded as $f(x)=x^9-18x^8+\cdots$ and then evaluated.
+63	x	To find the expanded version, type ⟦syms x ⏎ expand((x-2)^9) ⏎ clear⟧
+64	x	To evaluate it without expansion, type ⟦f1 = @(x) (x-2).^9 ⏎ x = 1.92:.001:2.08; ⏎ y1 = f1(x); ⏎ plot(x,y1,'blue')⟧
+65	x	To do it with expansion, convert the symbolic expansion above to an anonymous function `f2` and then type ⟦y2 = f2(x); ⏎ hold on ⏎ plot(x,y2,'red')⟧
+66	x	Carefully study the resulting graphs.
+67	x	Should the graphs be the same?
+68	x	Which is more correct?
+69	x	Matlab does calculations using approximately 16 decimal places.
+70	x	What is the largest error in the graph, and how big is it relative to $10^{-16}$?
+71	x	Which source of error is causing this problem?
