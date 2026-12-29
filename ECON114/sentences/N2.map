@@ -34,14 +34,14 @@
 34 c 89 | The full White test also has the squares of the regressors, and the squared residual is on the left.
 35 c 89 < 54
 36 x 88 89 | White's catches more patterns. Breusch-Pagan uses fewer terms, so it is sharper when the simple pattern is right.
-37 c 279
+37 c 282
 38 c 90
 39 g
 40 c 76 74
 41 c 76
-42 c 279
+42 c 287
 43 g
-44 c 279 < 10
-45 e 279
-46 e 279
+44 c 287 < 10
+45 e 282 287
+46 e 287 282
 47 g

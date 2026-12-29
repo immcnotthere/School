@@ -235,10 +235,10 @@ B5.53	Introduction to Econometrics with R, Ch.5	c	E272			To get `vcovHC()` to us
 B5.54	Introduction to Econometrics with R, Ch.5	e		E272		Let us now compute robust standard error estimates for the coefficients in `linear_model`.
 B5.55	Introduction to Econometrics with R, Ch.5	c	E272			The output of `vcovHC()` is the variance-covariance matrix of coefficient estimates.
 B5.56	Introduction to Econometrics with R, Ch.5	c	E272	E020 E010		We are interested in the square root of the diagonal elements of this matrix, i.e., the standard error estimates.
-B5.57	Introduction to Econometrics with R, Ch.5	e		E272		Now assume we want to generate a coefficient summary as provided by `summary()` but with robust standard errors of the coefficient estimators, robust $t$ -statistics and corresponding $p$ -values for the regression model `linear_model`.
-B5.58	Introduction to Econometrics with R, Ch.5	c	E272			This can be done using `coeftest()` from the package `lmtest`, see `?coeftest`.
-B5.59	Introduction to Econometrics with R, Ch.5	c	E272			Further we specify in the argument `vcov.` that `vcov`, the Eicker-Huber-White estimate of the variance matrix we have computed before, should be used.
-B5.60	Introduction to Econometrics with R, Ch.5	e		E272		We see that the values reported in the column `Std.Error` are equal those from `sqrt(diag(vcov))`.
+B5.57	Introduction to Econometrics with R, Ch.5	e		E283 E272		Now assume we want to generate a coefficient summary as provided by `summary()` but with robust standard errors of the coefficient estimators, robust $t$ -statistics and corresponding $p$ -values for the regression model `linear_model`.
+B5.58	Introduction to Econometrics with R, Ch.5	c	E283			This can be done using `coeftest()` from the package `lmtest`, see `?coeftest`.
+B5.59	Introduction to Econometrics with R, Ch.5	c	E283 E272			Further we specify in the argument `vcov.` that `vcov`, the Eicker-Huber-White estimate of the variance matrix we have computed before, should be used.
+B5.60	Introduction to Econometrics with R, Ch.5	e		E283		We see that the values reported in the column `Std.Error` are equal those from `sqrt(diag(vcov))`.
 B5.61	Introduction to Econometrics with R, Ch.5	g				How severe are the implications of using homoskedasticity-only standard errors in the presence of heteroskedasticity?
 B5.62	Introduction to Econometrics with R, Ch.5	g				The answer is: it depends.
 B5.63	Introduction to Econometrics with R, Ch.5	c	E073			As mentioned above we face the risk of drawing wrong conclusions when conducting significance tests.
@@ -766,7 +766,7 @@ B11.22	Introduction to Econometrics with R, Ch.11	e		E045	The software codes the
 B11.23	Introduction to Econometrics with R, Ch.11	g				Next, we plot the data and the regression line to reproduce Figure 11.1 of the book.
 B11.24	Introduction to Econometrics with R, Ch.11	e		E188 E187		According to the estimated model, a payment-to-income ratio of $1$ is associated with an expected probability of mortgage application denial of roughly $50\%$.
 B11.25	Introduction to Econometrics with R, Ch.11	e		E189		The model indicates that there is a positive relation between the payment-to-income ratio and the probability of a denied mortgage application so individuals with a high ratio of loan payments to income are more likely to be rejected.
-B11.26	Introduction to Econometrics with R, Ch.11	e		E272 E190		We may use `coeftest()` to obtain robust standard errors for both coefficient estimates.
+B11.26	Introduction to Econometrics with R, Ch.11	e		E283 E190		We may use `coeftest()` to obtain robust standard errors for both coefficient estimates.
 B11.27	Introduction to Econometrics with R, Ch.11	e		E188 E022		The estimated regression line is \begin{align} \widehat{deny} = -\underset{(0.032)}{0.080} + \underset{(0.098)}{0.604} P/I \ ratio. (\#eq:lpm) \end{align} The true coefficient on $P/I \ ratio$ is statistically different from $0$ at the $1\%$ level.
 B11.28	Introduction to Econometrics with R, Ch.11	e		E189		Its estimate can be interpreted as follows: a 1 percentage point increase in $P/I \ ratio$ leads to an increase in the probability of a loan denial by $0.604 \cdot 0.01 = 0.00604 \approx 0.6\%$.
 B11.29	Introduction to Econometrics with R, Ch.11	e		E045 E188		Following the book we augment the simple model (eq:denymod1) by an additional regressor $black$ which equals $1$ if the applicant is an African American and equals $0$ otherwise.
@@ -986,8 +986,8 @@ B12.71	Introduction to Econometrics with R, Ch.12	e		E228 E138		\begin{align} \w
 B12.72	Introduction to Econometrics with R, Ch.12	g				where we write $\log(P_i^{cigarettes})$ instead of $\widehat{\log(P_i^{cigarettes})}$ for consistency with the book.
 B12.73	Introduction to Econometrics with R, Ch.12	c	E276			The function `ivreg()` from the package `AER` carries out TSLS procedure automatically.
 B12.74	Introduction to Econometrics with R, Ch.12	c	E276			It is used similarly as `lm()`.
-B12.75	Introduction to Econometrics with R, Ch.12	c	E276			Instruments can be added to the usual specification of the regression formula using a vertical bar separating the model equation from the instruments.
-B12.76	Introduction to Econometrics with R, Ch.12	e		E276		Thus, for the regression at hand the correct formula is `log(packs) ~ log(rprice) | salestax`.
+B12.75	Introduction to Econometrics with R, Ch.12	c	E276 E285			Instruments can be added to the usual specification of the regression formula using a vertical bar separating the model equation from the instruments.
+B12.76	Introduction to Econometrics with R, Ch.12	e		E285		Thus, for the regression at hand the correct formula is `log(packs) ~ log(rprice) | salestax`.
 B12.77	Introduction to Econometrics with R, Ch.12	e		E229 E276		We find that the coefficient estimates coincide for both approaches.
 B12.78	Introduction to Econometrics with R, Ch.12	g				Two notes on the computation of TSLS standard errors
 B12.79	Introduction to Econometrics with R, Ch.12	c	E229 E276			We have demonstrated that running the individual regressions for each stage of TSLS using `lm()` leads to the same coefficient estimates as when using `ivreg()`.
@@ -1007,10 +1007,10 @@ B12.92	Introduction to Econometrics with R, Ch.12	g				Estimating regression mod
 B12.93	Introduction to Econometrics with R, Ch.12	g				There are, however, some subtleties in correctly specifying the regression formula.
 B12.94	Introduction to Econometrics with R, Ch.12	e		E233	The regressor W lacks its coefficient β₃ in the printed model.	Assume that you want to estimate the model $$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + W_{1i} + u_i,$$ where $X_{1i}$ and $X_{2i}$ are endogenous regressors that shall be instrumented by $Z_{1i}$, $Z_{2i}$ and $Z_{3i}$ and $W_{1i}$ is an exogenous regressor.
 B12.95	Introduction to Econometrics with R, Ch.12	g				The corresponding data is available in a `data.frame` with column names `y`, `x1`, `x2`, `w1`, `z1`, `z2` and `z3`.
-B12.96	Introduction to Econometrics with R, Ch.12	c	E276			It might be tempting to specify the argument `formula` in your call of `ivreg()` as `y ~ x1 + x2 + w1 | z1 + z2 + z3` which is wrong.
-B12.97	Introduction to Econometrics with R, Ch.12	c	E276 E235			As explained in the documentation of `ivreg()` (see `?ivreg`), it is necessary to list all exogenous variables as instruments too, that is joining them by `+`'s on the right of the vertical bar: `y ~ x1 + x2 + w1 | w1 + z1 + z2 + z3` where `w1` is "instrumenting itself".
-B12.98	Introduction to Econometrics with R, Ch.12	c	E276			If there is a large number of exogenous variables it may be convenient to provide an update formula with a `.` (this includes all variables except for the dependent variable) right after the `|` and to exclude all endogenous variables using a `-`.
-B12.99	Introduction to Econometrics with R, Ch.12	e		E276		For example, if there is one exogenous regressor `w1` and one endogenous regressor `x1` with instrument `z1`, the appropriate formula would be `y ~ w1 + x1 | w1 + z1` which is equivalent to `y ~ w1 + x1 |. - x1 + z1`.
+B12.96	Introduction to Econometrics with R, Ch.12	c	E285			It might be tempting to specify the argument `formula` in your call of `ivreg()` as `y ~ x1 + x2 + w1 | z1 + z2 + z3` which is wrong.
+B12.97	Introduction to Econometrics with R, Ch.12	c	E285 E235			As explained in the documentation of `ivreg()` (see `?ivreg`), it is necessary to list all exogenous variables as instruments too, that is joining them by `+`'s on the right of the vertical bar: `y ~ x1 + x2 + w1 | w1 + z1 + z2 + z3` where `w1` is "instrumenting itself".
+B12.98	Introduction to Econometrics with R, Ch.12	c	E285			If there is a large number of exogenous variables it may be convenient to provide an update formula with a `.` (this includes all variables except for the dependent variable) right after the `|` and to exclude all endogenous variables using a `-`.
+B12.99	Introduction to Econometrics with R, Ch.12	e		E285		For example, if there is one exogenous regressor `w1` and one endogenous regressor `x1` with instrument `z1`, the appropriate formula would be `y ~ w1 + x1 | w1 + z1` which is equivalent to `y ~ w1 + x1 |. - x1 + z1`.
 B12.100	Introduction to Econometrics with R, Ch.12	g				In the general IV regression model, the instrument relevance and instrument exogeneity assumptions are the same as in the simple regression model with a single endogenous regressor and only one instrument.
 B12.101	Introduction to Econometrics with R, Ch.12	g				See Key Concept 12.3 for a recap using the terminology of general IV regression.
 B12.102	Introduction to Econometrics with R, Ch.12	c	E240 E232			One can show that if the IV regression assumptions presented in Key Concept 12.4 hold, the TSLS estimator in (eq:givmodel) is consistent and normally distributed when the sample size is large.
@@ -1076,7 +1076,7 @@ B12.161	Introduction to Econometrics with R, Ch.12	g				We now perform three dif
 B12.162	Introduction to Econometrics with R, Ch.12	e		E252 E250		TSLS using only the difference in the sales taxes between 1985 and 1995 as the instrument.
 B12.163	Introduction to Econometrics with R, Ch.12	e		E252 E250		TSLS using only the difference in the cigarette-specific sales taxes 1985 and 1995 as the instrument.
 B12.164	Introduction to Econometrics with R, Ch.12	e		E238 E250		TSLS using both the difference in the sales taxes 1985 and 1995 and the difference in the cigarette-specific sales taxes 1985 and 1995 as instruments.
-B12.165	Introduction to Econometrics with R, Ch.12	e		E074 E272		As usual we use `coeftest()` in conjunction with `vcovHC()` to obtain robust coefficient summaries for all models.
+B12.165	Introduction to Econometrics with R, Ch.12	e		E074 E272 E283		As usual we use `coeftest()` in conjunction with `vcovHC()` to obtain robust coefficient summaries for all models.
 B12.166	Introduction to Econometrics with R, Ch.12	g				We proceed by generating a tabulated summary of the estimation results using `stargazer()`.
 B12.167	Introduction to Econometrics with R, Ch.12	g				Table (tab:tslseotlteotdfcupd) reports negative estimates of the coefficient on `pricediff` that are quite different in magnitude.
 B12.168	Introduction to Econometrics with R, Ch.12	g				Which one should we trust?
@@ -1129,7 +1129,7 @@ B15.16	Introduction to Econometrics with R, Ch.15	g				For the code to be reusab
 B15.17	Introduction to Econometrics with R, Ch.15	e		E277		By choosing `lag = m-1` we ensure that the maximum order of autocorrelations used is $m-1$ --- just as in equation (eq:nwhacf).
 B15.18	Introduction to Econometrics with R, Ch.15	c	E277			Notice that we set the arguments `prewhite = F` and `adjust = T` to ensure that the formula (eq:nwhac) is used and finite sample adjustments are made.
 B15.19	Introduction to Econometrics with R, Ch.15	e		E277		We find that the computed standard errors coincide.
-B15.20	Introduction to Econometrics with R, Ch.15	c	E277			Of course, a variance-covariance matrix estimate as computed by `NeweyWest()` can be supplied as the argument `vcov` in `coeftest()` such that HAC $t$ -statistics and $p$ -values are provided by the latter.
+B15.20	Introduction to Econometrics with R, Ch.15	c	E277 E283			Of course, a variance-covariance matrix estimate as computed by `NeweyWest()` can be supplied as the argument `vcov` in `coeftest()` such that HAC $t$ -statistics and $p$ -values are provided by the latter.
 N1.1	MIT 14.32 recitation 4/13	g				More on Differences-in-Differences 14.32 Recitation 4/13/07
 N1.2	MIT 14.32 recitation 4/13	c	E263		Card and Krueger compare jobs in New Jersey and Pennsylvania before and after New Jersey raised its minimum wage. The equation did not survive the PDF's text layer: job level on state, time and state × time.	In lecture, we went over Card and Kreuger’s estimating equation:
 N1.3	MIT 14.32 recitation 4/13	c	E262 E261			Sometimes it’s useful to use a 2x2 matrix for thinking about DD.
@@ -1189,16 +1189,16 @@ N2.33	MIT 14.32 recitation 4/20	c	E089			Run the OLS Regression y i   0 �
 N2.34	MIT 14.32 recitation 4/20	c	E089		The full White test also has the squares of the regressors, and the squared residual is on the left.	Run the OLS regression of the estimated residuals on the independent variables and interactions of the independent variables, that is, ̂ 2i   0   1 x 1i   2 x 2i   3 x 1i x 2i  
 N2.35	MIT 14.32 recitation 4/20	c	E089	E054		Construct and F-test of the joint hypothesis that  1  0,  2  0 and  3  0, as you would in any other OLS situation.
 N2.36	MIT 14.32 recitation 4/20	x		E088 E089	White's catches more patterns. Breusch-Pagan uses fewer terms, so it is sharper when the simple pattern is right.	Q: Which of these two tests is better?
-N2.37	MIT 14.32 recitation 4/20	c	E279			SAS can automatically compute a variant of the White test using the SPEC option in the model statement.
+N2.37	MIT 14.32 recitation 4/20	c	E282			SAS can automatically compute a variant of the White test using the SPEC option in the model statement.
 N2.38	MIT 14.32 recitation 4/20	c	E090			(It uses a Chi-squared LM-type test instead of an F-test to check for joint significance, but it doesn’t really matter which one you use.)
 N2.39	MIT 14.32 recitation 4/20	g				Punting with White Standard Errors
 N2.40	MIT 14.32 recitation 4/20	c	E076 E074			Finally, recall that if we decide to "punt" and assume general heteroskedasticity just in case it’s there, we simply use the formula ∑ ̃x 1i û i 2 Var̂   s 2̃x 1  2
 N2.41	MIT 14.32 recitation 4/20	c	E076			I put ̃x in there because you need to partial out other variables when doing a multivariate regression.
-N2.42	MIT 14.32 recitation 4/20	c	E279			To do this numerically in SAS, you need to use the option ACOV in the MODEL
+N2.42	MIT 14.32 recitation 4/20	c	E287			To do this numerically in SAS, you need to use the option ACOV in the MODEL
 N2.43	MIT 14.32 recitation 4/20	g				statement.
-N2.44	MIT 14.32 recitation 4/20	c	E279	E010		To get the standard errors of each variable, take the square root of each diagonal element of the matrix that turns up in the output.
-N2.45	MIT 14.32 recitation 4/20	e		E279		Check out the output on the next page using a standard earnings-schooling regression with both the ACOV and SPEC options:
-N2.46	MIT 14.32 recitation 4/20	e		E279		proc reg dataone; model rearningsed_comp exp / acov spec;
+N2.44	MIT 14.32 recitation 4/20	c	E287	E010		To get the standard errors of each variable, take the square root of each diagonal element of the matrix that turns up in the output.
+N2.45	MIT 14.32 recitation 4/20	e		E282 E287		Check out the output on the next page using a standard earnings-schooling regression with both the ACOV and SPEC options:
+N2.46	MIT 14.32 recitation 4/20	e		E287 E282		proc reg dataone; model rearningsed_comp exp / acov spec;
 N2.47	MIT 14.32 recitation 4/20	g				This was done with Kreuger’s 1984 data from problem set 5.
 N3.1	MIT 14.32 recitation 4/27	g				Serial Correlation 14.32 Spring 2007
 N3.2	MIT 14.32 recitation 4/27	e		E040		Consider the generic model y t    x t   t
@@ -1368,9 +1368,9 @@ N5.14	MIT 14.32 recitation 5/11	c	E235	E048		Note that we have to partial out th
 N5.15	MIT 14.32 recitation 5/11	c	E235			In order for the 2SLS estimator to equal this IV estimator, we must also parital out the effects of x from all variables.
 N5.16	MIT 14.32 recitation 5/11	c	E235	E229		 Covq̃, ̃p  ̂ 1,2SLS   Varp̃  ̃ Covp,z̃ Covq̃, varz̃ z̃    Covp̃,z̃ Var varz̃ ̃z   Covp̃,z̃ varz̃ Covq̃, ̃z  2 Covp̃,z̃ varz̃ z Varz̃  Covq̃, ̃z    1,IV Covq̃, ̃z
 N5.17	MIT 14.32 recitation 5/11	c	E234			Even though x is not technically an instrument, we still must include it in the first stage.
-N5.18	MIT 14.32 recitation 5/11	c	E281			To make matters more confusing, we have to define x as an instrument PROC SYSLIN:
-N5.19	MIT 14.32 recitation 5/11	e		E281		proc syslin dataone 2sls; endogenous p; instruments x z; model qpx;
-N5.20	MIT 14.32 recitation 5/11	c	E235 E281			Including only z as an "instrument" will give you the wrong answer!
+N5.18	MIT 14.32 recitation 5/11	c	E284			To make matters more confusing, we have to define x as an instrument PROC SYSLIN:
+N5.19	MIT 14.32 recitation 5/11	e		E281 E284		proc syslin dataone 2sls; endogenous p; instruments x z; model qpx;
+N5.20	MIT 14.32 recitation 5/11	c	E235 E284			Including only z as an "instrument" will give you the wrong answer!
 N5.21	MIT 14.32 recitation 5/11	c	E234			As a rule of thumb, don’t forget to include all exogenous variables in your first stage.
 N5.22	MIT 14.32 recitation 5/11	c	E220		The instrument is the variable in the first stage that is left out of the second.	The instrument is the excluded variable in the 2nd stage.
 Q0.1	MIT 14.32 problem set 0	g				Econometrics MIT (14.32) Spring 2007
@@ -1462,11 +1462,11 @@ Q2.13	MIT 14.32 problem set 2	g				a.
 Q2.14	MIT 14.32 problem set 2	g				Run PROC CONTENTS and PROC MEANS to verify the contents of the data set.
 Q2.15	MIT 14.32 problem set 2	g				b.
 Q2.16	MIT 14.32 problem set 2	x		E028 E029		Use PROC TTEST to compare average log wages by sex for a subsample aged 40-49.
-Q2.17	MIT 14.32 problem set 2	x		E046 E028		Use PROC REG to prove the result in question B.1 above “by computer.”
+Q2.17	MIT 14.32 problem set 2	x		E046 E286		Use PROC REG to prove the result in question B.1 above “by computer.”
 Q2.18	MIT 14.32 problem set 2	g				c.
 Q2.19	MIT 14.32 problem set 2	x		E028 E029		PROC TTEST calculates the standard error of differences in averages under two different assumptions about variances.
 Q2.20	MIT 14.32 problem set 2	x		E028 E029		State these assumptions in words.
-Q2.21	MIT 14.32 problem set 2	x		E028 E046	The one with equal variances.	Which calculation corresponds to the one being used by PROC REG?
+Q2.21	MIT 14.32 problem set 2	x		E286 E046	The one with equal variances.	Which calculation corresponds to the one being used by PROC REG?
 Q2.22	MIT 14.32 problem set 2	g				Explain and check your answer.
 Q2.23	MIT 14.32 problem set 2	g				C.
 Q2.24	MIT 14.32 problem set 2	g				Regression application.
