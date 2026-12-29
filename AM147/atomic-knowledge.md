@@ -694,6 +694,395 @@ Extended 2026-12-28 with A073–A387.
 | A560 | Symmetric matrix | A is symmetric when Aᵀ = A. | A033 | Is the matrix with rows (1 3) and (3 −5) symmetric? | review | L14 p.61 |
 | A561 | Symmetric means real eigenvalues | A real symmetric matrix has only real eigenvalues. | A560 A555 | What do you know about the eigenvalues of a real symmetric matrix before computing them? | review | L14 p.61 |
 
+## Vibrations
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A562 | Displacement | How far a mass is from its rest position. | — | What does x₁ measure in the spring problem? | review | ? |
+| A563 | Spring force | A spring pulls back with a force k times its stretch. | A562 | A spring with k = 5 is stretched by 2. How strong is its pull? | review | ? |
+| A564 | Newton's law of motion | Mass times acceleration equals the total force: ma = F. | — | m = 2 and F = 6. What is a? | review | ? |
+| A565 | Two dots mean acceleration | ẍ is the second derivative of x with respect to time. | A405 A562 | What does ẍ stand for? | review | ? |
+| A566 | Vibration as a matrix equation | Equal masses joined by springs obey ẍ = −Ax, with k/m in the entries of A. | A563 A564 A565 A474 | Which equation describes the masses and springs together? | review | ? |
+| A567 | Solution of ẍ = −Ax | x(t) is a sum of terms c v sin(√λ t + φ), one for each eigenpair (λ, v) of A. | A566 A066 | What does one eigenpair contribute to the motion? | review | ? |
+| A568 | Frequency from an eigenvalue | For ẍ = −Ax the eigenvalue λ is the square of the (angular) frequency, so the frequency is √λ. | A567 | λ = 9. What is the frequency? | review | ? |
+| A569 | Vibrational mode | A motion in which all masses swing with one frequency, in the proportions given by one eigenvector. | A567 | What does an eigenvector tell you about a vibration? | review | ? |
+| A570 | Signs inside a mode | Entries with the same sign move in the same direction; entries with opposite signs move in opposite directions. | A569 | The mode is (1, −1). How do the two masses move? | review | ? |
+| A571 | Fundamental mode | The mode with the lowest frequency. | A569 A568 | Which mode is the fundamental one? | review | ? |
+| A572 | The slowest mode is the most dangerous | The mode with the lowest frequency can have the largest displacement. | A571 A562 | Why does an engineer worry about the lowest frequency? | review | ? |
+
+## Computing eigenvalues
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A573 | Power method step | Multiply x by A, then divide by the entry of x with the largest absolute value. | A474 A242 | Which two things happen in one step of the power method? | review | ? |
+| A574 | Dominant eigenvalue | The eigenvalue with the largest absolute value. | A065 A242 | The eigenvalues are 1/3 and −2. Which one is dominant? | review | ? |
+| A575 | What the power method's divisor becomes | The number you divide by converges to the dominant eigenvalue. | A573 A574 | Where do you read the eigenvalue in the power method? | review | ? |
+| A576 | What the power method's vector becomes | x converges to an eigenvector of the dominant eigenvalue. | A573 A574 | What does x turn into in the power method? | review | ? |
+| A577 | Why the power method works | If x = v₁ + v₂, then Aᵏx = λ₁ᵏv₁ + λ₂ᵏv₂, and the part with the larger \|λ\| takes over. | A064 A574 | λ₁ = 1/3 and λ₂ = −2. Which part survives many multiplications? | review | ? |
+| A578 | When the power method fails | If the dominant eigenvalues are complex, a real starting vector never settles. | A576 A555 | For which matrices can the power method not settle? | review | ? |
+| A579 | Largest in absolute value, with its sign | `max(x)` is the right divisor only when the largest entry in absolute value is positive; otherwise use `min(x)`. | A573 A268 A270 | x = (−4, 1). By which number does the power method divide? | review | ? |
+| A580 | AᵀA is symmetric | For any matrix A, the product AᵀA is symmetric. | A560 | How do you make a symmetric matrix out of any A? | review | ? |
+| A581 | Positive definite matrix | A symmetric A with Av · v > 0 for all v ≠ 0. | A560 A018 | Which test makes a symmetric matrix positive definite? | review | ? |
+| A582 | Positive definite, seen as an angle | A positive definite A turns no vector by 90° or more. | A581 | Can a positive definite matrix turn a vector around? | review | ? |
+| A583 | Positive definite means positive eigenvalues | All eigenvalues of a symmetric positive definite matrix are positive. | A581 A561 | What are the signs of the eigenvalues of a positive definite matrix? | review | ? |
+| A584 | Residual of an eigenpair | r = ‖Av − λv‖. | A552 A478 | How do you measure how good an approximate eigenpair is? | review | ? |
+| A585 | Eigenvalues of the inverse | If λ is an eigenvalue of an invertible A, then 1/λ is an eigenvalue of A⁻¹. | A065 A053 | A has the eigenvalue 4. Name an eigenvalue of A⁻¹. | review | ? |
+| A586 | Eigenvectors of the inverse | A and A⁻¹ have the same eigenvectors. | A585 A064 | v is an eigenvector of A. Is it one of A⁻¹? | review | ? |
+| A587 | Inverse power method | The power method applied to A⁻¹; it finds the eigenvalue of A with the smallest absolute value. | A575 A585 | Which method finds the smallest eigenvalue? | review | ? |
+| A588 | Inverse power step without an inverse | Solve Axᵢ₊₁ = xᵢ instead of computing A⁻¹xᵢ. | A587 A328 | How do you apply A⁻¹ without computing it? | review | ? |
+| A589 | QR method finds all eigenvalues | The power methods give one eigenpair; the QR method gives all the eigenvalues. | A575 A587 | You need all the eigenvalues. Which method do you use? | review | ? |
+| A590 | QR decomposition | Any square A can be written A = QR with Q orthogonal and R upper triangular. | A056 A492 A530 | What kinds of matrices are Q and R? | review | ? |
+| A591 | QR method step | Write H = QR, then multiply in reverse order: the new H is RQ. | A590 | H = QR. What is the next H? | review | ? |
+| A592 | Where the eigenvalues appear in the QR method | As the steps go on, the diagonal of H converges to the eigenvalues, when these are real. | A591 A009 | Where do you read the eigenvalues in the QR method? | review | ? |
+| A593 | Hessenberg form first | The QR method begins by turning A into a matrix H with zeros below the first diagonal under the main one; for a symmetric A, H is tridiagonal. | A340 | What is done to A before the first QR step? | review | ? |
+| A594 | Similarity transformation | Replacing A by S⁻¹AS for some invertible S. | A053 | What does a similarity transformation do to A? | review | ? |
+| A595 | Similar matrices share eigenvalues | S⁻¹AS has the same eigenvalues as A. | A594 A065 | What stays the same under a similarity transformation? | review | ? |
+| A596 | A QR step keeps the eigenvalues | RQ = QᵀHQ, so the new H is similar to the old one. | A591 A595 A057 | Why do the eigenvalues survive a QR step? | review | ? |
+
+## Interpolation and splines
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A597 | Interpolant | A function whose graph passes through every data point: f(xᵢ) = yᵢ for all i. | A402 | What must an interpolant do at each data point? | review | ? |
+| A598 | Coefficients of a polynomial | A polynomial of degree d has d + 1 coefficients. | — | How many coefficients has a cubic? | review | ? |
+| A599 | Interpolation is a linear system | The conditions p(xᵢ) = yᵢ are linear equations in the coefficients of p. | A597 A598 A486 | What are the unknowns when you fit a polynomial through points? | review | ? |
+| A600 | One polynomial through n points | Through n points with different x-values goes exactly one polynomial of degree at most n − 1. | A599 A500 | Five points: which degree gives exactly one polynomial? | review | ? |
+| A601 | Underdetermined system | A system with fewer equations than unknowns; it usually has infinitely many solutions. | A486 A499 | Three points and a 5th-degree polynomial: how many fits? | review | ? |
+| A602 | Inconsistent system | A system without a solution, such as one that asks for two different y-values at the same x. | A486 A499 | Can a polynomial pass through (1, 2) and (1, 3)? | review | ? |
+| A603 | Overdetermined system | A system with more equations than unknowns; it usually has no solution. | A486 A499 | Twenty points and a straight line: how many exact fits do you expect? | review | ? |
+| A604 | Extrapolation | Using a fitted curve outside the range of the data. | A597 | Data go from t = 0 to 2. What are you doing at t = 4? | review | ? |
+| A605 | Extrapolation needs knowledge | Beyond the data a curve can be trusted only if you know how the process behaves. | A604 | Why can a perfect fit still predict nonsense? | review | ? |
+| A606 | High-degree interpolation swings | A polynomial of high degree through many points can swing wildly between them, so polynomial interpolation suits small data sets. | A600 | Why not put a 10th-degree polynomial through 11 points? | review | ? |
+| A607 | Spline | A curve made of a separate simple function on each interval between data points, joined at the points. | A597 | What is a spline made of? | review | ? |
+| A608 | Linear spline | The data points joined by straight lines. | A607 | Which spline does `plot` draw? | review | ? |
+| A609 | Quadratic spline | A quadratic on each interval, with slopes that agree where two pieces meet. | A607 A405 | What do neighbouring pieces of a quadratic spline share? | review | ? |
+| A610 | Cubic spline | A cubic on each interval; the usual choice of spline. | A607 | Which degree do most splines use? | review | ? |
+| A611 | Unknowns of a cubic spline | n intervals with 4 coefficients each give 4n unknowns. | A610 A598 | How many coefficients has a cubic spline on 10 intervals? | review | ? |
+| A612 | A spline passes through the points | Each piece must match the data at both ends of its interval, which gives 2n conditions. | A611 | How many conditions does passing through the data give? | review | ? |
+| A613 | Smooth joints of a cubic spline | At each inner point the first and the second derivatives of the two pieces are equal, which gives 2(n − 1) conditions. | A611 A405 | Which two derivatives must agree at an inner point? | review | ? |
+| A614 | Two conditions are missing | 2n + 2(n − 1) = 4n − 2, two fewer than the 4n unknowns, so two more must be chosen. | A612 A613 | Why does a cubic spline need boundary conditions? | review | ? |
+| A615 | Natural spline | The second derivative is 0 at both ends. | A614 | What does a natural spline set to 0 at its ends? | review | ? |
+| A616 | Clamped spline | The first derivative is 0 at both ends. | A614 | What does a clamped spline set to 0 at its ends? | review | ? |
+| A617 | A spline is a bent beam | A cubic spline has the shape of a thin beam held at the data points. | A610 | Which physical object takes the shape of a cubic spline? | review | ? |
+| A618 | A spline comes from a linear system | All the spline conditions are linear in the coefficients. | A614 A486 | What kind of system gives the coefficients of a spline? | review | ? |
+
+## Least squares
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A619 | Noise | Random fluctuations in measured data. | — | What is noise? | review | ? |
+| A620 | Fit close, not through | For noisy data ask only for yᵢ ≈ f(xᵢ), not equality. | A619 A597 | How does a fit differ from an interpolant? | review | ? |
+| A621 | Splines do not suit noisy data | A spline passes through every point, so it follows the noise as well. | A620 A607 | Why does a spline through noisy data look ugly? | review | ? |
+| A622 | Model | The kind of function chosen for the fit, with parameters left open: f(x) = a₂x² + a₁x + a₀. | A620 | What do you choose before you can fit anything? | review | ? |
+| A623 | Error at a data point | eᵢ = yᵢ − f(xᵢ). | A622 | The data say 5 and the model says 4. What is eᵢ? | review | ? |
+| A624 | Sum of squared errors | E = e₁² + e₂² + … + eₙ². | A623 | The errors are 1 and −2. What is E? | review | ? |
+| A625 | Least squares | Choose the parameters that make the sum of squared errors as small as possible. | A624 A622 | What does least squares minimise? | review | ? |
+| A626 | Equations of least squares | At the minimum, the partial derivative of E with respect to each parameter is 0. | A625 A472 A406 | How many equations do you get for three parameters? | review | ? |
+| A627 | Linear in the parameters | If f depends linearly on its parameters, the least squares equations are a linear system, also when f is not a straight line. | A626 A486 | Is a₂x² + a₁x + a₀ a linear least squares model? | review | ? |
+| A628 | Polynomial fit with many points | When there are more points than coefficients, MATLAB's polynomial fit is a least squares fit. | A625 A603 A295 | What does Basic Fitting do with 60 points and a quadratic? | review | ? |
+| A629 | Straighten the data by a new variable | If y = kx², plot y against z = x²: the points then lie on a straight line. | A622 | The law is y = kx². What do you put on the horizontal axis to see a line? | review | ? |
+| A630 | Leave out terms you know are absent | Knowledge of the process says which terms belong in the model; the others would only fit noise. | A622 A619 | Drag is kv². Why drop the constant term? | review | ? |
+
+## Integration in one variable
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A631 | Definite integral | ∫ₐᵇ f(x) dx is the area between the graph and the x-axis, counted negative below the axis. | — | What is the integral of −1 from 0 to 2? | review | ? |
+| A632 | Subdivision of an interval | Points a = x₀ < x₁ < … < xₙ = b that cut [a, b] into n subintervals. | A212 | How many points cut an interval into 4 parts? | review | ? |
+| A633 | Sum of rectangles | ∫ₐᵇ f dx ≈ the sum of f(xᵢ*) Δxᵢ, with xᵢ* somewhere in the i-th subinterval and Δxᵢ its width. | A631 A632 | What are the height and the width of one rectangle? | review | ? |
+| A634 | Left sum Lₙ | The sum of rectangles whose heights are taken at the left end of each subinterval. | A633 | Which value of f does the first rectangle of Lₙ use? | review | ? |
+| A635 | Right sum Rₙ | The sum of rectangles whose heights are taken at the right end of each subinterval. | A633 | Which value of f does the last rectangle of Rₙ use? | review | ? |
+| A636 | Even spacing h | h = (b − a)/n is the width of each of n equal subintervals. | A632 | What is h on [1, 2] with n = 4? | review | ? |
+| A637 | h comes out of the sum | With even spacing, add the heights first and multiply by h once. | A633 A636 | Write L₄ with a single h. | review | ? |
+| A638 | Rising function: left low, right high | For an increasing f, Lₙ is too small and Rₙ is too large. | A634 A635 | f is increasing. Which sum is too large? | review | ? |
+| A639 | Falling function: left high, right low | For a decreasing f, Lₙ is too large and Rₙ is too small. | A634 A635 | f is decreasing. Which sum is too large? | review | ? |
+| A640 | Trapezoid rule as an average | Tₙ = (Lₙ + Rₙ)/2. | A634 A635 | L = 1.16 and R = 1.27. What is T? | review | ? |
+| A641 | Trapezoid rule as an area | On each subinterval Tₙ adds the area of a trapezoid: the average of the two end heights times the width. | A640 | The heights are 2 and 4 and the width is 3. What is the area? | review | ? |
+| A642 | Trapezoid rule, even spacing | Tₙ = (h/2)(f(x₀) + 2f(x₁) + … + 2f(xₙ₋₁) + f(xₙ)). | A641 A636 | Which points get weight 1 in the trapezoid rule? | review | ? |
+| A643 | Area from the boundary | The area of a region is −∮ y dx taken once around its boundary, counter-clockwise. | A631 | Which integral gives an area from the boundary alone? | review | ? |
+| A644 | A boundary closes | When a boundary is given by points, the last point is the first one again. | A643 | Which point do you add to close a list of corners? | review | ? |
+| A645 | Area from boundary points | The trapezoid rule applied to −∮ y dx: A = −Σ (yᵢ₋₁ + yᵢ)/2 · (xᵢ − xᵢ₋₁). | A643 A641 | How do you get the area of a field from its corners? | review | ? |
+| A646 | Loop or vector operations | A loop is easier to read; a vector operation is shorter and runs faster. | A213 A188 | When is a loop the better choice? | review | ? |
+
+## Integration: midpoint, Simpson, error bounds
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A647 | Midpoint of a subinterval | x̄ᵢ = (xᵢ₋₁ + xᵢ)/2. | A632 | What is the midpoint of [1, 1.5]? | review | ? |
+| A648 | Midpoint rule Mₙ | The sum of rectangles whose heights are taken at the midpoints: Mₙ = Σ f(x̄ᵢ) Δxᵢ. | A633 A647 | Where does the midpoint rule read off each height? | review | ? |
+| A649 | Concave up | The graph bends upward: f″ > 0. | A405 | Is x² concave up or concave down? | review | ? |
+| A650 | Concave up: trapezoids too high | Where f is concave up, Tₙ is too large. | A649 A641 | Does the chord of x² lie above or below the graph? | review | ? |
+| A651 | Concave up: midpoints too low | Where f is concave up, Mₙ is too small. | A649 A648 | f is concave up. Is Mₙ too small or too large? | review | ? |
+| A652 | Midpoint and trapezoid err in opposite directions | Where f bends one way only, the errors of Mₙ and Tₙ have opposite signs. | A650 A651 | Why does it help to combine Mₙ and Tₙ? | review | ? |
+| A653 | The midpoint error is half as large | For a quadratic function, the size of the error of Mₙ is exactly half that of Tₙ. | A652 | Tₙ is off by 0.2 on a quadratic. How far off is Mₙ? | review | ? |
+| A654 | Simpson's rule as an average | S₂ₙ = ⅔ Mₙ + ⅓ Tₙ. | A653 | Which weights do Mₙ and Tₙ get in Simpson's rule? | review | ? |
+| A655 | Simpson is exact for quadratics | With the weights ⅔ and ⅓ the two errors cancel for every quadratic function. | A654 A653 | How large is Simpson's error on x²? | review | ? |
+| A656 | Simpson needs an even n | Each trapezoid interval is cut in two at its midpoint, so the number of subintervals is even. | A654 | Can you use Simpson's rule with 7 subintervals? | review | ? |
+| A657 | Simpson's formula | Sₙ = (h/3)(f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + … + 4f(xₙ₋₁) + f(xₙ)). | A656 A636 | What are the Simpson weights for n = 4? | review | ? |
+| A658 | Simpson needs midpoints | Each odd-numbered point must lie exactly halfway between its two neighbours. | A656 | When can you not use Simpson's rule on measured data? | review | ? |
+| A659 | Error bound | A number that the size of the error can never exceed. | A421 | What does an error bound promise? | review | ? |
+| A660 | Trapezoid error bound | \|error of Tₙ\| ≤ K₂ (b − a) h²/12, where K₂ is the largest \|f″\| on [a, b]. | A659 A642 | Which derivative controls the trapezoid error? | review | ? |
+| A661 | Midpoint error bound | \|error of Mₙ\| ≤ K₂ (b − a) h²/24, where K₂ is the largest \|f″\| on [a, b]. | A659 A648 | How does the midpoint bound compare with the trapezoid bound? | review | ? |
+| A662 | Simpson error bound | \|error of Sₙ\| ≤ K₄ (b − a) h⁴/180, where K₄ is the largest \|f⁗\| on [a, b]. | A659 A657 | Which derivative controls Simpson's error? | review | ? |
+| A663 | Order notation | An error is O(hᵖ) when, for small h, it is at most a constant times hᵖ. | A659 A636 | The error is O(h³). What happens to it when h is halved? | review | ? |
+| A664 | Trapezoid and midpoint have order 2 | Their errors are O(h²): halving h divides the error by about 4. | A663 A660 A661 | You double n in the trapezoid rule. What happens to the error? | review | ? |
+| A665 | Simpson has order 4 | Its error is O(h⁴): halving h divides the error by about 16. | A663 A662 | You double n in Simpson's rule. What happens to the error? | review | ? |
+| A666 | Adaptive integration | The program checks its own accuracy and makes the grid finer where that is needed. | A365 A659 | What does "adaptive" mean for `integral`? | review | ? |
+
+## Functions of several variables
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A667 | Graph of f(x, y) | A surface in space: the height above the point (x, y) is f(x, y). | A471 | What does the graph of f(x, y) look like? | review | ? |
+| A668 | Level curve | All the points (x, y) where f(x, y) has one fixed value. | A471 | What is the same along a level curve? | review | ? |
+| A669 | Contour plot | A flat picture of a surface by several of its level curves, like a hiking map. | A668 A667 | What do the lines of a contour plot show? | review | ? |
+| A670 | How `meshgrid` lays out the plane | In `X` the x-values grow from left to right; in `Y` the y-values grow from top to bottom, which is upside down compared with the usual picture. | A300 | Where in the matrix `Y` is the smallest y? | review | ? |
+| A671 | Two step sizes | h = (b − a)/m in the x-direction and k = (d − c)/n in the y-direction. | A636 | [0, 5] × [0, 2] with m = 10, n = 4: what are h and k? | review | ? |
+| A672 | Gradient | ∇f is the vector of all partial derivatives of f. | A472 | What is the gradient of x²y? | review | ? |
+| A673 | Vector field | A function that attaches a vector to each point. | A538 | What does an arrow picture made with `quiver` show? | review | ? |
+| A674 | The gradient points uphill | ∇f points in the direction in which f grows fastest. | A672 | In which direction does f grow fastest? | review | ? |
+| A675 | Length of the gradient | ‖∇f‖ is the slope of f in the direction of the gradient. | A674 A478 | What does a long gradient arrow mean? | review | ? |
+| A676 | Gradient and level curve | ∇f is perpendicular to the level curve through the point. | A672 A668 A058 | At which angle does the gradient cross a level curve? | review | ? |
+| A677 | The gradient is 0 at a peak or a pit | Where a smooth f has a maximum or minimum inside its region, ∇f = 0. | A672 A406 | Which system do you solve to find a maximum of f(x, y)? | review | ? |
+| A678 | Gradient ascent step | xₙ₊₁ = xₙ + ε∇f(xₙ): take a small step uphill. | A674 A409 | Write one step of gradient ascent. | review | ? |
+| A679 | Learning rate | The number ε that multiplies the gradient and so sets the size of the step. | A678 | What is ε called? | review | ? |
+| A680 | Learning rate too small | The method creeps and needs many steps. | A679 | What do you see when ε is too small? | review | ? |
+| A681 | Learning rate too large | A step can jump over the peak. | A679 | What do you see when ε is too large? | review | ? |
+| A682 | Gradient descent | To find a minimum, step against the gradient: xₙ₊₁ = xₙ − ε∇f(xₙ). | A678 | How do you turn gradient ascent into a search for a minimum? | review | ? |
+
+## Double integrals
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A683 | Double integral | ∬ f dA over a region is the volume between the surface z = f(x, y) and the region, counted negative below it. | A631 A667 | What does ∬ 1 dA over a region give? | review | ? |
+| A684 | Iterated integral | Over a rectangle, integrate over one variable first, with the other held fixed, then over the other. | A683 | In ∫₀²∫₁³ x²y dy dx, which variable do you integrate first? | review | ? |
+| A685 | Subrectangles | Cutting [a, b] into m parts and [c, d] into n parts gives mn subrectangles Rᵢⱼ with areas Aᵢⱼ = Δxᵢ Δyⱼ. | A632 | How many subrectangles do m = 3, n = 4 give? | review | ? |
+| A686 | Riemann sum in two variables | ∬ f dA ≈ the sum of f(a point in Rᵢⱼ) times Aᵢⱼ. | A633 A685 | What are the two factors in each term? | review | ? |
+| A687 | The chosen point does not matter in the limit | For continuous f the sums tend to the integral as the subrectangles shrink, whichever points are chosen. | A686 A431 | Why may you pick the lower left corner of each Rᵢⱼ? | review | ? |
+| A688 | Center point method | Use the value of f at the center of each subrectangle. | A686 A647 | Which one-variable rule does the center point method extend? | review | ? |
+| A689 | Four corners method | Use the average of f at the four corners of each subrectangle. | A686 | Which value stands for f on Rᵢⱼ in the four corners method? | review | ? |
+| A690 | How often a grid point counts | In the four corners method a corner of the whole rectangle counts once, a point on an edge twice, an inner point four times. | A689 | Why does an inner grid point have weight 4? | review | ? |
+| A691 | Four corners is a double trapezoid rule | It equals the trapezoid rule applied in the x-direction and in the y-direction. | A689 A642 | Which one-variable rule gives the four corners method? | review | ? |
+| A692 | Weights in a matrix | Multiply the matrix of f-values entry by entry with the weight matrix W, add up all entries, and multiply by the common factor. | A690 A013 | How do you program a weighted double sum? | review | ? |
+| A693 | Double Simpson rule | Simpson's rule in both directions: the weight at a grid point is the product of its two Simpson weights, and the factor is ΔxΔy/9. | A657 A692 | The two Simpson weights at a point are 4 and 2. What is its double Simpson weight? | review | ? |
+| A694 | Double Simpson needs even m and n | Both numbers of subintervals must be even and the grid evenly spaced. | A693 A656 | Does m = 5, n = 6 work for the double Simpson rule? | review | ? |
+| A695 | Limits that depend on x | Over a region that is not a rectangle, the inner limits of an iterated integral are functions of the outer variable. | A684 | Which inner limits describe a disk of radius 2? | review | ? |
+| A696 | Zero outside the region | Make f zero outside the region and integrate over a rectangle that contains it. | A683 A132 | How do you integrate over a triangle with `integral2`? | review | ? |
+| A697 | Triangulation | A division of a region into triangles. | — | What is a triangulation? | review | ? |
+| A698 | Triangles and curved edges | A region with straight edges can be cut into triangles exactly; one with curved edges only approximately. | A697 | Can triangles cover a disk exactly? | review | ? |
+| A699 | Triangles suit scattered data | Values measured at irregular places can be joined into triangles; no rectangular grid is needed. | A697 A402 | Heights were measured wherever there was room. How do you grid them? | review | ? |
+| A700 | Integral over triangles | I ≈ the sum over all triangles of a value of f in the triangle times the triangle's area. | A697 A686 | What is added up for each triangle? | review | ? |
+| A701 | Three corners method | Use the average of f at the three corners of each triangle. | A700 | Which value stands for f on a triangle in the three corners method? | review | ? |
+| A702 | Area of a triangle from its corners | Half the absolute value of the determinant with rows (x₁ x₂ x₃), (y₁ y₂ y₃), (1 1 1). | A329 | Which determinant gives a triangle's area? | review | ? |
+| A703 | Centroid | The center of a triangle: the average of the three x-values and the average of the three y-values. | — | Where is the centroid of (0,0), (3,0), (0,3)? | review | ? |
+| A704 | Center point method for triangles | Use the value of f at the centroid of each triangle. | A700 A703 | Where do you evaluate f once per triangle? | review | ? |
+
+## Derivatives from data
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A705 | Forward difference | f′(xᵢ) ≈ (yᵢ₊₁ − yᵢ)/(xᵢ₊₁ − xᵢ). | A405 A445 | Which neighbour does the forward difference use? | review | ? |
+| A706 | Backward difference | f′(xᵢ) ≈ (yᵢ − yᵢ₋₁)/(xᵢ − xᵢ₋₁). | A405 A445 | Which neighbour does the backward difference use? | review | ? |
+| A707 | Central difference | With even spacing h, f′(xᵢ) ≈ (yᵢ₊₁ − yᵢ₋₁)/(2h), the average of the forward and backward differences. | A705 A706 | Why is the denominator 2h? | review | ? |
+| A708 | Taylor's theorem with one derivative | f(x + h) = f(x) + h f′(x) + (h²/2) f″(c) for some c between x and x + h. | A411 | What does the last term stand for? | review | ? |
+| A709 | Error of the forward difference | The error is O(h). | A705 A708 A663 | You halve h in a forward difference. What happens to the error? | review | ? |
+| A710 | Error of the backward difference | The error is O(h). | A706 A708 A663 | Is the backward difference more accurate than the forward one? | review | ? |
+| A711 | Error of the central difference | The error is O(h²). | A707 A708 A663 | You halve h in a central difference. What happens to the error? | review | ? |
+| A712 | Use central differences where you can | A central difference needs a neighbour on both sides; at the first and last point use a forward or backward one. | A711 | What do you use at the last data point? | review | ? |
+| A713 | Second derivative from data | f″(xᵢ) ≈ (yᵢ₊₁ − 2yᵢ + yᵢ₋₁)/h². | A707 | The values 1, 4, 9 are one apart. What is f″ in the middle? | review | ? |
+| A714 | Third derivative from data | f‴(xᵢ) ≈ (yᵢ₊₂ − 2yᵢ₊₁ + 2yᵢ₋₁ − yᵢ₋₂)/(2h³). | A713 | Which neighbours does the central formula for f‴ use? | review | ? |
+| A715 | Fourth derivative from data | f⁗(xᵢ) ≈ (yᵢ₊₂ − 4yᵢ₊₁ + 6yᵢ − 4yᵢ₋₁ + yᵢ₋₂)/h⁴. | A713 | What are the five weights for the fourth derivative? | review | ? |
+| A716 | Grid value uᵢⱼ | uᵢ,ⱼ = u(xᵢ, yⱼ). | A471 | What does u₂,₄ stand for? | review | ? |
+| A717 | Layout of (uᵢⱼ) as a matrix | Row i holds the values at xᵢ and column j the values at yⱼ, so x runs downward. | A716 A007 | In which direction does x grow in the matrix (uᵢⱼ)? | review | ? |
+| A718 | Partial derivative from a grid | uₓ ≈ (uᵢ₊₁,ⱼ − uᵢ₋₁,ⱼ)/(2h), a central difference in i only; for u_y change j instead and divide by 2k. | A707 A472 A716 | Which index changes in the formula for u_y? | review | ? |
+| A719 | Second partial derivative from a grid | uₓₓ ≈ (uᵢ₊₁,ⱼ − 2uᵢ,ⱼ + uᵢ₋₁,ⱼ)/h²; for u_yy change j instead and divide by k². | A713 A716 | Which index changes in the formula for uₓₓ? | review | ? |
+| A720 | Mixed partial derivative from a grid | u_xy ≈ (uᵢ₊₁,ⱼ₊₁ − uᵢ₊₁,ⱼ₋₁ − uᵢ₋₁,ⱼ₊₁ + uᵢ₋₁,ⱼ₋₁)/(4hk). | A718 | Which four neighbours does u_xy use? | review | ? |
+
+## Sources of error
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A721 | Truncation error | The error of the method itself, present even if all calculations were exact. | A421 | Which error does the trapezoid rule make with perfect arithmetic? | review | ? |
+| A722 | Higher order cuts truncation error | A method of higher order has a smaller truncation error for small h. | A721 A663 | Name a way to cut truncation error without more points. | review | ? |
+| A723 | A finer grid cuts truncation error | Moving the points closer together makes the truncation error smaller. | A721 A636 | What does a smaller h do to truncation error? | review | ? |
+| A724 | Truncation usually outweighs roundoff | Unless the grid is very fine, truncation error is much larger than roundoff error. | A721 A218 | Which error dominates on a coarse grid? | review | ? |
+| A725 | The price of a fine grid | More points mean more calculations, so more roundoff and more running time. | A723 A218 | Why not take h as small as possible? | review | ? |
+| A726 | Digits of double precision | Double precision keeps about 15 to 16 significant decimal digits. | A217 A513 | How many digits can you trust at most? | review | ? |
+| A727 | Roundoff grows with the number | A number of size 10ᵖ carries a roundoff error of size about 10ᵖ⁻¹⁶. | A218 A726 | How large is the roundoff in a number near 10⁹? | review | ? |
+| A728 | Loss of precision | Subtracting two nearly equal numbers cancels their leading digits, so few correct digits are left. | A727 | What is dangerous about 1.0000001 − 1.0000000? | review | ? |
+| A729 | Displayed digits may be wrong | After a loss of precision MATLAB still shows 16 digits, but only the first few are correct. | A728 A219 | A result shows 16 digits. Are they all right? | review | ? |
+| A730 | Too small an h | In (f(x + h) − f(x))/h a very small h causes loss of precision. | A705 A728 | Why does a tiny h ruin a difference quotient? | review | ? |
+| A731 | Best h lies in between | As h shrinks, the error first falls with the truncation error and then rises with the loss of precision. | A723 A730 | What does the error of a difference quotient do as h goes to 0? | review | ? |
+| A732 | Condition number of any problem | The largest possible ratio of the relative error of the output to the relative error of the input. | A519 A517 | What does a condition number compare? | review | ? |
+| A733 | Flat crossing, unreliable root | If f′(x*) is near 0, a tiny change in f moves the root a lot: the condition number is about 1/\|f′(x*)\|. | A732 A404 A405 | For which roots does a small error in f matter most? | review | ? |
+
+## Differential equations with initial conditions
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A734 | Differential equation | An equation for an unknown function that contains its derivatives. | A405 | What is unknown in a differential equation? | review | ? |
+| A735 | Pendulum equation | θ̈ = −(g/ℓ) sin θ, without friction or forcing. | A565 A564 | Which function of the angle drives a pendulum? | review | ? |
+| A736 | Friction and forcing terms | Friction adds a term with θ̇; a push from outside adds a term that depends on t. | A735 | Which term in θ̈ + cθ̇ + ω sin θ = a sin Ωt is the friction? | review | ? |
+| A737 | Order of a differential equation | The highest derivative that appears in it. | A734 | What is the order of ẍ + x = 0? | review | ? |
+| A738 | Nonlinear differential equation | The unknown function or a derivative of it appears inside a nonlinear expression, such as sin θ. | A734 | What makes the pendulum equation nonlinear? | review | ? |
+| A739 | Solution of a differential equation | A function that satisfies the equation at every time. | A734 | Is the solution of ẍ + x = 0 a number or a function? | review | ? |
+| A740 | Initial conditions | The values of the unknown function and its lower derivatives at the starting time. | A739 | Which two starting values does a pendulum need? | review | ? |
+| A741 | As many conditions as the order | An equation of order n needs n conditions to fix one solution. | A740 A737 | How many conditions does a third-order equation need? | review | ? |
+| A742 | Initial value problem | A differential equation together with its initial conditions. | A740 | What does IVP stand for? | review | ? |
+| A743 | New names for the derivatives | To reduce an equation of order n, set y₁ = x, y₂ = ẋ, …, yₙ = the (n−1)-th derivative of x. | A737 | What is y₂ for a pendulum? | review | ? |
+| A744 | First-order system | With those names, ẏ₁ = y₂, ẏ₂ = y₃, …, and ẏₙ is given by the original equation. | A743 A538 | Turn ẍ = −x into two first-order equations. | review | ? |
+| A745 | Solvers want first-order systems | `ode45` and most other solvers take only the form ẏ = f(t, y). | A744 A367 | Why rewrite a second-order equation before using `ode45`? | review | ? |
+| A746 | Initial vector | The initial conditions become one vector: y(0) = (θ₀, v₀). | A744 A740 | What stands in the second place of y(0)? | review | ? |
+| A747 | State of a system | The vector y: everything you must know now to know what happens next. | A744 | Why is the angle alone not the state of a pendulum? | review | ? |
+| A748 | Numerical solution of an IVP | A list of approximate values (t₀, y₀), (t₁, y₁), …, (tₙ, yₙ). | A742 A403 | What does a computer return as "the solution"? | review | ? |
+| A749 | Time steps | h = (b − a)/n and tᵢ = a + ih. | A748 A636 | [0, 20] in 5 steps: what are h and t₃? | review | ? |
+| A750 | Replace the derivative by a difference | Numerical methods for differential equations put a difference quotient in place of the derivative. | A734 A705 | What turns a differential equation into something a computer can step through? | review | ? |
+| A751 | Euler's method | yᵢ₊₁ = yᵢ + h f(tᵢ, yᵢ). | A749 A750 | Write one Euler step. | review | ? |
+| A752 | An Euler step is a tangent step | Over each step Euler's method moves in a straight line with the slope found at the start of the step. | A751 A411 | Which information about the step does Euler's method ignore? | review | ? |
+| A753 | More steps, better curve | As n grows and h shrinks, the numerical solution comes closer to the true one. | A751 A723 | How do you improve an Euler solution? | review | ? |
+| A754 | Euler drifts off a circle | For ẍ + x = 0 the true path (x, ẋ) is a circle, but Euler's path spirals outward. | A752 A747 | What does Euler's method do to a pure oscillation? | review | ? |
+| A755 | Modified Euler method | yᵢ₊₁ = yᵢ + ½(k₁ + k₂): the average of the change predicted at the start and at the end of the step. | A751 | Which two changes does modified Euler average? | review | ? |
+| A756 | The two changes k₁ and k₂ | k₁ = h f(tᵢ, yᵢ) and k₂ = h f(tᵢ + h, yᵢ + k₁). | A755 | Where is f evaluated for k₂? | review | ? |
+| A757 | Modified Euler is more accurate | With the same number of steps it follows the solution far better than Euler's method. | A755 A753 | Which of the two Euler methods needs fewer steps? | review | ? |
+
+## Differential equations: accuracy and step size
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A758 | Local truncation error | The error a method makes in one step (LTE). | A721 A749 | Which error belongs to a single step? | review | ? |
+| A759 | Global truncation error | The total error at the end of the whole interval (GTE). | A758 | Which error matters for the final answer? | review | ? |
+| A760 | Global is one power lower | There are (b − a)/h steps, so the global error has one power of h less than the local error. | A758 A759 A749 | The local error is O(h⁵). What is the global error? | review | ? |
+| A761 | Errors of Euler's method | Local error O(h²), global error O(h). | A760 A751 A708 | You halve h in Euler's method. What happens to the total error? | review | ? |
+| A762 | Errors of modified Euler | Local error O(h³), global error O(h²). | A760 A755 | You halve h in modified Euler. What happens to the total error? | review | ? |
+| A763 | Order of an IVP method | The power of h in its global error. | A759 A663 | The global error is O(h²). What is the order? | review | ? |
+| A764 | Runge-Kutta of order 4 | yᵢ₊₁ = yᵢ + (k₁ + 2k₂ + 2k₃ + k₄)/6. | A751 A763 | Which weights do the four changes get in RK4? | review | ? |
+| A765 | The four changes in RK4 | k₁ = h f at the start; k₂ and k₃ = h f at the middle, reached with k₁/2 and k₂/2; k₄ = h f at the end, reached with k₃. | A764 A756 | Where in the step are k₂ and k₃ computed? | review | ? |
+| A766 | You cannot know h beforehand | The error is about C hⁿ, but C depends on the equation and is unknown, so the right h cannot be read off in advance. | A763 | Why can a program not compute the right h at the start? | review | ? |
+| A767 | Fast changes need small steps | A solution that oscillates rapidly needs a smaller h than one that is nearly constant. | A766 | Which needs smaller steps: sin(t) or sin(5t)? | review | ? |
+| A768 | Variable step size | The program tests each step: if the error is too large it repeats with a smaller h, if it is very small it tries a larger h next. | A766 A200 | What does a program do after a step that was more accurate than needed? | review | ? |
+| A769 | Embedded method | Two estimates of different order are computed from the same values of f; if they agree closely, the step is accepted. | A768 A763 | How can a program judge a step without the true solution? | review | ? |
+| A770 | Method inside `ode45` | An embedded Runge-Kutta pair of orders 4 and 5. | A769 A764 A367 | What do the 4 and the 5 in `ode45` mean? | review | ? |
+| A771 | Step size for a wanted accuracy | A method of order p needs h of about (error)^(1/p). | A763 | Error 10⁻⁴ with order 2: about which h? | review | ? |
+| A772 | What a higher order buys | For the same accuracy a method of higher order needs far fewer steps, so it runs faster. | A771 | What is the real advantage of RK4 over Euler? | review | ? |
+| A773 | Midpoint method (RK2) | yᵢ₊₁ = yᵢ + k₂ with k₁ = h f(tᵢ, yᵢ) and k₂ = h f(tᵢ + h/2, yᵢ + k₁/2). | A751 A756 | At which time does RK2 take its slope? | review | ? |
+
+## Boundary value problems and finite differences
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A774 | Partial differential equation | A differential equation for a function of several variables, with partial derivatives in it. | A734 A472 | How does a PDE differ from an ODE? | review | ? |
+| A775 | Heat equation for a bar | u_t = c uₓₓ + g(x, t), where u is the temperature and g the heat source. | A774 A649 | What does uₓₓ do to the temperature at a point? | review | ? |
+| A776 | Steady state | The state that no longer changes with time: u_t = 0. | A775 | Which term of the heat equation drops out in the steady state? | review | ? |
+| A777 | Steady heat in a bar | uₓₓ = −g(x), when c = 1. | A776 | Which ordinary differential equation gives the final temperature? | review | ? |
+| A778 | Boundary conditions | Conditions on the solution at the ends of the region, such as u(0) = 0 and u(L) = 0. | A739 | How do boundary conditions differ from initial conditions? | review | ? |
+| A779 | Boundary value problem | A differential equation together with boundary conditions. | A778 | What does BVP stand for? | review | ? |
+| A780 | Deflection of a beam | With small bending, y″ − αy = βx(L − x), where y(x) is how far the beam sags at x. | A779 | What does y(x) stand for in the beam equation? | review | ? |
+| A781 | Drop a negligible term | If (y′)² is tiny compared with 1, leave it out; the equation becomes linear. | A738 | Why may (y′)² be dropped for a stiff beam? | review | ? |
+| A782 | Finite difference equation | What a differential equation becomes when each derivative is replaced by a difference formula. | A750 A713 | Turn y″ = 1 into a finite difference equation. | review | ? |
+| A783 | Nodes | The grid points at which the solution is computed. | A632 | How many nodes do 4 subintervals have? | review | ? |
+| A784 | Only inner nodes are unknown | With fixed boundary conditions the values at the end nodes are given; one equation is written for each inner node. | A782 A783 A778 | Four subintervals, both ends fixed: how many unknowns? | review | ? |
+| A785 | A linear BVP gives a linear system | The equations at the inner nodes are linear, and each contains only a node and its two neighbours. | A784 A486 | Where are the nonzero entries in such a matrix? | review | ? |
+| A786 | Put the ends back | After solving, add the known end values to the solution vector before plotting: `y = [0; y; 0]`. | A784 A087 | Why is `y` two entries too short after `A\b`? | review | ? |
+| A787 | A numerical method can outlive a formula | A formula can break down (0/0) or lose precision at special values where the finite difference method still works. | A782 A728 | The exact formula divides by T². What happens at T = 0? | review | ? |
+| A788 | Radiation term | Heat lost by radiation is proportional to u⁴ − u_b⁴, with u_b the temperature of the surroundings. | A775 | Which power of the temperature does radiation use? | review | ? |
+| A789 | A nonlinear BVP gives a nonlinear system | If the differential equation is nonlinear in u, so are its finite difference equations. | A785 A738 A539 | Can you use `A\b` for an equation with u⁴? | review | ? |
+| A790 | Relaxation method | Solve each equation for its own uᵢ, then compute new values from the old ones again and again. | A784 A191 | Where do the numbers on the right side come from in each round? | review | ? |
+| A791 | Relaxation is slow | The number of rounds needed grows like n². | A790 | You double the number of nodes. About how many times more rounds? | review | ? |
+
+## Heat in time: explicit method
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A792 | Laplacian | Δu = uₓₓ + u_yy + u_zz. | A472 | What is Δu in two dimensions? | review | ? |
+| A793 | Heat/diffusion equation | u_t = cΔu, plus a source term g if there is one. | A792 A775 | What does c measure? | review | ? |
+| A794 | Why heat and chemicals share an equation | Both spread by the nearly random motion of many molecules. | A793 | What do heat conduction and diffusion have in common? | review | ? |
+| A795 | Parabolic equation | A PDE with one time derivative and second derivatives in space, like the heat equation. | A793 | Which derivatives does a parabolic equation have? | review | ? |
+| A796 | Grid in space and time | xᵢ = ih with h = L/m, and tⱼ = jk with k = T/n; uᵢⱼ approximates u(xᵢ, tⱼ). | A716 A783 A671 | Which index of uᵢⱼ counts time? | review | ? |
+| A797 | Explicit method: which differences | A forward difference for u_t and a central difference for uₓₓ, both taken at time tⱼ. | A796 A705 A719 | At which time is uₓₓ taken in the explicit method? | review | ? |
+| A798 | The number r | r = ck/h². | A796 | You halve h and keep k. What happens to r? | review | ? |
+| A799 | Explicit step | uᵢ,ⱼ₊₁ = r uᵢ₋₁,ⱼ + (1 − 2r) uᵢ,ⱼ + r uᵢ₊₁,ⱼ. | A797 A798 | Which three old values give one new value? | review | ? |
+| A800 | Starting profile | u(x, 0) = f(x) gives the values at time 0. | A740 A796 | What must you know at t = 0 to start? | review | ? |
+| A801 | Variable boundary conditions | The end values are given functions of time: u(0, t) = g₁(t), u(L, t) = g₂(t). | A778 | How do you describe an end that is heated and cooled in turn? | review | ? |
+| A802 | A constant that keeps the shape | `@(t) 0*t` gives a zero for each entry of `t`; `@(t) 0` gives a single 0. | A145 A172 | Why write `0*t` for the zero function? | review | ? |
+| A803 | Explicit step as a matrix | With both ends at 0, uⱼ₊₁ = A uⱼ, where A has 1 − 2r on the diagonal and r beside it. | A799 A474 | What stands on the diagonal of A? | review | ? |
+| A804 | How errors travel | An error E in one step becomes AᵏE after k more steps. | A803 | What happens to an error at each explicit step? | review | ? |
+| A805 | Unstable method | Errors grow exponentially; this happens when an eigenvalue of A has absolute value above 1. | A804 A577 A574 | The largest \|λ\| is 1.2. What happens to errors? | review | ? |
+| A806 | Stability of the explicit method | r < 1/2 is safe. | A805 A798 | r = 0.6. Would you trust the explicit method? | review | ? |
+| A807 | Largest safe time step | k < h²/(2c). | A806 | h = 0.1 and c = 0.5. How large may k be? | review | ? |
+| A808 | Fine grids are expensive | Halving h forces the explicit method to take time steps four times smaller. | A807 | Why does a finer space grid slow the explicit method so much? | review | ? |
+| A809 | Errors fade when the method is stable | If all eigenvalues of A have absolute value below 1, AᵏE shrinks to 0. | A804 A806 | What happens to old errors in a stable method? | review | ? |
+| A810 | Boundary values enter as a vector | With ends that are not 0, uⱼ₊₁ = A uⱼ + r bⱼ, where bⱼ holds the end values in its first and last entries. | A803 A778 | Which entries of bⱼ are not 0? | review | ? |
+
+## Heat in time: implicit methods
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A811 | Implicit method: which differences | A backward difference for u_t and a central difference for uₓₓ, both taken at the new time tⱼ₊₁. | A797 A706 | At which time is uₓₓ taken in the implicit method? | review | ? |
+| A812 | Implicit equation | uᵢ,ⱼ = −r uᵢ₋₁,ⱼ₊₁ + (1 + 2r) uᵢ,ⱼ₊₁ − r uᵢ₊₁,ⱼ₊₁. | A811 A798 | How many unknown new values stand in one equation? | review | ? |
+| A813 | Implicit step | Solve the linear system B uⱼ₊₁ = uⱼ + r bⱼ₊₁, where B has 1 + 2r on the diagonal and −r beside it. | A812 A810 | What do you do at each implicit time step? | review | ? |
+| A814 | An implicit step costs more | A linear system has to be solved at each step. | A813 | What is the price of the implicit method? | review | ? |
+| A815 | The implicit method is always stable | The eigenvalues of B⁻¹ have absolute value below 1 for all r. | A813 A805 A585 | Which limit does stability put on k in the implicit method? | review | ? |
+| A816 | Error of explicit and implicit methods | Both have total error O(h² + k). | A797 A811 A709 A713 | Which part of the error comes from the time step? | review | ? |
+| A817 | Stable does not mean accurate | The implicit method allows a large k, but for accuracy k should still be about h². | A815 A816 | Why not take one giant implicit step? | review | ? |
+| A818 | Crank-Nicolson method | Use a weighted average of uₓₓ at the old and at the new time, with weight λ on the new one. | A797 A811 | Which two methods does Crank-Nicolson blend? | review | ? |
+| A819 | Crank-Nicolson with λ = ½ | The time difference becomes a central one, so the error is O(h² + k²). | A818 A711 | What does λ = ½ improve? | review | ? |
+| A820 | Crank-Nicolson allows k about as large as h | With λ = ½ it is always stable, so accuracy alone sets the time step. | A819 A815 | h = 0.01. Which k suits Crank-Nicolson? | review | ? |
+| A821 | Best λ for a given r | λ = (r − 1/6)/(2r) makes the error O(h⁴ + k²). | A818 | What does the special choice of λ improve? | review | ? |
+| A822 | Best r as well | With r = √5/10 and that λ the error is O(h⁶). | A821 | Which order does the best choice of r and λ reach? | review | ? |
+| A823 | Fewer grid points | A method of higher order reaches the same accuracy with far fewer grid points. | A822 A772 | Why bother with the complicated weights? | review | ? |
+
+## Insulated ends
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A824 | Insulated boundary | u′(L) = 0 at the insulated end. | A778 | Which condition describes an insulated end? | review | ? |
+| A825 | What insulation means | No heat flows across the end, so the temperature does not slope there. | A824 | Why is the slope 0 at an insulated end? | review | ? |
+| A826 | Simple version of insulation | uₙ = uₙ₋₁, from the backward difference; only first-order accurate, so it is usually avoided. | A824 A710 | Why is uₙ = uₙ₋₁ a poor way to insulate? | review | ? |
+| A827 | Fictional point | Add a node xₙ₊₁ outside the bar and set uₙ₊₁ = uₙ₋₁; then the central difference at xₙ is 0. | A824 A711 | Which value do you copy to the fictional point? | review | ? |
+| A828 | Mirror image | An insulated end acts like a joint with a second bar that is the mirror image of the first. | A827 | Why does the point outside get the value of the point inside? | review | ? |
+| A829 | Grid that straddles the end | Put the first two nodes at −h/2 and h/2 and set u₀ = u₁. | A824 A707 | Where is the insulated end between x₀ and x₁? | review | ? |
+| A830 | Eliminate the fictional value | Put uₙ₊₁ = uₙ₋₁ into the last equation; the last row then holds 2 and −2. | A827 A785 | What becomes of u₃ − 2u₄ + u₅ when u₅ = u₃? | review | ? |
+| A831 | Copy after updating | In a time loop, first update the real nodes, then copy the inner value to the fictional point. | A827 A799 | When in the loop do you set the fictional value? | review | ? |
+
+## Steady states in two dimensions
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A832 | Elliptic equation | A PDE with second derivatives in space and no time derivative. | A774 | Which derivative is missing in an elliptic equation? | review | ? |
+| A833 | Laplace's equation | Δu = 0. | A832 A792 | Which equation has no source at all? | review | ? |
+| A834 | Poisson's equation | Δu = f. | A832 A792 | How does Poisson's equation differ from Laplace's? | review | ? |
+| A835 | Elliptic equations describe steady states | Steady heat, electric potential, a stretched membrane and steady flow lead to them. | A832 A776 | Name a problem that leads to Laplace's equation. | review | ? |
+| A836 | Boundary values on a rectangle | u is given on all four edges; ∂R stands for the edge of R. | A778 A685 | What does ∂R mean? | review | ? |
+| A837 | Five-point equation | (uᵢ₊₁,ⱼ − 2uᵢⱼ + uᵢ₋₁,ⱼ)/h² + (uᵢ,ⱼ₊₁ − 2uᵢⱼ + uᵢ,ⱼ₋₁)/k² = fᵢⱼ. | A834 A719 A671 | Which five nodes meet in one equation? | review | ? |
+| A838 | Number of unknowns on a rectangle | With given edges there are (m − 1)(n − 1) unknown values and as many equations. | A837 A836 | m = n = 10: how many unknowns? | review | ? |
+| A839 | Direct method | Stack the columns of (uᵢⱼ) into one long vector u and solve Au = b. | A838 A487 | How does a matrix of unknowns become a vector? | review | ? |
+| A840 | Drawback of the direct method | A is awkward to set up and very large, though most of its entries are 0. | A839 A490 | How many rows has A for m = n = 101? | review | ? |
+| A841 | Relaxation on a rectangle | Solve the five-point equation for uᵢⱼ and update each inner value from its four neighbours until nothing changes. | A837 A790 | From which nodes is a new uᵢⱼ computed? | review | ? |
+
+## Finite elements
+
+| ID | Atom | Definition / rule | Prerequisites | Active recall | Status | Source |
+|---|---|---|---|---|---|---|
+| A842 | Finite differences need a regular grid | They fit rectangles and parts of rectangles. | A782 A837 | Which regions suit finite differences? | review | ? |
+| A843 | Finite elements fit any shape | The method is built on a triangulation instead of a grid. | A697 A842 | Which method would you choose for a washer? | review | ? |
+| A844 | Finite element Φⱼ | A function with the value 1 at node j and 0 at all other nodes. | A783 A843 | What is Φ₃ at node 5? | review | ? |
+| A845 | Shape of a linear element | Φⱼ is linear on each triangle, so its graph is a pyramid with its peak over node j. | A844 | What does the graph of Φⱼ look like? | review | ? |
+| A846 | Finite element solution | U = C₁Φ₁ + C₂Φ₂ + … + CₙΦₙ. | A844 | What has to be found to know U? | review | ? |
+| A847 | Cⱼ is the value at node j | U(vⱼ) = Cⱼ. | A846 | Why is U(vⱼ) equal to Cⱼ? | review | ? |
+| A848 | U is piecewise linear | On each triangle U is linear, so its values at the nodes determine it completely. | A846 A845 | How do you get U between the nodes? | review | ? |
+| A849 | Boundary nodes are given | With fixed boundary values, Cⱼ = g(vⱼ) at each boundary node. | A847 A778 | Which of the Cⱼ are known from the start? | review | ? |
+| A850 | Variational principle | The true state of the system is the one with the least internal energy. | — | What does nature minimise in these problems? | review | ? |
+| A851 | Energy of steady heat | For uₓₓ + u_yy = g: I[u] = ∬ (uₓ² + u_y² + 2gu) dA. | A850 A683 A834 | Which integral does the solution of uₓₓ + u_yy = g minimise? | review | ? |
+| A852 | Solution means minimiser | u solves the equation exactly when it makes I[u] smallest among functions with the same boundary values. | A851 | How can you find a solution without the differential equation? | review | ? |
+| A853 | Internal node equations | ∂I[U]/∂Cⱼ = 0 for each inner node j. | A852 A846 A677 | How many equations are there for m inner nodes? | review | ? |
+| A854 | The node equations are linear | For most applications they form a linear system in the Cⱼ. | A853 A486 | With which tool do you solve the node equations? | review | ? |
+| A855 | The node equations give a minimum | For most applications their solution is a minimiser and not a maximiser. | A853 | A derivative of 0 could also mean a maximum. Does it here? | review | ? |
+| A856 | Derivative of U by one coefficient | ∂U/∂Cⱼ = Φⱼ. | A846 A472 | What is left of ΣCⱼΦⱼ after differentiating by C₂? | review | ? |
+| A857 | The integral splits over the triangles | ∬ over R is the sum of the integrals over the triangles. | A683 A697 | Why can each triangle be treated on its own? | review | ? |
+| A858 | Slopes are constant on a triangle | On one triangle Φⱼ = a + bx + cy, so its partial derivatives are the numbers b and c. | A845 A472 | What is ∂Φⱼ/∂x on one triangle? | review | ? |
+| A859 | Integral of a constant | Over a triangle it is the constant times the triangle's area. | A683 | What is ∬ 5 dA over a triangle of area 2? | review | ? |
+| A860 | Source term by three corners | The integral of gΦⱼ over a triangle with a corner at node j is about g(vⱼ) times a third of the area. | A701 A844 | Why does only one corner count in ∬ gΦⱼ dA? | review | ? |
+
 ## Vocabulary provenance
 
 - Conjugation: Latin conjugare, to join or yoke together; etymology does not define the modern mathematical operation.

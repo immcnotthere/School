@@ -1,0 +1,35 @@
+1 g
+2 g
+3 g
+4 c 562
+5 c 563
+6 c 564 < 565 563 | Left mass: the left spring pulls it back by k·x₁ and the middle spring pulls by k·(x₂ − x₁).
+7 c 566
+8 c 567
+9 e 567
+10 c 568
+11 g
+12 e 339
+13 e 339
+14 g 339
+15 c 569 570
+16 g
+17 c 570
+18 g
+19 e 568
+20 g
+21 e 570
+22 e 568
+23 g
+24 c 572
+25 c 571
+26 g
+27 e 566
+28 x 339
+29 g 569
+30 x 570
+31 x 566 568 569
+32 x 570
+33 x 566 568
+34 x 569
+35 x 564 563

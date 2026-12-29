@@ -17,6 +17,21 @@ def clean(t):
     return t
 
 
+def unhide(t):
+    """Drop \\hide{...}: text the authors keep in the source but do not print."""
+    while (i := t.find("\\hide{")) > -1:
+        d = 0
+        for k in range(i + 5, len(t)):
+            d += (t[k] == "{") - (t[k] == "}")
+            if not d:
+                break
+        t = t[:i] + t[k + 1:]
+    return t
+
+
+assert unhide(r"a \hide{b {c} d}e") == "a e"
+
+
 def caption(t):
     i, out = t.find(r"\caption{"), []
     if i > -1:
@@ -105,6 +120,6 @@ if __name__ == "__main__":
                 name = f"L{n:02d}"
             else:
                 name = "R-" + part
-            rows = sentences(chap[m.end():])
+            rows = sentences(unhide(chap[m.end():]))
             (here / f"{name}.tsv").write_text("".join(f"{i}\t{k}\t{s}\n" for i, (k, s) in enumerate(rows, 1)), encoding="utf-8")
             print(name, len(rows), plain(m[2]))

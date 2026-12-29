@@ -1,0 +1,73 @@
+1 g
+2 c 758
+3 c 758
+4 c 759
+5 c 759
+6 c 761
+7 e 708
+8 e 751
+9 c 761
+10 c 762
+11 c 760
+12 c 749
+13 c 760
+14 c 761 762
+15 c 763
+16 c 763
+17 c 764 765
+18 c 765
+19 g 763 | True up to order 4. Order 5 already needs at least 6 values of f.
+20 g 708
+21 g
+22 c 766 763
+23 c 766
+24 c 766
+25 c 767
+26 g
+27 g
+28 c 768
+29 c 768
+30 c 768
+31 c 768
+32 c 769
+33 c 770
+34 g 770 | MATLAB's pair in fact uses 6 new values per step; the idea of two estimates from shared values is unchanged.
+35 c 769
+36 c 769
+37 c 769
+38 c 769
+39 g
+40 e 767 367 290 262 288
+41 g
+42 g
+43 g
+44 g
+45 g 772
+46 g
+47 e 742
+48 e 771 761
+49 e 749
+50 g
+51 e 771 762
+52 e 749
+53 e 772
+54 e 771
+55 e 772
+56 c 772
+57 g
+58 g
+59 c 773
+60 c 773
+61 x 773
+62 x 744
+63 x 224
+64 x 421
+65 x
+66 x 742
+67 x 739
+68 x 751
+69 x 367
+70 x 290
+71 x 277 282
+72 x
+73 x

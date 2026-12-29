@@ -1,0 +1,64 @@
+1 g 634 635
+2 c 648 647
+3 c 648
+4 c 647
+5 c 648
+6 c 648 < 636 637
+7 c 653
+8 g
+9 g
+10 c 650 651 649
+11 c 652
+12 c 650 651
+13 g 652
+14 g
+15 g 654
+16 c 653
+17 c 654
+18 c 655
+19 g
+20 c 656
+21 g
+22 c 656
+23 c 657
+24 c 657
+25 e 657
+26 g 657
+27 x 657
+28 e 657 259 93 94 236
+29 g
+30 g
+31 c 658
+32 g
+33 c 658
+34 g 721
+35 g
+36 c 659
+37 c 659
+38 g
+39 g
+40 c 660 | K₂ is the largest size that f″ reaches on the interval.
+41 c 660 661
+42 g
+43 c 662 | K₄ is the largest size that the fourth derivative reaches on the interval.
+44 c 662
+45 g
+46 g 663
+47 c 663
+48 c 664
+49 c 665
+50 c 665
+51 c 365
+52 c 666 | `quad` was the adaptive Simpson command; MATLAB describes `integral` more generally as adaptive quadrature. The idea is the same.
+53 e 365 145
+54 x 648 657
+55 x 423
+56 x 640
+57 x 648
+58 x 169
+59 x 648
+60 x 664
+61 x 657
+62 x 214
+63 x 657
+64 x 665

@@ -1,0 +1,48 @@
+1 c 402
+2 g 405
+3 c 705
+4 g 405
+5 c 706
+6 c 707
+7 c 707
+8 g
+9 g
+10 g 707
+11 e 96 707 247 248 288 289
+12 g 708
+13 c 708
+14 e 708 705
+15 g 705
+16 c 709
+17 c 710
+18 e 708 | The same theorem, carried one derivative further, written once for a step to the right and once for a step to the left.
+19 e 711
+20 c 711
+21 c 712
+22 g 713
+23 c 713 714 715
+24 g 716
+25 c 716
+26 g 671
+27 c 718
+28 c 719 720
+29 c 717
+30 c 717
+31 g
+32 e 717
+33 g
+34 e 718
+35 e 720
+36 x 402
+37 x 705 706 707
+38 x 713 714 715
+39 x
+40 x 707 712 713
+41 x
+42 x
+43 x 716
+44 x
+45 x 718
+46 x 719
+47 x 719
+48 x 720
