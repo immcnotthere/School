@@ -1,0 +1,37 @@
+1	x	Problem Set IV MIT (14.32) Spring 2007 due: April 12
+2	x	A.
+3	x	From Wooldridge: 5.1, C5.2, 6.4, 7.3, 7.5, C7.10
+4	x	B.
+5	x	The 14.32 web page contains an ASCII data set (PS4.DAT) with observations on log weekly wages, log hourly wages, age, sex (1=male), race (1=White, 2=Black, 3=Amer.
+6	x	Indian, 4= Asian or Pacific Islander, 5=Other), and years of schooling for men and women aged 25-50 in the March 1992 CPS.
+7	x	Besides schooling, a variable that figures importantly in the analysis of individual wage rates is labor market experience.
+8	x	Wages generally increase as we get more experience working, though not necessarily at a constant rate.
+9	x	a.
+10	x	Construct a measure of potential work experience by computing:
+11	x	age-education-6.
+12	x	What is the rationale for this?
+13	x	Why is this “potential” experience and not “actual” experience?
+14	x	b.
+15	x	Check the distribution of your constructed potential experience variable to see whether the values make sense.
+16	x	Set any implausible values to missing, so that they will be excluded from the statistical analysis in question 2.
+17	x	2.a.
+18	x	Compute the multivariate regression of log hourly wages on
+19	x	sex a full set of race dummies a quadratic function of potential work experience years of schooling
+20	x	a.
+21	x	As we discussed in class, check your regression by computing the multivariate schooling coefficient manually in two steps: (i) regress schooling on all the other covariates and save the residuals (ii) regress the dependent variable on the residuals.
+22	x	b.
+23	x	Plot the estimated experience profile, and use calculus to compute the level of experience at which earnings reach their peak, according to this model.
+24	x	How old is a high school graduate who reaches this level of experience?
+25	x	c.
+26	x	Re-estimate the model allowing the relationship between potential experience and wages to differ by sex.
+27	x	Construct an F-test for the null hypothesis that the relationship between potential experience and wages is the same for men and women.
+28	x	What happens to the coefficient on the sex dummy when the effects of potential experience differ by sex?
+29	x	What do you think is going on here?
+30	x	(cont.)
+31	x	d.
+32	x	Re-estimate the model in 2a, allowing the relationship between wages and schooling to differ by race.
+33	x	Construct an F-test to test the null hypothesis that the returns to an additional year of schooling are the same for all races.
+34	x	e.
+35	x	Re-estimate the model in 2a, with a full set of interactions between race and sex.
+36	x	How many new variables do you need to add to your regression?
+37	x	Using your coefficients, calculate the expected log hourly wage in each race-sex category for a 25-year-old worker with 12 years of schooling.

@@ -1,0 +1,91 @@
+1 g
+2 g
+3 e 66 40
+4 e 66
+5 e 58 66
+6 e 41
+7 c 59 66
+8 c 58
+9 g
+10 e 66
+11 c 220 223
+12 c 222
+13 c 224
+14 c 224 < 11
+15 c 225 < 17
+16 c 225
+17 c 221 222
+18 g
+19 c 221
+20 c 223
+21 c 228
+22 g
+23 e 226 | One equation for y with S in it, one for S with z in it.
+24 g
+25 c 226
+26 c 226
+27 c 228
+28 c 228
+29 c 229
+30 c 229
+31 c 229 < 44 13
+32 g
+33 g
+34 g
+35 g
+36 e 253
+37 c 253
+38 e 253 45
+39 e 253 223
+40 g
+41 e 226 253
+42 e 228
+43 c 230
+44 c 231
+45 c 281
+46 g
+47 g
+48 e 279
+49 e 226 279
+50 e 228 279
+51 e 281
+52 g | Table heads of the first output.
+53 g | Table heads of the first output.
+54 g | Table heads of the first output.
+55 g | Table heads of the first output.
+56 g | Table heads of the first output.
+57 g | Table heads of the first output.
+58 g | Table heads of the first output.
+59 g | Table heads of the first output.
+60 g | Table heads of the first output.
+61 e 66 137 | OLS: one more year of school goes with about 5.2% higher wages.
+62 g
+63 g
+64 g
+65 g
+66 g
+67 g
+68 e 226 | The first stage has R² = 0.02. Its t is 7.99, so F is about 64, above 10.
+69 g
+70 g
+71 e 226 244 | Growing up near a college goes with 0.83 more years of school.
+72 g
+73 g
+74 g
+75 g
+76 g
+77 g
+78 g
+79 g
+80 g
+81 e 228 230 | By hand: 0.188 with standard error 0.0207. The slope is right and the standard error is not.
+82 g
+83 g
+84 g
+85 g
+86 g
+87 g
+88 g
+89 g
+90 g
+91 e 231 281 | The same slope, 0.188, now with the right standard error 0.0263.

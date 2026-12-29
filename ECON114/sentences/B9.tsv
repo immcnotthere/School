@@ -1,0 +1,190 @@
+1	s	The majority of Chapter 9 of the book is of a theoretical nature.
+2	s	Therefore this section briefly reviews the concepts of internal and external validity in general and discusses examples of threats to internal and external validity of multiple regression models.
+3	s	We discuss consequences of
+4	s	- misspecification of the functional form of the regression function
+5	s	measurement errors
+6	s	missing data and sample selection
+7	s	simultaneous causality
+8	s	as well as sources of inconsistency of OLS standard errors.
+9	s	We also review concerns regarding internal validity and external validity in the context of forecasting using regression models.
+10	s	The chapter closes with an application in `R` where we assess whether results found by multiple regression using the `CASchools` data can be generalized to school districts of another federal state of the United States.
+11	s	For a more detailed treatment of these topics we encourage you to work through Chapter 9 of the book.
+12	s	The following packages and their dependencies are needed for reproduction of the code chunks presented throughout this chapter:
+13	s	+ `AER`
+14	s	`mvtnorm`
+15	s	`stargazer`
+16	s	There are two conditions for internal validity to exist:
+17	s	I.
+18	s	The estimator of the causal effect, which is measured by the coefficient(s) of interest, should be unbiased and consistent.
+19	s	II.
+20	s	Statistical inference is valid, that is, hypothesis tests should have the desired size and confidence intervals should have the desired coverage probability.
+21	s	In multiple regression, we estimate the model coefficients using OLS.
+22	s	Thus for condition I to be fulfilled we need the OLS estimator to be unbiased and consistent.
+23	s	For the second condition to be valid, the standard errors must be valid such that hypothesis testing and computation of confidence intervals yield results that are trustworthy.
+24	s	Remember that a sufficient condition for conditions 1. and 2. to be fulfilled is that the assumptions of Key Concept 6.4 hold.
+25	s	External validity might be invalid
+26	s	- if there are differences between the population studied and the population of interest.
+27	s	- if there are differences in the settings of the considered populations, e.g., the legal framework or the time of the investigation.
+28	s	This section treats five sources that cause the OLS estimator in (multiple) regression models to be biased and inconsistent for the causal effect of interest and discusses possible remedies.
+29	s	All five sources imply a violation of the first least squares assumption presented in Key Concept 6.4.
+30	s	This sections treats:
+31	s	- omitted variable bias,
+32	s	- misspecification of the functional form,
+33	s	- measurement errors,
+34	s	- missing data and sample selection,
+35	s	- simultaneous causality bias.
+36	s	Beside these threats for consistency of the estimator, we also briefly discuss causes of inconsistent estimation of OLS standard errors.
+37	s	By now you should be aware of omitted variable bias and its consequences.
+38	s	Key Concept 9.2 gives some guidelines on how to proceed if there are control variables that possibly allow to reduce omitted variable bias.
+39	s	If including additional variables to mitigate the bias is not an option because there are no adequate controls, there are different approaches to solve the problem:
+40	s	+ usage of panel data methods (discussed in Chapter (rwpd)),
+41	s	+ usage of instrumental variables regression (discussed in Chapter (ivr)),
+42	s	+ usage of a randomized control experiment (discussed in Chapter (eaqe)).
+43	s	If the population regression function is nonlinear but the regression function is linear, the functional form of the regression model is misspecified.
+44	s	This leads to a bias of the OLS estimator.
+45	s	It is easy to come up with examples of misspecification of the functional form: consider the case where the population regression function is $$Y_i = X_i^2,$$ but the model used is $$Y_i = \beta_0 + \beta_1 X_i + u_i.$$ Clearly, the regression function is misspecified here.
+46	s	We now simulate data and visualize this.
+47	s	It is evident that the regression errors are relatively small for observations close to $X=-3$ and $X=3$ but that the errors increase for $X$ values closer to zero and even more for values beyond $-4$ and $4$.
+48	s	Consequences are drastic: the intercept is estimated to be $8.1$ and for the slope parameter, we obtain an estimate obviously very close to zero.
+49	s	This issue does not disappear as the number of observations is increased because OLS is biased and inconsistent due to the misspecification of the regression function.
+50	s	Suppose you are incorrectly measuring the single regressor $X_i$ so that there is a measurement error and you observe $\overset{\sim}{X}_i$ instead of $X_i$.
+51	s	Then, instead of estimating the regression model for the population, which is: $$ Y_i = \beta_0 + \beta_1 X_i + u_i $$, we end up estimating the regression model below: \begin{align*} Y_i =& \, \beta_0 + \beta_1 \overset{\sim}{X}_i + \underbrace{\beta_1 (X_i - \overset{\sim}{X}_i) + u_i}_{=v_i}. \\ Y_i =& \, \beta_0 + \beta_1 \overset{\sim}{X}_i + v_i. \end{align*} where $\overset{\sim}{X}_i$ and the error term $v_i$ are correlated.
+52	s	Thus OLS would be biased and inconsistent for the true $\beta_1$ in this example.
+53	s	One can show that direction and strength of the bias depend on the correlation between the observed regressor, $\overset{\sim}{X}_i$, and the measurement error, $w_i =X_i - \overset{\sim}{X}_i$.
+54	s	This correlation in turn depends on the type of the measurement error made.
+55	s	The classical measurement error model assumes that the measurement error, $w_i$, has zero mean and that it is uncorrelated with the variable, $X_i$, and the error term of the population regression model, $u_i$:
+56	s	\begin{equation} \overset{\sim}{X}_i = X_i + w_i, \ \ \rho_{w_i,u_i}=0, \ \ \rho_{w_i,X_i}=0. \end{equation} Then it holds that \begin{equation} \widehat{\beta}_1 \xrightarrow{p}{\frac{\sigma_{X}^2}{\sigma_{X}^2 + \sigma_{w}^2}} \beta_1, (\#eq:cmembias) \end{equation}
+57	s	which implies inconsistency as $\sigma_{X}^2, \sigma_{w}^2 > 0$ such that the fraction in (eq:cmembias) is smaller than $1$.
+58	s	Note that there are two extreme cases:
+59	s	If there is no measurement error, $\sigma_{w}^2=0$ such that $\widehat{\beta}_1 \xrightarrow{p}{\beta_1}$.
+60	s	If $\sigma_{w}^2 \gg \sigma_{X}^2$ we have $\widehat{\beta}_1 \xrightarrow{p}{0}$.
+61	s	This is the case if the measurement error is so large that there essentially is no information on $X$ in the data that can be used to estimate $\beta_1$.
+62	s	The most obvious way to deal with errors-in-variables bias is to use an accurately measured $X$.
+63	s	If this is not possible, instrumental variables regression is an option.
+64	s	One might also deal with the issue by using a mathematical model of the measurement error and adjust the estimates appropriately: if it is plausible that the classical measurement error model applies and if there is information that can be used to estimate the ratio in equation (eq:cmembias), one could compute an estimate that corrects for the downward bias.
+65	s	For example, consider two bivariate normally distributed random variables $X,Y$.
+66	s	It is a well known result that the conditional expectation function of $Y$ given $X$ has the form \begin{align} E(Y\vert X) = E(Y) + \rho_{X,Y} \frac{\sigma_{Y}}{\sigma_{X}}\left[X-E(X)\right]. (\#eq:bnormexpfn) \end{align} Thus for \begin{align} (X, Y) \sim \mathcal{N}\left[\begin{pmatrix}50\\ 100\end{pmatrix},\begin{pmatrix}10 & 5 \\ 5 & 10 \end{pmatrix}\right] (\#eq:bvnormd) \end{align} according to (eq:bnormexpfn), the population regression function is \begin{align*} Y_i =& \, 100 + 0.5 (X_i - 50) \\ =& \, 75 + 0.5 X_i. (\#eq:bnormregfun) \end{align*} Now suppose you gather data on $X$ and $Y$, but that you can only measure $\overset{\sim}{X_i} = X_i + w_i$ with $w_i \overset{i.i.d.}{\sim} \mathcal{N}(0,10)$.
+67	s	Since the $w_i$ are independent of the $X_i$, there is no correlation between the $X_i$ and the $w_i$ so that we have a case of the classical measurement error model.
+68	s	We now illustrate this example in `R` using the package `mvtnorm` [@R-mvtnorm].
+69	s	We now estimate a simple linear regression of $Y$ on $X$ using this sample data and run the same regression again but this time we add i.i.d. $\mathcal{N}(0,10)$ errors added to $X$.
+70	s	Next, we visualize the results and compare with the population regression function.
+71	s	In the situation without measurement error, the estimated regression function is close to the population regression function.
+72	s	Things are different when we use the mismeasured regressor $X$: both the estimate for the intercept and the estimate for the coefficient on $X$ differ considerably from results obtained using the "clean" data on $X$.
+73	s	In particular $\widehat{\beta}_1 = 0.255$, so there is a downward bias.
+74	s	We are in the comfortable situation to know $\sigma_X^2$ and $\sigma^2_w$.
+75	s	This allows us to correct for the bias using (eq:cmembias).
+76	s	Using this information we obtain the biased-corrected estimate $$\frac{\sigma_X^2 + \sigma_w^2}{\sigma_X^2} \cdot \widehat{\beta}_1 = \frac{10+10}{10} \cdot 0.255 = 0.51$$ which is quite close to $\beta_1=0.5$, the true coefficient from the population regression function.
+77	s	Bear in mind that the above analysis uses a single sample.
+78	s	Thus one may argue that the results are just a coincidence.
+79	s	Can you show the contrary using a simulation study?
+80	s	There are three cases of sample selection.
+81	s	Only one of them poses a threat to internal validity of a regression study.
+82	s	The three cases are:
+83	s	Data are missing at random.
+84	s	Data are missing based on the value of a regressor.
+85	s	Data are missing due to a selection process which is related to the dependent variable.
+86	s	Let us jump back to the example of variables $X$ and $Y$ distributed as stated in equation (eq:bvnormd) and illustrate all three cases using `R`.
+87	s	If data are missing at random, this is nothing but losing the observations.
+88	s	For example, losing $50\%$ of the sample would be the same as never having seen the (randomly chosen) half of the sample observed.
+89	s	Therefore, missing data do not introduce an estimation bias and "only" lead to less efficient estimators.
+90	s	The gray dots represent the $500$ discarded observations.
+91	s	When using the remaining observations, the estimation results deviate only marginally from the results obtained using the full sample.
+92	s	Selecting data randomly based on the value of a regressor has also the effect of reducing the sample size and does not introduce estimation bias.
+93	s	We will now drop all observations with $X > 45$, estimate the model again and compare.
+94	s	Note that although we dropped more than $90\%$ of all observations, the estimated regression function is very close to the line estimated based on the full sample.
+95	s	In the third case we face sample selection bias.
+96	s	We can illustrate this by using only observations with $X_i<55$ and $Y_i>100$.
+97	s	These observations are easily identified using the function `which()` and logical operators: `which(dat $X < 55 & dat$ Y > 100)`.
+98	s	We see that the selection process leads to biased estimation results.
+99	s	There are methods that allow to correct for sample selection bias.
+100	s	However, these methods are beyond the scope of the book and are therefore not considered here.
+101	s	The concept of sample selection bias is summarized in Key Concept 9.5.
+102	s	Suppose we are interested in estimating the effect of a $20\%$ increase in cigarette prices on cigarette consumption in the United States using a multiple regression model.
+103	s	This may be investigated using the dataset `CigarettesSW` which is a part of the `AER` package. `CigarettesSW` is a panel data set on cigarette consumption for all 48 continental U.S. federal states from 1985-1995 and provides data on economic indicators and average local prices, taxes and per capita pack consumption.
+104	s	After loading the data set, we pick observations for the year 1995 and plot logarithms of the per pack price, `price`, against pack consumption, `packs`, and estimate a simple linear regression model.
+105	s	Remember from Chapter (nrf) that, due to the log-log specification, in the population regression the coefficient on the logarithm of price is interpreted as the price elasticity of consumption.
+106	s	The estimated coefficient suggests that a $1\%$ increase in cigarette prices reduces cigarette consumption by about $1.2\%$, on average.
+107	s	Have we estimated a demand curve?
+108	s	The answer is no: this is a classic example of simultaneous causality, see Key Concept 9.6.
+109	s	The observations are market equilibrium which are determined by both changes in supply and changes in demand.
+110	s	Therefore the price is correlated with the error term and the OLS estimator is biased.
+111	s	We can neither estimate a demand nor a supply curve consistently using this approach.
+112	s	We will return to this issue in Chapter (ivr) which treats instrumental variables regression, an approach that allows consistent estimation when there is simultaneous causality.
+113	s	There are two central threats to computation of consistent OLS standard errors:
+114	s	Heteroskedasticity: implications of heteroskedasticiy have been discussed in Chapter (htaciitslrm).
+115	s	Heteroskedasticity-robust standard errors as computed by the function `vcovHC()` from the package `sandwich` produce valid standard errors under heteroskedasticity.
+116	s	Serial correlation: if the population regression error is correlated across observations, we have serial correlation.
+117	s	This often happens in applications where repeated observations are used, e.g., in panel data studies.
+118	s	As for heteroskedasticity, `vcovHC()` can be used to obtain valid standard errors when there is serial correlation.
+119	s	Inconsistent standard errors will produce invalid hypothesis tests and wrong confidence intervals.
+120	s	For example, when testing the null that some model coefficient is zero, we cannot trust the outcome anymore because the test may fail to have a size of $5\%$ due to the wrongly computed standard error.
+121	s	Key Concept 9.7 summarizes all threats to internal validity discussed above.
+122	s	Recall the regression of test scores on the student-teacher ratio ( $STR$) performed in Chapter (lrwor):
+123	s	The estimated regression function was
+124	s	$$ \widehat{TestScore} = 698.9 - 2.28 \times STR.$$
+125	s	The book discusses the example of a parent moving to a metropolitan area who plans to choose where to live based on the quality of local schools: a school district's average test score is an adequate measure for the quality.
+126	s	However, the parent has information on the student-teacher ratio only such that test scores need to be predicted.
+127	s	Although we have established that there is omitted variable bias in this model due to omission of variables like student learning opportunities outside school, the share of English learners and so on, `linear_model` may in fact be useful for the parent:
+128	s	The parent need not care if the coefficient on $STR$ has causal interpretation, she wants $STR$ to explain as much variation in test scores as possible.
+129	s	Therefore, despite the fact that `linear_model` cannot be used to estimate the causal effect of a change in $STR$ on test scores, it can be considered a reliable predictor of test scores in general.
+130	s	Thus, the threats to internal validity as summarized in Key Concept 9.7 are negligible for the parent.
+131	s	This is, as instanced in the book, different for a superintendent who has been tasked to take measures that increase test scores: she requires a more reliable model that does not suffer from the threats listed in Key Concept 9.7.
+132	s	Consult Chapter 9.3 of the book (Stock and Watson) for the corresponding discussion.
+133	s	This section discusses internal and external validity of the results gained from analyzing the California test score data using multiple regression models.
+134	s	External validity of the California test score analysis means that its results can be generalized.
+135	s	Whether this is possible depends on the population and the setting.
+136	s	Following the book we conduct the same analysis using data for fourth graders in $220$ public school districts in Massachusetts in 1998.
+137	s	Like `CASchools`, the data set `MASchools` is part of the `AER` package [@R-AER].
+138	s	Use the help function (`?MASchools`) to get information on the definitions of all the variables contained.
+139	s	We start by loading the data set and proceed by computing some summary statistics.
+140	s	It is fairly easy to replicate key components of Table 9.1 of the book using `R`.
+141	s	To be consistent with variable names used in the `CASchools` data set, we do some formatting beforehand.
+142	s	The summary statistics reveal that the average test score is higher for school districts in Massachusetts.
+143	s	The test used in Massachusetts is somewhat different from the one used in California (the Massachusetts test score also includes results for the school subject "Science"), therefore a direct comparison of test scores is not appropriate.
+144	s	We also see that, on average, classes are smaller in Massachusetts than in California and that the average district income, average percentage of English learners as well as the average share of students receiving subsidized lunch differ considerably from the averages computed for California.
+145	s	There are also notable differences in the observed dispersion of the variables.
+146	s	Following the book we examine the relationship between district income and test scores in Massachusetts as we have done before in Chapter (nrf) for the California data and reproduce Figure 9.2 of the book.
+147	s	The plot indicates that the cubic specification fits the data best.
+148	s	Interestingly, this is different from the `CASchools` data where the pattern of nonlinearity is better described by the linear-log specification.
+149	s	We continue by estimating most of the model specifications used for analysis of the `CASchools` data set in Chapter (nrf) and use `stargazer()` [@R-stargazer] to generate a tabular representation of the regression results.
+150	s	Next we reproduce the $F$ -statistics and $p$ -values for testing exclusion of groups of variables.
+151	s	We see that, in terms of $\bar{R}^2$, specification (3) which uses a cubic to model the relationship between district income and test scores indeed performs better than the linear-log specification (2).
+152	s	Using different $F$ -tests on models (4) and (5), we cannot reject the hypothesis that there is no nonlinear relationship between student teacher ratio and test score and also that the share of English learners has an influence on the relationship of interest.
+153	s	Furthermore, regression (6) shows that the percentage of English learners can be omitted as a regressor.
+154	s	Because of the model specifications made in (4) to (6) do not lead to substantially different results than those of regression (3), we choose model (3) as the most suitable specification.
+155	s	In comparison to the California data, we observe the following results:
+156	s	Controlling for the students' background characteristics in model specification (2) reduces the coefficient of interest (student-teacher ratio) by roughly $60\%$.
+157	s	The estimated coefficients are close to each other.
+158	s	The coefficient on student-teacher ratio is always significantly different from zero at the level of $1\%$ for both data sets.
+159	s	This holds for all considered model specifications in both studies.
+160	s	In both studies, the share of English learners in a school district is of little importance for the estimated impact of a change in the student-teacher ratio on test score.
+161	s	The biggest difference is that, in contrast to the California results, we do not find evidence of a nonlinear relationship between test scores and the student teacher ratio for the Massachusetts data since the corresponding $F$ -tests for model (4) do not reject.
+162	s	As pointed out in the book, the test scores for California and Massachusetts have different units because the underlying tests are different.
+163	s	Thus the estimated coefficients on the student-teacher ratio in both regressions cannot be compared before standardizing test scores to the same units as $$\frac{Testscore - \overline{TestScore}}{\sigma_{TestScore}}$$ for all observations in both data sets and running the regressions of interest using the standardized data again.
+164	s	One can show that the coefficient on student-teacher ratio in the regression using standardized test scores is the coefficient of the original regression divided by the standard deviation of test scores.
+165	s	For model (3) of the Massachusetts data, the estimated coefficient on the student-teacher ratio is $-0.64$.
+166	s	A reduction of the student-teacher ratio by two students is predicted to increase test scores by $-2 \cdot (-0.64) = 1.28$ points.
+167	s	Thus we can compute the effect of a reduction of student-teacher ratio by two students on the standardized test scores as follows:
+168	s	For Massachusetts, the predicted increase of test scores due to a reduction of the student-teacher ratio by two students is $0.085$ standard deviations of the distribution of the observed distribution of test scores.
+169	s	Using the linear specification (2) for California, the estimated coefficient on the student-teacher ratio is $-0.73$ so the predicted increase of test scores induced by a reduction of the student-teacher ratio by two students is $-0.73 \cdot (-2) = 1.46$.
+170	s	We use `R` to compute the predicted change in standard deviation units:
+171	s	This shows that the the predicted increase of test scores due to a reduction of the student-teacher ratio by two students is $0.077$ standard deviation of the observed distribution of test scores for the California data.
+172	s	In terms of standardized test scores, the predicted change is essentially the same for school districts in California and Massachusetts.
+173	s	Altogether, the results support external validity of the inferences made using data on Californian elementary school districts --- at least for Massachusetts.
+174	s	External validity of the study does not ensure their internal validity.
+175	s	Although the chosen model specification improves upon a simple linear regression model, internal validity may still be violated due to some of the threats listed in Key Concept 9.7.
+176	s	These threats are:
+177	s	- omitted variable bias
+178	s	- misspecification of functional form
+179	s	- errors in variables
+180	s	- sample selection issues
+181	s	- simultaneous causality
+182	s	- heteroskedasticity
+183	s	- correlation of errors across observations
+184	s	Consult the book for an in-depth discussion of these threats in view of both test score studies.
+185	s	We have found that there is a small but statistically significant effect of the student-teacher ratio on test scores.
+186	s	However, it remains unclear if we have indeed estimated the causal effect of interest since --- despite that our approach including control variables, taking into account nonlinearities in the population regression function and statistical inference using robust standard errors --- the results might still be biased for example if there are omitted factors which we have not considered.
+187	s	Thus internal validity of the study remains questionable.
+188	s	As we have concluded from comparison with the analysis of the Massachusetts data set, this result may be externally valid.
+189	s	The following chapters address techniques that can be remedies to all the threats to internal validity listed in Key Concept 9.7 if multiple regression alone is insufficient.
+190	s	This includes regression using panel data and approaches that employ instrumental variables.

@@ -1,0 +1,47 @@
+1 g
+2 g
+3 e 68
+4 c 78
+5 g
+6 c 79
+7 c 78
+8 c 77
+9 c 77
+10 c 80
+11 g
+12 c 80
+13 c 81
+14 c 81
+15 c 82
+16 c 85
+17 c 85 84
+18 c 83 < 71
+19 c 83 | The residuals stand in for the errors themselves, not for standard errors.
+20 g
+21 c 85
+22 c 84
+23 c 85
+24 c 86
+25 c 86
+26 g
+27 c 87
+28 g
+29 c 88
+30 c 88 | Regress the squared residuals, not the residuals: OLS residuals are never related to the regressors.
+31 c 88 < 54
+32 g
+33 c 89
+34 c 89 | The full White test also has the squares of the regressors, and the squared residual is on the left.
+35 c 89 < 54
+36 x 88 89 | White's catches more patterns. Breusch-Pagan uses fewer terms, so it is sharper when the simple pattern is right.
+37 c 279
+38 c 90
+39 g
+40 c 76 74
+41 c 76
+42 c 279
+43 g
+44 c 279 < 10
+45 e 279
+46 e 279
+47 g

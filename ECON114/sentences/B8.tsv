@@ -1,0 +1,287 @@
+1	s	Until now we assumed the regression function to be linear, i.e., we have treated the slope parameter of the regression function as a constant.
+2	s	This implies that the effect on $Y$ of a one unit change in $X$ does not depend on the level of $X$.
+3	s	If, however, the effect of a change in $X$ on $Y$ does depend on the value of $X$, we should use a nonlinear regression function.
+4	s	Just like for the previous chapter, the packages `AER` [@R-AER] and `stargazer` [@R-stargazer] are required for reproduction of the code presented in this chapter.
+5	s	Check whether the code chunk below executes without any error messages.
+6	s	Let us have a look at an example where using a nonlinear regression function is better suited for estimating the population relationship between the regressor, $X$, and the regressand, $Y$: the relationship between the income of schooling districts and their test scores.
+7	s	We start our analysis by computing the correlation between both variables.
+8	s	Here, income and test scores are positively related: school districts with above average income tend to achieve above average test scores.
+9	s	Does a linear regression function model the data adequately?
+10	s	Let us plot the data and add a linear regression line.
+11	s	As pointed out in the book, the linear regression line seems to overestimate the true relationship when income is very high or very low and underestimates it for the middle income group.
+12	s	Fortunately, OLS does not only handle linear functions of the regressors.
+13	s	We can, for example, model test scores as a function of income and the square of income.
+14	s	The corresponding regression model is
+15	s	$$TestScore_i = \beta_0 + \beta_1 \times income_i + \beta_2 \times income_i^2 + u_i,$$ called a quadratic regression model.
+16	s	That is, $income^2$ is treated as an additional explanatory variable.
+17	s	Hence, the quadratic model is a special case of a multivariate regression model.
+18	s	When fitting the model with `lm()` we have to use the `^` operator in conjunction with the function `I()` to add the quadratic term as an additional regressor to the argument `formula`.
+19	s	This is because the regression formula we pass to `formula` is converted to an object of the class `formula`.
+20	s	For objects of this class, the operators `+`, `-`, `*` and `^` have a nonarithmetic interpretation. `I()` ensures that they are used as arithmetical operators, see `?I`,
+21	s	The output tells us that the estimated regression function is
+22	s	$$\widehat{TestScore}_i = \underset{(2.90)}{607.3} + \underset{(0.27)}{3.85} \times income_i - \underset{(0.0048)}{0.0423} \times income_i^2.$$
+23	s	This model allows us to test the hypothesis that the relationship between test scores and district income is linear against the alternative that it is quadratic.
+24	s	This corresponds to testing
+25	s	$$H_0: \beta_2 = 0 \ \ \text{vs.} \ \ H_1: \beta_2\neq0,$$
+26	s	since $\beta_2=0$ corresponds to a simple linear equation and $\beta_2\neq0$ implies a quadratic relationship.
+27	s	We find that $t=(\hat\beta_2 - 0)/SE(\hat\beta_2) = -0.0423/0.0048 = -8.81$ so the null is rejected at any common level of significance and we conclude that the relationship is nonlinear.
+28	s	This is consistent with the impression gained from the plot.
+29	s	We now draw the same scatter plot as for the linear model and add the regression line for the quadratic model.
+30	s	Because `abline()` can only draw straight lines, it cannot be used here. `lines()` is a function which allows to draw nonstraight lines, see `?lines`.
+31	s	The most basic call of `lines()` is `lines(x_values, y_values)` where `x_values` and `y_values` are vectors of the same length that provide coordinates of the points to be sequentially connected by a line.
+32	s	This makes it necessary to sort the coordinate pairs according to the X-values.
+33	s	Here we use the function `order()` to sort the fitted values of `score` according to the observations of `income`.
+34	s	We see that the quadratic function does fit the data much better than the linear function.
+35	s	The approach used to obtain a quadratic model can be generalized to polynomial models of arbitrary degree $r$, $$Y_i = \beta_0 + \beta_1 X_i + \beta_2 X_i^2 + \cdots + \beta_r X_i^r + u_i.$$
+36	s	A cubic model for instance can be estimated in the same way as the quadratic model; we just have to use a polynomial of degree $r=3$ in `income`.
+37	s	This is conveniently done using the function `poly()`.
+38	s	`poly()` generates orthogonal polynomials which are orthogonal to the constant by default.
+39	s	Here, we set `raw = TRUE` such that raw polynomials are evaluated, see `?poly`.
+40	s	In practice the question will arise which polynomial order should be chosen.
+41	s	First, similarly as for $r=2$, we can test the null hypothesis that the true relation is linear against the alternative hypothesis that the relationship is a polynomial of degree $r$:
+42	s	$$ H_0: \beta_2=0, \ \beta_3=0,\dots,\beta_r=0 \ \ \ \text{vs.} \ \ \ H_1: \text{at least one} \ \beta_j\neq0, \ j=2,\dots,r. $$
+43	s	This is a joint null hypothesis with $r-1$ restrictions so it can be tested using the $F$ -test presented in Chapter (htaciimr). `linearHypothesis()` can be used to conduct such tests.
+44	s	For example, we may test the null of a linear model against the alternative of a polynomial of a maximal degree $r=3$ as follows.
+45	s	We provide a hypothesis matrix as the argument `hypothesis.matrix`.
+46	s	This is useful when the coefficients have long names, as is the case here due to using `poly()`, or when the restrictions include multiple coefficients.
+47	s	How the hypothesis matrix $\mathbf{R}$ is interpreted by `linearHypothesis()` is best seen using matrix algebra:
+48	s	For the two linear constraints above, we have \begin{align*} \mathbf{R}\boldsymbol{\beta} =& \mathbf{s} \\ \\ \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} \beta_0 \\ \beta_1 \\ \beta_2 \\ \beta_3 \\ \end{pmatrix} =& \begin{pmatrix} 0 \\ 0 \end{pmatrix} => \begin{pmatrix} \beta_2 \\ \beta_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}. \end{align*} `linearHypothesis()` uses the zero vector for $\mathbf{s}$ by default, see `?linearHypothesis`.
+49	s	The $p$ -value for the test is very small so that we reject the null hypothesis.
+50	s	However, this does not tell us which $r$ to choose.
+51	s	In practice, one approach to determine the degree of the polynomial is to use sequential testing:
+52	s	Estimate a polynomial model for some maximum value $r$.
+53	s	Use a $t$ -test to test $\beta_r = 0$.
+54	s	Rejection of the null means that $X^r$ belongs in the regression equation.
+55	s	Acceptance of the null in step 2 means that $X^r$ can be eliminated from the model.
+56	s	Continue by repeating step 1 with order $r-1$ and test whether $\beta_{r-1}=0$.
+57	s	If the test rejects, use a polynomial model of order $r-1$.
+58	s	If the test from step 3 rejects, continue with the procedure until the coefficient on the highest power is statistically significant.
+59	s	There is no unambiguous guideline on how to choose $r$ in step one.
+60	s	However, as pointed out in @stock2015, economic data is often smooth such that it is appropriate to choose small orders like $2$, $3$, or $4$.
+61	s	We will demonstrate how to apply sequential testing by the example of the cubic model.
+62	s	The estimated cubic model stored in `cubic_model` is
+63	s	$$ \widehat{TestScore}_i = \underset{(5.83)}{600.1} + \underset{(0.86)}{5.02} \times income -\underset{(0.037)}{0.096} \times income^2 - \underset{(0.00047)}{0.00069} \times income^3. $$
+64	s	The $t$ -statistic on $income^3$ is $1.45$ so the null that the relationship is quadratic cannot be rejected, even at the $10\%$ level.
+65	s	This is contrary to the result presented in the book which reports robust standard errors throughout, so we will also use robust variance-covariance estimation to reproduce these results.
+66	s	The reported standard errors have changed.
+67	s	Furthermore, the coefficient for `income^3` is now significant at the $5\%$ level.
+68	s	This means we reject the hypothesis that the regression function is quadratic against the alternative that it is cubic.
+69	s	Furthermore, we can also test if the coefficients for `income^2` and `income^3` are jointly significant using a robust version of the $F$ -test.
+70	s	With a $p$ -value of $8.945e-13$, i.e., much less than $0.05$, the null hypothesis of linearity is rejected in favor of the alternative that the relationship is quadratic or cubic.
+71	s	The coefficients in the polynomial regressions do not have a simple interpretation. Why?
+72	s	Think of a quadratic model: it is not helpful to think of the coefficient on $X$ as the expected change in $Y$ associated with a change in $X$ holding the other regressors constant because $X^2$ changes as $X$ varies.
+73	s	This is also the case for other deviations from linearity, for example in models where regressors and/or the dependent variable are log-transformed.
+74	s	A way to approach this is to calculate the estimated effect on $Y$ associated with a change in $X$ for one or more values of $X$.
+75	s	This idea is summarized in Key Concept 8.1.
+76	s	For example, we may ask the following: what is the predicted change in test scores associated with a one unit change (i.e., $\$ 1000$) in income, based on the estimated quadratic regression function
+77	s	$$\widehat{TestScore} = 607.3 + 3.85 \times income - 0.0423 \times income^2\ ?$$
+78	s	Because the regression function is quadratic, this effect depends on the initial district income.
+79	s	We therefore consider two cases:
+80	s	An increase in district income form $10$ to $11$ (from $\$ 10000 $ per capita to $ \ $11000$).
+81	s	An increase in district income from $40$ to $41$ (that is from $\$ 40000 $ to $ \ $41000$).
+82	s	In order to obtain the $\Delta \widehat{Y}$ associated with a change in income form $10$ to $11$, we use the following formula:
+83	s	$$\Delta \widehat{Y} = \left(\hat{\beta}_0 + \hat{\beta}_1 \times 11 + \hat{\beta}_2 \times 11^2\right) - \left(\hat{\beta}_0 + \hat{\beta}_1 \times 10 + \hat{\beta}_2 \times 10^2\right). $$ To compute $\widehat{Y}$ using `R` we may use `predict()`.
+84	s	Analogously we can compute the effect of a change in district income from $40$ to $41$:
+85	s	So for the quadratic model, the expected change in $TestScore$ induced by an increase in $income$ from $10$ to $11$ is about $2.96$ points but an increase in $income$ from $40$ to $41$ increases the predicted score by only $0.42$.
+86	s	Hence, the slope of the estimated quadratic regression function is steeper at low levels of income than at higher levels.
+87	s	Another way to specify a nonlinear regression function is to use the natural logarithm of $Y$ and/or $X$.
+88	s	Logarithms convert changes in variables into percentage changes.
+89	s	This is convenient as many relationships are naturally expressed in terms of percentages.
+90	s	There are three different cases in which logarithms might be used.
+91	s	Transform $X$ to its logarithm, but not $Y$.
+92	s	Analogously we can transform $Y$ to its logarithm but leave $X$ at level.
+93	s	Both $Y$ and $X$ are transformed to their logarithms.
+94	s	The interpretation of the regression coefficients is different in each case.
+95	s	The regression model then is $$Y_i = \beta_0 + \beta_1 \times \ln(X_i) + u_i \text{, } i=1,...,n. $$ Similar as for polynomial regressions, we do not have to create a new variable before using `lm()`.
+96	s	We can simply adjust the `formula` argument of `lm()` to tell `R` that the log-transformation of a variable should be used.
+97	s	Hence, the estimated regression function is
+98	s	$$\widehat{TestScore} = 557.8 + 36.42 \times \ln(income).$$
+99	s	Let us draw a plot of this function.
+100	s	We can interpret $\hat{\beta}_1$ as follows: a $1\%$ increase in income is associated with an increase in test scores of $0.01 \times 36.42 = 0.36$ points.
+101	s	In order to get the estimated effect of a one unit change in income (that is, a change in the original units, thousands of dollars) on test scores, the method presented in Key Concept 8.1 can be used.
+102	s	By setting `nrow = 2` and `byrow = TRUE` in `matrix()`, we ensure that `Y_hat_matrix` is a $2\times2$ matrix filled row-wise with the entries of `Y_hat`.
+103	s	The estimated model states that for an income increase from $\$ 10000 $ to $ \ $11000$, test scores increase by an expected amount of $3.47$ points.
+104	s	When income increases from $\$ 40000 $ to $ \ $41000$, the expected increase in test scores is only about $0.90$ points.
+105	s	There are cases where it is useful to regress $\ln(Y)$.
+106	s	The corresponding regression model then is
+107	s	$$ \ln(Y_i) = \beta_0 + \beta_1 \times X_i + u_i, \ \ i=1,...,n. $$
+108	s	The estimated regression function is $$\widehat{\ln(TestScore)} = 6.439 + 0.00284 \times income.$$ An increase in district income by $\$ 1000 $ is expected to increase test scores by $ 100\times 0.00284 \% = 0.284\%$.
+109	s	When the dependent variable in logarithm, one cannot simply use $e^{\log(\cdot)}$ to transform predictions back to the original scale, see page of the book.
+110	s	The log-log regression model is $$\ln(Y_i) = \beta_0 + \beta_1 \times \ln(X_i) + u_i, \ \ i=1,...,n.$$
+111	s	The estimated regression function hence is $$\widehat{\ln(TestScore)} = 6.336 + 0.0554 \times \ln(income).$$ In a log-log model, a $1\%$ change in $X$ is associated with an estimated $\hat\beta_1 \%$ change in $Y$.
+112	s	We now reproduce Figure 8.5 of the book.
+113	s	Key Concept 8.2 summarizes the three logarithmic regression models.
+114	s	Of course we can also estimate a polylog model like
+115	s	$$ TestScore_i = \beta_0 + \beta_1 \times \ln(income_i) + \beta_2 \times \ln(income_i)^2 + \beta_3 \times \ln(income_i)^3 + u_i, $$
+116	s	which models the dependent variable $TestScore$ by a third-degree polynomial of the log-transformed regressor $income$.
+117	s	Comparing by $\bar{R}^2$ we find that, leaving out the log-linear model, all models have a similar adjusted fit.
+118	s	In the class of polynomial models, the cubic specification has the highest $\bar{R}^2$ whereas the linear-log specification is the best of the log-models.
+119	s	Let us now compare the cubic and the linear-log model by plotting the corresponding estimated regression functions.
+120	s	Both regression lines look nearly identical.
+121	s	Altogether the linear-log model may be preferable since it is more parsimonious in terms of regressors: it does not include higher-degree polynomials.
+122	s	There are research questions where it is interesting to learn how the effect on $Y$ of a change in an independent variable depends on the value of another independent variable.
+123	s	For example, we may ask if districts with many English learners benefit differentially from a decrease in class sizes to those with few English learning students.
+124	s	To assess this using a multiple regression model, we include an interaction term.
+125	s	We consider three cases:
+126	s	Interactions between two binary variables.
+127	s	Interactions between a binary and a continuous variable.
+128	s	Interactions between two continuous variables.
+129	s	The following subsections discuss these cases briefly and demonstrate how to perform such regressions in `R`.
+130	s	Take two binary variables $D_1$ and $D_2$ and the population regression model
+131	s	$$ Y_i = \beta_0 + \beta_1 \times D_{1i} + \beta_2 \times D_{2i} + u_i. $$
+132	s	Now assume that
+133	s	\begin{align*} Y_i=& \, \ln(Earnings_i),\\ D_{1i} =& \, \begin{cases} 1 & \text{if $i^{th}$ person has a college degree,} \\ 0 & \text{else}. \end{cases} \\ D_{2i} =& \, \begin{cases} 1 & \text{if $i^{th}$ person is female,} \\ 0 & \text{if $i^{th}$ person is male}. \end{cases} \end{align*}
+134	s	We know that $\beta_1$ measures the average difference in $\ln(Earnings)$ between individuals with and without a college degree and $\beta_2$ is the gender differential in $\ln(Earnings)$, ceteris paribus.
+135	s	This model does not allow us to determine if there is a gender specific effect of having a college degree and, if so, how strong this effect is.
+136	s	It is easy to come up with a model specification that allows to investigate this:
+137	s	$$ Y_i = \beta_0 + \beta_1 \times D_{1i} + \beta_2 \times D_{2i} + \beta_3 \times (D_{1i} \times D_{2i}) + u_i, $$
+138	s	$(D_{1i} \times D_{2i})$ is called an interaction term and $\beta_3$ measures the difference in the effect of having a college degree for women versus men.
+139	s	Following Key Concept 8.3 we have
+140	s	\begin{align*} E(Y_i\vert D_{1i}=0, D_{2i} = d_2) =& \, \beta_0 + \beta_1 \times 0 + \beta_2 \times d_2 + \beta_3 \times (0 \times d_2) \\ =& \, \beta_0 + \beta_2 \times d_2. \end{align*}
+141	s	If $D_{1i}$ switches from $0$ to $1$ we obtain
+142	s	\begin{align*} E(Y_i\vert D_{1i}=1, D_{2i} = d_2) =& \, \beta_0 + \beta_1 \times 1 + \beta_2 \times d_2 + \beta_3 \times (1 \times d_2) \\ =& \, \beta_0 + \beta_1 + \beta_2 \times d_2 + \beta_3 \times d_2. \end{align*}
+143	s	Hence, the overall effect is
+144	s	$$ E(Y_i\vert D_{1i}=1, D_{2i} = d_2) - E(Y_i\vert D_{1i}=0, D_{2i} = d_2) = \beta_1 + \beta_3 \times d_2, $$ so the effect is a difference of expected values.
+145	s	Now let
+146	s	\begin{align*} HiSTR =& \, \begin{cases} 1, & \text{if $STR \geq 20$} \\ 0, & \text{else}, \end{cases} \\ \\ HiEL =& \, \begin{cases} 1, & \text{if $PctEL \geq 10$} \\ 0, & \text{else}. \end{cases} \end{align*}
+147	s	We may use `R` to construct the variables above as follows.
+148	s	We proceed by estimating the model
+149	s	\begin{align} TestScore = \beta_0 + \beta_1 \times HiSTR + \beta_2 \times HiEL + \beta_3 \times (HiSTR \times HiEL) + u_i. (\#eq:im) \end{align}
+150	s	There are several ways to add the interaction term to the `formula` argument when using `lm()` but the most intuitive way is to use `HiEL * HiSTR`.^[Appending `HiEL * HiSTR` to the formula will add `HiEL`, `HiSTR` and their interaction as regressors while `HiEL:HiSTR` only adds the interaction term.]
+151	s	The estimated regression model is $$\widehat{TestScore} = \underset{(1.39)}{664.1} - \underset{(1.93)}{1.9} \times HiSTR - \underset{(2.33)}{18.3} \times HiEL - \underset{(3.12)}{3.3} \times (HiSTR \times HiEL),$$ and it predicts that the effect of moving from a school district with a low student-teacher ratio to a district with a high student-teacher ratio, depending on high or low percentage of english learners is $-1.9-3.3\times HiEL$.
+152	s	So for districts with a low share of english learners ( $HiEL = 0$), the estimated effect is a decrease of $1.9$ points in test scores while for districts with a large fraction of English learners ( $HiEL = 1$), the predicted decrease in test scores amounts to $1.9 + 3.3 = 5.2$ points.
+153	s	We can also use the model to estimate the mean test score for each possible combination of the included binary variables.
+154	s	We now verify that these predictions are differences in the coefficient estimates presented in equation (eq:im):
+155	s	\begin{align*} \widehat{TestScore} = \hat\beta_0 = 664.1 \quad &\Leftrightarrow \quad HiSTR = 0, \, HIEL = 0.\\ \widehat{TestScore} = \hat\beta_0 + \hat\beta_2 = 664.1 - 18.3 = 645.8 \quad &\Leftrightarrow \quad HiSTR = 0, \, HIEL = 1.\\ \widehat{TestScore} = \hat\beta_0 + \hat\beta_1 = 664.1 - 1.9 = 662.2 \quad &\Leftrightarrow \quad HiSTR = 1, \, HIEL = 0.\\ \widehat{TestScore} = \hat\beta_0 + \hat\beta_1 + \hat\beta_2 + \hat\beta_3 = 664.1 - 1.9 - 18.3 - 3.3 = 640.6 \quad &\Leftrightarrow \quad HiSTR = 1, \, HIEL = 1. \end{align*}
+156	s	Now let $X_i$ denote the years of working experience of person $i$, which is a continuous variable.
+157	s	We have \begin{align*} Y_i =& \, \ln(Earnings_i), \\ \\ X_i =& \, \text{working experience of person }i, \\ \\ D_i =& \, \begin{cases} 1, & \text{if $i^{th}$ person has a college degree} \\ 0, & \text{else}. \end{cases} \end{align*}
+158	s	The baseline model thus is
+159	s	$$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 D_i + u_i, $$
+160	s	a multiple regression model that allows us to estimate the average benefit of having a college degree holding working experience constant as well as the average effect on earnings of a change in working experience holding college degree constant.
+161	s	By adding the interaction term $X_i \times D_i$ we allow the effect of an additional year of work experience to differ between individuals with and without college degree,
+162	s	$$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 D_i + \beta_3 (X_i \times D_i) + u_i. $$
+163	s	Here, $\beta_3$ is the expected difference in the effect of an additional year of work experience for college graduates versus non-graduates.
+164	s	Another possible specification is
+165	s	$$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 (X_i \times D_i) + u_i. $$
+166	s	This model states that the expected impact of an additional year of work experience on earnings differs for college graduates and non-graduates but that graduating on its own does not increase earnings.
+167	s	All three regression functions can be visualized by straight lines.
+168	s	Key Concept 8.4 summarizes the differences.
+169	s	The following code chunk demonstrates how to replicate the results shown in Figure 8.8 of the book using artificial data.
+170	s	Using a model specification like the second one discussed in Key Concept 8.3 (different slope, different intercept) we may answer the question whether the effect on test scores of decreasing the student-teacher ratio depends on whether there are many or few English learners.
+171	s	We estimate the regression model
+172	s	$$ \widehat{TestScore_i} = \beta_0 + \beta_1 \times size_i + \beta_2 \times HiEL_i + \beta_2 (size_i \times HiEL_i) + u_i. $$
+173	s	The estimated regression model is $$ \widehat{TestScore} = \underset{(11.87)}{682.2} - \underset{(0.59)}{0.97} \times size + \underset{(19.51)}{5.6} \times HiEL - \underset{(0.97)}{1.28} \times (size \times HiEL). $$ The estimated regression line for districts with a low fraction of English learners ( $HiEL_i=0$) is $$ \widehat{TestScore} = 682.2 - 0.97\times size_i. $$
+174	s	For districts with a high fraction of English learners we have
+175	s	\begin{align*} \widehat{TestScore} =& \, 682.2 + 5.6 - 0.97\times size_i - 1.28 \times size_i \\ =& \, 687.8 - 2.25 \times size_i. \end{align*}
+176	s	The predicted increase in test scores following a reduction of the student-teacher ratio by $1$ unit is about $0.97$ points in districts where the fraction of English learners is low but $2.25$ in districts with a high share of English learners.
+177	s	From the coefficient on the interaction term $size \times HiEL$ we see that the difference between both effects is $1.28$ points.
+178	s	The next code chunk draws both lines belonging to the model.
+179	s	In order to make observations with $HiEL = 0$ distinguishable from those with $HiEL = 1$, we use different colors.
+180	s	Consider a regression model with $Y$ the log earnings and two continuous regressors $X_1$, the years of work experience, and $X_2$, the years of schooling.
+181	s	We want to estimate the effect on wages of an additional year of work experience depending on a given level of schooling.
+182	s	This effect can be assessed by including the interaction term $(X_{1i} \times X_{2i})$ in the model:
+183	s	$$ \Delta Y_i = \beta_0 + \beta_1 \times X_{1i} + \beta_2 \times X_{2i} + \beta_3 \times (X_{1i} \times X_{2i}) + u_i. $$
+184	s	Following Key Concept 8.1, we find that the effect on $Y$ for a change on $X_1$ given $X_2$ is $$ \frac{\Delta Y}{\Delta X_1} = \beta_1 + \beta_3 X_2. $$
+185	s	In the earnings example, a positive $\beta_3$ implies that the effect on log earnings of an additional year of work experience grows linearly with years of schooling.
+186	s	In reverse, we have $$ \frac{\Delta Y}{\Delta X_2} = \beta_2 + \beta_3 X_1 $$ as the effect on log earnings of an additional year of schooling holding work experience constant.
+187	s	Altogether we find that $\beta_3$ measures the effect of a unit increase in $X_1$ and $X_2$ beyond the effects of increasing $X_1$ alone and $X_2$ alone by one unit.
+188	s	The overall change in $Y$ is thus
+189	s	\begin{align} Y_i = (\beta_1 + \beta_3 X_2) \Delta X_1 + (\beta_2 + \beta_3 X_1) \Delta X_2 + \beta_3\Delta X_1 \Delta X_2. (\#eq:generalinteraction) \end{align}
+190	s	Key Concept 8.5 summarizes interactions between two regressors in multiple regression.
+191	s	We now examine the interaction between the continuous variables student-teacher ratio and the percentage of English learners.
+192	s	The estimated model equation is $$ \widehat{TestScore} = \underset{(11.76)}{686.3} - \underset{(0.59)}{1.12} \times STR - \underset{(0.37)}{0.67} \times PctEL + \underset{(0.02)}{0.0012} \times (STR\times PctEL). $$
+193	s	For the interpretation, let us consider the quartiles of $PctEL$.
+194	s	According to (eq:generalinteraction), if $PctEL$ is at its median value of $8.78$, the slope of the regression function relating test scores and the student teacher ratio is predicted to be $-1.12 + 0.0012 \times 8.78 = -1.11$.
+195	s	This means that increasing the student-teacher ratio by one unit is expected to deteriorate test scores by $1.11$ points.
+196	s	For the $75\%$ quantile, the estimated change on $TestScore$ of a one-unit increase in $STR$ is estimated by $-1.12 + 0.0012 \times 23.0 = -1.09$ so the slope is somewhat lower.
+197	s	The interpretation is that for a school district with a share of $23\%$ English learners, a reduction of the student-teacher ratio by one unit is expected to increase test scores by only $1.09$ points.
+198	s	However, the output of `coeftest()` indicates that the difference of the effect for the median and the $75\%$ quantile is not statistically significant.
+199	s	$H_0: \beta_3 = 0$ cannot be rejected at the $5\%$ level of significance (the $p$ -value is $0.95$).
+200	s	In this section we replicate the empirical example \textit{The Demand for Economic Journals} presented on pages 336 - 337 of the book.
+201	s	The central question is: how elastic is the demand by libraries for economic journals?
+202	s	The idea here is to analyze the relationship between the number of subscriptions to a journal at U.S. libraries and the journal's subscription price.
+203	s	The study uses the data set `Journals` which is provided with the `AER` package and contains observations for $180$ economic journals for the year 2000.
+204	s	You can use the help function (`?Journals`) to get more information on the data after loading the package.
+205	s	We measure the price as "price per citation" and compute journal age and the number of characters manually.
+206	s	For consistency with the book we also rename the variables.
+207	s	The range of "price per citation" is quite large:
+208	s	The lowest price observed is a mere $0.5$ ¢ per citation while the highest price is more than $20$ ¢ per citation.
+209	s	We now estimate four different model specifications.
+210	s	All models are log-log models.
+211	s	This is useful because it allows us to directly interpret the coefficients as elasticities, see Key Concept 8.2.
+212	s	$(I)$ is a linear model.
+213	s	To alleviate a possible omitted variable bias, $(II)$ augments $(I)$ by the covariates $\ln(Age)$ and $\ln(Characters)$.
+214	s	The largest model $(III)$ attempts to capture nonlinearities in the relationship of $\ln(Subscriptions)$ and $\ln(PricePerCitation)$ using a cubic regression function of $\ln(PricePerCitation)$ and also adds the interaction term $(PricePerCitation \times Age)$ while specification $(IV)$ does not include the cubic term.
+215	s	\begin{align*} (I)\quad \ln(Subscriptions_i) =& \, \beta_0 + \beta_1 \ln(PricePerCitation_i) + u_i.\\ \\ (II)\quad \ln(Subscriptions_i) =& \, \beta_0 + \beta_1 \ln(PricePerCitation_i) + \beta_4 \ln(Age_i) + \beta_6 \ln(Characters_i) + u_i.\\ \\ (III)\quad \ln(Subscriptions_i) =& \, \beta_0 + \beta_1 \ln(PricePerCitation_i) + \beta_2 \ln(PricePerCitation_i)^2 \\ +& \, \beta_3 \ln(PricePerCitation_i)^3 + \beta_4 \ln(Age_i)\\ +& \, \beta_5 [\ln(Age_i) \times \ln(PricePerCitation_i)] + \beta_6 \ln(Characters_i) + u_i. \\ \\ (IV)\quad \ln(Subscriptions_i) =& \, \beta_0 + \beta_1 \ln(PricePerCitation_i) + \beta_4 \ln(Age_i)\\ +& \, \beta_5 [\ln(Age_i) \times \ln(PricePerCitation_i)] + \beta_6 \ln(Characters_i) + u_i. \end{align*}
+216	s	Using `summary()`, we obtain the following estimated models:
+217	s	\begin{align*} (I)\quad \widehat{\ln(Subscriptions_i)} =& \, 4.77 - 0.53 \ln(PricePerCitation_i) \\ \\ (II)\quad \widehat{\ln(Subscriptions_i)} =& \, 3.21 - 0.41 \ln(PricePerCitation_i) + 0.42 \ln(Age_i) + 0.21 \ln(Characters_i) \\ \\ (III)\quad \widehat{\ln(Subscriptions_i)} =& \, 3.41 - 0.96 \ln(PricePerCitation_i) + 0.02 \ln(PricePerCitation_i)^2 \\ +& \, 0.004 \ln(PricePerCitation_i)^3 + 0.37 \ln(Age_i) \\ +& \, 0.16 \left[\ln(Age_i) \times \ln(PricePerCitation_i)\right] \\ +& \, 0.23 \ln(Characters_i) \\ \\ (IV)\quad \widehat{\ln(Subscriptions_i)} =& \, 3.43 - 0.90 \ln(PricePerCitation_i) + 0.37 \ln(Age_i) \\ +& \, 0.14 \left[\ln(Age_i) \times \ln(PricePerCitation_i)\right] + 0.23 \ln(Characters_i) \end{align*}
+218	s	We use an $F$ -Test to test if the transformations of $\ln(PricePerCitation)$ in Model $(III)$ are statistically significant.
+219	s	Clearly, we cannot reject the null hypothesis $H_0: \beta_3=\beta_4=0$ in model $(III)$.
+220	s	We now demonstrate how the function `stargazer()` can be used to generate a tabular representation of all four models.
+221	s	The subsequent code chunk reproduces Figure 8.9 of the book.
+222	s	As can be seen from plots (a) and (b), the relation between subscriptions and the citation price is adverse and nonlinear.
+223	s	Log-transforming both variables makes it approximately linear.
+224	s	Plot (c) shows that the price elasticity of journal subscriptions depends on the journal's age: the red line shows the estimated relationship for $Age=80$ while the green line represents the prediction from model $(IV)$ for $Age=5$.
+225	s	Which conclusion can be drawn?
+226	s	We conclude that the demand for journals is more elastic for young journals than for old journals.
+227	s	For model $(III)$ we cannot reject the null hypothesis that the coefficients on $\ln(PricePerCitation)^2$ and $\ln(PricePerCitation)^3$ are both zero using an $F$ -test.
+228	s	This is evidence compatible with a linear relation between log-subscriptions and log-price.
+229	s	Demand is greater for Journals with more characters, holding price and age constant.
+230	s	Altogether our estimates suggest that the demand is very inelastic, i.e., the libraries' demand for economic journals is quite insensitive to the price: using model $(IV)$, even for a young journal ( $Age=5$) we estimate the price elasticity to be $-0.899+0.374\times\ln(5)+0.141\times\left[\ln(1)\times\ln(5)\right] \approx -0.3$ so a one percent increase in price is predicted to reduce the demand by only $0.3$ percent.
+231	s	This finding comes at no surprise since providing the most recent publications is a necessity for libraries.
+232	s	In this section we will discuss three specific questions about the relationship between test scores and the student-teacher ratio:
+233	s	Does the effect on test scores of decreasing the student-teacher ratio depend on the fraction of English learners when we control for economic idiosyncrasies of the different districts?
+234	s	Does this effect depend on the student-teacher ratio?
+235	s	How strong is the effect of decreasing the student-teacher ratio (by two students per teacher) if we take into account economic characteristics and nonlinearities?
+236	s	To answer these questions we consider a total of seven models, some of which are nonlinear regression specifications of the types that have been discussed before.
+237	s	As measures for the students' economic backgrounds, we additionally consider the regressors $lunch$ and $\ln(income)$.
+238	s	We use the logarithm of $income$ because the analysis in Chapter (nfoasiv) showed that the nonlinear relationship between $income$ and $TestScores$ is approximately logarithmic.
+239	s	We do not include expenditure per pupil ( $expenditure$) because doing so would imply that expenditure varies with the student-teacher ratio (see Chapter 7.2 of the book for a detailed argument).
+240	s	The considered model specifications are:
+241	s	\begin{align} TestScore_i =& \beta_0 + \beta_1 size_i + \beta_4 english_i + \beta_9 lunch_i + u_i.\\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_4 english_i + \beta_9 lunch_i + \beta_{10} \ln(income_i) + u_i. \\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_5 HiEL_i + \beta_6 (HiEL_i\times size_i) + u_i. \\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_5 HiEL_i + \beta_6 (HiEL_i\times size_i) + \beta_9 lunch_i + \beta_{10} \ln(income_i) + u_i. \\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_2 size_i^2 + \beta_5 HiEL_i + \beta_9 lunch_i + \beta_{10} \ln(income_i) + u_i. \\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_2 size_i^2 + \beta_3 size_i^3 + \beta_5 HiEL_i + \beta_6 (HiEL\times size) \\ &+ \beta_7 (HiEL_i\times size_i^2) + \beta_8 (HiEL_i\times size_i^3) + \beta_9 lunch_i + \beta_{10} \ln(income_i) + u_i. \\ \\ TestScore_i =& \beta_0 + \beta_1 size_i + \beta_2 size_i^2 + \beta_3 size_i^3 + \beta_4 english + \beta_9 lunch_i + \beta_{10} \ln(income_i) + u_i. \end{align}
+242	s	We may use `summary()` to assess the models' fit.
+243	s	Using `stargazer()` we may also obtain a tabular representation of all regression outputs and which is more convenient for comparison of the models.
+244	s	Let us summarize what can be concluded from the results presented in Table (tab:nmots).
+245	s	First of all, the coefficient on $size$ is statistically significant in all seven models.
+246	s	Adding $\ln(income)$ to model (1) we find that the corresponding coefficient is statistically significant at $1\%$ while all other coefficients remain at their significance level.
+247	s	Furthermore, the estimate for the coefficient on $size$ is roughly $0.27$ points larger, which may be a sign of attenuated omitted variable bias.
+248	s	We consider this a reason to include $\ln(income)$ as a regressor in other models, too.
+249	s	Regressions (3) and (4) aim to assess the effect of allowing for an interaction between $size$ and $HiEL$, without and with economic control variables.
+250	s	In both models, both the coefficient on the interaction term and the coefficient on the dummy are not statistically significant.
+251	s	Thus, even with economic controls we cannot reject the null hypotheses, that the effect of the student-teacher ratio on test scores is the same for districts with high and districts with low share of English learning students.
+252	s	Regression (5) includes a cubic term for the student-teacher ratio and omits the interaction between $size$ and $HiEl$.
+253	s	The results indicate that there is a nonlinear effect of the student-teacher ratio on test scores (Can you verify this using an $F$ -test of $H_0: \beta_2=\beta_3=0$ ?)
+254	s	Consequently, regression (6) further explores whether the fraction of English learners impacts the student-teacher ratio by using $HiEL \times size$ and the interactions $HiEL \times size^2$ and $HiEL \times size^3$.
+255	s	All individual $t$ -tests indicate that that there are significant effects.
+256	s	We check this using a robust $F$ -test of $H_0: \beta_6=\beta_7=\beta_8=0$.
+257	s	We find that the null can be rejected at the level of $5\%$ and conclude that the regression function differs for districts with high and low percentage of English learners.
+258	s	Specification (7) uses a continuous measure for the share of English learners instead of a dummy variable (and thus does not include interaction terms).
+259	s	We observe only small changes to the coefficient estimates on the other regressors and thus conclude that the results observed for specification (5) are not sensitive to the way the percentage of English learners is measured.
+260	s	We continue by reproducing Figure 8.10 of the book for interpretation of the nonlinear specifications (2), (5) and (7).
+261	s	For the above figure all regressors except $size$ are set to their sample averages.
+262	s	We see that the cubic regressions (5) and (7) are almost identical.
+263	s	They indicate that the relation between test scores and the student-teacher ratio only has a small amount of nonlinearity since they do not deviate much from the regression function of (2).
+264	s	The next code chunk reproduces Figure 8.11 of the book.
+265	s	We use `plot()` and `points()` to color observations depending on $HiEL$.
+266	s	Again, the regression lines are drawn based on predictions using average sample averages of all regressors except for $size$.
+267	s	The regression output shows that model (6) finds statistically significant coefficients on the interaction terms $HiEL:size$, $HiEL:size^2$ and $HiEL:size^3$, i.e., there is evidence that the nonlinear relationship connecting test scores and student-teacher ratio depends on the fraction of English learning students in the district.
+268	s	However, the above figure shows that this difference is not of practical importance and is a good example for why one should be careful when interpreting nonlinear models: although the two regression functions look different, we see that the slope of both functions is almost identical for student-teacher ratios between $17$ and $23$.
+269	s	Since this range includes almost $90\%$ of all observations, we can be confident that nonlinear interactions between the fraction of English learners and the student-teacher ratio can be neglected.
+270	s	One might be tempted to object since both functions show opposing slopes for student-teacher ratios below $15$ and beyond $24$.
+271	s	There are at least two possible objections:
+272	s	There are only few observations with low and high values of the student-teacher ratio, so there is only little information to be exploited when estimating the model.
+273	s	This means the estimated function is less precise in the tails of the data set.
+274	s	The above described behavior of the regression function, is a typical caveat when using cubic functions since they generally show extreme behavior for extreme regressor values.
+275	s	Think of the graph of $f(x) = x^3$.
+276	s	We thus find no clear evidence for a relation between class size and test scores on the percentage of English learners in the district.
+277	s	We are now able to answer the three questions posed at the beginning of this section.
+278	s	In the linear models, the percentage of English learners has only little influence on the effect on test scores from changing the student-teacher ratio.
+279	s	This result stays valid if we control for economic background of the students.
+280	s	While the cubic specification (6) provides evidence that the effect of the student-teacher ratio on test score depends on the share of English learners, the strength of this effect is negligible.
+281	s	When controlling for the students' economic background we find evidence of nonlinearities in the relationship between student-teacher ratio and test scores.
+282	s	The linear specification (2) predicts that a reduction of the student-teacher ratio by two students per teacher leads to an improvement in test scores of about $-0.73 \times (-2) = 1.46$ points.
+283	s	Since the model is linear, this effect is independent of the class size.
+284	s	Assume that the student-teacher ratio is $20$.
+285	s	For example, the nonlinear model (5) predicts that the reduction increases test scores by $$64.33\cdot18+18^2\cdot(-3.42)+18^3\cdot(0.059) - (64.33\cdot20+20^2\cdot(-3.42)+20^3\cdot(0.059)) \approx 3.3$$ points.
+286	s	If the ratio is $22$, a reduction to $20$ leads to a predicted improvement in test scores of $$64.33\cdot20+20^2\cdot(-3.42)+20^3\cdot(0.059) - (64.33\cdot22+22^2\cdot(-3.42)+22^3\cdot(0.059)) \approx 2.4$$ points.
+287	s	This suggests that the effect is stronger in smaller classes.

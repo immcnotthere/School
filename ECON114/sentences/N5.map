@@ -1,0 +1,22 @@
+1 g
+2 c 255
+3 c 237 < 256 | Each equation leaves out one outside variable that is in the other.
+4 c 258
+5 g
+6 c 257 234
+7 c 226
+8 c 228 235 | In the second stage p̂ replaces p, and the leftover β₁(p − p̂) joins the error.
+9 c 234 | The instrument for the demand equation is z. The sheet prints x.
+10 g
+11 g
+12 g
+13 c 235 224
+14 c 235 < 48
+15 c 235
+16 c 235 < 229
+17 c 234
+18 c 281
+19 e 281
+20 c 235 281
+21 c 234
+22 c 220 | The instrument is the variable in the first stage that is left out of the second.

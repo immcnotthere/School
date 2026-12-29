@@ -1,0 +1,6 @@
+1	s	Key Concept 5.4.
+2	s	Heteroskedasticity and Homoskedasticity.
+3	s	- The error term of our regression model is homoskedastic if the variance of the conditional distribution of $u_i$ given $X_i$, $Var(u_i|X_i=x)$, is constant for all observations in our sample: \[ \text{Var}(u_i|X_i=x) = \sigma^2 \ \forall \ i=1,\dots,n. \]
+4	s	- If instead there is dependence of the conditional variance of $u_i$ on $X_i$, the error term is said to be heteroskedastic.
+5	s	We then write \[ \text{Var}(u_i|X_i=x) = \sigma_i^2 \ \forall \ i=1,\dots,n. \]
+6	s	- Homoskedasticity is a special case of heteroskedasticity.

@@ -1,0 +1,33 @@
+1	x	Econometrics MIT (14.32) Spring 2007
+2	x	Review Problem Set
+3	x	This problem set is ungraded but may be handed in for 1 bonus point.
+4	x	A.
+5	x	Using data for the most recent year available from the Bureau of Labor Statistics, compute or do the following:
+6	x	The joint distribution of race and sex for people in the labor force and the marginal distributions of race and sex.
+7	x	The distribution of employment status for all workers (men and women) conditional on race.
+8	x	Graph the conditional expectation function of earnings given age group, by sex.
+9	x	B.
+10	x	MIT is planning to subject admitted freshman to “At Home Test Kit for Illicit Drugs”, which has been shown to be fairly reliable, in the sense that 90% of those using drugs test positive, while only 10% of those not using drugs test positive (in your age group).
+11	x	Assume that 20% of the population in your age group actually uses illicit drugs.
+12	x	Alas, you test positive.
+13	x	What is the probability that you are truly and fairly busted?
+14	x	C.
+15	x	Assume that the probability of conception in any given month among sexually active couples not practicing birth control is constant at.20 per month, independent of the number of months the couple has been active.
+16	x	What is the expected waiting time to first birth?
+17	x	D.
+18	x	A 1981 social experiment offered tax credit vouchers and direct rebate vouchers to unemployed job seekers on the welfare rolls in Dayton, Ohio.
+19	x	The job seekers were randomly divided into 3 groups.
+20	x	The tax credit voucher group received a voucher that employers could use to reduce their federal tax liability if they hired a someone in this group.
+21	x	The direct rebate voucher group received a voucher that employers could cash in with the program administrator after the job seeker was employed for 3 months.
+22	x	Results of the experiment are reported in Table 1 in Burtless (1985), available on the course web page 1.
+23	x	Construct separate t-tests comparing each of the two treatment groups with the control group.
+24	x	Did the treatments have statistically significant effects?
+25	x	If so, in what direction?
+26	x	Test whether the employment rates in the two treatment groups differ from each other.
+27	x	Construct 95% confidence intervals for the two treatment-control contrasts.
+28	x	Footnote 11 reports a chi-square statistic for independence between group (tax credit, rebate, and control) and job placement.
+29	x	Explain how this was constructed.
+30	x	E.
+31	x	From Wooldridge: B.3, B.5, B.6, B.10, C.1
+32	x	Gary Burtless, “Are Targeted Wage Subsidies Harmful?
+33	x	Evidence from a Wage Voucher Experiment,” Industrial and Labor Relations Review 39 (October 1985), 105-111.

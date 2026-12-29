@@ -1,0 +1,91 @@
+1	s	Implementation of IV and Two-Stage Least Squares 14.32, Spring 2007
+2	s	Review of IV
+3	s	In lecture we saw the schooling model
+4	s	where y i is log income of individual i, S i is schooling, and A i is unmeasured ability.
+5	s	Since ability is unobservable, the OLS regression becomes
+6	s	where u i  A i   i.
+7	s	From the omitted variables bias formula, the coefficient we estimate has p lim̂      AS, where  AS is the coefficient of the bivarite regression of ability on schooling.
+8	s	One way to deal with this problem is to put in enough covariates so that schooling is no longer correlated with the unobserved error term.
+9	s	This works in some cases, but often you can’t find the appropriate covariates, e.g., how can you measure ability?
+10	s	Some people have used test scores, but these results are not 100% convincing.
+11	s	Instrumental variables estimation gets around the omitted variables bias problem by finding another variable, called an instrument, which affects the variable of interest but nothing else in the regression.
+12	s	More formally, you find some instrument z where covz i, u i   0.
+13	s	Then, you can back out the parameter of interest using covariances:
+14	s	covy i, z i   cov  S i  u i, z i   covS i, z i  covy i, z i   yz    covS i, z i   Sz
+15	s	From the law of large numbers, the sample analog will give you a consistent estimate, i.e.,
+16	s	covy i, z i   yz p lim  p lim  covS i, z i   Sz
+17	s	The important assumptions for the instrument z are covz i, S i  ≠ 0 and covz i, u i   0.
+18	s	In words we can state these two assumptions as:
+19	s	The insturment z is correlated with the endogenous variable S (there is a first stage).
+20	s	The instrument z only affects y through the variable S (exclusion restriction).
+21	s	Two-Stage Least Squares Practically, IV is usually implemented through a process called two-stage least squares (2SLS).
+22	s	This is actually a simple type of simultaneous equations problem.
+23	s	Let’s set up the relationships between y, S, z and u as
+24	s	To run 2SLS:
+25	s	Regress S on z
+26	s	Using the estimated parameters, estimate Ŝ
+27	s	Regress y on Ŝ
+28	s	The estimated ̂ is your IV estimator.
+29	s	It turns out that through this process the estimated ̂ is numerically equivalent to covy,z the IV estimator developed above,.
+30	s	Here’s the proof (supressing some hats covz,S and i ′ s to make it easier to read):
+31	s	covy, Ŝ ̂ 2SLS  varŜ covS,z covy, varz z  ̂   covS,z var varz z  ̂  covS,z varz covy, z  2 covS,z varz varz covy, z   ̂ IV covS, z
+32	s	Computing 2SLS Estimates
+33	s	2SLS makes computing IV estimators easy.
+34	s	Here’s an example with SAS.
+35	s	As we have seen in class, there are a number of instruments one can use to estimate the wage-schooling equation
+36	s	An alternative (and clever) instrument for schooling was developed by Card (1995).
+37	s	His insight was that people who live closer to colleges have a lower cost of attending school, and therefore higher education levels.
+38	s	For his instrument he constructed an indicator for whether the individual lived near a four-year college.
+39	s	The quality of this instrument has been the subject of debate, and you can make your own judgement as to its own validity.
+40	s	To compute 2SLS, we first estimate the first-stage regression:
+41	s	S i     ∗ nearc4 i   i
+42	s	Then take the fitted values and estimate
+43	s	Note that the standard errors from the second OLS estimation need to be corrected for 2SLS.
+44	s	The basic idea of this is that once we have a consistent estimate of ̂, we use S, not Ŝ, to compute the residuals.
+45	s	SAS does this automatically with PROC SYSLIN.
+46	s	/*2SLS DEMONSTRATION*/
+47	s	data one; set 'card';
+48	s	/*OLS REGRESSION*/ proc reg data=one; model lwage=educ; title "Simple OLS";
+49	s	/*FIRST STAGE OF 2SLS REGRESSION*/ proc reg data=one; model educ=nearc4; output out=one p=educhat; title "First Stage";
+50	s	/*SECOND STAGE*/ proc reg data=one; model lwage=educhat; title "Second Stage";
+51	s	/*DOING IT ALL AT ONCE USING PROC SYSLIN*/ proc syslin data=one 2sls; endogenous educ; instruments nearc4; model lwage=educ; title "2SLS with PROC SYSLIN"; run;
+52	s	Simple OLS 20:57 Thursday, May 3, 2007 1
+53	s	The REG Procedure Model: MODEL1 Dependent Variable: lwage
+54	s	Number of Observations Read 3010 Number of Observations Used 3010
+55	s	Analysis of Variance
+56	s	Sum of Mean Source DF Squares Square F Value Pr > F
+57	s	Model 1 58.51536 58.51536 329.54 <.0001 Error 3008 534.12627 0.17757 Corrected Total 3009 592.64163
+58	s	Root MSE 0.42139 R-Square 0.0987 Dependent Mean 6.26183 Adj R-Sq 0.0984 Coeff Var 6.72948
+59	s	Parameter Estimates
+60	s	Parameter Standard Variable DF Estimate Error t Value Pr > |t|
+61	s	Intercept 1 5.57088 0.03883 143.47 <.0001 educ 1 0.05209 0.00287 18.15 <.0001
+62	s	First Stage 20:57 Thursday, May 3, 2007 2
+63	s	The REG Procedure Model: MODEL1 Dependent Variable: educ
+64	s	Number of Observations Read 3010 Number of Observations Used 3010
+65	s	Analysis of Variance
+66	s	Sum of Mean Source DF Squares Square F Value Pr > F
+67	s	Model 1 448.60420 448.60420 63.91 <.0001 Error 3008 21113 7.01911 Corrected Total 3009 21562
+68	s	Root MSE 2.64936 R-Square 0.0208 Dependent Mean 13.26346 Adj R-Sq 0.0205 Coeff Var 19.97488
+69	s	Parameter Estimates
+70	s	Parameter Standard Variable DF Estimate Error t Value Pr > |t|
+71	s	Intercept 1 12.69801 0.08564 148.27 <.0001 nearc4 1 0.82902 0.10370 7.99 <.0001
+72	s	Second Stage 20:57 Thursday, May 3, 2007 3
+73	s	The REG Procedure Model: MODEL1 Dependent Variable: lwage
+74	s	Number of Observations Read 3010 Number of Observations Used 3010
+75	s	Analysis of Variance
+76	s	Sum of Mean Source DF Squares Square F Value Pr > F
+77	s	Model 1 15.86603 15.86603 82.74 <.0001 Error 3008 576.77560 0.19175 Corrected Total 3009 592.64163
+78	s	Root MSE 0.43789 R-Square 0.0268 Dependent Mean 6.26183 Adj R-Sq 0.0264 Coeff Var 6.99299
+79	s	Parameter Estimates
+80	s	Parameter Standard Variable Label DF Estimate Error t Value Pr > |t|
+81	s	Intercept Intercept 1 3.76747 0.27433 13.73 <.0001 educhat Predicted Value of educ 1 0.18806 0.02067 9.10 <.0001
+82	s	2SLS with PROC SYSLIN 20:57 Thursday, May 3, 2007 4
+83	s	The SYSLIN Procedure Two-Stage Least Squares Estimation
+84	s	Model lwage Dependent Variable lwage
+85	s	Analysis of Variance
+86	s	Sum of Mean Source DF Squares Square F Value Pr > F
+87	s	Model 1 15.86603 15.86603 51.17 <.0001 Error 3008 932.7531 0.310091 Corrected Total 3009 592.6416
+88	s	Root MSE 0.55686 R-Square 0.01673 Dependent Mean 6.26183 Adj R-Sq 0.01640 Coeff Var 8.89289
+89	s	Parameter Estimates
+90	s	Parameter Standard Variable DF Estimate Error t Value Pr > |t|
+91	s	Intercept 1 3.767472 0.348862 10.80 <.0001 educ 1 0.188063 0.026291 7.15 <.0001

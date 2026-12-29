@@ -1,0 +1,56 @@
+1	s	Key Concept 12.1.
+2	s	The General Instrumental Variables Regression Model and Terminology.
+3	s	\begin{align} Y_i = \beta_0 + \beta_1 X_{1i} + \dots + \beta_k X_{ki} + \beta_{k+1} W_{1i} + \dots + \beta_{k+r} W_{ri} + u_i, (\#eq:givmodel) \end{align}
+4	s	with $i=1,\dots,n$ is the general instrumental variables regression model where
+5	s	- $Y_i$ is the dependent variable,
+6	s	- $\beta_0,\dots,\beta_{k+1}$ are $1+k+r$ unknown regression coefficients,
+7	s	- $X_{1i},\dots,X_{ki}$ are $k$ endogenous regressors,
+8	s	- $W_{1i},\dots,W_{ri}$ are $r$ exogenous regressors which are uncorrelated with $u_i$,
+9	s	- $u_i$ is the error term,
+10	s	- $Z_{1i},\dots,Z_{mi}$ are $m$ instrumental variables.
+11	s	The coefficients are overidentified if $m>k$.
+12	s	If $m<k$, the coefficients are underidentified and when $m=k$ they are exactly identified.
+13	s	For estimation of the IV regression model we require exact identification or overidentification.
+14	s	Key Concept 12.2.
+15	s	Two-Stage Least Squares.
+16	s	Similarly to the simple IV regression model, the general IV model (eq:givmodel) can be estimated using the two-stage least squares estimator:
+17	s	First-stage regression(s):
+18	s	Run an OLS regression for each of the endogenous variables ( $X_{1i},\dots,X_{ki}$) on all instrumental variables ( $Z_{1i},\dots,Z_{mi}$), all exogenous variables ( $W_{1i},\dots,W_{ri}$) and an intercept.
+19	s	Compute the fitted values ( $\widehat{X}_{1i},\dots,\widehat{X}_{ki}$).
+20	s	Second-stage regression:
+21	s	Regress the dependent variable on the predicted values of all endogenous regressors, all exogenous variables and an intercept using OLS.
+22	s	This gives $\widehat{\beta}_{0}^{TSLS},\dots,\widehat{\beta}_{k+r}^{TSLS}$, the TSLS estimates of the model coefficients.
+23	s	Key Concept 12.3.
+24	s	Two Conditions for Valid Instruments.
+25	s	For $Z_{1i},\dots,Z_{mi}$ to be a set of valid instruments, the following two conditions must be fulfilled:
+26	s	Instrument Relevance:
+27	s	if there are $k$ endogenous variables, $r$ exogenous variables and $m\geq k$ instruments $Z$ and the $\widehat{X}_{1i}^,\dots,\widehat{X}_{ki}^$ are the predicted values from the $k$ population first stage regressions, it must hold that $$(\widehat{X}_{1i}^,\dots,\widehat{X}_{ki}^, W_{1i}, \dots, W_{ri},1)$$ are not perfectly multicollinear.
+28	s	$1$ denotes the constant regressor which equals $1$ for all observations.
+29	s	Note: If there is only one endogenous regressor $X_i$, there must be at least one non-zero coefficient on the $Z$ and the $W$ in the population regression for this condition to be valid: if all of the coefficients are zero, all the $\widehat{X}^*_i$ are just the mean of $X$ such that there is perfect multicollinearity.
+30	s	Instrument Exogeneity:
+31	s	All $m$ instruments must be uncorrelated with the error term,
+32	s	$$\rho_{Z_{1i},u_i} = 0,\dots,\rho_{Z_{mi},u_i} = 0.$$
+33	s	Key Concept 12.4.
+34	s	The IV Regression Assumptions.
+35	s	For the general IV regression model in Key Concept 12.1 we assume the following:
+36	s	$E(u_i\vert W_{1i}, \dots, W_{ri}) = 0.$
+37	s	$(X_{1i},\dots,X_{ki},W_{1i},\dots,W_{ri},Z_{1i},\dots,Z_{mi})$ are i.i.d. draws from their joint distribution.
+38	s	All variables have nonzero finite fourth moments, i.e., outliers are unlikely.
+39	s	The $Z$ s are valid instruments (see Key Concept 12.3).
+40	s	Key Concept 12.5.
+41	s	A Rule of Thumb for Checking for Weak Instruments.
+42	s	Consider the case of a single endogenous regressor $X$ and $m$ instruments $Z_1,\dots,Z_m$.
+43	s	If the coefficients on all instruments in the population first-stage regression of a TSLS estimation are zero, the instruments do not explain any of the variation in the $X$ which clearly violates assumption 1 of Key Concept 12.2.
+44	s	Although the latter case is unlikely to be encountered in practice, we should ask ourselves "to what extent" the assumption of instrument relevance should be fulfilled.
+45	s	While this is hard to answer for general IV regression, in the case of a single endogenous regressor $X$ one may use the following rule of thumb:
+46	s	Compute the $F$ -statistic which corresponds to the hypothesis that the coefficients on $Z_1,\dots,Z_m$ are all zero in the first-stage regression.
+47	s	If the $F$ -statistic is less than $10$, the instruments are weak such that the TSLS estimate of the coefficient on $X$ is biased and no valid statistical inference about its true value can be made.
+48	s	See also Appendix 12.5 of the book.
+49	s	Key Concept 12.6.
+50	s	$J$ -Statistic / Overidentifying Restrictions Test.
+51	s	Take $\widehat{u}_i^{TSLS} \, \ i = 1,\dots,n$, the residuals of the TSLS estimation of the general IV regression model (eq:givmodel).
+52	s	Run the OLS regression
+53	s	\begin{align} \widehat{u}_i^{TSLS} =& \, \delta_0 + \delta_1 Z_{1i} + \dots + \delta_m Z_{mi} + \delta_{m+1} W_{1i} + \dots + \delta_{m+r} W_{ri} + e_i (\#eq:jstatreg) \end{align}
+54	s	and test the joint hypothesis $$H_0: \delta_1 = 0, \dots, \delta_{m} = 0,$$ which states that all instruments are exogenous.
+55	s	This can be done using the corresponding $F$ -statistic by computing $$J = mF.$$ This test is the overidentifying restrictions test and the statistic is called the $J$ -statistic with $$J \sim \chi^2_{m-k}$$ in large samples under the null and the assumption of homoskedasticity.
+56	s	The degrees of freedom $m-k$ state the degree of overidentification since this is the number of instruments $m$ minus the number of endogenous regressors $k$.

@@ -3094,7 +3094,7 @@ M6.140	12	e		A1080		Take a modulus on both sides, and get the desired relation Z
 M6.141	13	g				When f ∈ BV (R), but f ∈ / C 1 , either of the more general formulas (6.10) must be used instead.
 M6.142	13	g				It is a great practice exercise to articulate a modified proof using the limh→0 formula, and properly pass to the limit.
 M6.143	13	g				Let f such that f (k) ∈ L2 (R) for 0 ≤ k < p, and assume that f (p) ∈ BV(R) (smoothness).
-M6.144	13	c	A1079		A constant is missing in print: the bound is C\|k\|^(−p−1).	Then there exists C > 0 such that |fˆ(k)| ≤ |k|−p−1 (decay).
+M6.144	13	c	A1079		A constant is missing in print: the bound is C|k|^(−p−1).	Then there exists C > 0 such that |fˆ(k)| ≤ |k|−p−1 (decay).
 M6.145	13	g				This claim is also formulated as point (a) in Theorem 1 on page 30 of Trefethen’s “Spectral methods in Matlab”.
 M6.146	13	e		A1079		The justification is very simple when f ∈ C p+1 : we then get Z p+1 ˆ (ik) f (k) = e−ikx f (p+1) (x) dx, so p+1 |k| |fˆ(k)| ≤ Z |f (p+1) (x)| dx = kf (p) kT V < ∞.
 M6.147	13	g				Again, it is a good exercise to try and extend this result to functions not in C p+1 .

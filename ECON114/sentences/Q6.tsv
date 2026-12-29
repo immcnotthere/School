@@ -1,0 +1,31 @@
+1	x	Problem Set VI
+2	x	MIT (14.32) Spring 2007
+3	x	A.
+4	x	Wooldridge, problems 15.2, 15.3, 15.7, 15.10
+5	x	B.
+6	x	Use the data set on the course web site to replicate the OLS and IV estimates of the returns to schooling for the 1980 Census reported in Table V, Columns 1 through 4, of the paper by Angrist and Krueger (1991).
+7	x	Organize your results into a table that has the same layout as Table V.
+8	x	Show both your results and the Angrist and Krueger results side by side.
+9	x	C.
+10	x	Wooldridge, problems 16.1, 16.2, 16.6
+11	x	D.
+12	x	Data from Graddy’s paper on the Fulton Fish Market.
+13	x	Combine the data for Asians and Whites and construct 2SLS estimates of the elasticity of overall demand for whiting.
+14	x	Your model should include day-of-the-week dummies as exogenous covariates.
+15	x	Do this two ways:
+16	x	i.
+17	x	Manual 2SLS (i.e., run a second stage on first-stage fitted values with PROC REG)
+18	x	ii.
+19	x	Using SAS PROC SYSLIN
+20	x	Compare the standard errors you got in (i) and (ii).
+21	x	What explains the difference?
+22	x	Compare the 2SLS estimates to OLS estimates.
+23	x	The quantity of fish sold seems to differ from day to day.
+24	x	What must be true for you to be able to use these daily shifts to identify the supply equation?
+25	x	Using the day-of-the-week dummies as instruments, estimate the supply elasticity by two-stage least squares (using SYSLIN).
+26	x	Do the results appear to make sense?
+27	x	Is there any way you can test whether day of the week dummies are valid instruments for the supply equation?
+28	x	(Hint: Wooldridge Section 15.5).
+29	x	Jointly estimate separate demand equations for Asians and Whites using 3SLS.
+30	x	Test whether the elasticities are in fact equal across the two groups (use the STEST statement).
+31	x	Discuss your results in light of the fact that Asians appear to pay less for fish than whites.

@@ -1,0 +1,28 @@
+1 g
+2 g
+3 g
+4 c 188
+5 c 188 187 | Read β₁X₁ where the box prints β₁ + X₁, and X_k where it prints X₃.
+6 c 189
+7 c 188 < 74 25
+8 c 191
+9 g
+10 c 190
+11 c 188 < 268
+12 g
+13 g
+14 c 186
+15 g
+16 c 194 | Only the second line is the model. Read β₁X₁ for β₁ + X₁; there is no "+ u" in a probability.
+17 c 195
+18 c 195
+19 c 195
+20 c 196
+21 c 197
+22 c 275
+23 c 275
+24 g
+25 g
+26 c 199
+27 c 199
+28 c 198 199

@@ -1,0 +1,42 @@
+1	x	Problem Set II
+2	x	MIT (14.32) Spring 2007
+3	x	due: March 8, 2007
+4	x	A.
+5	x	From Wooldridge: B.10 (more on expectation), 2.4, 2.8, 2.9 (bivariate regression basics)
+6	x	B.
+7	x	Additional problems
+8	x	Consider E[Y| X] where X is a dummy variable that equals one with probability p and is zero otherwise.
+9	x	Prove that the CEF and the regression of Y on X are the same in this case.
+10	x	Do this by showing that for Bernoulli X:
+11	x	$ = COV(X,Y)/V(X) = (E[Y| X=1]-E[Y| X=0])
+12	x	The 14.32 web page contains a data set with observations on Log(Usual weekly earnings), Sex, Age and Education for respondents aged 25-29 in the March 1992 CPS.
+13	x	a.
+14	x	Run PROC CONTENTS and PROC MEANS to verify the contents of the data set.
+15	x	b.
+16	x	Use PROC TTEST to compare average log wages by sex for a subsample aged 40-49.
+17	x	Use PROC REG to prove the result in question B.1 above “by computer.”
+18	x	c.
+19	x	PROC TTEST calculates the standard error of differences in averages under two different assumptions about variances.
+20	x	State these assumptions in words.
+21	x	Which calculation corresponds to the one being used by PROC REG?
+22	x	Explain and check your answer.
+23	x	C.
+24	x	Regression application.
+25	x	For this problem, you will be provided with data on the price of wine (Chateau Latour) sold at a 1986 London auction.
+26	x	Wines sold were from vintage years 1882 to 1983.
+27	x	The same data set includes information on rainfall and temperature in the region in France where Chateau Latour grapes are grown.
+28	x	The major determinant of wine quality is vintage (i.e., time passed since the wine was bottled.)
+29	x	This suggests that wine prices should increase with age.
+30	x	Let t be the year a bottle of wine is bottled and T be the year that it is sold at auction.
+31	x	When sold, the wine is J = T-t years old.
+32	x	Suppose the unknown price of a wine aged J is an increasing concave function f(J).
+33	x	The present value of wine in the year it is bottled is therefore v(J) = f(J)/(1 + r)J,
+34	x	where r is the discount (interest) rate used by investors to evaluate future prospects. f(0) is the price of the wine in the year it is bottled.
+35	x	Like financial investors holding a treasury bond, vintners and wine investors can sell their wine now or hold it and sell it at a later date.
+36	x	One theory of asset pricing in financial markets is that market forces will set prices to equalize the present value of an asset sold on different dates.
+37	x	Why is this a compelling theory?
+38	x	Show that equal present values at different vintages implies
+39	x	Use the data for this problem set and equation (1) to estimate the discount rate used by those who buy and sell Chateau Latour.
+40	x	Test whether r equals 3 percent.
+41	x	Plot the data and fitted values from your regression.
+42	x	Briefly discuss the fit.

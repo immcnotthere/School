@@ -1,0 +1,60 @@
+1	s	Serial Correlation 14.32 Spring 2007
+2	s	Consider the generic model y t    x t   t
+3	s	where all of the normal assumptions hold EXCEPT for random sampling, i.e., E i  j  ≠ 0.
+4	s	This violates the Gauss-Markov assumptions, so OLS estimators will not be BLUE.
+5	s	BUT, they are still unbiased (or consistent in large samples), a feature we depend on for creating "good-guy" standard errors.
+6	s	How to deal with standard errors under serial correlation?
+7	s	Punt: Use Newey-West standard errors, which are robust to both heteroskedasticity and autocorrelation.
+8	s	You can’t do this in SAS, but the Stata command newey will do it automatically.
+9	s	You know you’ve made it when you’ve got your own Stata command.
+10	s	Model the serial correlation (GLS or FGLS).
+11	s	Just as with heteroskedasticity, the value of this procedure for correction will only be as good as the error model you use.
+12	s	Unlike heteroskedasticity, however, serial correlation usually involves some sort of autoregressive process, i.e.,
+13	s	A specific (and intuitive) case that we often deal with is first-order autoregression, AR(1)
+14	s	where we (conveniently) assume that  t has the properties we like, i.e., homoskedasticity and no serial correlation.
+15	s	Aside: Macro-economists often think of the  t as "shocks." What sort of processes are implied when   1,   1,   1 in an AR(1) model?
+16	s	GLS (Quasi-Differencing)
+17	s	GLS with serial correlation involves a very similar process to the one we used with heteroskedasticity.
+18	s	We use the form of the standard errors to convert the model to one with a well-behaved error term.
+19	s	In the case of AR(1), we can subtract a multiple of observation t − 1 from observation t:
+20	s	Aside: Prais-Winston and "getting back" the first observation.
+21	s	If we know , we can convert the variables using the process above, and estimate using OLS.
+22	s	The transformed equation now satisfies all of the G-M assumptions and will be BLUE (technically, you have to use the first observation for it to be BLUE, but it doesn’t matter much).
+23	s	It will also be asymptotically efficient in large samples.
+24	s	Without  (as is normally the case), we have to rely on FGLS.
+25	s	FGLS
+26	s	Just like with heteroskedasticity, FGLS relies on the fact that OLS estimators are consistent under serial correlation.
+27	s	We can therefore consistently estimate  using a the estimated OLS residuals.
+28	s	The full process is as follows:
+29	s	Run the normal OLS regression and collect the residuals ̂ t.
+30	s	Estimate the regression ̂ t  ̂ t−1   t
+31	s	using OLS and get the estimate ̂.
+32	s	Use the estimated ̂p to construct ̃y t  y t − ̂y t−1 and ̃x t  x t − ̂x t−1
+33	s	Run the OLS regression
+34	s	...and you’re done!
+35	s	FGLS will be asymptotically efficient, and the standard errors you get will be valid.
+36	s	Iterating
+37	s	If you are just thinking about asymptotics, the process above will be just fine.
+38	s	In small samples, however, you could end up with very inefficient estimates of .
+39	s	Iterating helps to produce more efficient estimates.
+40	s	A.
+41	s	Run steps 1-4 above and collect the estimated ̂.
+42	s	B.
+43	s	Use that ̂ to get the estimated residuals ̂ t from the original estimating equation.
+44	s	Note: do not simply collect residuals from the transformed equation, as those are estimates of  t and not  t !
+45	s	C.
+46	s	Use the new ̂ t and repeat steps 2-4 above.
+47	s	D.
+48	s	Repeat steps A and B as many times as you like.
+49	s	Eventually, your estimates of ̂ and ̂ should converge, i.e., after some point they won’t change much if you iterate again.
+50	s	That’s often a good time to stop.
+51	s	We have seen that in SAS, the command for iterative quasi-differenced strategy (keeping the first observation) is
+52	s	proc autoreg dataone; model yx / iter nlag1;
+53	s	Note that changing the nlag option allows you to model a higher-order processes.
+54	s	Testing for Serial Correlation
+55	s	The above discussion suggests a very simple strategy for testing for serial correlation: check the magnitude and significance level of your estimated .
+56	s	Economists that deal with time-series data often prefer the sophisticated-yet-unintuitive Durbin-Watson Statistic.
+57	s	It turns out that the D-W statistic is more or less a transform of ̂:
+58	s	We can reject serially uncorrelated errors if the DW statistic is close enough to 2.
+59	s	The annoying thing about DW is that there is a range of values for the DW statistic where we can neither reject or fail to reject.
+60	s	Part of the reason for this is that the underlying distribution changes based on the values of the of regressors in the original equation.

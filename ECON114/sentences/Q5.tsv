@@ -1,0 +1,41 @@
+1	x	Problem Set V
+2	x	MIT (14.32) Spring 2007
+3	x	A.
+4	x	From Wooldridge: 8.1, 8.2, 8.5, C8.5, 10.1, C10.5, 12.1, C12.10
+5	x	B.
+6	x	Additional problems:
+7	x	This problem set asks you to replicate Krueger’s 1993 QJE paper, “How Computers Have Changed the Wage Structure.”
+8	x	The paper can be downloaded from JSTOR.
+9	x	CPS extracts similar to those Krueger used are posted on the course website in SAS format.
+10	x	Many variables are constructed already, but you should note that Krueger uses sample restrictions (e.g. age, work status, maximum/minimum wages allowed in sample, etc.) that you will need to replicate (see Appendix A of his paper for details, but note that the $999 vs. $ 1,923 top-coding issue is already taken care of).
+11	x	You should attempt to reproduce the results as closely as possible.
+12	x	Note, however, that you should not expect to get exactly the same results/sample size as Krueger – there are simply too many choices to make on an empirical research project!
+13	x	But all coefficients should be of the same sign, significance, and close in magnitude to Krueger’s.
+14	x	For example, a coefficient of 0.090 with a standard error of (0.02) would be considered close to a coefficient of 0.098.
+15	x	A coefficient of 0.050 with a standard error of (0.02) would not be considered close to a coefficient of 0.098.
+16	x	Include SAS logs and listings when submitting your problem set.
+17	x	Also, organize your results into three tables with the same layout as the three Krueger tables, and list Krueger’s results next to your own (i.e. one column of your results, and then the corresponding Krueger column next to it, and then the next column of your results, and then next Krueger column, and so on).
+18	x	Specific tasks
+19	x	Replication
+20	x	Reproduce all Table I results, with the exception of the occupation means (the definition of these variables is not clear).
+21	x	Also note that Krueger’s part-time variable does not match ours (but everything else should match).
+22	x	Reproduce all Table II results.
+23	x	Everything should match closely except for the “other race” variable.
+24	x	Reproduce all Table III results.
+25	x	Everything should match reasonably closely.
+26	x	Explore variations
+27	x	Run the regression in Table II, Column (6) without region dummies.
+28	x	Do the results change much?
+29	x	What do the numbers in Table I suggest the consequences of this are likely to be?
+30	x	Is serial correlation an issue in these models?
+31	x	Why or why not?
+32	x	What about heteroscedasticity?
+33	x	For the results in Table II, columns 1 and 4, report regular and heteroscedasticity-consistent standard errors.
+34	x	Building upon Krueger’s specification in Column 6, Table II, let the computer-use effect vary by union status.
+35	x	Test whether it does.
+36	x	Let both the computer-use and schooling effects vary by union status.
+37	x	Test these interactions for statistical significance and briefly discuss the results.
+38	x	We have seen in class that blacks may have a higher return to education than whites.
+39	x	Construct and run a regression model that allows both the computer use and schooling effects to vary in the two nonwhite race groups (i.e., black vs. white, other vs. white).
+40	x	Construct F-tests for these differences, one for each race group and jointly.
+41	x	How might you have expected the computer-use effect to vary by race?

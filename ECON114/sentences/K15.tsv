@@ -1,0 +1,8 @@
+1	s	Key Concept 15.2.
+2	s	HAC Standard errors.
+3	s	Problem:
+4	s	If the error term $u_t$ in the distributed lag model (eq:dlm) is serially correlated, statistical inference that rests on usual (heteroskedasticity-robust) standard errors can be strongly misleading.
+5	s	Solution:
+6	s	Heteroskedasticity- and autocorrelation-consistent (HAC) estimators of the variance-covariance matrix circumvent this issue.
+7	s	There are R functions like vcovHAC() from the package sandwich which are convenient for computation of such estimators.
+8	s	The package sandwich also contains the function NeweyWest(), an implementation of the HAC variance-covariance estimator proposed by @newey1987.

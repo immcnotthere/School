@@ -1,0 +1,171 @@
+1	s	This chapter, we discuss a special class of regression models that aim to explain a limited dependent variable.
+2	s	In particular, we consider models where the dependent variable is binary.
+3	s	We will see that in such models, the regression function can be interpreted as a conditional probability function of the binary dependent variable.
+4	s	We review the following concepts:
+5	s	- the linear probability model,
+6	s	the Probit model,
+7	s	the Logit model,
+8	s	maximum likelihood estimation of nonlinear regression models.
+9	s	Of course, we will also see how to estimate above models using `R` and discuss an application where we examine the question whether there is racial discrimination in the U.S. mortgage market.
+10	s	The following packages and their dependencies are needed for reproduction of the code chunks presented throughout this chapter on your computer:
+11	s	+ `AER` [@R-AER],
+12	s	`stargazer` [@R-stargazer].
+13	s	Check whether the following code chunk runs without any errors.
+14	s	Following the book, we start by loading the data set `HMDA` which provides data that relate to mortgage applications filed in Boston in the year of 1990.
+15	s	We continue by inspecting the first few observations and compute summary statistics afterwards.
+16	s	The variable we are interested in modelling is `deny`, an indicator for whether an applicant's mortgage application has been accepted (`deny = no`) or denied (`deny = yes`).
+17	s	A regressor that ought to have power in explaining whether a mortgage application has been denied is `pirat`, the size of the anticipated total monthly loan payments relative to the the applicant's income.
+18	s	It is straightforward to translate this into the simple regression model
+19	s	\begin{align} deny = \beta_0 + \beta_1 \times P/I\ ratio + u. (\#eq:denymod1) \end{align}
+20	s	We estimate this model just as any other linear regression model using `lm()`.
+21	s	Before we do so, the variable `deny` must be converted to a numeric variable using `as.numeric()` as `lm()` does not accept the dependent variable to be of class `factor`.
+22	s	Note that `as.numeric(HMDA $deny)` will turn `deny = no` into `deny = 1` and `deny = yes` into `deny = 2`, so using `as.numeric(HMDA$ deny)-1` we obtain the values `0` and `1`.
+23	s	Next, we plot the data and the regression line to reproduce Figure 11.1 of the book.
+24	s	According to the estimated model, a payment-to-income ratio of $1$ is associated with an expected probability of mortgage application denial of roughly $50\%$.
+25	s	The model indicates that there is a positive relation between the payment-to-income ratio and the probability of a denied mortgage application so individuals with a high ratio of loan payments to income are more likely to be rejected.
+26	s	We may use `coeftest()` to obtain robust standard errors for both coefficient estimates.
+27	s	The estimated regression line is \begin{align} \widehat{deny} = -\underset{(0.032)}{0.080} + \underset{(0.098)}{0.604} P/I \ ratio. (\#eq:lpm) \end{align} The true coefficient on $P/I \ ratio$ is statistically different from $0$ at the $1\%$ level.
+28	s	Its estimate can be interpreted as follows: a 1 percentage point increase in $P/I \ ratio$ leads to an increase in the probability of a loan denial by $0.604 \cdot 0.01 = 0.00604 \approx 0.6\%$.
+29	s	Following the book we augment the simple model (eq:denymod1) by an additional regressor $black$ which equals $1$ if the applicant is an African American and equals $0$ otherwise.
+30	s	Such a specification is the baseline for investigating if there is racial discrimination in the mortgage market: if being black has a significant (positive) influence on the probability of a loan denial when we control for factors that allow for an objective assessment of an applicant's creditworthiness, this is an indicator for discrimination.
+31	s	The estimated regression function is \begin{align} \widehat{deny} =& \, -\underset{(0.029)}{0.091} + \underset{(0.089)}{0.559} P/I \ ratio + \underset{(0.025)}{0.177} black. (\#eq:denymod2) \end{align}
+32	s	The coefficient on $black$ is positive and significantly different from zero at the $0.01\%$ level.
+33	s	The interpretation is that, holding the $P/I \ ratio$ constant, being black increases the probability of a mortgage application denial by about $17.7\%$.
+34	s	This finding is compatible with racial discrimination.
+35	s	However, it might be distorted by omitted variable bias so discrimination could be a premature conclusion.
+36	s	The linear probability model has a major flaw: it assumes the conditional probability function to be linear.
+37	s	This does not restrict $P(Y=1\vert X_1,\dots,X_k)$ to lie between $0$ and $1$.
+38	s	We can easily see this in our reproduction of Figure 11.1 of the book: for $P/I \ ratio \geq 1.75$, (eq:lpm) predicts the probability of a mortgage application denial to be bigger than $1$.
+39	s	For applications with $P/I \ ratio$ close to $0$, the predicted probability of denial is even negative so that the model has no meaningful interpretation here.
+40	s	This circumstance calls for an approach that uses a nonlinear function to model the conditional probability function of a binary dependent variable.
+41	s	Commonly used methods are Probit and Logit regression.
+42	s	In Probit regression, the cumulative standard normal distribution function $\Phi(\cdot)$ is used to model the regression function when the dependent variable is binary, that is, we assume \begin{align} E(Y\vert X) = P(Y=1\vert X) = \Phi(\beta_0 + \beta_1 X). (\#eq:probitmodel) \end{align}
+43	s	$\beta_0 + \beta_1 X$ in (eq:probitmodel) plays the role of a quantile $z$.
+44	s	Remember that $$\Phi(z) = P(Z \leq z) \, \ Z \sim \mathcal{N}(0,1),$$ such that the Probit coefficient $\beta_1$ in (eq:probitmodel) is the change in $z$ associated with a one unit change in $X$.
+45	s	Although the effect on $z$ of a change in $X$ is linear, the link between $z$ and the dependent variable $Y$ is nonlinear since $\Phi$ is a nonlinear function of $X$.
+46	s	Since the dependent variable is a nonlinear function of the regressors, the coefficient on $X$ has no simple interpretation.
+47	s	According to Key Concept 8.1, the expected change in the probability that $Y=1$ due to a change in $P/I \ ratio$ can be computed as follows:
+48	s	Compute the predicted probability that $Y=1$ for the original value of $X$.
+49	s	Compute the predicted probability that $Y=1$ for $X + \Delta X$.
+50	s	Compute the difference between both the predicted probabilities.
+51	s	Of course, we can generalize (eq:probitmodel) to Probit regression with multiple regressors to mitigate the risk of facing omitted variable bias.
+52	s	Probit regression essentials are summarized in Key Concept 11.2.
+53	s	We now estimate a simple Probit model of the probability of a mortgage denial.
+54	s	The estimated model is
+55	s	\begin{align} \widehat{P(deny\vert P/I \ ratio}) = \Phi(-\underset{(0.19)}{2.19} + \underset{(0.54)}{2.97} P/I \ ratio). (\#eq:denyprobit) \end{align}
+56	s	Just as in the linear probability model we find that the relation between the probability of denial and the payments-to-income ratio is positive and that the corresponding coefficient is highly significant.
+57	s	The following code chunk reproduces Figure 11.2 of the book.
+58	s	The estimated regression function has a stretched "S"-shape which is typical for the CDF of a continuous random variable with symmetric PDF like that of a normal random variable.
+59	s	The function is clearly nonlinear and flattens out for large and small values of $P/I \ ratio$.
+60	s	The functional form thus also ensures that the predicted conditional probabilities of a denial lie between $0$ and $1$.
+61	s	We use `predict()` to compute the predicted change in the denial probability when $P/I \ ratio$ is increased from $0.3$ to $0.4$.
+62	s	We find that an increase in the payment-to-income ratio from $0.3$ to $0.4$ is predicted to increase the probability of denial by approximately $6.1\%$.
+63	s	We continue by using an augmented Probit model to estimate the effect of race on the probability of a mortgage application denial.
+64	s	The estimated model equation is
+65	s	\begin{align} \widehat{P(deny\vert P/I \ ratio, black)} = \Phi (-\underset{(0.18)}{2.26} + \underset{(0.50)}{2.74} P/I \ ratio + \underset{(0.08)}{0.71} black). (\#eq:denyprobit2) \end{align}
+66	s	While all coefficients are highly significant, both the estimated coefficients on the payments-to-income ratio and the indicator for African American descent are positive.
+67	s	Again, the coefficients are difficult to interpret but they indicate that, first, African Americans have a higher probability of denial than white applicants, holding the payments-to-income ratio constant and second, applicants with a high payments-to-income ratio face a higher risk of being rejected.
+68	s	How big is the estimated difference in denial probabilities between two hypothetical applicants with the same payments-to-income ratio?
+69	s	As before, we may use `predict()` to compute this difference.
+70	s	In this case, the estimated difference in denial probabilities is about $15.8\%$.
+71	s	Key Concept 11.3 summarizes the Logit regression function.
+72	s	As for Probit regression, there is no simple interpretation of the model coefficients and it is best to consider predicted probabilities or differences in predicted probabilities.
+73	s	Here again, $t$ -statistics and confidence intervals based on large sample normal approximations can be computed as usual.
+74	s	It is fairly easy to estimate a Logit regression model using `R`.
+75	s	The subsequent code chunk reproduces Figure 11.3 of the book.
+76	s	Both models produce very similar estimates of the probability that a mortgage application will be denied depending on the applicants payment-to-income ratio.
+77	s	Following the book we extend the simple Logit model of mortgage denial with the additional regressor $black$.
+78	s	We obtain
+79	s	\begin{align} \widehat{P(deny=1 \vert P/I ratio, black)} = F(-\underset{(0.35)}{4.13} + \underset{(0.96)}{5.37} P/I \ ratio + \underset{(0.15)}{1.27} black). (\#eq:denylogit2) \end{align}
+80	s	As for the Probit model (eq:denyprobit2) all model coefficients are highly significant and we obtain positive estimates for the coefficients on $P/I \ ratio$ and $black$.
+81	s	For comparison we compute the predicted probability of denial for two hypothetical applicants that differ in race and have a $P/I \ ratio$ of $0.3$.
+82	s	We find that the white applicant faces a denial probability of only $7.5\%$, while the African American is rejected with a probability of $22.4\%$, a difference of $14.9\%$ points.
+83	s	The Probit model and the Logit model deliver only approximations to the unknown population regression function $E(Y\vert X)$.
+84	s	It is not obvious how to decide which model to use in practice.
+85	s	The linear probability model has the clear drawback of not being able to capture the nonlinear nature of the population regression function and it may predict probabilities to lie outside the interval $[0,1]$.
+86	s	Probit and Logit models are harder to interpret but capture the nonlinearities better than the linear approach: both models produce predictions of probabilities that lie inside the interval $[0,1]$.
+87	s	Predictions of all three models are often close to each other.
+88	s	The book suggests to use the method that is easiest to use in the statistical software of choice.
+89	s	As we have seen, it is equally easy to estimate Probit and Logit model using `R`.
+90	s	We can therefore give no general recommendation which method to use.
+91	s	So far nothing has been said about how Logit and Probit models are estimated by statistical software.
+92	s	The reason why this is interesting is that both models are nonlinear in the parameters and thus cannot be estimated using OLS.
+93	s	Instead one relies on maximum likelihood estimation (MLE).
+94	s	Another approach is estimation by nonlinear least squares (NLS).
+95	s	Consider the multiple regression Probit model \begin{align} E(Y_i\vert X_{1i}, \dots, X_{ki}) = P(Y_i=1\vert X_{1i}, \dots, X_{ki}) = \Phi(\beta_0 + \beta_1 X_{1i} + \dots + \beta_k X_{ki}). (\#eq:multprobit) \end{align} Similarly to OLS, NLS estimates the parameters $\beta_0,\beta_1,\dots,\beta_k$ by minimizing the sum of squared mistakes $$\sum_{i=1}^n\left[ Y_i - \Phi(b_0 + b_1 X_{1i} + \dots + b_k X_{ki}) \right]^2.$$ NLS estimation is a consistent approach that produces estimates which are normally distributed in large samples.
+96	s	In `R` there are functions like `nls()` from package `stats` which provide algorithms for solving nonlinear least squares problems.
+97	s	However, NLS is inefficient, meaning that there are estimation techniques that have a smaller variance which is why we will not dwell any further on this topic.
+98	s	In MLE we seek to estimate the unknown parameters choosing them such that the likelihood of drawing the sample observed is maximized.
+99	s	This probability is measured by means of the likelihood function, the joint probability distribution of the data treated as a function of the unknown parameters.
+100	s	Put differently, the maximum likelihood estimates of the unknown parameters are the values that result in a model which is most likely to produce the observed data.
+101	s	It turns out that MLE is more efficient than NLS.
+102	s	As maximum likelihood estimates are normally distributed in large samples, statistical inference for coefficients in nonlinear models like Logit and Probit regression can be made using the same tools that are used for linear regression models: we can compute $t$ -statistics and confidence intervals.
+103	s	Many software packages use an MLE algorithm for estimation of nonlinear models.
+104	s	The function `glm()` uses an algorithm named iteratively reweighted least squares.
+105	s	It is important to be aware that the usual $R^2$ and $\bar{R}^2$ are invalid for nonlinear regression models.
+106	s	The reason for this is simple: both measures assume that the relation between the dependent and the explanatory variable(s) is linear.
+107	s	This obviously does not hold for Probit and Logit models.
+108	s	Thus $R^2$ need not lie between $0$ and $1$ and there is no meaningful interpretation.
+109	s	However, statistical software sometimes reports these measures anyway.
+110	s	There are many measures of fit for nonlinear regression models and there is no consensus which one should be reported.
+111	s	The situation is even more complicated because there is no measure of fit that is generally meaningful.
+112	s	For models with a binary response variable like $deny$, one could use the following rule: \newline If $Y_i = 1$ and $\widehat{P(Y_i|X_{i1}, \dots, X_{ik})} > 0.5$ or if $Y_i = 0$ and $\widehat{P(Y_i|X_{i1}, \dots, X_{ik})} < 0.5$, consider the $Y_i$ as correctly predicted.
+113	s	Otherwise $Y_i$ is said to be incorrectly predicted.
+114	s	The measure of fit is the share of correctly predicted observations.
+115	s	The downside of such an approach is that it does not mirror the quality of the prediction: whether $\widehat{P(Y_i = 1|X_{i1}, \dots, X_{ik}) = 0.51}$ or $\widehat{P(Y_i =1|X_{i1}, \dots, X_{ik}) = 0.99}$ is not reflected, we just predict $Y_i = 1$.^[This is in contrast to the case of a numeric dependent variable where we use the squared errors for assessment of the quality of the prediction.]
+116	s	An alternative to the latter are so called pseudo- $R^2$ measures.
+117	s	In order to measure the quality of the fit, these measures compare the value of the maximized (log-)likelihood of the model with all regressors (the full model) to the likelihood of a model with no regressors (null model, regression on a constant).
+118	s	For example, consider a Probit regression.
+119	s	The $\text{pseudo-}R^2$ is given by $$\text{pseudo-}R^2 = 1 - \frac{\ln(f^{max}_{full})}{\ln(f^{max}_{null})}$$ where $f^{max}_j \in [0,1]$ denotes the maximized likelihood for model $j$.
+120	s	The reasoning behind this is that the maximized likelihood increases as additional regressors are added to the model, similarly to the decrease in $SSR$ when regressors are added in a linear regression model.
+121	s	If the full model has a similar maximized likelihood as the null model, the full model does not really improve upon a model that uses only the information in the dependent variable, so $\text{pseudo-}R^2 \approx 0$.
+122	s	If the full model fits the data very well, the maximized likelihood should be close to $1$ such that $\ln(f^{max}_{full}) \approx 0$ and $\text{pseudo-}R^2 \approx 1$.
+123	s	See Appendix 11.2 of the book for more on MLE and pseudo- $R^2$ measures.
+124	s	`summary()` does not report $\text{pseudo-}R^2$ for models estimated by `glm()` but we can use the entries residual deviance (`deviance`) and null deviance (`null.deviance`) instead.
+125	s	These are computed as $$\text{deviance} = -2 \times \left[\ln(f^{max}_{saturated}) - \ln(f^{max}_{full}) \right]$$ and
+126	s	$$\text{null deviance} = -2 \times \left[\ln(f^{max}_{saturated}) - \ln(f^{max}_{null}) \right]$$ where $f^{max}_{saturated}$ is the maximized likelihood for a model which assumes that each observation has its own parameter (there are $n+1$ parameters to be estimated which leads to a perfect fit).
+127	s	For models with a binary dependent variable, it holds that $$\text{pseudo-}R^2 = 1 - \frac{\text{deviance}}{\text{null deviance}} = 1- \frac{\ln(f^{max}_{full})}{\ln(f^{max}_{null})}.$$
+128	s	We now compute the $\text{pseudo-}R^2$ for the augmented Probit model of mortgage denial.
+129	s	Another way to obtain the $\text{pseudo-}R^2$ is to estimate the null model using `glm()` and extract the maximized log-likelihoods for both the null and the full model using the function `logLik()`.
+130	s	Models (eq:denyprobit2) and (eq:denylogit2) indicate that denial rates are higher for African American applicants holding constant the payment-to-income ratio.
+131	s	Both results could be subject to omitted variable bias.
+132	s	In order to obtain a more trustworthy estimate of the effect of being black on the probability of a mortgage application denial we estimate a linear probability model as well as several Logit and Probit models.
+133	s	We thereby control for financial variables and additional applicant characteristics which are likely to influence the probability of denial and differ between black and white applicants.
+134	s	Sample averages as shown in Table 11.1 of the book can be easily reproduced using the functions `mean()` (as usual for numeric variables) and `prop.table()` (for factor variables).
+135	s	See Chapter 11.4 of the book or use `R`'s help function for more on variables contained in the `HMDA` dataset.
+136	s	Before estimating the models we transform the loan-to-value ratio (`lvrat`) into a factor variable, where
+137	s	\begin{align*} lvrat = \begin{cases} \text{low} & \text{if} \ \ lvrat < 0.8, \\ \text{medium} & \text{if} \ \ 0.8 \leq lvrat \leq 0.95, \\ \text{high} & \text{if} \ \ lvrat > 0.95 \end{cases} \end{align*}
+138	s	and convert both credit scores to numeric variables.
+139	s	Next we reproduce the estimation results presented in Table 11.2 of the book.
+140	s	Just as in previous chapters, we store heteroskedasticity-robust standard errors of the coefficient estimators in a `list` which is then used as the argument `se` in `stargazer()`.
+141	s	In Table (tab:hmdad), models (1), (2) and (3) are baseline specifications that include several financial control variables.
+142	s	They differ only in the way they model the denial probability.
+143	s	Model (1) is a linear probability model, model (2) is a Logit regression and model (3) uses the Probit approach.
+144	s	In the linear model (1), the coefficients have direct interpretation.
+145	s	For example, an increase in the consumer credit score by $1$ unit is estimated to increase the probability of a loan denial by about $0.031$ percentage points.
+146	s	Having a high loan-to-value ratio is detriment for credit approval: the coefficient for a loan-to-value ratio higher than $0.95$ is $0.189$ so clients with this property are estimated to face an almost $19\%$ larger risk of denial than those with a low loan-to-value ratio, ceteris paribus.
+147	s	The estimated coefficient on the race dummy is $0.084$, which indicates the denial probability for African Americans is $8.4\%$ larger than for white applicants with the same characteristics except for race.
+148	s	Apart from the housing-expense-to-income ratio and the mortgage credit score, all coefficients are significant.
+149	s	Models (2) and (3) provide similar evidence that there is racial discrimination in the U.S. mortgage market.
+150	s	All coefficients except for the housing expense-to-income ratio (which is not significantly different from zero) are significant at the $1\%$ level.
+151	s	As discussed above, the nonlinearity makes the interpretation of the coefficient estimates more difficult than for model (1).
+152	s	In order to make a statement about the effect of being black, we need to compute the estimated denial probability for two individuals that differ only in race.
+153	s	For the comparison we consider two individuals that share mean values for all numeric regressors.
+154	s	For the qualitative variables we assign the property that is most representative for the data at hand.
+155	s	For example, consider self-employment: we have seen that about $88\%$ of all individuals in the sample are not self-employed such that we set `selfemp = no`.
+156	s	Using this approach, the estimate for the effect on the denial probability of being African American of the Logit model (2) is about $4\%$.
+157	s	The next code chunk shows how to apply this approach for models (1) to (7) using `R`.
+158	s	The estimates of the impact on the denial probability of being black are similar for models (2) and (3).
+159	s	It is interesting that the magnitude of the estimated effects is much smaller than for Probit and Logit models that do not control for financial characteristics (see section 11.2).
+160	s	This indicates that these simple models produce biased estimates due to omitted variables.
+161	s	Regressions (4) to (6) use regression specifications that include different applicant characteristics and credit rating indicator variables as well as interactions.
+162	s	However, most of the corresponding coefficients are not significant and the estimates of the coefficient on `black` obtained for these models as well as the estimated difference in denial probabilities do not differ much from those obtained for the similar specifications (2) and (3).
+163	s	An interesting question related to racial discrimination can be investigated using the Probit model (6) where the interactions `blackyes:pirat` and `blackyes:hirat` are added to model (4).
+164	s	If the coefficient on `blackyes:pirat` was different from zero, the effect of the payment-to-income ratio on the denial probability would be different for black and white applicants.
+165	s	Similarly, a non-zero coefficient on `blackyes:hirat` would indicate that loan officers weight the risk of bankruptcy associated with a high loan-to-value ratio differently for black and white mortgage applicants.
+166	s	We can test whether these coefficients are jointly significant at the $5\%$ level using an $F$ -Test.
+167	s	Since $p\text{-value} \approx 0.77$ for this test, the null cannot be rejected.
+168	s	Nonetheless, we can reject the hypothesis that there is no racial discrimination at all since the corresponding $F$ -test has a $p\text{-value}$ of about $0.002$.
+169	s	Models (1) to (6) provide evidence that there is an effect of being African American on the probability of a mortgage application denial: in all specifications, the effect is estimated to be positive (ranging from $4\%$ to $5\%$) and is significantly different from zero at the $1\%$ level.
+170	s	While the linear probability model seems to slightly overestimate this effect, it still can be used as an approximation to an intrinsically nonlinear relationship.
+171	s	See Chapters 11.4 and 11.5 of the book for a discussion of external and internal validity of this study and some concluding remarks on regression models where the dependent variable is binary.

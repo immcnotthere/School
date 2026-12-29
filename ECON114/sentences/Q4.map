@@ -1,0 +1,37 @@
+1 g
+2 g
+3 g
+4 g
+5 g
+6 g
+7 g
+8 x 120
+9 g
+10 x 65
+11 x 65
+12 x 65 | It assumes school starts at six and work starts the day school ends.
+13 x 65
+14 g
+15 x 65
+16 x 65
+17 g
+18 x 47 137
+19 x 60 123 47
+20 g
+21 x 48
+22 g
+23 x 131
+24 x 131 65 | Age = peak experience + 12 + 6.
+25 g
+26 x 149
+27 x 153
+28 x 148 149
+29 x 149 | The dummy now measures the gap at zero experience only.
+30 g
+31 g
+32 x 149 60
+33 x 153
+34 g
+35 x 145 60
+36 x 60 145 | Five race groups and two sexes: 4 × 1 = 4 new products.
+37 x 61 147

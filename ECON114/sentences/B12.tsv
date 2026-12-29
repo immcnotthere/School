@@ -1,0 +1,198 @@
+1	s	As discussed in Chapter (asbomr), regression models may suffer from problems like omitted variables, measurement errors and simultaneous causality.
+2	s	If so, the error term is correlated with the regressor of interest and so that the corresponding coefficient is estimated inconsistently.
+3	s	So far we have assumed that we can add the omitted variables to the regression to mitigate the risk of biased estimation of the causal effect of interest.
+4	s	However, if omitted factors cannot be measured or are not available for other reasons, multiple regression cannot solve the problem.
+5	s	The same issue arises if there is simultaneous causality.
+6	s	When causality runs from $X$ to $Y$ and vice versa, there will be an estimation bias that cannot be corrected for by multiple regression.
+7	s	A general technique for obtaining a consistent estimator of the coefficient of interest is instrumental variables (IV) regression.
+8	s	In this chapter we focus on the IV regression tool called two-stage least squares (TSLS).
+9	s	The first sections briefly recap the general mechanics and assumptions of IV regression and show how to perform TSLS estimation using `R`.
+10	s	Next, IV regression is used for estimating the elasticity of the demand for cigarettes --- a classical example where multiple regression fails to do the job because of simultaneous causality.
+11	s	Just like for the previous chapter, the packages `AER` [@R-AER] and `stargazer` [@R-stargazer] are required for reproducing the code presented in this chapter.
+12	s	Check whether the code chunk below executes without any error messages.
+13	s	Consider the simple regression model
+14	s	\begin{align} Y_i = \beta_0 + \beta_1 X_i + u_i \ \, \ \ i=1,\dots,n (\#eq:srm12) \end{align}
+15	s	where the error term $u_i$ is correlated with the regressor $X_i$ ( $X$ is endogenous) such that OLS is inconsistent for the true $\beta_1$.
+16	s	In the most simple case, IV regression uses a single instrumental variable $Z$ to obtain a consistent estimator for $\beta_1$.
+17	s	$Z$ must satisfy two conditions to be a valid instrument:
+18	s	Instrument relevance condition:
+19	s	$X$ and its instrument $Z$ must be correlated: $\rho_{Z_i,X_i} \neq 0$.
+20	s	Instrument exogeneity condition:
+21	s	The instrument $Z$ must not be correlated with the error term $u$: $\rho_{Z_i,u_i} = 0$.
+22	s	As can be guessed from its name, TSLS proceeds in two stages.
+23	s	In the first stage, the variation in the endogenous regressor $X$ is decomposed into a problem-free component that is explained by the instrument $Z$ and a problematic component that is correlated with the error $u_i$.
+24	s	The second stage uses the problem-free component of the variation in $X$ to estimate $\beta_1$.
+25	s	The first stage regression model is $$X_i = \pi_0 + \pi_1 Z_i + \nu_i,$$ where $\pi_0 + \pi_1 Z_i$ is the component of $X_i$ that is explained by $Z_i$ while $\nu_i$ is the component that cannot be explained by $Z_i$ and exhibits correlation with $u_i$.
+26	s	Using the OLS estimates $\widehat{\pi}_0$ and $\widehat{\pi}_1$ we obtain predicted values $\widehat{X}_i, \ \ i=1,\dots,n$.
+27	s	If $Z$ is a valid instrument, the $\widehat{X}_i$ are problem-free in the sense that $\widehat{X}$ is exogenous in a regression of $Y$ on $\widehat{X}$ which is done in the second stage regression.
+28	s	The second stage produces $\widehat{\beta}_0^{TSLS}$ and $\widehat{\beta}_1^{TSLS}$, the TSLS estimates of $\beta_0$ and $\beta_1$.
+29	s	For the case of a single instrument one can show that the TSLS estimator of $\beta_1$ is
+30	s	\begin{align} \widehat{\beta}_1^{TSLS} = \frac{s_{ZY}}{s_{ZX}} = \frac{\frac{1}{n-1}\sum_{i=1}^n(Y_i - \overline{Y})(Z_i - \overline{Z})}{\frac{1}{n-1}\sum_{i=1}^n(X_i - \overline{X})(Z_i - \overline{Z})}, (\#eq:simpletsls) \end{align}
+31	s	which is nothing but the ratio of the sample covariance between $Z$ and $Y$ to the sample covariance between $Z$ and $X$.
+32	s	As shown in Appendix 12.3 of the book, (eq:simpletsls) is a consistent estimator for $\beta_1$ in (eq:srm12) under the assumption that $Z$ is a valid instrument.
+33	s	Just as for every other OLS estimator we have considered so far, the CLT implies that the distribution of $\widehat{\beta}_1^{TSLS}$ can be approximated by a normal distribution if the sample size is large.
+34	s	This allows us to use $t$ -statistics and confidence intervals which are also computed by certain `R` functions.
+35	s	A more detailed argument on the large-sample distribution of the TSLS estimator is sketched in Appendix 12.3 of the book.
+36	s	The relation between the demand for and the price of commodities is a simple yet widespread problem in economics.
+37	s	Health economics is concerned with the study of how health-affecting behavior of individuals is influenced by the health-care system and regulation policy.
+38	s	Probably the most prominent example in public policy debates is smoking as it is related to many illnesses and negative externalities.
+39	s	It is plausible that cigarette consumption can be reduced by taxing cigarettes more heavily.
+40	s	The question is by how much taxes must be increased to reach a certain reduction in cigarette consumption.
+41	s	Economists use elasticities to answer this kind of question.
+42	s	Since the price elasticity for the demand of cigarettes is unknown, it must be estimated.
+43	s	As discussed in the box Who Invented Instrumental Variables Regression presented in Chapter 12.1 of the book, an OLS regression of log quantity on log price cannot be used to estimate the effect of interest since there is simultaneous causality between demand and supply.
+44	s	Instead, IV regression can be used.
+45	s	We use the data set `CigarettesSW` which comes with the package `AER`.
+46	s	It is a panel data set that contains observations on cigarette consumption and several economic indicators for all 48 continental federal states of the U.S. from 1985 to 1995.
+47	s	Following the book, we consider data for the cross section of states in 1995 only.
+48	s	We start by loading the package, attaching the data set and getting an overview.
+49	s	Use `?CigarettesSW` for a detailed description of the variables.
+50	s	We are interested in estimating $\beta_1$ in
+51	s	\begin{align} \log(Q_i^{cigarettes}) = \beta_0 + \beta_1 \log(P_i^{cigarettes}) + u_i, (\#eq:cigstsls) \end{align}
+52	s	where $Q_i^{cigarettes}$ is the number of cigarette packs per capita sold and $P_i^{cigarettes}$ is the after-tax average real price per pack of cigarettes in state $i$.
+53	s	The instrumental variable we are going to use for instrumenting the endogenous regressor $\log(P_i^{cigarettes})$ is $SalesTax$, the portion of taxes on cigarettes arising from the general sales tax.
+54	s	$SalesTax$ is measured in dollars per pack.
+55	s	The idea is that $SalesTax$ is a relevant instrument as it is included in the after-tax average price per pack.
+56	s	Also, it is plausible that $SalesTax$ is exogenous since the sales tax does not influence quantity sold directly but indirectly through the price.
+57	s	We perform some transformations in order to obtain deflated cross section data for the year 1995.
+58	s	We also compute the sample correlation between the sales tax and price per pack.
+59	s	The sample correlation is a consistent estimator of the population correlation.
+60	s	The estimate of approximately $0.614$ indicates that $SalesTax$ and $P_i^{cigarettes}$ exhibit positive correlation which meets our expectations: higher sales taxes lead to higher prices.
+61	s	However, a correlation analysis like this is not sufficient for checking whether the instrument is relevant.
+62	s	We will later come back to the issue of checking whether an instrument is relevant and exogenous.
+63	s	The first stage regression is $$\log(P_i^{cigarettes}) = \pi_0 + \pi_1 SalesTax_i + \nu_i.$$ We estimate this model in `R` using `lm()`.
+64	s	In the second stage we run a regression of $\log(Q_i^{cigarettes})$ on $\widehat{\log(P_i^{cigarettes})}$ to obtain $\widehat{\beta}_0^{TSLS}$ and $\widehat{\beta}_1^{TSLS}$.
+65	s	The first stage regression is $$\widehat{\log(P_i^{cigarettes})} = \underset{(0.03)}{4.62} + \underset{(0.005)}{0.031} SalesTax_i,$$ which predicts the relation between sales tax price per cigarettes to be positive.
+66	s	How much of the observed variation in $\log(P^{cigarettes})$ is explained by the instrument $SalesTax$ ?
+67	s	This can be answered by looking at the regression's $R^2$ which states that about $47\%$ of the variation in after tax prices is explained by the variation of the sales tax across states.
+68	s	We next store $\widehat{\log(P_i^{cigarettes})}$, the fitted values obtained by the first stage regression `cig_s1`, in the variable `lcigp_pred`.
+69	s	Next, we run the second stage regression which gives us the TSLS estimates we seek.
+70	s	Thus estimating the model (eq:cigstsls) using TSLS yields
+71	s	\begin{align} \widehat{\log(Q_i^{cigarettes})} = \underset{(1.70)}{9.72} - \underset{(0.36)}{1.08} \log(P_i^{cigarettes}), (\#eq:ecigstsls) \end{align}
+72	s	where we write $\log(P_i^{cigarettes})$ instead of $\widehat{\log(P_i^{cigarettes})}$ for consistency with the book.
+73	s	The function `ivreg()` from the package `AER` carries out TSLS procedure automatically.
+74	s	It is used similarly as `lm()`.
+75	s	Instruments can be added to the usual specification of the regression formula using a vertical bar separating the model equation from the instruments.
+76	s	Thus, for the regression at hand the correct formula is `log(packs) ~ log(rprice) | salestax`.
+77	s	We find that the coefficient estimates coincide for both approaches.
+78	s	Two notes on the computation of TSLS standard errors
+79	s	We have demonstrated that running the individual regressions for each stage of TSLS using `lm()` leads to the same coefficient estimates as when using `ivreg()`.
+80	s	However, the standard errors reported for the second-stage regression (e.g.,`coeftest()` or `summary()`) are invalid because they do not account for the use of predictions from the first-stage regression as regressors in the second-stage regression.
+81	s	Fortunately, `ivreg()` performs the necessary adjustment automatically.
+82	s	This is another advantage over manual step-by-step estimation which we have done above for demonstrating the mechanics of the procedure.
+83	s	Just like in multiple regression it is important to compute heteroskedasticity-robust standard errors as we have done above using `vcovHC()`.
+84	s	The TSLS estimate for $\beta_1$ in (eq:ecigstsls) suggests that an increase in cigarette prices by one percent reduces cigarette consumption by roughly $1.08$ percentage points, which is fairly elastic.
+85	s	However, we should keep in mind that this estimate might not be trustworthy even though we used IV estimation: there still might be a bias due to omitted variables.
+86	s	Thus a multiple IV regression approach is needed.
+87	s	The simple IV regression model is easily extended to a multiple regression model which we refer to as the general IV regression model.
+88	s	In this model we distinguish between four types of variables: the dependent variable, included exogenous variables, included endogenous variables and instrumental variables.
+89	s	Key Concept 12.1 summarizes the model and the common terminology.
+90	s	See Chapter 12.2 of the book for a more comprehensive discussion of the individual components of the general model.
+91	s	While the computation of both stages of TSLS individually in the context of a simple regression model with a single endogenous regressor (eq:srm12) is not a big deal, Key Concept 12.2 clarifies why employing TSLS functions such as `ivreg()` becomes more advantageous when dealing with a larger set of potentially endogenous regressors and instruments.
+92	s	Estimating regression models with TSLS using multiple instruments by means of `ivreg()` is straightforward.
+93	s	There are, however, some subtleties in correctly specifying the regression formula.
+94	s	Assume that you want to estimate the model $$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + W_{1i} + u_i,$$ where $X_{1i}$ and $X_{2i}$ are endogenous regressors that shall be instrumented by $Z_{1i}$, $Z_{2i}$ and $Z_{3i}$ and $W_{1i}$ is an exogenous regressor.
+95	s	The corresponding data is available in a `data.frame` with column names `y`, `x1`, `x2`, `w1`, `z1`, `z2` and `z3`.
+96	s	It might be tempting to specify the argument `formula` in your call of `ivreg()` as `y ~ x1 + x2 + w1 | z1 + z2 + z3` which is wrong.
+97	s	As explained in the documentation of `ivreg()` (see `?ivreg`), it is necessary to list all exogenous variables as instruments too, that is joining them by `+`'s on the right of the vertical bar: `y ~ x1 + x2 + w1 | w1 + z1 + z2 + z3` where `w1` is "instrumenting itself".
+98	s	If there is a large number of exogenous variables it may be convenient to provide an update formula with a `.` (this includes all variables except for the dependent variable) right after the `|` and to exclude all endogenous variables using a `-`.
+99	s	For example, if there is one exogenous regressor `w1` and one endogenous regressor `x1` with instrument `z1`, the appropriate formula would be `y ~ w1 + x1 | w1 + z1` which is equivalent to `y ~ w1 + x1 |. - x1 + z1`.
+100	s	In the general IV regression model, the instrument relevance and instrument exogeneity assumptions are the same as in the simple regression model with a single endogenous regressor and only one instrument.
+101	s	See Key Concept 12.3 for a recap using the terminology of general IV regression.
+102	s	One can show that if the IV regression assumptions presented in Key Concept 12.4 hold, the TSLS estimator in (eq:givmodel) is consistent and normally distributed when the sample size is large.
+103	s	Appendix 12.3 of the book deals with a proof in the special case with a single regressor, a single instrument and no exogenous variables.
+104	s	The reasoning behind this carries over to the general IV model.
+105	s	Chapter 18 of the book proves a more complicated explanation for the general case.
+106	s	For our purposes it is sufficient to bear in mind that validity of the assumptions stated in Key Concept 12.4 allows us to obtain valid statistical inference using `R` functions which compute $t$ -Tests, $F$ -Tests and confidence intervals for model coefficients.
+107	s	The estimated elasticity of the demand for cigarettes in (eq:srm12) is $1.08$.
+108	s	Although (eq:srm12) was estimated using IV regression it is plausible that this IV estimate is biased: in this model, the TSLS estimator is inconsistent for the true $\beta_1$ if the instrument (the real sales tax per pack) correlates with the error term.
+109	s	This is likely to be the case since there are economic factors, like state income, which impact the demand for cigarettes and correlate with the sales tax.
+110	s	States with high personal income tend to generate tax revenues by income taxes and less by sales taxes.
+111	s	Consequently, state income should be included in the regression model.
+112	s	\begin{align} \log(Q_i^{cigarettes}) = \beta_0 + \beta_1 \log(P_i^{cigarettes}) + \beta_2 \log(income_i) + u_i (\#eq:mcigstsls1) \end{align}
+113	s	Before estimating (eq:mcigstsls1) using `ivreg()` we define $income$ as real per capita income `rincome` and append it to the data set `CigarettesSW`.
+114	s	We obtain
+115	s	\begin{align} \widehat{\log(Q_i^{cigarettes})} = \underset{(1.26)}{9.42} - \underset{(0.37)}{1.14} \log(P_i^{cigarettes}) + \underset{(0.31)}{0.21} \log(income_i). (\#eq:emcigstsls2) \end{align}
+116	s	Following the book we add the cigarette-specific taxes ( $cigtax_i$) as a further instrumental variable and estimate again using TSLS.
+117	s	Using the two instruments $salestax_i$ and $cigtax_i$ we have $m=2$ and $k=1$ so the coefficient on the endogenous regressor $\log(P_i^{cigarettes})$ is overidentified.
+118	s	The TSLS estimate of (eq:mcigstsls1) is
+119	s	\begin{align} \widehat{\log(Q_i^{cigarettes})} = \underset{(0.96)}{9.89} - \underset{(0.25)}{1.28} \log(P_i^{cigarettes}) + \underset{(0.25)}{0.28} \log(income_i). (\#eq:emcigstsls3) \end{align}
+120	s	Should we trust the estimates presented in (eq:emcigstsls2) or rather rely on (eq:emcigstsls3)?
+121	s	The estimates obtained using both instruments are more precise since in (eq:emcigstsls3) all standard errors reported are smaller than in (eq:emcigstsls2).
+122	s	In fact, the standard error for the estimate of the demand elasticity is only two thirds of the standard error when the sales tax is the only instrument used.
+123	s	This is due to more information being used in estimation (eq:emcigstsls3).
+124	s	If the instruments are valid, (eq:emcigstsls3) can be considered more reliable.
+125	s	However, without insights regarding the validity of the instruments it is not sensible to make such a statement.
+126	s	This stresses why checking instrument validity is essential.
+127	s	Chapter (civ) briefly discusses guidelines in checking instrument validity and presents approaches that allow to test for instrument relevance and exogeneity under certain conditions.
+128	s	These are then used in an application to the demand for cigarettes in Chapter (attdfc).
+129	s	Instruments that explain little variation in the endogenous regressor $X$ are called weak instruments.
+130	s	Weak instruments provide little information about the variation in $X$ that is exploited by IV regression to estimate the effect of interest: the estimate of the coefficient on the endogenous regressor is estimated inaccurately.
+131	s	Moreover, weak instruments cause the distribution of the estimator to deviate considerably from a normal distribution even in large samples such that the usual methods for obtaining inference about the true coefficient on $X$ may produce wrong results.
+132	s	See Chapter 12.3 and Appendix 12.4 of the book for a more detailed argument on the undesirable consequences of using weak instruments in IV regression.
+133	s	The thumb rule of Key Concept 12.5 is easily implemented in `R`.
+134	s	Run the first-stage regression using `lm()` and subsequently compute the heteroskedasticity-robust $F$ -statistic by means of `linearHypothesis()`.
+135	s	This is part of the application to the demand for cigarettes discussed in Chapter (attdfc).
+136	s	There are two ways to proceed if instruments are weak:
+137	s	Discard the weak instruments and/or find stronger instruments.
+138	s	While the former is only an option if the unknown coefficients remain identified when the weak instruments are discarded, the latter can be very difficult and even may require a redesign of the whole study.
+139	s	Stick with the weak instruments but use methods that improve upon TSLS in this scenario, for example limited information maximum likelihood estimation, see Appendix 12.5 of the book.
+140	s	If there is correlation between an instrument and the error term, IV regression is not consistent (this is shown in Appendix 12.4 of the book).
+141	s	The overidentifying restrictions test (also called the $J$ -test) is an approach to test the hypothesis that additional instruments are exogenous.
+142	s	For the $J$ -test to be applicable there need to be more instruments than endogenous regressors.
+143	s	The $J$ -test is summarized in Key Concept 12.5.
+144	s	It is important to note that the $J$ -statistic discussed in Key Concept 12.6 is only $\chi^2_{m-k}$ distributed when the error term $e_i$ in the regression (eq:jstatreg) is homoskedastic.
+145	s	A discussion of the heteroskedasticity-robust $J$ -statistic is beyond the scope of this chapter.
+146	s	We refer to Section 18.7 of the book for a theoretical argument.
+147	s	As for the procedure shown in Key Concept 12.6, the application in the next section shows how to apply the $J$ -test using `linearHypothesis()`.
+148	s	Are the general sales tax and the cigarette-specific tax valid instruments?
+149	s	If not, TSLS is not helpful to estimate the demand elasticity for cigarettes discussed in Chapter (TGIVRM).
+150	s	As discussed in Chapter (TIVEWASRAASI), both variables are likely to be relevant but whether they are exogenous is a different question.
+151	s	The book argues that cigarette-specific taxes could be endogenous because there might be state specific historical factors like economic importance of the tobacco farming and cigarette production industry that lobby for low cigarette specific taxes.
+152	s	Since it is plausible that tobacco growing states have higher rates of smoking than others, this would lead to endogeneity of cigarette specific taxes.
+153	s	If we had data on the size of the tobacco and cigarette industry, we could solve this potential issue by including the information in the regression.
+154	s	Unfortunately, this is not the case.
+155	s	However, since the role of the tobacco and cigarette industry is a factor that can be assumed to differ across states but not over time we may exploit the panel structure of `CigarettesSW` instead: as shown in Chapter (PDWTTP), regression using data on changes between two time periods eliminates such state specific and time invariant effects.
+156	s	Following the book we consider changes in variables between 1985 and 1995.
+157	s	That is, we are interested in estimating the long-run elasticity of the demand for cigarettes.
+158	s	The model to be estimated by TSLS using the general sales tax and the cigarette-specific sales tax as instruments hence is
+159	s	\begin{align} \begin{split} \log(Q_{i,1995}^{cigarettes}) - \log(Q_{i,1985}^{cigarettes}) =& \, \beta_0 + \beta_1 \left[\log(P_{i,1995}^{cigarettes}) - \log(P_{i,1985}^{cigarettes}) \right] \\ &+ \beta_2 \left[\log(income_{i,1995}) - \log(income_{i,1985})\right] + u_i. \end{split}(\#eq:diffivreg) \end{align}
+160	s	We first create differences from 1985 to 1995 for the dependent variable, the regressors and both instruments.
+161	s	We now perform three different IV estimations of (eq:diffivreg) using `ivreg()`:
+162	s	TSLS using only the difference in the sales taxes between 1985 and 1995 as the instrument.
+163	s	TSLS using only the difference in the cigarette-specific sales taxes 1985 and 1995 as the instrument.
+164	s	TSLS using both the difference in the sales taxes 1985 and 1995 and the difference in the cigarette-specific sales taxes 1985 and 1995 as instruments.
+165	s	As usual we use `coeftest()` in conjunction with `vcovHC()` to obtain robust coefficient summaries for all models.
+166	s	We proceed by generating a tabulated summary of the estimation results using `stargazer()`.
+167	s	Table (tab:tslseotlteotdfcupd) reports negative estimates of the coefficient on `pricediff` that are quite different in magnitude.
+168	s	Which one should we trust?
+169	s	This hinges on the validity of the instruments used.
+170	s	To assess this we compute $F$ -statistics for the first-stage regressions of all three models to check instrument relevance.
+171	s	We also conduct the overidentifying restrictions test for model three which is the only model where the coefficient on the difference in log prices is overidentified ( $m=2$, $k=1$) such that the $J$ -statistic can be computed.
+172	s	To do this we take the residuals stored in `cig_ivreg_diff3` and regress them on both instruments and the presumably exogenous regressor `incomediff`.
+173	s	We again use `linearHypothesis()` to test whether the coefficients on both instruments are zero which is necessary for the exogeneity assumption to be fulfilled.
+174	s	Note that with `test = "Chisq"` we obtain a chi-squared distributed test statistic instead of an $F$ -statistic.
+175	s	Caution: In this case the $p$ -Value reported by `linearHypothesis()` is wrong because the degrees of freedom are set to $2$.
+176	s	This differs from the degree of overidentification ( $m-k=2-1=1$) so the $J$ -statistic is $\chi^2_1$ distributed instead of following a $\chi^2_2$ distribution as assumed by default in `linearHypothesis()`.
+177	s	We may compute the correct $p$ -Value using `pchisq()`.
+178	s	Since this value is smaller than $0.05$ we reject the hypothesis that both instruments are exogenous at the level of $5\%$.
+179	s	This means one of the following:
+180	s	The sales tax is an invalid instrument for the per-pack price.
+181	s	The cigarettes-specific sales tax is an invalid instrument for the per-pack price.
+182	s	Both instruments are invalid.
+183	s	The book argues that the assumption of instrument exogeneity is more likely to hold for the general sales tax (see Chapter 12.4 of the book) such that the IV estimate of the long-run elasticity of demand for cigarettes we consider the most trustworthy is $-0.94$, the TSLS estimate obtained using the general sales tax as the only instrument.
+184	s	The interpretation of this estimate is that over a 10-year period, an increase in the average price per package by one percent is expected to decrease consumption by about $0.94$ percentage points.
+185	s	This suggests that, in the long run, price increases can reduce cigarette consumption considerably.
+186	s	Chapter 12.5 of the book presents a comprehensive discussion of approaches to find valid instruments in practice by the example of three research questions:
+187	s	+ Does putting criminals in jail reduce crime?
+188	s	Does cutting class sizes increase test scores?
+189	s	Does aggressive treatment of heart attacks prolong lives?
+190	s	This section is not directly related to applications in `R` which is why we do not discuss the contents here.
+191	s	We encourage you to work through this on your own.
+192	s	`ivreg()` from the package `AER` provides convenient functionalities to estimate IV regression models in `R`.
+193	s	It is an implementation of the TSLS estimation approach.
+194	s	Besides treating IV estimation, we have also discussed how to test for weak instruments and how to conduct an overidentifying restrictions test when there are more instruments than endogenous regressors using `R`.
+195	s	An empirical application has shown how `ivreg()` can be used to estimate the long-run elasticity of demand for cigarettes based on `CigarettesSW`, a panel data set on cigarette consumption and economic indicators for all 48 continental U.S. states for 1985 and 1995.
+196	s	Different sets of instruments were used and it has been argued why using the general sales tax as the only instrument is the preferred choice.
+197	s	The estimate of the demand elasticity deemed the most trustworthy is $-0.94$.
+198	s	This estimate suggests that there is a remarkable negative long-run effect on cigarette consumption of increasing prices.

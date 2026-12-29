@@ -1,0 +1,20 @@
+1	s	The error term $u_t$ in the distributed lag model (eq:dlm) may be serially correlated due to serially correlated determinants of $Y_t$ that are not included as regressors.
+2	s	When these factors are not correlated with the regressors included in the model, serially correlated errors do not violate the assumption of exogeneity such that the OLS estimator remains unbiased and consistent.
+3	s	However, autocorrelated standard errors render the usual homoskedasticity-only and heteroskedasticity-robust standard errors invalid and may cause misleading inference.
+4	s	HAC errors are a remedy.
+5	s	Consider the distributed lag regression model with no lags and a single regressor $X_t$ \begin{align*} Y_t = \beta_0 + \beta_1 X_t + u_t, \end{align*} with autocorrelated errors.
+6	s	A brief derivation of \begin{align} \overset{\sim}{\sigma}^2_{\widehat{\beta}_1} = \widehat{\sigma}^2_{\widehat{\beta}_1} \widehat{f}_t, (\#eq:nwhac) \end{align} the so-called Newey-West variance estimator for the variance of the OLS estimator of $\beta_1$ is presented in Chapter 15.4 of the book.
+7	s	$\widehat{\sigma}^2_{\widehat{\beta}_1}$ in (eq:nwhac) is the heteroskedasticity-robust variance estimate of $\widehat{\beta}_1$ and \begin{align} \widehat{f}_t = 1 + 2 \sum_{j=1}^{m-1} \left(\frac{m-j}{m}\right) \overset{\sim}{\rho}_j (\#eq:nwhacf) \end{align} is a correction factor that adjusts for serially correlated errors and involves estimates of $m-1$ autocorrelation coefficients $\overset{\sim}{\rho}_j$.
+8	s	As it turns out, using the sample autocorrelation as implemented in `acf()` to estimate the autocorrelation coefficients renders (eq:nwhac) inconsistent, see pp. 650-651 of the book for a detailed argument.
+9	s	Therefore, we use a somewhat different estimator.
+10	s	For a time series $X$ we have $$ \ \overset{\sim}{\rho}_j = \frac{\sum_{t=j+1}^T \hat v_t \hat v_{t-j}}{\sum_{t=1}^T \hat v_t^2}, \ \text{with} \ \hat v= (X_t-\overline{X}) \hat u_t. $$ We implement this estimator in the function `acf_c()` below.
+11	s	$m$ in (eq:nwhacf) is a truncation parameter to be chosen.
+12	s	A rule of thumb for choosing $m$ is \begin{align} m = \left \lceil{0.75 \cdot T^{1/3}}\right\rceil. (\#eq:hactruncrot) \end{align}
+13	s	We simulate a time series that, as stated above, follows a distributed lag model with autocorrelated errors and then show how to compute the Newey-West HAC estimate of $SE(\widehat{\beta}_1)$ using `R`.
+14	s	This is done via two separate but, as we will see, identical approaches: at first we follow the derivation presented in the book step-by-step and compute the estimate "manually".
+15	s	We then show that the result is exactly the estimate obtained when using the function `NeweyWest()`.
+16	s	For the code to be reusable in other applications, we use `sapply()` to estimate the $m-1$ autocorrelations $\overset{\sim}{\rho}_j$.
+17	s	By choosing `lag = m-1` we ensure that the maximum order of autocorrelations used is $m-1$ --- just as in equation (eq:nwhacf).
+18	s	Notice that we set the arguments `prewhite = F` and `adjust = T` to ensure that the formula (eq:nwhac) is used and finite sample adjustments are made.
+19	s	We find that the computed standard errors coincide.
+20	s	Of course, a variance-covariance matrix estimate as computed by `NeweyWest()` can be supplied as the argument `vcov` in `coeftest()` such that HAC $t$ -statistics and $p$ -values are provided by the latter.

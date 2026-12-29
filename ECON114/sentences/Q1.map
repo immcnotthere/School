@@ -1,0 +1,40 @@
+1 g
+2 g
+3 g
+4 g
+5 g
+6 g
+7 g
+8 g
+9 x 15
+10 x 14
+11 g
+12 x 15 16
+13 x 16
+14 x 16
+15 g
+16 g
+17 x 14
+18 x 14 | The variance should fall as 1/n: a quarter when n goes from 6 to 24, and again from 24 to 96.
+19 x 14 16 | The 1/n rule needs independent draws, not normal data. A normal shape in small samples does need them.
+20 x 264
+21 x 264 27
+22 g
+23 x 33
+24 g
+25 g
+26 x 34
+27 x 34
+28 x 34
+29 x 34 33 | With costs c + d per treated person and c per control, n₁/n₂ = √(c/(c + d)), below one: fewer people get the costly treatment.
+30 g
+31 x 33 21 | Under the null both groups have the same variance, which gives a clean answer before any data exist.
+32 g
+33 g
+34 g
+35 g
+36 x 22 27 32
+37 x 28 29 32 | With no effect the two shares are equal, so pool them for the variance. With an effect, use each group's own.
+38 g
+39 x 26 23
+40 x 26

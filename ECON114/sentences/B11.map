@@ -1,0 +1,171 @@
+1 g
+2 c 186
+3 c 187
+4 g
+5 g
+6 g
+7 g
+8 g
+9 g
+10 g
+11 g
+12 g
+13 g
+14 g
+15 g
+16 e 186
+17 e 40
+18 e 188
+19 e 188
+20 e 188 268
+21 e 45 | The software codes the two groups 1 and 2, so subtract 1.
+22 e 45 | The software codes the two groups 1 and 2, so subtract 1.
+23 g
+24 e 188 187
+25 e 189
+26 e 272 190
+27 e 188 22
+28 e 189
+29 e 45 188
+30 e 47 189
+31 e 188
+32 e 22
+33 e 189 | 17.7 percentage points.
+34 g
+35 e 58
+36 c 192
+37 c 192
+38 e 192 | With the printed numbers the line passes 1 at a ratio of about 1.79.
+39 e 192
+40 c 192
+41 c 194 199
+42 c 194 < 193
+43 c 195
+44 c 193 196
+45 c 196
+46 c 196
+47 c 197
+48 c 197
+49 c 197
+50 c 197
+51 c 194
+52 g
+53 g
+54 g
+55 e 194
+56 e 196
+57 g
+58 c 193
+59 e 193 194
+60 c 194
+61 e 197 274
+62 e 197
+63 g
+64 g
+65 e 194
+66 e 196
+67 e 196
+68 e 201
+69 e 201 274
+70 e 201 195
+71 g
+72 c 197 199
+73 c 207
+74 g
+75 g
+76 e 200
+77 g
+78 g
+79 e 199
+80 e 196
+81 e 201
+82 e 201 199
+83 g
+84 g
+85 c 192 200
+86 c 200
+87 c 200
+88 c 200
+89 g
+90 g
+91 g
+92 c 202
+93 c 205
+94 c 203
+95 c 203
+96 g
+97 c 203
+98 c 205
+99 c 204
+100 c 205
+101 c 206
+102 c 207
+103 g
+104 c 275 | The method's name describes how the computer climbs to the maximum of the likelihood.
+105 c 208
+106 c 208
+107 c 208
+108 c 208
+109 g
+110 g
+111 g
+112 c 209
+113 c 209
+114 c 209
+115 c 210
+116 g
+117 c 213 212
+118 g
+119 c 213
+120 c 213 < 211
+121 c 214
+122 c 214
+123 g
+124 c 217
+125 c 216
+126 c 216 215 | A saturated model has one parameter for each observation, so n of them.
+127 c 217
+128 e 217
+129 e 213 212
+130 e 196
+131 e 58
+132 g
+133 e 58
+134 g
+135 g
+136 g
+137 e 45 60
+138 g
+139 g
+140 g
+141 g
+142 g
+143 g
+144 c 189
+145 e 189 | The coefficient 0.031 is 3.1 percentage points, not 0.031.
+146 e 189 60
+147 e 189 45 | 8.4 percentage points.
+148 e 22
+149 g
+150 e 22
+151 c 196
+152 c 201
+153 c 201
+154 c 201
+155 e 201
+156 e 201
+157 g
+158 e 201
+159 e 58
+160 e 58
+161 g
+162 e 163
+163 e 144
+164 e 144 149
+165 e 144 | `hirat` is housing expense relative to income, not the loan-to-value ratio.
+166 e 54 153
+167 e 24 153
+168 e 54 24
+169 e 22 201
+170 e 200
+171 g

@@ -16,7 +16,7 @@ MIT = Path.home() / "Projects/math-learning-map/materials/ocw/18-330-introductio
 WORD = re.compile(r"[a-z]{3,}")
 
 
-def read_map(text):
+def read_map(text, letter="A"):
     out = {}
     for line in text.splitlines():
         if not line.strip():
@@ -26,7 +26,7 @@ def read_map(text):
         n, kind, *ids = stated.split()
         if kind not in "cegx" or n in out:
             raise SystemExit(f"map line not understood, or a sentence given twice: {line}")
-        ids, needs = [f"A{int(i):03d}" for i in ids], [f"A{int(i):03d}" for i in needs.split()]
+        ids, needs = [f"{letter}{int(i):03d}" for i in ids], [f"{letter}{int(i):03d}" for i in needs.split()]
         out[n] = (kind, ids if kind == "c" else [], needs if kind == "c" else ids + needs, note.strip())
     return out
 
@@ -35,10 +35,10 @@ assert read_map("3 c 5 6 < 7 | plain\n4 e 8")["3"] == ("c", ["A005", "A006"], ["
 assert read_map("4 e 8")["4"] == ("e", [], ["A008"], "")
 
 
-def atoms():
+def atoms(path=ATOMS):
     out = {}
-    for line in ATOMS.read_text(encoding="utf-8").splitlines():
-        if re.match(r"\| A\d", line):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if re.match(r"\| [A-Z]\d", line):
             c = [x.strip().replace(r"\|", "|") for x in re.split(r"(?<!\\)\|", line)[1:-1]]
             out[c[0]] = c
     return out
@@ -62,7 +62,7 @@ def lecture_pages():
 
 def circles(known):
     """Atoms whose prerequisites are missing or lead back to themselves."""
-    needs = {a: re.findall(r"A\d+", c[3]) for a, c in known.items()}
+    needs = {a: re.findall(r"[A-Z]\d+", c[3]) for a, c in known.items()}
     bad = [f"{a} needs {p}, which does not exist" for a in needs for p in needs[a] if p not in needs]
     done = set()
     while more := [a for a in needs if a not in done and all(p in done or p not in needs for p in needs[a])]:

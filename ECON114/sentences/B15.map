@@ -1,0 +1,20 @@
+1 c 93 < 118
+2 c 94
+3 c 95 | "Autocorrelated standard errors" should read "autocorrelated errors".
+4 c 114
+5 c 118 < 92 | The simplest case, with no lags.
+6 c 115
+7 c 116 115
+8 c 116
+9 g
+10 c 116
+11 c 117
+12 c 117
+13 g
+14 g
+15 e 115 277
+16 g
+17 e 277
+18 c 277
+19 e 277
+20 c 277

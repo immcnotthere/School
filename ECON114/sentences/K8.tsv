@@ -1,0 +1,39 @@
+1	s	Key Concept 8.1.
+2	s	The Expected Effect on $Y$ for a Change in $X_1$ in a Nonlinear Regression Model.
+3	s	Consider the nonlinear population regression model
+4	s	$$ Y_i = f(X_{1i}, X_{2i}, \dots, X_{ki}) + u_i \, \ i=1,\dots,n,$$
+5	s	where $f(X_{1i}, X_{2i}, \dots, X_{ki})$ is the population regression function and $u_i$ is the error term.
+6	s	Denote by $\Delta Y$ the expected change in $Y$ associated with $\Delta X_1$, the change in $X_1$ while holding $X_2, \cdots, X_k$ constant.
+7	s	That is, the expected change in $Y$ is the difference
+8	s	$$\Delta Y = f(X_1 + \Delta X_1, X_2, \cdots, X_k) - f(X_1, X_2, \cdots, X_k).$$
+9	s	The estimator of this unknown population difference is the difference between the predicted values for these two cases.
+10	s	Let $\hat{f}(X_1, X_2, \cdots, X_k)$ be the predicted value of of $Y$ based on the estimator $\hat{f}$ of the population regression function.
+11	s	Then the predicted change in $Y$ is
+12	s	$$\Delta \widehat{Y} = \hat{f}(X_1 + \Delta X_1, X_2, \cdots, X_k) - \hat{f}(X_1, X_2, \cdots, X_k).$$
+13	s	Key Concept 8.2.
+14	s	Logarithms in Regression: Three Cases.
+15	s	Logarithms can be used to transform the dependent variable $Y$ or the independent variable $X$, or both (the variable being transformed must be positive).
+16	s	The following table summarizes these three cases and the interpretation of the regression coefficient $\beta_1$.
+17	s	In each case, $\beta_1$, can be estimated by applying OLS after taking the logarithm(s) of the dependent and/or the independent variable.
+18	s	Case Model Specification Interpretation of $\beta_1$
+19	s	$(I)$ $Y_i = \beta_0 + \beta_1 \ln(X_i) + u_i$ A $1 \%$ change in $X$ is associated with a change in $Y$ of $0.01 \times \beta_1$.
+20	s	$(II)$ $\ln(Y_i) = \beta_0 + \beta_1 X_i + u_i$ A change in $X$ by one unit ( $\Delta X = 1$) is associated with a $100 \times \beta_1 \%$ change in $Y$.
+21	s	$(III)$ $\ln(Y_i) = \beta_0 + \beta_1 \ln(X_i) + u_i$ A $1\%$ change in $X$ is associated with a $\beta_1\%$ change in $Y$, so $\beta_1$ is the elasticity of $Y$ with respect to $X$.
+22	s	Key Concept 8.3.
+23	s	A Method for Interpreting Coefficients in Regression with Binary Variables.
+24	s	Compute expected values of $Y$ for each possible set described by the set of binary variables.
+25	s	Compare the expected values.
+26	s	The coefficients can be expressed either as expected values or as the difference between at least two expected values.
+27	s	Key Concept 8.4.
+28	s	Interactions Between Binary and Continuous Variables.
+29	s	An interaction term like $X_i \times D_i$ (where $X_i$ is continuous and $D_i$ is binary) allows for the slope to depend on the binary variable $D_i$.
+30	s	There are three possibilities:
+31	s	Different intercept and same slope: $$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 D_i + u_i. $$
+32	s	Different intercept and different slope: $$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 D_i + \beta_3 \times (X_i \times D_i) + u_i.$$
+33	s	Same intercept and different slope: $$ Y_i = \beta_0 + \beta_1 X_i + \beta_2 (X_i \times D_i) + u_i. $$
+34	s	Key Concept 8.5.
+35	s	Interactions in Multiple Regression.
+36	s	The interaction term between the two regressors $X_1$ and $X_2$ is given by their product $X_1 \times X_2$.
+37	s	Adding this interaction term as a regressor to the model $$ Y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + u_i $$ allows the effect on $Y$ of a change in $X_2$ to depend on the value of $X_1$ and vice versa.
+38	s	Thus the coefficient $\beta_3$ in the model $$ Y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 (X_1 \times X_2) + u_i $$ measures the effect of a one-unit increase in both $X_1$ and $X_2$ above and beyond the sum of both individual effects.
+39	s	This holds for continuous and binary regressors.

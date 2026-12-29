@@ -1,0 +1,28 @@
+1	s	Key Concept 11.1.
+2	s	The Linear Probability Model.
+3	s	The linear regression model
+4	s	$$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \dots + \beta_k X_{ki} + u_i$$ with a binary dependent variable $Y_i$ is called the linear probability model.
+5	s	In the linear probability model we have $$E(Y\vert X_1,X_2,\dots,X_k) = P(Y=1\vert X_1, X_2,\dots, X_3)$$ where $$ P(Y = 1 \vert X_1, X_2, \dots, X_k) = \beta_0 + \beta_1 + X_1 + \beta_2 X_2 + \dots + \beta_k X_k.$$
+6	s	Thus, $\beta_j$ can be interpreted as the change in the probability that $Y_i=1$, holding constant the other $k-1$ regressors.
+7	s	Just as in common multiple regression, the $\beta_j$ can be estimated using OLS and the robust standard error formulas can be used for hypothesis testing and computation of confidence intervals.
+8	s	In most linear probability models, $R^2$ has no meaningful interpretation since the regression line can never fit the data perfectly if the dependent variable is binary and the regressors are continuous.
+9	s	This can be seen in the application below.
+10	s	It is essential to use robust standard errors since the $u_i$ in a linear probability model are always heteroskedastic.
+11	s	Linear probability models are easily estimated in R using the function lm().
+12	s	Key Concept 11.2.
+13	s	Probit Model, Predicted Probabilities and Estimated Effects.
+14	s	Assume that $Y$ is a binary variable.
+15	s	The model
+16	s	$$ Y= \beta_0 + \beta_1 + X_1 + \beta_2 X_2 + \dots + \beta_k X_k + u $$ with $$P(Y = 1 \vert X_1, X_2, \dots,X_k) = \Phi(\beta_0 + \beta_1 + X_1 + \beta_2 X_2 + \dots + \beta_k X_k)$$ is the population Probit model with multiple regressors $X_1, X_2, \dots, X_k$ and $\Phi(\cdot)$ is the cumulative standard normal distribution function.
+17	s	The predicted probability that $Y=1$ given $X_1, X_2, \dots, X_k$ can be calculated in two steps:
+18	s	Compute $z = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k$,
+19	s	Look up $\Phi(z)$ by calling pnorm().
+20	s	$\beta_j$ is the effect on $z$ of a one unit change in regressor $X_j$, holding constant all other $k-1$ regressors.
+21	s	The effect on the predicted probability of a change in a regressor can be computed as in Key Concept 8.1.
+22	s	In R, Probit models can be estimated using the function glm() from the package stats.
+23	s	Using the argument family we specify that we want to use a Probit link function.
+24	s	Key Concept 11.3.
+25	s	Logit Regression.
+26	s	The population Logit regression function is
+27	s	\begin{align*} P(Y=1\vert X_1, X_2, \dots, X_k) =& \, F(\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k) \\ =& \, \frac{1}{1+e^{-(\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_k X_k)}}. \end{align*}
+28	s	The idea is similar to Probit regression except that a different CDF is used: $$F(x) = \frac{1}{1+e^{-x}}$$ is the CDF of a standard logistic distribution.

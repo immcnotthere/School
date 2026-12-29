@@ -1,0 +1,22 @@
+1	s	Additional Notes on 2SLS and Simultaneous Equations 14.32, Spring 2007 Recitation 5/11/07
+2	s	Consider the generic model
+3	s	In this system, both the supply and demand equations are exactly identified.
+4	s	We can estimate  1 and  1 using indirect least squares or two-stage least squares.
+5	s	To obtain the 2SLS estimate of  1:
+6	s	Regress p on x and z
+7	s	Collect the predicted values ̂p
+8	s	Regress q d   0   1 ̂p   2 x    p − ̂p
+9	s	The important thing to notice is that in the first stage of 2SLS, we regress p on all exogenous variables, not just the instrument x.
+10	s	The only explanation for this is mechanical, and it’s quite tedious to show why.
+11	s	But here’s a sketch of how the mechanics work in our simple example.
+12	s	Going back to the derivation of instrumental variables, the IV estimator for  1 is
+13	s	Covq̃, ̃z 1  Covp̃, ̃z
+14	s	Note that we have to partial out the effect of x in the demand equation before we can derive the IV estimator.
+15	s	In order for the 2SLS estimator to equal this IV estimator, we must also parital out the effects of x from all variables.
+16	s	 Covq̃, ̃p  ̂ 1,2SLS   Varp̃  ̃ Covp,z̃ Covq̃, varz̃ z̃    Covp̃,z̃ Var varz̃ ̃z   Covp̃,z̃ varz̃ Covq̃, ̃z  2 Covp̃,z̃ varz̃ z Varz̃  Covq̃, ̃z    1,IV Covq̃, ̃z
+17	s	Even though x is not technically an instrument, we still must include it in the first stage.
+18	s	To make matters more confusing, we have to define x as an instrument PROC SYSLIN:
+19	s	proc syslin dataone 2sls; endogenous p; instruments x z; model qpx;
+20	s	Including only z as an "instrument" will give you the wrong answer!
+21	s	As a rule of thumb, don’t forget to include all exogenous variables in your first stage.
+22	s	The instrument is the excluded variable in the 2nd stage.

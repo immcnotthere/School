@@ -1,0 +1,60 @@
+1 g
+2 e 40
+3 c 92
+4 c 96 < 53
+5 c 94 | Unbiased only if the regressors are exogenous in all periods. A lagged Y on the right breaks it.
+6 g
+7 c 114 115
+8 g
+9 g
+10 c 101
+11 c 106
+12 c 97
+13 c 97
+14 c 97
+15 x 98 99 100 | The three signs lost in the text are ρ < 1, ρ = 1 and ρ > 1: shocks fade, stay, or grow.
+16 g
+17 g
+18 c 101
+19 c 101
+20 c 103
+21 c 101
+22 c 102 103
+23 g
+24 c 105 | ρ is almost never known.
+25 g
+26 c 83 < 94
+27 c 104
+28 g
+29 c 105
+30 c 104
+31 c 104
+32 c 105
+33 c 105
+34 g
+35 c 106
+36 g
+37 c 107
+38 c 107
+39 c 107
+40 g
+41 c 107
+42 g
+43 c 108
+44 c 108
+45 g
+46 c 107
+47 g
+48 c 107 | Read "steps B and C": step A is done only once.
+49 c 107
+50 g
+51 g
+52 c 280
+53 c 280
+54 g
+55 c 109
+56 c 110
+57 c 111
+58 c 112 | The wrong way round. A value close to 2 means no sign of serial correlation; one far from 2 rejects.
+59 c 113
+60 c 113

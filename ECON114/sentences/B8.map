@@ -1,0 +1,287 @@
+1 c 119
+2 c 119
+3 c 120
+4 g
+5 g
+6 e 120
+7 g
+8 e 12
+9 g
+10 g
+11 e 168 166 | The line misses on one side at both ends and on the other side in the middle: a sign of a bend.
+12 c 124
+13 e 123
+14 g
+15 c 123
+16 c 124 123
+17 c 124 < 47
+18 c 269
+19 c 269
+20 c 269
+21 g
+22 e 123 | The numbers in brackets are standard errors.
+23 e 125
+24 g
+25 c 125
+26 c 125
+27 e 125 22
+28 g
+29 g | Drawing advice for R: a bent line is drawn through points sorted by X.
+30 g | Drawing advice for R: a bent line is drawn through points sorted by X.
+31 g | Drawing advice for R: a bent line is drawn through points sorted by X.
+32 g | Drawing advice for R: a bent line is drawn through points sorted by X.
+33 g | Drawing advice for R: a bent line is drawn through points sorted by X.
+34 e 123 168
+35 c 126
+36 e 126 124
+37 c 270
+38 c 270
+39 c 270
+40 g
+41 c 127
+42 c 127
+43 c 127 273 < 54
+44 e 127
+45 c 273
+46 g
+47 c 55 273
+48 c 55 | The two rows pick out β₂ and β₃ and set both to zero.
+49 e 127 24
+50 g
+51 g
+52 c 128
+53 c 128
+54 c 128
+55 c 128 | "Not rejected" is the better word than "accepted".
+56 c 128
+57 c 128
+58 c 128
+59 g
+60 c 129
+61 e 128
+62 g
+63 e 126
+64 e 128 22
+65 e 74 | Which standard error you use can change the verdict on the cubic term.
+66 e 74
+67 e 128 74
+68 e 128
+69 e 127 74
+70 e 127 24
+71 c 130
+72 c 130
+73 c 130
+74 c 122 130
+75 g
+76 e 122
+77 e 122
+78 e 121 | A quadratic has a different slope at each income, so the answer needs a starting point.
+79 g
+80 e 122
+81 e 122
+82 e 122
+83 e 122 274
+84 e 122
+85 e 122
+86 e 123
+87 c 136 137 139
+88 c 134
+89 g
+90 g
+91 g
+92 g
+93 g
+94 g
+95 c 136
+96 c 268 < 136
+97 g
+98 e 136
+99 g
+100 e 136
+101 e 122 136
+102 g
+103 e 122 136
+104 e 122 136
+105 g
+106 c 137
+107 c 137
+108 e 137
+109 c 140
+110 c 139
+111 c 139
+112 g
+113 g
+114 c 141
+115 c 141
+116 c 141
+117 e 57 142 | The log-linear model is left out because its dependent variable is ln(score), not the score.
+118 e 57
+119 g
+120 e 143
+121 c 143
+122 c 144
+123 e 144
+124 c 144
+125 g
+126 g
+127 g
+128 g
+129 g
+130 e 45 47
+131 e 45 47
+132 g
+133 e 45
+134 e 47 137
+135 c 144
+136 g
+137 c 145
+138 c 144 146
+139 g
+140 c 147 | Expected Y when D₁ = 0.
+141 g
+142 c 147 | Expected Y when D₁ = 1.
+143 g
+144 c 145
+145 e 45
+146 e 45
+147 g
+148 e 145
+149 e 145
+150 c 271
+151 e 145 146
+152 e 145
+153 e 147
+154 g
+155 e 147
+156 g
+157 e 45
+158 g
+159 c 148
+160 c 148 < 47
+161 c 149
+162 c 149
+163 c 149 < 146
+164 g
+165 c 150
+166 c 150
+167 g
+168 g
+169 g
+170 e 149
+171 g
+172 e 149 | The interaction should carry β₃. The book prints β₂ twice.
+173 e 149
+174 g
+175 e 149
+176 e 149
+177 e 146 149
+178 g
+179 g
+180 e 151
+181 e 151
+182 c 151
+183 c 151 | The left side should be Y, not ΔY.
+184 c 151
+185 e 151
+186 c 151
+187 c 152
+188 g
+189 c 152 | The left side should be ΔY: the change in Y, made of both separate effects and the product.
+190 g
+191 g
+192 e 151
+193 g
+194 e 151
+195 e 151
+196 e 151
+197 e 151
+198 e 24 | The difference between the two slopes is far from significant.
+199 e 24 22
+200 g
+201 e 138
+202 g
+203 g
+204 g
+205 g
+206 g
+207 g
+208 g
+209 g
+210 e 139
+211 c 139
+212 g
+213 e 58
+214 e 141 144
+215 e 139 141 144
+216 g
+217 e 139 141 144
+218 e 54 127
+219 e 54 127 | The null should be β₂ = β₃ = 0, the terms in ln(price)² and ln(price)³. β₄ belongs to ln(age).
+220 e 278
+221 g
+222 e 120
+223 e 139 134
+224 e 144 138
+225 g
+226 e 144 138
+227 e 127
+228 e 127
+229 e 47
+230 e 144 138 | The elasticity at age A is −0.899 + 0.141·ln(A). At age 5 that is −0.67; about −0.28 belongs to age 80. The book's −0.3 mixes the two.
+231 g
+232 g
+233 g
+234 g
+235 g
+236 g
+237 e 58
+238 e 136
+239 c 155 | Smaller classes cost more, so spending is a path from class size to scores and must be free to move.
+240 g
+241 e 123 126 136 149 | The printed model (5) stops at the square; the fitted one also has the cube.
+242 g
+243 c 278 164
+244 g
+245 e 22
+246 e 22
+247 e 58
+248 e 163
+249 e 153
+250 e 22
+251 e 149 22
+252 g
+253 e 127
+254 e 153
+255 e 22
+256 e 153
+257 e 153
+258 e 163
+259 e 163 164
+260 g
+261 e 122 | Hold the other regressors at their averages to draw one curve.
+262 g
+263 e 154
+264 g
+265 g
+266 e 122
+267 e 153
+268 e 154 133
+269 e 133 154
+270 e 132
+271 g
+272 c 133
+273 c 133
+274 c 132
+275 c 132
+276 e 154
+277 g
+278 e 154
+279 g
+280 e 154
+281 e 127
+282 e 121
+283 c 119
+284 g
+285 e 122
+286 e 122
+287 e 122
