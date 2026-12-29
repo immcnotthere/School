@@ -2308,3 +2308,1151 @@ R-linear.19		c	A076 A088 A017 A109 A107 A108 A013 A115			`A = [ 1 3 -2 5 ; -1 -1
 R-linear.20		c	A319 A320 A321 A322 A323 A324 A325			`I = eye(3)` \dotfill identity matrix\\ `D = ones(5,5)`\\ `O = zeros(10,10)`\\ `C = rand(5,5)` \dotfill random matrix with uniform distribution in $[0,1]$.\\ `C = randn(5,5)` \dotfill random matrix with normal distribution.\\ `hilb(6)`\\ `pascal(5)`
 R-linear.21		c	A262 A331 A329 A269 A271 A267 A272 A332 A326 A036		The review says "each row" for max, min, sum and mean. Lecture 8 is right: these work down each column.	`size(C)` \dotfill gives the dimensions ($m \times n$) of $A$.\\ `norm(C)` \dotfill gives the norm of the matrix.\\ `det(C)` \dotfill the determinant of the matrix.\\ `max(C)` \dotfill the maximum of each row.\\ `min(C)` \dotfill the minimum in each row.\\ `sum(C)` \dotfill sums each row.\\ `mean(C)` \dotfill the average of each row.\\ `diag(C)` \dotfill just the diagonal elements. \\ `inv(C)` \dotfill inverse of the matrix.\\ `C'` \dotfill transpose of the matrix.
 R-linear.22		c	A336 A337 A340			`[L U P] = lu(C)`\\ `[Q R] = qr(C)`\\ `H = hess(C)` \dotfill transform into a Hessian tri-diagonal matrix, which has the same eigenvalues as $A$.
+M1.1	1	g				Series and sequences Throughout these notes we’ll keep running into Taylor series and Fourier series.
+M1.2	1	g				It’s important to understand what is meant by convergence of series before getting to numerical analysis proper.
+M1.3	1	g				These notes are sef-contained, but two good extra references for this chapter are Tao, Analysis I; and Dahlquist and Bjorck, Numerical methods.
+M1.4	1	c	A861			A sequence is a possibly infinite collection of numbers lined up in some order: a1 , a2 , a3 , ...
+M1.5	1	c	A862			A series is a possibly infinite sum: a1 + a2 + a3 + ...
+M1.6	1	g		A025		We’ll consider real numbers for the time being, but the generalization to complex numbers is a nice exercise which mostly consists in replacing each occurrence of an absolute value by a modulus.
+M1.7	1	g				The questions we address in this chapter are:
+M1.8	1	g				What is the meaning of an infinite sum?
+M1.9	1	g				Is this meaning ever ambiguous?
+M1.10	1	g				How can we show convergence vs. divergence?
+M1.11	1	g				When can we use the usual rules for finite sums in the infinite case?
+M1.12	2	c	A869			Convergence vs. divergence We view infinite sums as limits of partial sums.
+M1.13	2	g				Since partial sums are sequences, let us first review convergence of sequences.
+M1.14	2	c	A863		The symbol printed as f in the PDF text is ε.	Definition 1: A sequence (aj )∞ j=0 is said to be f-close to a number b if there exists a number N ≥ 0 (it can be very large), such that for all n ≥ N , |aj − b| ≤ f.
+M1.15	2	c	A864			A sequence (aj )∞ j=0 is said to converge to b if it is f-close to b for all f > 0 (however small).
+M1.16	2	c	A864			We then write aj → b, or limj→∞ aj = b.
+M1.17	2	c	A865			If a sequence does not converge we say that it diverges.
+M1.18	2	c	A866			Unbounded sequences, i.e., sequences that contain arbitrarily large numbers, always diverge. (So we never say “converges to infinity”, although it’s fine to say “diverges to infinity”.) Examples:
+M1.19	2	e		A864		e−n → 0 as n → ∞, and convergence is very fast.
+M1.20	2	e		A864		n/(n + 2) → 1 as n → ∞, and convergence is rather slow.
+M1.21	2	c	A867			(−1)n is bounded, but does not converge.
+M1.22	2	e		A866		log(n) → ∞ as n → ∞, so the sequence diverges.
+M1.23	2	e		A866		For a proof that log(n) takes on arbitrarily large values, fix any large integer m.
+M1.24	2	e		A866		Does there exist an n such that log(n) ≥ m?
+M1.25	2	e		A866	n ≥ eᵐ.	Yes, it suffices to take n ≥ em .
+M1.26	2	g				Definition 2: Consider a sequence (aj )∞ j=0 .
+M1.27	2	c	A868 A869			We define the N -th partial sum SN as N N aj . SN = a0 + a1 + ... + aN = j=0 o of partial sums SN We say that the series j aj converges if the sequence o converges to some number b as N → ∞. We then write ∞ j=0 aj = b.
+M1.28	2	c	A865			Again, if a series does not converge we say that it diverges.
+M1.29	3	e		A869		Example 1: Consider o∞ −j j=0 2 , i.e., 1 1 1 + + + .... 2 4 8 This series converges to the limit 2.
+M1.30	3	c	A870	A868		To prove this, consider the partial sum 1+ SN = N N 2−j . j=0 Let us show by induction that SN = 2 − 2−N .
+M1.31	3	e		A870		The base case N = 0 is true since 2−0 = 2 − 2−0 .
+M1.32	3	e		A870		For the induction case, assume SN = 2 − 2−N .
+M1.33	3	e		A870		We then write SN +1 = SN + 2−(N +1) = (2 − 2−N ) + 2−(N +1) = 2 − 2−(N +1) , the desired conclusion.
+M1.34	3	c	A871			Example 2: The previous example was the x = 1/2 special case of the socalled geometric series 1 + x + x2 + x3 + ... WIth a similar argument, we obtain the limit as ∞ N xj = j=0 , 1−x provided the condition |x| < 1 holds.
+M1.35	3	c	A872	A892		This expression can also be seen as the Taylor expansion of 1/(1−x), centered at zero, and with radius of convergence 1.
+M1.36	3	c	A873			Example 3: Consider the so-called harmonic series 1 1 1 + + + .... 2 3 4 This series diverges.
+M1.37	3	e		A873		To see this, let us show that the N partial sum is comparable to log(N ).
+M1.38	3	e		A874 A873		We use the integral test 1+ SN = N N j=1 j N +1 ≥ dx. x (Insert picture here) The latter integral is log(N +1), which diverges as a sequence.
+M1.39	3	c	A874 A873			The partial sums, which are larger, must therefore also diverge.
+M1.40	4	g				Example 4: Consider ∞ N j=1 nq , for some q > 0.
+M1.41	4	g				As a function of q, this is the Riemann zeta function ζ(q). (A fascinating object for number theorists.)
+M1.42	4	e		A873		We’ve seen above that q = 1 leads to divergence.
+M1.43	4	c	A875	A874		A similar integral test would show that the series converges when q > 1, while it diverges when q ≤ 1.
+M1.44	4	g		A876 A877		We now switch to a finer understanding of convergence: certain series are absolutely convergent, while others are conditionally convergent.
+M1.45	4	g				This will affect what type of algebraic manipulations can be done on them. o o∞
+M1.46	4	c	A876			Definition 3: A series ∞ j=0 aj is said to be absolutely convergent if j=0 |aj | converges.
+M1.47	4	c	A877			If a series is not absolutely convergent, but nevertheless converges, we say that it is conditionally convergent.
+M1.48	4	c	A877			The subtlety with conditional convergence is that alternating plus and minus signs may lead to convergence because of cancelations when summing consecutive terms.
+M1.49	4	e		A877 A873		Example 5: Consider 1− 1 1 1 1 1 + − + − + .... 2 3 4 5 6 This series is not absolutely convergent, because it reduces to the harmonic series when absolute values of the terms are taken.
+M1.50	4	e		A877		It is nevertheless convergent, hence conditionally convergent, as the following argument shows.
+M1.51	4	e		A868		Assume N is even, and let SN = N N (−1)j j=1 j .
+M1.52	4	e		A875		Terms can be grouped 2-by-2 to obtain, for j ≥ 1, − = . j j+1 j(j + 1) A fortiori, j(j+1) ≤ j12 , so SN ≤ N −1 N , j j=1,3,5,... which we know converges.
+M1.53	5	e		A868		If on the other hand N is odd, then SN = SN −1 + .
+M1.54	5	e		A864		Both terms SN and 1/(N + 1) are converging sequences, so their sum N +1 converges as well.
+M1.55	5	g				This proves convergence.
+M1.56	5	e		A892		Note that the series converges to 1− 1 1 1 1 1 + − + − + ... = log(2). 2 3 4 5 6 This is the special case x = 1 in the Taylor expansion of log(1 + x) about x = 0.
+M1.57	5	g				In passing, without proof, here is a useful test to check convergence of alternating series.
+M1.58	5	c	A878			Theorem 1: (Alternating series test) Consider the series ∞ N (−1)j aj , j=0 where aj > 0.
+M1.59	5	c	A878		The notes leave out a condition: the sizes aⱼ must also fall steadily. Terms that go to 0 unevenly can still give a divergent series.	If (aj ) converges to zero (as a sequence), then the series is convergent.
+M1.60	5	c	A879			The main problem with conditionally convergent series is that if the terms are rearranged, then the series may converge to a different limit.
+M1.61	5	c	A880			The “safe zone” for handling infinite sums as if they were finite is when convergence is absolute.
+M1.62	5	c	A880			Theorem 2: Let f : Z+ → Z+ be a bijection, o i.e., f is a rearrangement of the nonnegative integers. Consider a series ∞ j=0 aj .
+M1.63	5	c	A880			If this series is absolutely convergent, then ∞ ∞ N N af (j) . aj = j=0 j=0 Here is what usually happens when the assumption of absolute convergence is not satisfied.
+M1.64	6	e		A879		Example 6: Consider again 1 1 1 1 − + − + ... 3 4 5 6 which as we have seen equals log(2) − (1 − 1/2) = log(2) − 1/2 = .193147 ....
+M1.65	6	e		A879		We can rearrange the terms of the series by assigning two negative terms for each positive term: 1 1 1 1 1 − − + − − + + ... 3 4 6 5 8 10 7 This series is also convergent, but happens to converge to (log(2) − 1)/2 = −.153426 ....
+M1.66	6	c	A881 A882			Other operations that can be safely performed on absolutely convergent series are passing absolute values inside the sum, and exchanging sums.
+M1.67	6	g				Again, complications arise if the series is only conditionally convergent. (See Tao, Analysis I, for counter-examples.)
+M1.68	6	c	A880			Theorem 3: The following operations are legitimate for absolutely convergent series.
+M1.69	6	c	A881			Passing absolute values inside sums: | ∞ N aj | ≤ j=0 ∞ N |aj |. j=0
+M1.70	6	c	A882 A883			Swapping sums: ∞ N ∞ N j=0 k=0 aj,k = ∞ N ∞ N aj,k k=0 j=0 Note in passing that the same is true for integrals of unbounded integrands or integrals over unbounded domains: they need to be absolutely convergent (integrability of the absolute value of the function) for the integral swap to be legitimate.
+M1.71	6	c	A883			This is the content of Fubini’s theorem.
+M1.72	6	g		A883		Again, there are striking counter-examples when the integrals are not absolutely convergent and the swap doesn’t work (See Tao, Analysis I).
+M1.73	7	g				The big-O notation Here are a few useful pieces of notation for comparing growth or decay of sequences, used extensively by numerical analysts.
+M1.74	7	g		A884 A885 A886		They are called the bigO, little-o, and big-Theta notations.
+M1.75	7	g				Big-O is used much more often than the other two.
+M1.76	7	c	A890			They occur when comparing decay rates of truncation errors, and runtimes of algorithms.
+M1.77	7	g				Definition 4: Consider two nonzero sequences fn and gn for n = 0, 1, 2, ....
+M1.78	7	c	A884 A885			We write fn = O(gn ) when there exists C > 0 such that |fn | ≤ C|gn |. We write fn = o(gn ) when fn /gn → 0 as n → ∞.
+M1.79	7	c	A886			We write fn = Θ(gn ) when fn = O(gn ) and gn = O(fn ). Examples:
+M1.80	7	e		A884 A885 A886	The PDF text loses the strokes: n² is not Θ(n³).	fn = n2 and gn = n3 : we have n2 = O(n3 ) and n2 = o(n3 ) but n2 = Θ(n3 ). n n
+M1.81	7	e		A884 A885 A886	Both go to 1, so each is O and Θ of the other, and neither is o.	fn = n+2 and gn = n−3 : we have fn = O(gn ) and fn = Θ(gn ), but fn = o(gn ).
+M1.82	7	c	A887			Exponentials always dominate polynomials: na = o(ebn ) whatever a > 0 and b > 0. Conversely, e−bn = o(n−a ).
+M1.83	7	c	A884			Out loud, we can read the expression fn = O(gn ) as “fn in on the order of gn ”.
+M1.84	7	c	A888			The same notations can be used to compare sequences indexed by a parameter that goes to zero, such as (typically) the grid spacing h.
+M1.85	7	c	A888 A889			The definition above is simply adapted by letting h → 0 rather than n → ∞. Examples:
+M1.86	7	c	A888			f (h) = h2 and g(h) = h3 : this time we have g(h) = O(f (h)) and g(h) = o(f (h)) when the limit of interest is h → 0.
+M1.87	7	e		A887 A888	The exponential is e^(−a/h).	Powers of h don’t converge to zero nearly as fast as this exponential: ea/h = o(hb ) whatever a > 0 and b > 0. SImilarly, we may wish to compare functions f and g of a continuous variable x as either x → ∞ or x → 0; the definition is again modified in the obvious way.
+M1.88	7	c	A889			Whenever a O(·) or o(·) is written, some underlying limit is understood.
+M2.1	1	g				Integrals as sums and derivatives as differences We now switch to the simplest methods for integrating or differentiating a function from its function samples.
+M2.2	1	g				A careful study of Taylor expansions reveals how accurate the constructions are.
+M2.3	1	g				Numerical integration Consider a function f – we’ll specify which assumptions we need to make about it in a minute.
+M2.4	1	c	A632	A631		Let us reformulate the integral f (x) dx by breaking up the interval [a, b] into subintervals [xj−1 , xj ], with xj = jh, h = 1/N , and 0 = x0 < x1 < ... < xN = 1.
+M2.5	1	g		A637		Together, the (xj ) are called a Cartesian grid.
+M2.6	1	c	A891	A632		Still without approximation, we can write N xj t f (x) dx = f (x) dx. j=1 xj−1 A quadrature is obtained when integrals are approximated by quantities that depend only on the samples f (xj ) of f on the grid xj .
+M2.7	2	c	A634 A633			For instance, we can approximate the integral over [xj−1 , xj ] by the signed area of the rectangle of height f (xj−1 ) and width h: Z xj f (x) dx ≃ hf (xj−1 ). xj−1 Putting the terms back together, we obtain the rectangle method : Z 1 f (x) dx ≃ h N X f (xj−1 ). j=1 (Insert picture here) To understand the accuracy of this approximation, we need a detour through Taylor expansions.
+M2.8	2	c	A892			Given a very smooth function f (x), it sometimes makes sense to write an expansion around the point x = a, as f (x) = f (a) + f " (a)(x − a) + f "" (a)(x − a)2 + f """ (a)(x − a)3 + ... 3!
+M2.9	2	c	A892 A893			As a compact series, this would be written as f (x) = ∞ t n! n=0 f (n) (a)(x − a)n , where n! = n · (n − 1) · ... 2 · 1 is the factorial of n.
+M2.10	2	c	A892	A865		The word “sometimes” is important: the formula above requires the function to be infinitely differentiable, and even still, we would need to make sure that the series converges (by means of the analysis of the previous chapter).
+M2.11	2	c	A872			The radius of convergence of the Taylor expansion is the largest R such that, for all x such that |x − a| < R, the series converges.
+M2.12	2	c	A894			It is also possible to truncate a Taylor series after N terms, as f (x) = N −1 t 1 (n) 1 (N ) f (a)(x − a)n + f (y)(x − a)N , n! N ! n=0 (2.1) where y is some number between x and a.
+M2.13	2	c	A894			The formula does not specify what the number y is; only that there exists one such that the remainder takes the form of the last term.
+M2.14	2	g				In spite of the fact that y is unspecified, this is a much more useful form of Taylor expansion than the infinite series:
+M2.15	3	c	A895			We often only care about the size of the remainder, and write inequalities such as � � 1 (N ) N (N ) max |f (z)| |x − a|N , | f (y)(x − a) | ≤ N! N ! z∈[x,a] or, for short, 1 (N ) f (y)(x − a)N = O(|x − a|N ), N! where all the “constants” are hidden in the O.
+M2.16	3	c	A895			So, the remainder is on the order of |x − a|N .
+M2.17	3	c	A895	A889		The limit implicit in the O notation is here x − a → 0.
+M2.18	3	c	A896			The finite-N formula is valid whenever the function is N times differentiable, not infinitely differentiable!
+M2.19	3	c	A896	A894		In fact, the Taylor series itself may diverge, but equation (2.1) is still valid. x In order to study the problem of approximating xjj−1 f (x) dx, let us expand f in a (short, truncated) Taylor series near x = xj−1 : f (x) = f (xj−1 ) + f " (y(x))h, where y(x) ∈ [xj−1 , x].
+M2.20	3	g				We’ve written y(x) to highlight that it depends on x.
+M2.21	3	g		A894		This works as long as f has one derivative.
+M2.22	3	c	A897			Integrating on both sides, and recognizing that f (xj−1 ) is constant with respect to x, we get (recall xj − xj−1 = h) Z xj Z xj f (x) dx = hf (xj −1 ) + h xj−1 f 0 (y(x)) dx. xj−1 We don’t know much about y(x), but we can certainly write the inequality Z xj Z xj h| f (y(x)) dx| ≤ h max |f (y)| 1 dx = h2 max |f 0 (y)|. y∈[xj−1 ,xj ] xj −1 xj −1 So, as long as f is differentiable, we have Z xj f (x) dx = hf (xj −1 ) + O(h2 ), xj−1 y ∈[xj−1 ,xj ] where the derivative of f hides in the O sign.
+M2.23	4	c	A898			The integral over [0, 1] has N such terms, so when they are added up the error compounds to N · O(h2 ) = O(h) (because h = 1/N ).
+M2.24	4	c	A899 A900			Thus we have just proved that Z 1 f (x) dx r h N t f (xj−1 ) + O(h). j=1 The error is on the order of the grid spacing h itself, so we say the method is first-order accurate (because the exponent of h is one.)
+M2.25	4	g		A634		Choosing the (signed) height of each rectangle from the left endpoint xj−1 does not sound like the most accurate thing to do.
+M2.26	4	c	A648			Evaluating the function instead at xj−1/2 = (j − 1/2)h is a better idea, called the midpoint method.
+M2.27	4	c	A664	A648		It is possible to show that Z 1 f (x) dx r h N t f (xj−1/2 ) + O(h2 ), j=1 provided the function f is twice differentiable (because f "" hides in the O sign).
+M2.28	4	e		A888		The accuracy is improved, since h2 gets much smaller than h as h → 0.
+M2.29	4	c	A664 A900			We say the midpoint method is second-order accurate.
+M2.30	4	g				Another solution to getting order-2 accuracy is to consider trapezoids instead of rectangles for the interval [xj−1 , xj ].
+M2.31	4	c	A641			The area of the trapezoid spanned by the 4 points (xj−1 , 0); (xj−1 , f (xj−1 )); (xj , f (xj )); (xj , 0) is h(f (xj−1 )+ f (xj ))/2.
+M2.32	4	g		A641		This gives rise to the so-called trapezoidal method, or trapezoidal rule. (Insert picture here) Let us compare this quantity to the integral of f over the same interval.
+M2.33	4	e		A895		Consider the truncated Taylor expansions f (x) = f (xj−1 ) + f " (xj−1 )(x − xj−1 ) + O(h2 ), f (xj ) = f (xj−1 ) + f " (xj−1 )h + O(h2 ), where the second derivative of f appears in the O sign.
+M2.34	5	e		A895		Integrating the first relation gives Z xj h2 f (x) dx = hf (xj−1 ) + f " (xj−1 ) + O(h3 ). xj−1 The area of the trapezoid, on the other hand, is (using the second Taylor relation) h2 h (f (xj−1 ) + f (xj )) = hf (xj−1 ) + f " (xj−1 ) + O(h3 ).
+M2.35	5	e		A895		Those two equations agree, except for the terms O(h3 ) which usually differ in the two expressions.
+M2.36	5	c	A642 A664	A898		Hence Z xj h f (x) dx = (f (xj−1 ) + f (xj )) + O(h3 ). xj−1 We can now sum over j (notice that all the terms appear twice, except for the endpoints) to obtain N −1 t h h f (x) dx = f (0) + h f (xj ) + f (1) + O(h2 ). j=1 Z 1 The trapezoidal rule is second-order accurate.
+M2.37	5	g				All it took is a modification of the end terms to obtain O(h2 ) accuracy in place of O(h). Example: f (x) = x2 in [0, 1]. We have 0 x2 dx = 1/3.
+M2.38	5	e		A634		For the rectangle rule with N = 4 and h = 1/4, consider the gridpoints x = 0, 1/4, 1/2, 3/4, and 1.
+M2.39	5	e		A634		Each rectangle has height f (xj−1 ) where xj−1 is the left endpoint.
+M2.40	5	e		A899		We have Z 1 0+ 2 + 2 + 2 = = .2188... x2 dx r This is quite far (O(h), as we know) from 1/3.
+M2.41	5	g				For the trapezoidal rule, consider the same grid.
+M2.42	5	e		A642		We now also consider the grid point at x = 1, but the contribution of both x = 0 and x = 1 is halved. Z 1 1 1 32 1 x2 dx = ·0+ 2 + 2 + 2 + ·1 = = .3438... 4 2 This is much closer (O(h2 ) as a matter of fact) from 1/3.
+M2.43	5	g				We’ll return to the topic of numerical integration later, after we cover polynomial interpolation.
+M2.44	6	c	A705			Numerical differentiation The simplest idea for computing an approximation to the derivative u" (xj ) of a function u from the samples uj = u(xj ) is to form finite difference ratios.
+M2.45	6	g		A637		On an equispaced grid xj = jh, the natural candidates are:
+M2.46	6	c	A705 A706			the one-sided, forward and backward differences Δ+ uj = uj+1 − uj , h Δ− = uj − uj−1 , h
+M2.47	6	c	A707			and the two-sided centered difference uj+1 − uj−1 Δ0 uj = . 2h Let us justify the accuracy of these difference quotients at approximating derivatives, as h → 0.
+M2.48	6	g				The analysis will depend on the smoothness of the underlying function u.
+M2.49	6	g			Moving the grid so that xⱼ = 0 changes nothing in the argument.	Assume without loss of generality that xj−1 = −h, xj = 0, and xj+1 = h.
+M2.50	6	e		A894		For the forward difference, we can use a Taylor expansion about zero to get u(h) = u(0) + hu" (0) + h2 "" u (ξ), ξ ∈ [0, h]. (The greek letter ξ is “xi”.)
+M2.51	6	c	A709			When substituted in the formula for the forward difference, we get u(h) − u(0) h = u" (0) + u"" (ξ). h The error is a O(h) as soon as the function has two bounded derivatives.
+M2.52	6	c	A709 A900			We say that the forward difference is a method of order one.
+M2.53	6	c	A710			The analysis for the backward difference is very similar.
+M2.54	6	e		A894		For the centered difference, we now use two Taylor expansions about zero, for u(h) and u(−h), that we write up to order 3: u(±h) = u(0) ± hu" (0) + h2 "" h3 u (0) ± u""" (ξ), with ξ either in [0, h] or [−h, 0] depending on the choice of sign.
+M2.55	7	c	A711			Subtract u(−h) from u(h) to get (the h2 terms cancel out) u(h) − u(−h) h2 = u" (0) + u""" (ξ). 2h The error is now O(h2 ) provided u is three times differentiable, hence the method is of order 2.
+M2.56	7	c	A713 A902 A903			The simplest choice for the second derivative is the centered second difference uj+1 − 2uj + uj−1 Δ2 uj = . h2 It turns out that Δ2 = Δ+ Δ− = Δ− Δ+ , i.e., the three-point formula for the second difference can be obtained by calculating the forward difference of the backward difference, or vice-versa. Δ2 is second-order accurate: the error is O(h2 ).
+M2.57	7	e		A894		To see this, write the Taylor expansions around x = 0 to fourth order: u(±h) = u(0) ± hu" (0) + h3 h4 h2 "" u (0) ± u""" (0) + u"""" (ξ). with ξ either in [0, h] or [−h, 0] depending on the choice of sign.
+M2.58	7	c	A903			The odd terms all cancel out when calculating the second difference, and what is left is h2 """" uj+1 − 2uj + uj−1 "" = u (0) + u (ξ). h2 So the method really is O(h2 ) only when u is four times differentiable. Example: f (x) = x2 again.
+M2.59	7	e		A705 A706 A707 A713		We get f " (x) = 2x and f "" (x) = 2. Δ+ f (x) = 2xh + h2 (x + h)2 − x2 = = 2x + h. h h 2xh − h2 x2 − (x − h)2 = = 2x − h. h h 4xh (x + h)2 − (x − h)2 = = 2x. Δ0 f (x) = 2h 2h 2h2 (x + h)2 − 2x2 + (x − h)2 Δ2 f (x) = = = 2. h2 h2 The error is manifestly h for the forward difference, and −h for the backward difference (both are O(h).)
+M2.60	7	c	A901			Coincidentally, the error is zero for Δ0 and Δ2 : centered differences differentiate parabolas exactly.
+M2.61	7	g				This is an exception: finite differences are never exact in general.
+M2.62	7	e		A884		Of course, 0 = O(h2 ) so there’s no contradiction.
+M2.63	7	c	A904			When u has less differentiability than is required by the remainder in the Taylor expansions, it may happen that the difference schemes may have lower Δ− f (x) = order than advertised.
+M2.64	8	g				This happens in numerical simulations of some differential equations where the solution is discontinuous, e.g., in fluid dynamics (interfaces between phases).
+M2.65	8	c	A905			Sometimes, points on the left or on the right of xj are not available because we are at one of the edges of the grid.
+M2.66	8	c	A905			In that case one should use a one-sided difference formula (such as the backward or forward difference.)
+M2.67	8	g				You can find tables of high-order one-sided formulas for the first, second, and higher derivatives online.
+M2.68	8	c	A928			The more systematic way of deriving finite difference formulas is by differentiating a polynomial interpolant.
+M2.69	8	g				We return to the topics of integration and differentiation in the next chapter.
+M3.1	1	c	A597			Interpolation Interpolation is the problem of fitting a smooth curve through a given set of points, generally as the graph of a function.
+M3.2	1	g				It is useful at least in data analysis (interpolation is a form of regression), industrial design, signal processing (digital-to-analog conversion) and in numerical analysis.
+M3.3	1	g				It is one of those important recurring concepts in applied mathematics.
+M3.4	1	g		A922		In this chapter, we will immediately put interpolation to use to formulate high-order quadrature and differentiation rules.
+M3.5	1	c	A906			Polynomial interpolation Given N + 1 points xj ∈ R, 0 ≤ j ≤ N , and sample values yj = f (xj ) of a function at these points, the polynomial interpolation problem consists in finding a polynomial pN (x) of degree N which reproduces those values: yj = pN (xj ), j = 0, ... , N.
+M3.6	1	c	A906			In other words the graph of the polynomial should pass through PN the points (xj , yj ).
+M3.7	1	c	A598			A degree-N polynomial can be written as pN (x) = n=0 an xn for some coefficients a0 , ... , aN .
+M3.8	1	c	A600			For interpolation, the number of degrees of freedom (N + 1 coefficients) in the polynomial matches the number of points where the function should be fit.
+M3.9	1	c	A907			If the degree of the polynomial is strictly less than N , we cannot in general pass it through the points (xj , yj ).
+M3.10	1	g		A620		We can still try to pass a polynomial (e.g., a line) in the “best approximate manner”, but this is a problem in approximation rather than interpolation; we will return to it later in the chapter on least-squares.
+M3.11	2	g				Let us first see how the interpolation problem can be solved numerically in a direct way.
+M3.12	2	c	A599			Use the expression of pN into the interpolating equations yj = pN (xj ): N X an xnj = yj , j = 0, ... , N. n=0 In these N + 1 equations indexed by j, the unknowns are the coefficients a0 , ... , aN .
+M3.13	2	c	A908	A119		We are in presence of a linear system V a = y, N X ⇔ Vjn an = yj , n=0 with V the so-called Vandermonde matrix, Vjn = xnj , i.e.,   1 x0 · · · xN  1 x1 · · · xN  1   V =  .. .. ..  . ...  1 xN · · · xN N We can then use a numerical software like Matlab to construct the vector of abscissas xj , the right-hand-side of values yj , the V matrix, and numerically solve the system with an instruction like a = V \ y (in Matlab).
+M3.14	2	e		A908		This gives us the coefficients of the desired polynomial.
+M3.15	2	g				The polynomial can now be plotted in between the grid points xj (on a finer grid), in order to display the interpolant.
+M3.16	2	g				Historically, mathematicians such as Lagrange and Newton did not have access to computers to display interpolants, so they found explicit (and elegant) formulas for the coefficients of the interpolation polynomial.
+M3.17	2	c	A909			It not only simplified computations for them, but also allowed them to understand the error of polynomial interpolation, i.e., the difference f (x) − pN (x).
+M3.18	2	g				Let us spend a bit of time retracing their steps. (They were concerned with applications such as fitting curves to celestial trajectories.)
+M3.19	2	c	A910 A909			We’ll define the interpolation error from the uniform (L∞ ) norm of the difference f − pN : kf − pN k∞ := max |f (x) − pN (x)|, x where the maximum is taken over the interval [x0 , xN ].
+M3.20	3	g				Call PN the space of real-valued degree-N polynomials: PN = { N X an xn : an ∈ R}. n=0 Lagrange’s solution to the problem of polynomial interpolation is based on the following construction.
+M3.21	3	g		A911		Lemma 1: (Lagrange elementary polynomials) Let {xj , j = 0, ... , N } be a collection of disjoint numbers.
+M3.22	3	c	A911			For each k = 0, ... , N , there exists a unique degree-N polynomial Lk (x) such that  1 if j = k; Lk (xj ) = δjk = 0 if j 6= k. Proof. Fix k.
+M3.23	3	c	A912	A913		Lk has roots at xj for j 6= k, so Lk must be of the form1 Y Lk (x) = C (x − xj ). 6j=k Evaluating this expression at x = xk , we get 1=C Y (xk − xj ) ⇒ C=Q 6j=k . 6j=k (xk − xj ) Hence the only possible expression for Lk is Q 6j=k (x − xj ) Lk (x) = Q . 6j=k (xk − xj ) These elementary polynomials form a basis (in the sense of linear algebra) for expanding any polynomial interpolant pN .
+M3.24	3	e		A913		That’s because, if we fix j, we can divide Lk (x) by (x − xj ), j 6= k.
+M3.25	3	e		A913		We obtain Lk (x) = (x − xj )q(x) + r(x), where r(x) is a remainder of lower order than x − xj , i.e., a constant.
+M3.26	3	e		A913		Since Lk (xj ) = 0 we must have r(x) = 0.
+M3.27	3	c	A913			Hence (x − xj ) must be a factor of Lk (x).
+M3.28	3	e		A913		The same is true of any (x − xj ) for j 6= k.
+M3.29	3	g				There are N such factors, which exhausts the degree N .
+M3.30	3	g				The only remaining degree of freedom in Lk is the multiplicative constant.
+M3.31	4	g		A906		Theorem 4: (Lagrange interpolation theorem) Let {xj , j = 0, ... , N } be a collection of disjoint real numbers.
+M3.32	4	g				Let {yj , j = 0, ... , N } be a collection of real numbers.
+M3.33	4	c	A915			Then there exists a unique pN ∈ PN such that pN (xj ) = yj , j = 0, ... , N.
+M3.34	4	c	A914			Its expression is pN (x) = N X yk Lk (x), (3.1) k=0 where Lk (x) are the Lagrange elementary polynomials. Proof.
+M3.35	4	e		A914		The justification that (3.1) interpolates is obvious: pN (xj ) = N X yk Lk (xj ) = k=0 N X yk Lk (xj ) = yj . k=0 It remains to see that pN is the unique interpolating polynomial.
+M3.36	4	e		A915		For this purpose, assume that both pN and qN take on the value yj at xj .
+M3.37	4	e		A915		Then rN = pN − qN is a polynomial of degree N that has a root at each of the N + 1 points x0 , ... , xN .
+M3.38	4	c	A916			The fundamental theorem of algebra, however, says that a nonzero polynomial of degree N can only have N (complex) roots.
+M3.39	4	c	A915			Therefore, the only way for rN to have N + 1 roots is that it is the zero polynomial. So pN = qN .
+M3.40	4	c	A914			By definition, pN (x) = N X f (xk )Lk (x) k=0 is called the Lagrange interpolation polynomial of f at xj .
+M3.41	4	e		A914 A912		Example 7: Linear interpolation through (x1 , y1 ) and (x2 , y2 ): x − x2 x − x1 L1 (x) = , L2 (x) = , x1 − x2 x2 − x1 p1 (x) = y1 L1 (x) + y2 L2 (x) y2 − y1 y1 x2 − y2 x1 = x+ x2 − x1 x2 − x1 y2 − y1 = y1 + (x − x1 ). x2 − x1
+M3.42	5	g				Example 8: (Example (6.1) in Suli-Mayers) Consider f (x) = ex , and interpolate it by a parabola (N = 2) from three samples at x0 = −1, x1 = 0, x2 = 1.
+M3.43	5	e		A914 A912 A255		We build (x − x1 )(x − x2 ) L0 (x) = = x(x − 1) (x0 − x1 )(x0 − x2 ) Similarly, L2 (x) = x(x + 1). L1 (x) = 1 − x2 , So the quadratic interpolant is p2 (x) = e−1 L0 (x) + e0 L1 (x) + e1 L2 (x), = 1 + sinh(1) x + (cosh(1) − 1) x2 , ≃ 1 + 1.1752 x + 0.5431 x2 .
+M3.44	5	e		A892		Another polynomial that approximates ex reasonably well on [−1, 1] is the Taylor expansion about x = 0: x2 t2 (x) = 1 + x + .
+M3.45	5	g				Manifestly, p2 is not very different from t2 . (Insert picture here) Let us now move on to the main result concerning the interpolation error of smooth functions.
+M3.46	5	g				Theorem 5: Let f ∈ C N +1 [a, b] for some N > 0, and let {xj : j = 0, ... , N } be a collection of disjoint reals in [a, b].
+M3.47	5	g				Consider pN the Lagrange interpolation polynomial of f at xj .
+M3.48	5	c	A918 A917			Then for every x ∈ [a, b] there exists ξ(x) ∈ [a, b] such that f (N +1) (ξ(x)) f (x) − pN (x) = πN +1 (x), (N + 1)! where πN +1 (x) = N +1 Y (x − xj ). j =1 An estimate on the interpolation error follows directly from this theorem.
+M3.49	6	c	A918	A910		Set MN +1 = max |f (N +1) (x)| x∈[a,b] (which is well defined since f (N +1) is continuous by assumption, hence reaches its lower and upper bounds.) Then |f (x) − pN (x)| ≤ MN +1 |πN +1 (x)| (N + 1)!
+M3.50	6	e		A918		In particular, we see that the interpolation error is zero when x = xj for some j, as it should be.
+M3.51	6	g				Let us now prove the theorem.
+M3.52	6	g				Proof. (Can be found in Suli-Mayers, Chapter 6) In conclusion, the interpolation error:
+M3.53	6	c	A919			depends on the smoothness of f via the high-order derivative f (N +1) ;
+M3.54	6	c	A919			has a factor 1/(N + 1)! that decays fast as the order N → ∞;
+M3.55	6	c	A919			and is directly proportional to the value of πN +1 (x), indicating that the interpolant may be better in some places than others.
+M3.56	6	g				The natural follow-up question is that of convergence: can we always expect convergence of the polynomial interpolant as N → ∞?
+M3.57	6	g				In other words, does the factor 1/(N + 1)! always win over the other two factors?
+M3.58	6	c	A920			Unfortunately, the answer is no in general.
+M3.59	6	c	A920			There are examples of very smooth (analytic) functions for which polynomial interpolation diverges, particularly so near the boundaries of the interplation interval.
+M3.60	6	c	A920			This behavior is called the Runge phenomenon, and is usually illustrated by means of the following example.
+M3.61	6	g				Example 9: (Runge phenomenon) Let f (x) for x ∈ [−5, 5].
+M3.62	6	e		A920		Interpolate it at equispaced points xj = 10j/N , where j = −N/2, ... , N/2 and N is even.
+M3.63	6	e		A920		It is easy to check numerically that the interpolant diverges near the edges of [−5, 5], as N → ∞.
+M3.64	6	c	A921			See the Trefethen textbook on page 44 for an illustration of the Runge phenomenon. (Figure here) If we had done the same numerical experiment for x ∈ [−1, 1], the interpolant would have converged.
+M3.65	6	c	A921			This shows that the size of the interval matters.
+M3.66	6	c	A921			Intuitively, there is divergence when the size of the interval is larger than the ”features”, or characteristic length scale, of the function (here the width of the bump near the origin.)
+M3.67	7	c	A920	A917		The analytical reason for the divergence in the example above is due in no small part to the very large values taken on by πN +1 (x) far away from the origin — in contrast to the relatively small values it takes on near the origin.
+M3.68	7	c	A920			This is a problem intrinsic to equispaced grids.
+M3.69	7	g				We will be more quantitative about this issue in the section on Chebyshev interpolants, where a remedy involving non-equispaced grid points will be explained.
+M3.70	7	c	A921 A920			As a conclusion, polynomial interpolants can be good for small N , and on small intervals, but may fail to converge (quite dramatically) when the interpolation interval is large.
+M3.71	7	c	A891			Polynomial rules for integration Rb In this section, we return to the problem of approximating a u(x)dx by a weighted sum of samples u(xj ), also called a quadrature.
+M3.72	7	c	A922			The plan is to form interpolants of the data, integrate those interpolants, and deduce corresponding quadrature formulas.
+M3.73	7	g		A922		We can formulate rules of arbitrarily high order this way, although in practice we almost never go beyond order 4 with polynomial rules.
+M3.74	7	g				Polynomial rules Without loss of generality, consider the local interpolants of u(x) formed near the origin, with x0 = 0, x1 = h and x−1 = −h.
+M3.75	7	g		A634		The rectangle rule does not belong in this section: it is not formed from an interpolant.
+M3.76	7	c	A923			The trapezoidal rule, where we approximate u(x) by a line joining (0, u(x0 )) and (h, u(x1 )) in [0, h].
+M3.77	7	c	A923	A918 A912		We need 2 derivatives to control the error: u00 (ξ(x)) u(x) = p1 (x) + x(x − h), p1 (x) = u(0)L0 (x) + u(h)L1 (x), h−x x L0 (x) = , L1 (x) = , h h Z h Z h L0 (x)dx = L1 (x)dx = h/2, (areas of triangles) Z h | u (ξ(x)) x(x − h)| dx ≤ C max |u00 (ξ)|h3 . ξ The result is Z h  u(x) dx = h u(0) + u(h)  + O(h3 ).
+M3.78	8	e		A642		As we have seen, the terms combine as Z 1 N −1 X h h u(x) dx = u(x0 ) + h u(xj −1 ) + u(xN ) + O(h2 ). j=1
+M3.79	8	c	A924			Simpson’s rule, where we approximate u(x) by a parabola through (−h, u(x−1 )), (0, u(x0 )), and (h, u(x1 )) in [−h, h].
+M3.80	8	c	A924	A912	From the parabola alone the error looks like O(h⁴); the next lines give the better O(h⁵).	We need three derivatives to control the error: u(x) = p2 (x) + u000 (ξ(x)) (x + h)x(x − h), p2 (x) = u(−h)L−1 (x) + u(0)L0 (x) + u(h)L1 (x), x(x − h) (x + h)(x − h) (x + h)x L−1 (x) = , L (x) = , L (x) = , 2h2 −h2 2h2 Z h Z h Z h L1 (x)dx = h/3, L0 (x)dx = 4h/3, L−1 (x)dx = −h −h Z h −h | u (ξ(x)) (x + h)x(x − h)| dx ≤ C max |u000 (ξ)|h4 . ξ The result is Z h  u(x) dx = h −h u(−h) + 4u(0) + u(h)  + O(h4 ).
+M3.81	8	c	A925 A657			The composite Simpson’s rule is obtained by using this approximation on [0, 2h] ∪ [2h, 4h] ∪ ... [1 − 2h, 1], adding the terms, and recognizing that the samples at 2nh (except 0 and 1) are represented twice.   Z 1 u(0) + 4u(h) + 2u(2h) + 4u(3h) + ... + 2u(1 − 2h) + 4u(1 − h) + u(1) u(x)dx = h It turns out that the error is in fact O(h5 ) on [−h, h], and O(h4 ) on [0, 1], a result that can be derived by using symmetry considerations (or canceling the terms from Taylor expansions in a tedious way.)
+M3.82	8	g		A662		For this, we need u to be four times differentiable (the constant in front of h5 involves u0000 .)
+M3.83	9	c	A926 A927			The higher-order variants of polynomial rules, called Newton-Cotes rules, are not very interesting because the Runge phenomenon kicks in again.
+M3.84	9	c	A927			Also, the weights (like 1,4,2,4,2, etc.) become negative, which leads to unacceptable error magnification if the samples of u are not known exactly.
+M3.85	9	g				Piecewise spline interpolation is not a good choice for numerical integration either, because of the two leftover degrees of freedom, whose arbitrary choice affects the accuracy of quadrature in an unacceptable manner. (We’ll study splines in a later section.)
+M3.86	9	g				We’ll return to (useful!) integration rules of arbitrarily high order in the scope of spectral methods.
+M3.87	9	c	A928			Polynomial rules for differentiation A systematic way of deriving finite difference formulas of higher order is to view them as derivatives of a polynomial interpolant passing through a small number of points neighboring xj .
+M3.88	9	g				For instance (again we use −h, 0, h as reference points without loss of generality):
+M3.89	9	c	A929			The forward difference at 0 is obtained from the line joining (0, u(0)) and (h, u(h)): p1 (x) = u(0)L0 (x) + u(h)L1 (x), h−x x , L1 (x) = , h h u(h) − u(0) p01 (0) = . h We already know that u0 (0) − p01 (0) = O(h). L0 (x) =
+M3.90	9	c	A930			The centered difference at 0 is obtained from the line joining (−h, u(−h)) and (h, u(h)) (a simple exercise), but it is also obtained from differentiating the parabola passing through the points (−h, u(−h)), (0, u(0)), and (h, u(h)).
+M3.91	9	c	A930	A912		Indeed, p2 (x) = u(−h)L−1 (x) + u(0)L0 (x) + u(h)L1 (x), L−1 (x) = x(x − h) , 2h2 (x + h)(x − h) (x + h)x , L1 (x) = , −h 2h2 2x − h 2x 2x + h p02 (x) = u(−h) + u(0) 2 + u(h) , 2h −h 2h2 L0 (x) = u(h) − u(−h) . 2h We already know that u0 (0) − p02 (0) = O(h2 ). p02 (0) =
+M3.92	10	c	A931	A713	The second difference has weights 1, −2, 1; the notes print the opposite signs.	Other examples can be considered, such as the centered second difference (-1 2 -1), the one-sided first difference (-3 4 -1), etc. Differentiating one-sided interpolation polynomials is a good way to obtain one-sided difference formulas, which comes in handy at the boundaries of the computational domain.
+M3.93	10	c	A932			The following result establishes that the order of the finite difference formula matches the order of the polynomial being differentiated.
+M3.94	10	g				Theorem 6: Let f ∈ C N +1 [a, b], {xj , j = 0, ... , N } some disjoint points, and pN the corresponding interpolation polynomial.
+M3.95	10	c	A932			Then f 0 (x) − p0N (x) = f (N +1) (ξ) ∗ πN (x), N! ∗ for some ξ ∈ [a, b], and where πN (x) = (x − η1 ) ... (x − ηN ) for some ηj ∈ [xj −1 , xj ].
+M3.96	10	g				The proof of this result is an application of Rolle’s theorem that we leave out. (It is not simply a matter of differentiating the error formula for polynomial interpolation, because we have no guarantee on dξ/dx.)
+M3.97	10	c	A932			A consequence of this theorem is that the error in computing the deriva∗ tive is a O(hN ) (which comes from a bound on the product πN (x).)
+M3.98	10	g				It is interesting to notice, at least empirically, that the Runge’s phenomenon is absent when the derivative is evaluated at the center of the interval over which the interpolant is built.
+M3.99	10	c	A607 A933			Piecewise polynomial interpolation The idea of piecewise polynomial interpolation, also called spline interpolation, is to subdivide the interval [a, b] into a large number of subintervals [xj −1 , xj ], and to use low-degree polynomials over each subintervals.
+M3.100	10	c	A933			This helps avoiding the Runge phenomenon.
+M3.101	10	c	A934			The price to pay is that the interpolant is no longer a C ∞ function – instead, we lose differentiability at the junctions between subintervals, where the polynomials are made to match.
+M3.102	11	c	A936 A935			If we use polynomials of order n, then the interpolant is piecewise C ∞ , and overall C k , with k ≤ n − 1.
+M3.103	11	c	A936			We could not expect to have k = n, because it would imply that the polynomials are identical over each subinterval.
+M3.104	11	g		A609		We’ll see two examples: linear splines when n = 1, and cubic splines when n = 3. (We have seen in the homework why it is a bad idea to choose n = 2.)
+M3.105	11	g				Linear splines We wish to interpolate a continuous function f (x) of x ∈ [a, b], from the knowledge of f (xj ) at some points xj , j = 0, ... , N , not necessarily equispaced.
+M3.106	11	g				Assume that x0 = a and xN = b.
+M3.107	11	c	A608			The piecewise linear interpolant is build by tracing a straight line between the points (xj−1 , f (xj−1 )) and (xj , f (xj ))); for j = 1, ... , N the formula is simply sL (x) = xj −1 − x x − xj −1 f (xj −1 ) + f (xj ), xj − xj −1 xj − xj −1 x ∈ [xj −1 , xj ].
+M3.108	11	c	A608 A934			In this case we see that sL (x) is a continuous function of x, but that its derivative is not continuous at the junction points, or nodes xj .
+M3.109	11	c	A937			If the function is at least twice differentiable, then piecewise linear interpolation has second-order accuracy, i.e., an error O(h2 ).
+M3.110	11	c	A937			Theorem 7: Let f ∈ C 2 [a, b], and let h = maxj=1,...,N (xj − xj−1 ) be the grid diameter. Then h2 kf − sL kL∞ [a,b] ≤ kf 00 kL∞ [a,b] . Proof.
+M3.111	11	g				Let x ∈ [xj −1 , xj ] for some j = 1, ... , N .
+M3.112	11	e		A918		We can apply the basic result of accuracy of polynomial interpolation with n = 1: there exists ξ ∈ [xj−1 , xj ] such that f (x) − sL (x) = f 00 (ξ) (x − xj −1 )(x − xj ), x ∈ [xj−1 , xj ]. Let hj = xj − xj−1 .
+M3.113	11	e		A677		It is easy to check that the product (x − xj −1 )(x − xj ) x +x takes its maximum value at the midpoint j−12 j , and that the value is h2j /4.
+M3.114	11	e		A937		We then have |f (x) − sL (x)| ≤ h2j max |f 00 (ξ)|, 8 ξ∈[xj−1 ,xj ] x ∈ [xj−1 , xj ].
+M3.115	11	g				The conclusion follows by taking a maximum over j.
+M3.116	12	c	A938 A939			We can express any piecewise linear interpolant as a superposition of “tent” basis functions φk (x): X sL (x) = ck φk (x), k where φk (x) is the piecewise linear function equal to 1 at x = xk , and equal to zero at all the other grid points xj , j 6= k. Or in short, φk (xj ) = δjk .
+M3.117	12	e		A938		On an equispaced grid xj = jh, an explicit formula is φk (x) = S(1) (x − xk ), h where S(1) (x) = x+ − 2(x − h)+ + (x − 2h)+ , and where x+ denotes the positive part of x (i.e., x if x ≥ 0, and zero if x < 0.)
+M3.118	12	c	A939			Observe that we can simply take ck = f (xk ) above.
+M3.119	12	g				The situation will be more complicated when we pass to higher-order polynomials.
+M3.120	12	c	A610			Cubic splines Let us now consider the case n = 3 of an interpolant which is a third-order polynomial, i.e., a cubic, on each subinterval.
+M3.121	12	c	A613			The most we can ask is that the value of the interpolant, its derivative, and its second derivative be continuous at the junction points xj .
+M3.122	12	g				Definition 5: (Interpolating cubic spline) Let f ∈ C[a, b], and {xj , j = 0, ... , N } ⊂ [a, b].
+M3.123	12	c	A610 A612 A613			An interpolating cubic spline is a function s(x) such that 1. s(xj ) = f (xj ); 2. s(x) is a polynomial of degree 3 over each segment [xj−1 , xj ]; 3. s(x) is globally C 2 , i.e., at each junction point xj , we have the relations + s(x− j ) = s(xj ), 0 + s0 (x− j ) = s (xj ), 00 + s00 (x− j ) = s (xj ), + where the notations s(x− j ) and s(xj ) refer to the adequate limits on the left and on the right.
+M3.124	13	g				Let us count the degrees of freedom.
+M3.125	13	c	A611			A cubic polynomial has 4 coefficients.
+M3.126	13	c	A940			There are N + 1 points, hence N subintervals, for a total of 4N numbers to be specified.
+M3.127	13	c	A940 A612			The interpolating conditions s(xj ) = f (xj ) specify two degrees of freedom per polynomial: one value at the left endpoint xj −1 , and one value at the right endpoint xj . That’s 2N conditions.
+M3.128	13	g				Continuity of s(x) follows automatically.
+M3.129	13	c	A940 A613			The continuity conditions on s0 , s00 are imposed only at the interior grid points xj for j = 1, ... , N − 1, so this gives rise to 2(N − 1) additional conditions, for a total of 4N − 2 equations.
+M3.130	13	c	A614 A940			There is a mismatch between the number of unknowns (4N ) and the number of conditions (4N − 2).
+M3.131	13	c	A614			Two more degrees of freedom are required to completely specify a cubic spline interpolant, hence the precaution to write “an” interpolant in the definition above, and not “the” interpolant.
+M3.132	13	c	A615			The most widespread choices for fixing these two degrees of freedom are: Natural splines: s00 (x0 ) = s00 (xN ) = 0.
+M3.133	13	c	A617			If s(x) measures the displacement of a beam, a condition of vanishing second derivative corresponds to a free end.
+M3.134	13	c	A616			Clamped spline: s0 (x0 ) = p0 , s0 (xN ) = pN , where p0 and pN are specified values that depend on the particular application.
+M3.135	13	c	A617 A616			If s(x) measures the displacement of a beam, a condition of vanishing derivative corresponds to a horizontal clamped end.
+M3.136	13	c	A941			Periodic spline: assuming that s(x0 ) = s(xN ), then we also impose s0 (x0 ) = s0 (xN ), s00 (x0 ) = s00 (xN ).
+M3.137	13	g				Let us now explain the algorithm most often used for determining a cubic spline interpolant, i.e., the 4N coefficients of the N cubic polynomials, from the knowledge of f (xj ).
+M3.138	13	g				Let us consider the natural spline.
+M3.139	13	c	A942			It is advantageous to write a system of equations for the second derivatives at the grid points, that we denote σj = s00 (xj ).
+M3.140	13	c	A942			Because s(x) is piecewise cubic, we know that s00 (x) is piecewise linear. Let hj = xj − xj−1 .
+M3.141	14	e		A942		We can write xj − x x − xj −1 s00 (x) = σj −1 + σj , x ∈ [xj−1 , xj ]. hj hj Hence (xj − x)3 (x − xj−1 )3 s(x) = σj − 1 + σj + αj (x − xj −1 ) + βj (xj − x). 6hj 6hj We could have written ax + b for the effect of the integration constants in the equation above, but writing it in terms of αj and βj makes the algebra that follows simpler.
+M3.142	14	e		A942		The two interpolation conditions for [xj −1 , xj ] can be written s(xj −1 ) = f (xj −1 ) σj −1 h2j f (xj −1 ) = + hj βj , ⇒ σj h2j + hj αj .
+M3.143	14	e		A942		One then isolates αj , βj in this equation; substitutes those values in the 0 + equation for s(x); and evaluates the relation s0 (x− j ) = s (xj ).
+M3.144	14	c	A618	A615		Given that σ0 = σN = 0, we end up with a system of N − 1 equations in the N − 1 unknowns σ1 , ... , σN .
+M3.145	14	c	A943			Skipping the algebra, the end result is   f (xj+1 ) − f (xj ) f (xj ) − f (xj −1 ) − . hj σj −1 + 2(hj+1 +hj )σj + hj+1 σj+1 = 6 hj+1 hj s(xj ) = f (xj ) ⇒ f (xj ) = We are in presence of a tridiagonal system for σj .
+M3.146	14	c	A943	A527		It can be solved efficiently with Gaussian elimination, yielding a LU decomposition with bidiagonal factors.
+M3.147	14	c	A618			Unlike in the case of linear splines, there is no way around the fact that a linear system needs to be solved.
+M3.148	14	c	A944 A945			Notice that the tridiagonal matrix of the system above is diagonally dominant (each diagonal element is strictly greater than the sum of the other elements on the same row, in absolute value), hence it is always invertible.
+M3.149	14	c	A946			One can check that the interpolation for cubic splines is O(h4 ) well away from the endpoints.
+M3.150	14	g				This requires an analysis that is too involved for the present set of notes.
+M3.151	14	g		A947		Finally, like in the linear case, let us consider the question of expanding a cubic spline interpolant as a superposition of basis functions X s(x) = ck φk (x). k There are many ways of choosing the functions φk (x), so let us specify that they should have as small a support as possible, that they should have the same smoothness C 2 as s(x) itself, and that they should be translates of each other when the grid xj is equispaced with spacing h.
+M3.152	15	c	A947			The only solution to this problem is the cubic B-spline.
+M3.153	15	c	A947			Around any interior grid point xk , is supported in the interval [xk−2 , xk+2 ], and is given by the formula φk (x) = 3 S(3) (x − xk−2 ), 4h where S(3) (x) = x+ − 4(x − h)3+ + 6(x − 2h)3+ − 4(x − 3h)3+ + (x − 4h)3+ , and where x+ is the positive part of x.
+M3.154	15	c	A947			One can check that φk (x) takes the value 1 at xk , 1/4 at xk±1 , zero outside of [xk−2 , xk+2 ], and is C 2 at each junction.
+M3.155	15	c	A947 A950 A948			It is a bell-shaped curve. it is an interesting exercise to check that it can be obtained as the convolution of two “tent” basis functions of linear interpolation: S(3) (x) = cS(1) (x) ∗ S(1) (x), where c is some constant, and the symbol ∗ denotes convolution: Z f ∗ g(x) = f (y)g(x − y) dy. R Now with cubic B-splines, we cannot put ck = f (xk ) anymore, since φk (xj ) 6= δjk .
+M3.156	15	c	A948			The particular values of ck are the result of solving a linear system, as mentioned above.
+M3.157	15	g				Again, there is no way around solving a linear system.
+M3.158	15	c	A949			In particular, if f (xk ) changes at one point, or if we add a datum point (xk , fk ), then the update requires re-computing the whole interpolant.
+M3.159	15	c	A949			Changing one point has ripple effects throughout the whole interval [a, b].
+M3.160	15	c	A948			This behavior is ultimately due to the more significant overlap between neighboring φk in the cubic case than in the linear case.
+M4.1	1	c	A951			Nonlinear equations Root finding Consider the problem of solving any nonlinear relation g(x) = h(x) in the real variable x.
+M4.2	1	c	A951			We rephrase this problem as one of finding the zero (root) of a function, here f (x) = g(x) − h(x).
+M4.3	1	g		A431		The minimal assumption we need on f, g, h is that they’re continuous.
+M4.4	1	g				We have at our disposal any number of evaluations of f and its derivative ' f. 1. Method 1: bisection.
+M4.5	1	c	A432			The bisection methods starts from two points a0 and b0 such that f (a0 ) > 0, and f (b0 ) < 0.
+M4.6	1	c	A432			Because f is continous, there must exist a root in the interval [a0 , b0 ].
+M4.7	1	c	A435			At stage k, assume that we have obtained an interval [ak , bk ] such that the same sign properties hold: f (ak ) > 0 and f (bk ) < 0.
+M4.8	1	c	A433 A434			The bisection method consists in subdividing the interval [ak , bk ] in two and discard the half in which there may not be a root. Let mk = (ak + bk )/2.
+M4.9	1	c	A434			If f (mk ) < 0, then it is the interval [ak , mk ] which is of interest. We put ak+1 = ak and bk+1 = mk .
+M4.10	1	c	A434			If f (mk ) > 0, then it is the interval [mk , bk ] which is of interest. We put ak+1 = mk and bk+1 = bk .
+M4.11	1	c	A434			If f (mk ) = 0, then mk is a root and we stop the algorithm.
+M4.12	2	c	A427			In practice, this iteration is stopped once f (mk ) gets small enough.
+M4.13	2	g				Let x∗ be the unknown root.
+M4.14	2	c	A436 A437			The error obeys |x∗ − mk | ≤ |bk − ak | = 2−k |b0 − a0 |.
+M4.15	2	c	A952			Every step of the bisection discovers a new correct digit in the binary expansion of x∗ .
+M4.16	2	c	A438			The advantage of the bisection method is that it is guaranteed to converge to a root, by construction.
+M4.17	2	g		A453		On the other hand, convergence is rather show compared to the next 2 methods we now present.
+M4.18	2	g		A438		If there are several roots, the bisection method will converge toward one of them (we may not have no control over which root the method chooses.) 2.
+M4.19	2	g				Method 2: Newton-Raphson.
+M4.20	2	g				This method is very important: it is the basis of most optimization solvers in science and engineering.
+M4.21	2	g				Let us first present the Newton-Raphson method for solving a single scalar equation f (x) = 0.
+M4.22	2	c	A953			Newton’s method fits a tangent line to the point (xn , f (xn )) on the graph of f , and defines xn+1 at the intersection of this tangent line with the x axis.
+M4.23	2	c	A412	A411		We have 0 = f (xn ) + (xn+1 − xn )f ' (xn ), from which we isolate xn+1 = xn − f (xn ) . f ' (xn ) For instance, we can find the decimal expansion of positive root of f (x) = x2 − 2.
+M4.24	2	e		A412		The iteration reads xn+1 = xn − √ 2 by finding the x2n − 2 xn = + . xn 2xn Starting with x0 = 1, we get x1 = 32 = 1.5, x2 = 17 = 1.4167..., √ x3 = 408 = 1.4142157...
+M4.25	2	e		A424		The true value of 2 is 1.4142135...
+M4.26	2	c	A415			Convergence is very fast, when it occurs.
+M4.27	2	g		A421	The PDF text loses a stroke: f′(x) must not be 0 near the root.	Assume that f '' is continuous, and that f ' (x) = 0 in some neighborhood of the root x∗ (large enough so that all our iterates stay in this neighborhood.) Put En = xn − x∗ .
+M4.28	3	e		A894		Then we can perform a Taylor expansion of f around xn , and evaluate it at x = x∗ : 0 = f (x∗ ) = f (xn ) + (x∗ − xn )f ' (xn ) + (x∗ − xn )2 f '' (ξ), for some ξ ∈ int(xn , x∗ ) (the notation int refers to the interval generated by xn and x∗ , i.e., either [xn , x∗ ] or [x∗ , xn ].)
+M4.29	3	e		A412		We also have the equation defining xn+1 : 0 = f (xn ) + (xn+1 − xn )f ' (xn ).
+M4.30	3	c	A955			Subtracting those 2 equations, we get 0 = −En+1 f ' (xn ) + E2n f '' (ξ), En+1 = 1 f '' (ξ) 2 E . 2 f ' (xn ) n rr Our assumptions ensure that the ratio ffr (x(ξ) exists and converges to n) ' ∗ '' ∗ some limit (f (x )/f (x )) as n → ∞.
+M4.31	3	c	A954 A955			Hence the sequence is bounded uniformly in n, and we can write |En+1 | ≤ CE2n , where C > 0 is some number (which depends on f but not on n.)
+M4.32	3	c	A954			It follows that k |En | ≤ (CE0 )2 . C We say the method “converges quadratically” because the exponent of En is 2.
+M4.33	3	c	A424		Correction: the number of correct digits doubles at each step; the error is what gets squared.	The number of correct digits is squared at each iteration.
+M4.34	3	c	A956			In contrast, the bisection method only converges linearly.
+M4.35	3	g		A956 A900		We also sometimes refer to “linear convergence” as first-order convergence, although the meaning of the expression is completely different from what is was in the previous chapters.
+M4.36	3	c	A957			Convergence is ensured as soon as the starting point x0 is close enough k to the (unknown) root x∗ , in the sense that |CE0 | < 1, so that (CE0 )2 → 0 as k → ∞.
+M4.37	3	c	A957			If the condition |CE0 | < 1 is not satisfied, Newton’s method may very well diverge.
+M4.38	3	c	A958			For instance, we expect problems when the derivative is very small: following the tangent can take us to a region very far away from the root.
+M4.39	4	c	A958			An example of a function f (x) for which Newton’s method diverges is atan(x), when x0 is chosen to be too far from the origin.
+M4.40	4	g		A415		On the plus side, Newton’s method is fast.
+M4.41	4	c	A414			On the minus side, Newton’s method only converges to a root only when you’re already quite close to it. 3.
+M4.42	4	g				Method 3: the secant method.
+M4.43	4	c	A446 A959			If we do not know the derivative, we cannot set up Newton’s method, but we can approximate it by replacing the derivative by (let fn = f (xn )) fn − fn−1 f [xn−1 , xn ] = . xn − xn−1 Hence we define xn+1 by xn+1 = xn − fn f [xn−1 , xn ] .
+M4.44	4	c	A445 A446			The geometrical idea is to replace the tangent line at xn by the secant line supported by xn−1 and xn .
+M4.45	4	c	A449			The secant method requires two points x0 and x1 as starting guesses.
+M4.46	4	c	A960			Notice that at each step, only one evaluation of f is necessary, because f (xn−1 ) is already known from the previous iteration.
+M4.47	4	g		A960		If we were to form a finite difference approximation of the derivative with a very small grid step h, we may be more accurate but that requires two evaluations of f rather than one.
+M4.48	4	g				Let us check the convergence properties of the secant method.
+M4.49	4	e		A906		The line joining the two points (xn−1 , fn−1 ) and (xn , fn ) is the degree-1 interpolant in the interval [xn−1 , xn ]: p(x) = fn + f [xn−1 , xn ](x − xn ).
+M4.50	4	c	A604			Outside of this interval, it is an extrapolant.
+M4.51	4	e		A918		Regardless of whether x ∈ [xn−1 , xn ] or not, the difference between p and f is known from a theorem we saw in the previous chapter: f (x) − p(x) = f '' (ξ)(x − xn )(x − xn−1 ), where ξ is in the smallest interval containing x, xn−1 , and xn .
+M4.52	5	e		A918		Evaluating this relation at the root x = x∗ , we get 0 = fn + f [xn−1 , xn ](x∗ − xn ) + f '' (ξ)(x∗ − xn )(x∗ − xn−1 ).
+M4.53	5	e		A446		On the other hand the definition of xn+1 gives 0 = fn + f [xn−1 , xn ](xn+1 − xn ).
+M4.54	5	c	A961			Subtracting these two equations we get En+1 = 1 f '' (ξ) En En−1 . 2 f [xn−1 , xn ] Again, thanks to the same assumptions on f as in Newton’s method, f rr (ξ) the ratio f [xn−1 ,xn ] has a finite limit as n → ∞, hence is bounded by some number C > 0. We get |En+1 | ≤ C|En ||En−1 |.
+M4.55	5	c	A962			The decay of En is somewhere between first (linear) and second (quadratic) order.
+M4.56	5	e		A962		To obtain a more precise rate of decay, we guess that the inequality above should be reducible to the form |En | ≤ C|En−1 |p for some p.
+M4.57	5	e		A962		Using this equation and |En+1 | ≤ C|En |p above, we get |En−1 |p ≤ C|En−1 |p |En−1 |.
+M4.58	5	e		A962		The exponents match on the left and the right provided p2 = p + 1, which has for positive solution √ 1+ 5 p= .
+M4.59	5	c	A962			(a number sometimes called the golden ratio).
+M4.60	5	c	A962			We check that p = 1.618..., a number between 1 and 2, Hence the secant method is faster than bisection, but slower than Newton’s method.
+M4.61	5	c	A454			The secant method inherits the problem of Newton’s method: it only converges when the starting guesses x0 and x1 are sufficiently close to the root.
+M4.62	6	g				We can also set up Newton’s method in several dimensions.
+M4.63	6	c	A539			A system of nonlinear equations is of the form fi (x1 , ... , xn ) = 0, i = 1, ... , n.
+M4.64	6	c	A540			We take the same number of equations and unknowns, so that we may be in a situation where there is one solution (rather than a continuum of solutions or no solution at all.)
+M4.65	6	c	A546			Whether the system has zero, one or several solutions is still a question that needs to be addressed separately.
+M4.66	6	c	A543			The shorthand notation for the system is f (x) = 0 By analogy with the 1D case we perform a Taylor expansion about xn : 0 = f (x∗ ) = f (xn ) + Vf (xn )(x∗ − xn ) + O(�x∗ − xn �2 ).
+M4.67	6	e		A543		With indices this equation is written as ∗ 0 = fi (x ) = fi (xn ) + n : ∂fi j=1 ∂xj (xn )(xj,n − x∗j ) + O( : (xj,n − xj∗ )2 ). j (Watch the subscript n which indicates the n-th iterate while the subscript j indicates the j-th component.)
+M4.68	6	e		A544		The next iterate xn+1 is defined by neglecting the quadratic error and isolating x∗ .
+M4.69	6	c	A544 A545			A linear system of equations needs to be solved: the Jacobian matrix Vf (xn ) is inverted and we get xn+1 = xn − [Vf (xn )]−1 f (xn ).
+M4.70	6	g		A544		The geometrical interpretation of this equation is that we can fit the tangent plane to each of the surfaces y = fi (x1 , ... , xn ) in Rn+1 , find the line at the intersection of all these planes, and check where this line intersects the (hyper)plane y = 0.
+M4.71	6	g		A954 A414		Newton’s method is still quadratically convergent in multiple dimensions, and special care must still be taken to make sure that we start close enough to a root. Example 10: x21 + x22 = 1, x2 = sin(x1 ).
+M4.72	6	e		A539		Write this as a root-finding problem: f1 = f2 = 0 with f1 (x1 , x2 ) = x21 + x22 − 1, f2 (x1 , x2 ) = x2 − sin(x1 ).
+M4.73	7	c	A542 A973	A544		The Jacobian matrix is � J = Vf (x) = ∂f1 ∂x1 ∂f2 ∂x1 ∂f1 ∂x2 ∂f2 ∂x2 � 2x1 2x2 . − cos(x1 ) 1 = Use the formula for the inverse of a 2-by-2 matrix: a b c d −1 = ad − bc d −b , −c a to obtain J −1 = 2x1 + 2x2 cos(x1 ) −2x2 . cos(x1 ) 2x1 The Newton iteration is therefore x1,n+1 x2,n+1 = x21,n + x22,n − 1 x1,n − J −1 . x2,n x2,n − sin x1,n Optimization problems Another important recurring problem in science and engineering is that of finding a minimum or a maximum of a function F (x).
+M4.74	7	c	A963			A point x∗ is a local minimum when F (y) ≥ F (x∗ ) for all y in a neighborhood of x∗ .
+M4.75	7	c	A964			It is a global minimum when F (y) ≥ F (x∗ ) for all y.
+M4.76	7	g				We write min F (x) x for the minimum value F (x∗ ).
+M4.77	7	c	A965			We then call x∗ the argument of the minimum.
+M4.78	7	c	A966			Maximizing F (x) instead is the same as minimizing −F (x), so it suffices to talk about minimization.
+M4.79	7	c	A967			When F (x) is smooth, and x is allowed to run over all real numbers (not restricted to an interval or other set), then it suffices to solve F ' (x) = 0 (and check that F '' (x) > 0) in order to find a local minimum.
+M4.80	7	c	A968			Hence it suffices to apply Newton’s method or any other root-finding method to the function f (x) = F ' (x).
+M4.81	8	c	A968			We obtain xn+1 = xn − F ' (xn ) . F '' (xn ) In multiple dimensions, we minimize a scalar function F (x1 , ... , xn ).
+M4.82	8	c	A677			The optimality condition, obeyed at the minimum x∗1 , ... x∗n , is that all the partial derivatives of F vanish, i.e., VF (x∗1 , ... x∗n ) = 0.
+M4.83	8	c	A970			Newton’s method, also called Newton descent, follows from considering these ∂F .
+M4.84	8	c	A970			We get equations as a nonlinear system fi (x1 , ... , xn ) = 0 with fi = ∂x i xn+1 = xn − [VVF (xn )]−1 VF (xn ).
+M4.85	8	c	A969			The matrix VVF of second partial derivatives of F is called the Hessian.
+M4.86	8	c	A682 A969			In index notation, ∂ 2F (VVF )ij = . ∂xi ∂xj Compare Newton’s method with simple gradient descent: xn+1 = xn − αVF (xn ), for some sufficiently small scalar α.
+M4.87	8	c	A971			Gradient descent is slower but typically converges from a larger set of initial guesses than Newton’s method.
+M4.88	8	e		A963		Example 11: Consider F (x1 , x2 ) = x21 + (log x2 )2 .
+M4.89	8	e		A964		This function has a unique minimum for x1 ∈ R and x2 > 0.
+M4.90	8	e		A672 A969 A970		We compute   2x1 ∇F (x1 , x2 ) = 2 log x2 x2 and ∇∇F (x1 , x2 ) = Newton’s iteration is therefore     x1,n+1 x1,n = − x2,n+1 x2,n ! 2−2 log x2 x22 x22,n 2−2 log x2,n ! . 2x1,n x2,n 2 logx2,n ! .
+M4.91	8	c	A972			Notice that x1 goes in one step to zero, because a quadratic function is exactly minimized by Newton’s method.
+M5.1	1	c	A742			Methods for ordinary differential equations Initial-value problems Initial-value problems (IVP) are those for which the solution is entirely known at some time, say t = 0, and the question is to solve the ODE y 0 (t) = f (t, y(t)), y(0) = y0 , for other times, say t > 0.
+M5.2	1	g				We will consider a scalar y, but considering systems of ODE is a straightforward extension for what we do in this chapter.
+M5.3	1	g				We’ll treat both theoretical questions of existence and uniqueness, as well as practical questions concerning numerical solvers.
+M5.4	1	g				We speak of t as being time, because that’s usually the physical context in which IVP arise, but it could very well be a space variable.
+M5.5	1	g		A975 A976		Does a solution exist, is it unique, and does it tend to infinity (blow up) in finite time?
+M5.6	1	g				These questions are not merely pedantic.
+M5.7	1	e		A975		As we now show with two examples, things can go wrong very quickly if we posit the wrong ODE. Example 12: Consider y0 = √ y, y(0) = 0.
+M5.8	1	c	A977			By separation of variables, we find Z Z dy ⇒ √ = dt y y(t) = (t + C)2 .
+M5.9	2	e		A740		Imposing the initial condition yields C = 0, hence y(t) = t2 /4.
+M5.10	2	c	A975			However, y(t) = 0 is clearly another solution, so we have non-uniqueness.
+M5.11	2	c	A975			In fact, there is an infinite number of solutions, corresponding to y(t) = 0 for 0 ≤ t ≤ t∗ for some t∗ , which then takes off along the parabola the parabola y(t) = (t−t∗ )2 /4 for times t ≥ t∗ .
+M5.12	2	e		A977 A976		Example 13: Consider y0 = y2, By separation of variables, we find Z Z dy = dt ⇒ y2 y(0) = 1. y(t) = −1 . t+C The initial condition gives C = −1, hence y(t) = 1/(1 − t).
+M5.13	2	c	A976			It blows up at time t = 1, because y(t) has a vertical asymptote.
+M5.14	2	c	A976			We say that the solution exists locally in any interval to the left of t = 1, but we don’t have global existence.
+M5.15	2	g				Blowup and non-uniqueness are generally, although not always1 , unrealistic in applications.
+M5.16	2	g				A theory of existence and uniqueness, including global existence (non blowup), is desired to guide us in formulating valid models for physical phenomena.
+M5.17	2	g				The basic result is the following.
+M5.18	2	c	A979			Theorem 8: (Picard) For given T, C, and y0 , consider the box B in (t, y) space, given by B = [0, T ] × [y0 − C, y0 + C]. Assume that f (t, y) is continuous over B; |f (t, y)| ≤ K when (t, y) ∈ B; (boundedness)
+M5.19	2	c	A978			|f (t, u) − f (t, v)| ≤ L|u − v| when (t, u), (t, v) ∈ B. continuity). (Lipschitz In nonlinear optics for instance, laser pulses may “collapse”.
+M5.20	2	g		A976		This situation is somewhat realistically modeled by an ODE that blows up, although not for times arbitrarily close to the singularity.
+M5.21	3	g		A979	The condition on the box reads C ≥ (K/L)(e^(LT) − 1); the PDF text drops the fraction.	Assume furthermore that C ≥ K (eLT − 1).
+M5.22	3	c	A979			Then there exists a unique y ∈ L C 1 [0, T ], such that y 0 (t) = f (t, y(t)), y(0) = y0 , and such that |y(t) − y0 | ≤ C.
+M5.23	3	c	A979			In short, the solution exists, is unique, and stays in the box for times 0 ≤ t ≤ T . Proof.
+M5.24	3	g				The technique is called Picard’s iteration.
+M5.25	3	e		A978		See p.311 in Suli-Mayers. √ The ODE y 0 = y does not satisfy the assumptions of the theorem above because the square root is not a Lipschitz function.
+M5.26	3	e		A979		The ODE y 0 = y 2 does not satisfy the assumptions of the theorem above because y 2 is not bounded by a constant K.
+M5.27	3	g				Numerical methods for Initial-Value Problems Here is an overview of some of the most popular numerical methods for solving ODEs.
+M5.28	3	g		A749		Let tn = nh, and denote by yn the approximation of y(tn ). 1.
+M5.29	3	c	A751			Forward Euler (a.k.a. explicit Euler). yn+1 = yn + hf (tn , yn ).
+M5.30	3	c	A751			This formula comes from approximating the derivative y 0 at t = tn by a forward difference.
+M5.31	3	g		A751		It allows to march in time from the knowledge of yn , to get yn+1 . 2.
+M5.32	3	c	A980			Backward Euler (a.k.a. implicit Euler). yn+1 = yn + hf (tn+1 , yn+1 ).
+M5.33	3	c	A980			This time we use a backward difference for approximating the derivative at t = tn+1 .
+M5.34	3	c	A981			The unknown yn+1 appears implicitly in this equation, hence the name implicit.
+M5.35	3	c	A981			It still needs to be solved for as a function of yn , using (for instance) Newton’s method.
+M5.36	3	c	A981			The strategy is still to march in time, but at every step there is a nonlinear equation to solve. 3.
+M5.37	4	c	A982			Trapezoidal (a.k.a. midpoint) rule (implicit). yn+1 = yn + h [f (tn , yn ) + f (tn+1 , yn+1 )] .
+M5.38	4	c	A982		It is a central difference around the middle of the step.	In this equation yn+1h−yn has the interpretation of a centered difference about the midpoint tn+ 1 = tn +t2n+1 , but since f (tn+ 1 , yn+ 1 ) is not ac2 cessible (yn+ 1 is not part of what we wish to solve for), we replace it by the average 21 [f (tn , yn ) + f (tn+1 , yn+1 )].
+M5.39	4	g				This gives a more balanced estimate of the slope yn+1h−yn .
+M5.40	4	c	A981			It is an implicit method: yn+1 needs to be solved for. 4.
+M5.41	4	c	A755			Improved Euler, Runge-Kutta 2 (explicit). ỹn+1 = yn + hf (tn , yn ), h [f (tn , yn ) + f (tn+1 , ỹn+1 )] .
+M5.42	4	c	A983			This is the simplest of “predictor-corrector” methods.
+M5.43	4	c	A983			It is like the midpoint rule, except that we use a guess ỹn+1 for the unknown value of yn+1 in the right-hand side, and this guess comes from the explicit Euler method.
+M5.44	4	g		A981		Now yn+1 only appears in the left-hand side, so this is an explicit method. yn+1 = yn + 5.
+M5.45	4	c	A764 A765		Here the k are slopes without the factor h; the weights are then h/6.	Runge-Kutta 4 (explicit). yn+1 = yn + h[k1 + 2k2 + 2k3 + k4 ], where the slopes k1 , ... , k4 are given in succession by h h k2 = f (tn + , yn + k1 ), k1 = f (tn , yn ), h h k3 = f (tn + , yn + k2 ), k4 = f (tn + h, yn + hk3 ). 6.
+M5.46	4	c	A984			There are also methods that involve not just the past value yn , but a larger chunk of history yn−1 , yn−2 ,etc. These methods are called multistep.
+M5.47	4	c	A984			They are in general less flexible than the one-step methods described so far, in that they require a constant step h as we march in time.
+M5.48	5	g				Two features of a numerical method are important when choosing a numerical method:
+M5.49	5	c	A985			Is it convergent, i.e., does the computed solution tend to the true solution as h → 0, and at which rate?
+M5.50	5	c	A986			Is it stable, i.e., if we solve with different initial conditions y0 and ỹ0 , are the computed solutions close in the sense that |yn −ỹn | ≤ C|y0 −ỹ0 |, with n = O(1/h), and C independent of h?
+M5.51	5	c	A758 A759			Convergence To understand convergence better in the case of one-step methods, let us write the numerical scheme as yn+1 = Ψ(tn , yn , h), and introduce the local error en+1 (h) = Ψ(tn , y(tn ), h) − y(tn+1 ), as well as the global error En (h) = yn − y(tn ).
+M5.52	5	c	A987			The expression of the local error can be explained as “trying the exact solution in the numerical scheme” — although the exact solution is unknown.
+M5.53	5	g				It is a lot easier to approach the convergence question via local errors than global errors.
+M5.54	5	g				It would not be practical, for instance, to “try an approximate solution in the exact ODE”.
+M5.55	5	g		A759		Convergence is the study of the global error.
+M5.56	5	g		A758		Consistency is the study of the local error.
+M5.57	5	c	A988			A numerical method is called consistent if the local error decays sufficiently fast as h → 0 that there is hope that the global error would be small as well.
+M5.58	5	g				The particular rate at which the local error decays is related to the notion of order of an ODE solver.
+M5.59	5	c	A988			Definition 6: (Consistency) Ψ is consistent if, for any n ≥ 0, en (h) =0 h→0 h lim
+M5.60	5	c	A989			Definition 7: (Order) Ψ is of order p if en (h) = O(hp+1 ).
+M5.61	6	c	A760			The basic convergence theorem for one-step solvers, that we will not prove, is that if the local error is O(hp+1 ), then the global error is O(hp ).
+M5.62	6	c	A990			This convergence result is only true as stated for onestep methods; for multi-step methods we would also need an assumption of stability (discussed below).
+M5.63	6	c	A760			Intuitively, the local errors compound over the O(1/h) time steps necessary to reach a given fixed time t, hence the loss of one power of h.
+M5.64	6	g				Of course the local errors don’t exactly add up; but they do up to a multiplicative constant.
+M5.65	6	g		A763		It is the behavior of the global error that dictates the notion of order of the numerical scheme.
+M5.66	6	x		A761 A762 A980 A982		It is a good exercise to show, using elementary Taylor expansions, that the explicit and implicit Euler methods are of order 1, and that the midpoint rule and improved Euler methods are of order 2.
+M5.67	6	g		A764		It turns out that Runge-Kutta 4 is of order 4, but it is not much fun to prove that.
+M5.68	6	g				Stability Consistency and convergence do not tell the whole story.
+M5.69	6	g				They are helpful in the limit h → 0, but don’t say much about the behavior of a solver in the interesting regime when h is small, but not so small as to make the method computationally inefficient.
+M5.70	6	g				The single most important consideration in the regime of moderately small h is perhaps stability.
+M5.71	6	g		A986		The criterion stated above for stability (|yn − ỹn | ≤ C|y0 − ỹ0 |) is too complex to handle as such.
+M5.72	6	g				The important ideas already appear if we study the representative setting of linear stability.
+M5.73	6	e		A411 A992		The linearization of the ODE y 0 = f (t, y) about a point y0 is obtained from writing the Taylor expansion d ∂f (y(t) − y0 ) = f (t, y(t)) = f (t, y0 ) + (t, y0 )(y(t) − y0 ) + o(|y(t) − y0 |). dt ∂y The culprit for explosive (exponential) growth or decay is the linear term ∂f (t, y0 )(y(t) − y0 ). (Indeed, if the other two terms are neglected, we can ∂y write the solution, locally, as an exponential.)
+M5.74	6	c	A991 A992			For practical purposes it is sufficient to check stability for the linear equation y 0 = λy, keeping in mind that λ is a number representative of the derivative ∂f (t, y0 ) of f at y0 in the ∂y y variable.
+M5.75	7	g				Definition 8: (Linear stability2 ) Suppose y 0 = λy for some λ ∈ C.
+M5.76	7	c	A993			Then the numerical method Ψ is linearly stable if yn → 0 as n → ∞.
+M5.77	7	g				Of course linear stability depends on the value of λ.
+M5.78	7	c	A994			Stability for the original equation y 0 = λy is guaranteed if Re(λ) < 0 (because the solution is y(0)eλt ), and the question is that of showing whether a numerical method Ψ is stable under the same condition or not.
+M5.79	7	g		A992		If a numerical method is stable in the above sense for a certain range of values of λ, then it is possible to show that it will be stable for the ODE y 0 = f (t, y) as long as ∂f is in that range of λ (and f is smooth enough).
+M5.80	7	g				We ∂y won’t prove this theorem here.
+M5.81	7	g				Let us consider a few examples
+M5.82	7	c	A995			Example 14: For the forward Euler method applied to y 0 = λy, we get yn+1 = yn + hλyn = (1 + hλ)yn .
+M5.83	7	c	A995			The iterates yn tend to zero provided |1 + hλ| < 1, where the | · | denote the complex modulus.
+M5.84	7	e		A996		Write hλ = x + iy, so that the inequality becomes (1 + x)2 + y 2 < 1.
+M5.85	7	c	A996			This is the equation of a disc in the complex (hλ)-plane, with center at −1, and radius 1.
+M5.86	7	c	A996			If hλ sits inside this disk, the method is stable, and otherwise it isn’t.
+M5.87	7	c	A998			We say that the forward Euler method is conditionally stable: typically, we require both Re(λ) < 0 and a small step size h in order to guarantee stability.
+M5.88	7	c	A997			Example 15: The backward Euler method applied to y 0 = λy gives yn+1 = yn + hλyn+1 , or in other words yn . 1 − hλ The iterates yn tend to zero provided |1 − hλ| > 1.
+M5.89	7	e		A997		In terms of hλ = x + iy, this becomes (x − 1)2 + y 2 > 1.
+M5.90	7	c	A997			This condition is satisfied whenever hλ is outside the disc in the complex (hλ)-plane with center at +1, and radius 1.
+M5.91	7	g				In that case the method is stable, and otherwise it isn’t.
+M5.92	7	c	A999			We say that the backward Euler method is unconditionally stable: the stability zone for the ODE (Re(λ) < 0) is always included in the stability zone of the numerical yn+1 = Sometimes called A-stability in some texts. method, regardless of h.
+M5.93	8	g		A997		In fact the zone of stability for the backward Euler method is larger than the left complex half-plane, so there exist choices of (large) time steps for which the numerical method is stable although the ODE isn’t.
+M5.94	8	c	A1000			Example 16: The linearized stability analysis of the midpoint method gives yn+1 = yn + hλ( hence  yn+1 = yn yn+1 + ), 1 + hλ/2 1 − hλ/2  yn .
+M5.95	8	c	A1000			The method is stable provided | 1 + hλ/2 | < 1. 1 − hλ/2 In terms of hλ = x + iy, we can simplify to get x y x y (1 + )2 + ( )2 < (1 − )2 + ( )2 , which is true if and only if x < 0.
+M5.96	8	c	A1000			So the stability region is Re(hλ) < 0, the same as that of the ODE.
+M5.97	8	c	A1000			As a result, the method is unconditionally stable.
+M5.98	8	c	A1001		Too broad as printed: some implicit methods do have a step limit.	It is a general rule that explicit methods have conditional stability (stability only happens when the time step is small enough, if it does at all), whereas implicit methods are unconditionally stable.
+M5.99	8	g				The stability regions for the Runge-Kutta methods are plotted on page 351 of Suli-Mayers.
+M5.100	8	g		A1002		Stability can also be studied for systems of ODEs y 0 (t) = f (t, y(t)) where both y and f are vectors.
+M5.101	8	c	A1002			The interesting object is now the Jacobian matrix A = ∇y f (t, y0 ).
+M5.102	8	g		A542		(it is a matrix because the gradient of a vector function is a ”vector of vectors”, i.e., a matrix.)
+M5.103	8	c	A1003			The linearized problem is now y 0 (t) = Ay(t), which has the solution y(0)etA , where etA is a matrix exponential.
+M5.104	8	c	A1004			Stability will happen when the eigenvalues λ of A all obey Re(λ) < 0.
+M5.105	9	c	A1002			So the story is the same as in the scalar case, except that λ is now any eigenvalue of the Jacobian matrix.
+M5.106	9	c	A1002			So we need to make sure that hλ is in the stability zone of the ODE solver in the complex plane, for each λ an eigenvalue of the Jacobian matrix.
+M5.107	9	c	A1005			Problems for which λ has a very large, negative real part are called stiff.
+M5.108	9	c	A1005			Physically they are very stable, but they pose numerical problems for explicit methods since the region of stability does not extend very far along the negative real axis.
+M5.109	9	c	A1006			Implicit methods are hands down the best for stiff problems.
+M5.110	9	g		A1007		Miscellaneous Another interesting class of methods, and a way to naturally design highorder methods, is deferred correction.
+M5.111	9	g				Assume that time is split into a uniform grid tj = jh, and that some low-order method has given us the samples y1 , ... , yn+1 for some (small) m.
+M5.112	9	e		A914		Denote by πn (t) the n-th order interpolation polynomial passing through the (tj , yj ).
+M5.113	9	c	A1007			Consider the error (“defect”) δ(t) = y(t) − πn (t).
+M5.114	9	e		A1007		It obeys the equation δ 0 (t) = f (t, y(t)) − πn0 (t), δ(0) = 0.
+M5.115	9	g				We do not have access to y(t) in the argument of f , but we can replace it by our best guess πn (t) + δ(t).
+M5.116	9	c	A1007			This way we can compute an approximate defect ˜ δ̃ 0 (t) = f (t, πn (t) + δ(t)) − πn0 (t), ˜ = 0. δ(0) using the same (or another) low-order method.
+M5.117	9	c	A1007			Once ˜ δ(t) is computed, add it back to the interpolant to get ỹ(t) = πn (t) + ˜ δ(t).
+M5.118	9	c	A1007			This procedure can be repeated a few times to get the desired accuracy. (This version of deferred correction is actually quite recent and due to Dutt, Greengard, and Rokhlin, 2000).
+M5.119	10	c	A779			Boundary-value problems Boundary-value problems (BVP) are ODE where some feature of the solution is specified at two ends of an interval.
+M5.120	10	g		A741		The number of initial or boundary conditions matches the order of the highest derivative in the equation, hence such ODE are generally second-order scalar equations.
+M5.121	10	c	A1008 A1009 A1010			The simplest examples are −u00 (x) = f (x), x ∈ [0, 1], u(0) = a, u(1) = b (Dirichlet) −u00 (x) = f (x), x ∈ [0, 1], u0 (0) = a, u0 (1) = b (Neumann) −u00 (x) = f (x), x ∈ [0, 1], u(0) = u(1) (periodic) We don’t really mean to study the equation −u00 = f for its own sake (you can find the general solution by integrating f twice and fixing the two constants from the boundary conditions), but its study serves two purposes:
+M5.122	10	c	A1011			It is the simplest ODE that models problems in continuous elasticity: here u is the displacement of a vertical elastic bar, or rod, that sags under its own weight.
+M5.123	10	c	A1011			The right-hand-side f is the gravitational force as a function of x, and u0 is the “elongation”, or strain of the bar.
+M5.124	10	g		A1008 A1009		A condition where u is specified means that the bar is fixed at that end, while the condition u0 = 0 would mean that that end is free.
+M5.125	10	g		A1010		The condition u(0) = u(1) means that it’s an elastic band.
+M5.126	10	g				By solving the ODE we are finding the displacement u generated by the force f .
+M5.127	10	g				It is the simplest boundary-value problem to treat numerically, and contains many of the important features of such problems.
+M5.128	10	g				It needs to be understood before moving on to any other example.
+M5.129	10	g				Alternative problems of this kind are −u00 (x) + α(x)u(x) = f (x), u(0) = a, u(1) = b, for instance, the solution of which does not generally obey an explicit formula.
+M5.130	10	g		A1012		A first intuitive method for solving BVP is the shooting method. Consider again u00 (x) + α(x)u(x) = f (x), u(0) = a, u(1) = b.
+M5.131	10	c	A1012			We cannot in general march in time from 0 to 1 (the variable x is more often a spatial variable), but we can guess what the derivative should have been for the solution to end up near b at x = 1.
+M5.132	11	c	A1012			Introduce a parameter s, and write −u00 (x; s) + α(x)u(x; s) = f (x), u(0; t) = a, u0 (0; s) = s.
+M5.133	11	c	A1012			Of course in general we won’t reach b at x = 1, but we can refine our estimate of s so that we get closer to it.
+M5.134	11	c	A1013			The problem becomes that of solving for s in u(1; s) = b, where u(1; s) is defined implicitly from the ODE.
+M5.135	11	c	A1013			This equation that can be viewed as a root-finding or fixed-point problem and solved using any of the methods we’ve seen previously.
+M5.136	11	c	A1013			The secant method only requires evaluations of u(1; s), which involves solving the ODE.
+M5.137	11	g		A1013 A412		To set up Newton’s method, we need the derivative ∂u (1; s) of the solution as a function of its ∂t parameter s.
+M5.138	11	c	A1014			Exercise: find the value of this derivative by differentiating the (1; s) itself. ODE in the t parameter, and obtain an ODE for pdu ∂t The shooting method is easy and intuitive (and there isn’t much more to say about it), but it has the disadvantage of being restricted to ODE.
+M5.139	11	c	A1014			In contrast, we’ll now investigate finite difference methods, which can also be applied to partial differential equations (PDE).
+M5.140	11	g				Let’s start by considering the problem −u00 = f , u(0) = u(1) = 0.
+M5.141	11	e		A749		Consider the grid xj = jh, j = 0, ... , N , h = 1/N .
+M5.142	11	g		A212		This grid has N + 1 points.
+M5.143	11	c	A1015	A713		The usual 3-point stencil for the centered second difference gives rise to − Uj+1 − 2Uj + Uj−1 = f (xj ). h2 (5.1) In this context, capital U denotes the numerical solution, while lowercase u denotes the exact solution.
+M5.144	11	c	A784			For the boundary conditions, we simply set U0 = UN = 0.
+M5.145	11	c	A784 A1015			The rest of the Uj for j = 1, ... N − 1 are unknowns and can be solved for from the linear system KU = F generated by (5.1).
+M5.146	11	c	A1015			The resulting matrix K (of size N − 1 by N − 1) is   2 −1 −1 2 −1   1    ... ... ... K= 2   h   −1 2 −1 −1 2 The zero elements are not shown.
+M5.147	11	g				The right-hand side is here Fj = f (xj ).
+M5.148	11	e		A119		In Matlab, one then solves U as K \ F .
+M5.149	12	c	A1016			Had the boundary conditions been U0 = a and UN = b instead, it is a good exercise to check that this does not change K, but that the right-hand side gets modified as   f (x1 ) + ha2   f (x2 )     .. F = . .    f (xN −2 )  f (xN −1 ) + hb2 Of course, the matrix K should be invertible for this strategy to make sense.
+M5.150	12	g				We will see below that this is the case.
+M5.151	12	g		A1030		It is also important that K −1 be bounded for convergence of the numerical scheme.
+M5.152	12	c	A1017			Definition 9: The local truncation error (LTE) of a numerical scheme KU = F , is the error made when evaluating the numerical scheme with the exact solution u(xj ) in place of the numerical solution Uj . It is the quantity τ in Ku = F + τ.
+M5.153	12	c	A1017	A903		The local truncation is directly obtained from the truncation error of the finite-difference scheme, for instance − u(xj+1 ) − 2u(xj ) + u(xj−1 ) = f (xj ) + O(h2 ), h so the LTE is O(h2 ).
+M5.154	12	c	A1018			Definition 10: The (actual) error of a numerical scheme KU = F , is the vector of differences ej = u(xj ) − Uj .
+M5.155	12	c	A1018			In order to obtain the error e from the LTE, one writes Ku = F + τ, KU = F, and subtract those two equations. This gives K(u − U ) = (F − F ) + τ , or Ke = τ .
+M5.156	12	c	A1018			If K is invertible, this gives e = K −1 τ.
+M5.157	12	g				The next few sections introduce the tools needed to control how large e can get from the knowledge that it is τ “magnified” by K −1 .
+M5.158	13	g				Matrix norms and eigenvalues This section is mostly a linear algebra refresher.
+M5.159	13	c	A1019			Definition 11: The spectral norm, or 2-norm, of (any rectangular, real) matrix A is kAxk2 kAk2 = max , x=0 kxk2 pP where the vector 2-norm is kxk2 = i xi .
+M5.160	13	c	A1019			In other words, the matrix 2norm is the maximum stretch factor for the length of a vector after applying the matrix to it.
+M5.161	13	g		A482		Remark that, by definition, kAxk2 ≤ kAk2 kxk2 , for any vector x, so the matrix 2-norm is a very useful tool to write all sorts of inequalities involving matrices.
+M5.162	13	g				We can now characterize the 2-norm of a symmetric matrix as a function of its eigenvalues.
+M5.163	13	c	A1020			The eigenvalue decomposition of a matrix A is, in matrix form, the equation AV = V Λ, where V contains the eigenvectors as columns, and Λ contains the eigenvalues of the diagonal (and zero elsewhere.)
+M5.164	13	g		A1020		For those (non-defective) matrices for which there is a full count of eigenvectors, we also have A = V ΛV −1 .
+M5.165	13	c	A1020			Symmetric matrices have a full set of orthogonal eigenvectors, so we can further write V T V = I, V V T = I (i.e. V is unitary, a.k.a. a rotation), hence A = V ΛV T .
+M5.166	13	c	A1020 A561			In terms of vectors, this becomes A= X vi λi viT . i Note that λi are automatically real when A = AT . Theorem 9: Let A = AT .
+M5.167	13	c	A1022			Then kAk2 = max |λi (A)|. i Proof.
+M5.168	14	c	A1021			First observe that the vector 2-norm is invariant under rotations: if V T V = I and V V T = I, then kV xk2 = kxk2 .
+M5.169	14	e		A1021		This follows from the definition: kV xk22 = (V x)T V x = xT V T V x = xT x = kxk22 .
+M5.170	14	e		A1022 A1021		Now fix x and consider now the ratio kV ΛV T xk22 kAxk22 = kxk22 kxk22 kΛV T xk22 (unitary invariance) = kxk22 kΛyk22 = (change variables) kV yk22 kΛyk22 = (unitary invariance again) kyk22 P 2 2 λy = Pi i 2 i . i yi This quantity is maximized when y is concentrated to have nonzero component where λi is the largest (in absolute value): yj = 1 when |λj | = maxn |λn |, and zero otherwise.
+M5.171	14	e		A1022		In that case, kAxk22 = max λ2n , n kxk2 the desired conclusion.
+M5.172	14	g		A1022		Note: if the matrix is not symmetric, its 2-norm is on general not its largest eigenvalue (in absolute value).
+M5.173	14	c	A1023			Instead, the 2-norm is the largest singular value (not material for this class, but very important concept.)
+M5.174	14	c	A1024	A585		One very useful property of eigenvalues is that if A = V ΛV T is invertible, then A−1 = V Λ−1 V T (which can be checked directly), and more generally f (A) = V f (Λ)V T , where the function f is applied componentwise to the λi .
+M5.175	14	c	A1024 A586			The eigenvectors of the function of a matrix are unchanged, and the eigenvalues are the function of the original eigenvalues.
+M5.176	15	g		A507		If a matrix A is not invertible, things usually go wrong when trying to solve the linear system Ax = b.
+M5.177	15	c	A1025			Definition 12: The nullspace of (any rectangular, real) matrix A is the space Null(A) of all vectors v such that Av = 0.
+M5.178	15	c	A1026			In other words, it is the eigenspace corresponding to the eigenvalue zero.
+M5.179	15	c	A1025			Null(A) always contains the zero vector.
+M5.180	15	g		A507		The following conditions are equivalent to characterize singular matrices:
+M5.181	15	c	A507			A is singular (non-invertible);
+M5.182	15	c	A503 A501 A387 A1026			Null(A) contains some nonzero vector; 0 is an eigenvalue of A; det(A) = 0;
+M5.183	15	c	A505 A506			The rows/columns are linearly dependent;
+M5.184	15	g		A507		(Zero is a pivot in the row echelon reduction of A.)
+M5.185	15	g				We now present a version of the inversion theorem for symmetric matrices.
+M5.186	15	g				If the matrix is not symmetric, the statement looks quite different. Theorem 10: Let A = AT .
+M5.187	15	g				Consider the system Ax = b.
+M5.188	15	c	A477			If A is invertible, then the solution is unique and x = A−1 b.
+M5.189	15	c	A1027	A508		If Null(A) = span(v1 , ... vm ) 6= 0, then – If b has a component along any of the vj (i.e., vjT b 6= 0 for some j), then the system has no solution. – If all vjT b = 0, j = 1, ... , m, then there exists an infinite numb P er of solution to the system.
+M5.190	15	c	A1028			If x0 is a solution, then so is x0 + m j=1 cj vj for arbitrary coefficients cj .
+M5.191	16	c	A1029 A1028			In terms of eigenvectors vj , if the matrix is invertible, the solution of Ax = b is N X x= vj vjT b. λj j=1 If A is not invertible, but vjT b = 0 for all the eigenvectors vj , j = 1, ... , m corresponding to the zero eigenvalue (as in the theorem above), then we still have N m X X x= vj vjT b + cj vj , λ j j=m+1 j=1 where the first sum only runs from m + 1 to N , and the coefficients cj are arbitrary. (Apply the matrix A to this equation to see that they disappear.)
+M5.192	16	c	A1029			If vjT b 6= 0, then the operation λ1j vjT b would result in an infinity when λj = 0 — a crude reason to see why the system has no solution in that case.
+M5.193	16	g				Properties of the matrix K We are now equipped to study the matrix K and its inverse.
+M5.194	16	g		A1018		Recall that we are interested in controlling e = K −1 τ to get the error from the LTE.
+M5.195	16	e		A482 A1018		From the results in the previous section, we know that kek2 = kK −1 τ k2 ≤ kK −1 k2 kτ k2 .
+M5.196	16	c	A1030			Since K is a symmetric matrix, kK −1 k2 = max |λj (K −1 )| = j . minj |λj (K)| So it remains for us to understand the eigenvalues of K, and specifically to show that the minimum eigenvalue (in absolute value) does not get too small.
+M5.197	16	c	A1030			What we mean by this is that there should exist a number c > 0 such that c < min |λj (K)|, j independently of the grid spacing h (recall that the size of K and its entries depend on h.)
+M5.198	16	g		A1031		Only in that case will we be able to conclude that kek is of the same order of magnitude as kτ k. q pP 1 4 Note in passing that if τ = O(h ) then kτ k2 = h )= i τi will be O( h O(h3/2 ), which is not very appealing.
+M5.199	17	c	A1031			Instead, it is common to modify the vector 2-norm as s X kτ k2,h = h τi2 , i so as to restore kτ k2,h = O(h2 ) (note how h times the sum resembles an integral quadrature.)
+M5.200	17	g		A1031		In that case, we also expect kτ k2,h = O(h2 ).
+M5.201	17	g				The reasoning with matrix 2-norms does not change one bit form this different choice of normalization.
+M5.202	17	g				Let us now study the eigenvalues and eigenvectors of K.
+M5.203	17	g		A1008		The best way to guess them is to notice that KU = F is a discretization of −u00 = f with Dirichlet boundary conditions.
+M5.204	17	c	A1032			The eigenvalue problem −v 00 = λv, v(0) = v(1) = 0, has a solution in terms of sines: for each n ≥ 1, we have the pair λ = n2 π 2 . vn (x) = sin(nπx), This analogy is very fruitful: the eigenvectors of K are precisely the vn sampled at xj = jh, (n) vj = sin(nπjh), j = 1, ... , N − 1, n = 1, ... , N − 1.
+M5.205	17	g				(here n is the label index, and j is the component index.)
+M5.206	17	c	A1033		Correction: the O(h²) term is negative, so the smallest eigenvalue lies just below π² (9.79 for h = 0.1). It stays above 8, which is all the proof needs.	It is straightforward and a little tedious to check from trigonometric formulas that v (n) defined by this formula are indeed eigenvectors, with eigenvalues 2 πnh sin ( ), n = 1, ... , N − 1. h2 A Taylor expansion for small h shows that the minimum eigenvalue is λ1 = π 2 + O(h2 ), and this O(h2 ) is positive, so that λ1 ≥ π 2 .
+M5.207	17	g		A1020		Note in passing that since K is symmetric, the eigenvectors are automatically orthogonal, hence there is a way to normalize them so that V T V = I and V V T = I.
+M5.208	17	g				Applying the matrix V T is called the discrete sine transform (DST), and applying the matrix V is called the inverse discrete sine transform (IDST).
+M5.209	17	g				The formula for the eigenvalues has two important consequences: λn =
+M5.210	17	c	A1030			The matrix K is invertible, now that it is clear that all its eigenvalues are positive.
+M5.211	17	g				So setting up the discrete problem as KU = F makes sense.
+M5.212	17	e		A1030 A1018	The factor 1/π² should be a little larger; 1/8 is safe.	Returning to the error bound, we can now conclude that kek2,h ≤ kτ k2,h = O(h2 ), establishing once and for all that the finite-difference π2 method is second-order accurate for −u00 = f with Dirichlet boundary conditions.
+M5.213	18	c	A1034			The reasoning of first establishing consistency (small LTE) and showing a stability result transferring at the level of the actual error is very common in numerical analysis.
+M5.214	18	c	A1034			Consistency + Stability = Convergence.
+M5.215	18	g		A1035		Other boundary conditions and other equations The boundary conditions (BC) play a crucial role in the description of the problem: if the BC changes, the solution changes completely, and so can the LTE and the error.
+M5.216	18	e		A1009		For instance, let’s return to the Neumann problem −u00 (x) = f (x), x ∈ [0, 1], u0 (0) = a, u0 (1) = b (Neumann) The discretization of the interior equations is the same as previously, but at least one extra equation needs to be added for the BC.
+M5.217	18	e		A1009 A705 A706		For instance, at zero, we may write a forward difference U1 − U0 = a. h and similarly, a backward difference at x = 1.
+M5.218	18	g				Each BC adds one row and one column to the original matrix K, and results in a different system of equations.
+M5.219	18	c	A1035			The choice above leads to a first-order LTE, only O(h), even though the LTE for the interior equations is O(h2 ).
+M5.220	18	c	A1035			This is enough to spoil the error itself: we don’t have kek2,h = O(h2 ) in general, as a result of the low-accuracy boundary conditions.
+M5.221	18	c	A1036		The equation at x₀ is (−U₁ + 2U₀ − U₋₁)/h² = f(x₀).	A more accurate way to discretize a Neumann boundary condition is to introduce a “ghost” node U−1 , and write U1 − U−1 = a. 2h This new unknown is linked to the others by writing the equation one more time at j = 0, = U1 + 2U0 − U−1 = f (x0 ). h2 (Previously, we had only evaluated the equation at j = 1, ... , N − 1.)
+M5.222	18	g		A1036		This results in two additional rows and columns per BC.
+M5.223	18	g				The same treatment should be applied at x = 1.
+M5.224	18	g				Note that these additional “boundary” rows can be scaled so that the resulting matrix looks symmetric, or at least more balanced.
+M5.225	19	e		A1036		For instance, −1 = a by 2/h (including the right-hand side) we get by rescaling the U1 −U 2h the resulting matrix   −1 0  −1 2 −1   T =  −1 −1   ... .. ....
+M5.226	19	g				The eigenvalues depend on this choice of normalization!
+M5.227	19	c	A1037	A1025		Notice that, unlike the Dirichlet problem, the Neumann problem has a nullspace.
+M5.228	19	c	A1038	A1027		The vector identically equal to 1 is in the nullspace of either of the 2 discretizations we have presented. P As a result, there exists a solution only if the admissibility condition 1T f = i f (xi ) = 0 is satisfied (see a theorem in the previous section).
+M5.229	19	c	A1038			This Ris also a feature of the non-discretized BVP: it has a solution if and only if 0 f (x) dx = 0.
+M5.230	19	c	A1039	A1010		The periodic problem is also very interesting: −u00 (x) = f (x), x ∈ [0, 1], u(0) = u(1) (periodic) The boundary condition U0 = UN modifies K by adding two elements in the bottom-left and top-right:   2 −1 −1 −1 2 −1   1    .. .. .. C= 2  ...  h   −1 2 −1 −1 −1 2 This new matrix C is circulant and singular.
+M5.231	19	e		A1027 A1038		We can check that the P vector 1 is T in its nullspace, so the BVP has a solution if and only if 1 f = i f (xi ) = 0.
+M5.232	19	c	A1040			The eigenvectors of C are the Fourier components (n) vj = wjn = e2πijn/N , w = e2πi/N .
+M5.233	19	g		A1040 A058		Since C is√symmetric, these v (n) are orthogonal (and orthonormal when divided by N ).
+M5.234	19	c	A1041			To deal with vectors and matrices that have complex entries, don’t forget that the transposes come with a complex conjugate, so the dot product is X x∗ y = xT y = xi y i . i pP i |xi | .
+M5.235	19	g		A062		The orthogonality relations for the matrix of ∗ ∗ The norm is kxk2 = eigenvectors are now V V = I and V V = I, where ∗ is transpose conjugate.
+M6.1	1	g				Fourier analysis (Historical intro: the heat equation on a square plate or interval.)
+M6.2	1	g				Fourier’s analysis was tremendously successful in the 19th century for formulating series expansions for solutions of some very simple ODE and PDE.
+M6.3	1	g				This class shows that in the 20th century, Fourier analysis has established itself as a central tool for numerical computations as well, for vastly more general ODE and PDE when explicit formulas are not available.
+M6.4	1	g				The Fourier transform We will take the Fourier transform of integrable functions of one variable x ∈ R.
+M6.5	1	c	A1042			Definition 13: (Integrability) A function f is called integrable, or absolutely integrable, when Z ∞ |f (x)| dx < ∞, −∞ in the sense of Lebesgue integration.
+M6.6	1	c	A1042			One also writes f ∈ L1 (R) for the space of integrable functions.
+M6.7	1	g				We denote the physical variable as x, but it is sometimes denoted by t in contexts in which its role is time, and one wants to emphasize that.
+M6.8	1	c	A1043			The frequency, or wavenumber variable is denoted k.
+M6.9	1	g		A1043		Popular alternatives choices for the frequency variable are ω (engineers) or ξ (mathematicians), or p (physicists).
+M6.10	2	c	A1044 A1045			Definition 14: The Fourier transform (FT) of an integrable function f (x) is defined as Z ∞ ˆ f (k) = e−ikx f (x) dx. (6.1) −∞ When fˆ(k) is also integrable, f (x) can be recovered from fˆ(k) by means of the inverse Fourier transform (IFT) Z ∞ eikx fˆ(k) dk. (6.2) f (x) = 2π −∞ Intuitively, fˆ(k) is the amplitude density of f at frequency k.
+M6.11	2	c	A1045			The formula for recovering f is a decomposition of f into constituent waves.
+M6.12	2	g				The justification of the inverse FT formula belongs in a real analysis class (where it is linked to the notion of approximate identity.)
+M6.13	2	g				We will justify the form of (6.2) heuristically when we see Fourier series in the next section.
+M6.14	2	g				The precaution of assuming integrability is so that the integrals can be understood in the usual Lebesgue sense.
+M6.15	2	g				In that context, taking integrals over infinite intervals is perfectly fine.
+M6.16	2	g				If (6.1) and (6.2) are understood as limits of integrals over finite intervals, it does not matter how the bounds are chosen to tend to ±∞.
+M6.17	2	g				One may in fact understand the formulas for the FT and IFT for much larger function classes than the integrable functions, namely distributions, but this is also beyond the scope of the class.
+M6.18	2	g				We will generally not overly worry about these issues.
+M6.19	2	g				It is good to know where to draw the line: the basic case is that of integrable functions, and anything beyond that requires care and adequate generalizations.
+M6.20	2	g		A1044		Do not be surprised to see alternative formulas for the Fourier transfom in other classes or other contexts.
+M6.21	2	g				Wikipedia lists them.
+M6.22	2	c	A1046			Here are some important properties of Fourier transforms: (Differentiation) fb0 (k) = ikfˆ(k).
+M6.23	2	g		A1046		Justification: integration by parts in the integral for the FT.
+M6.24	2	c	A1047			(Translation) If g(x) = f (x + a), then ĝ(k) = eika fˆ(k).
+M6.25	2	g		A1047		Justification: change of variables in the integral for the FT.
+M6.26	3	g				Let’s see some examples of FT.
+M6.27	3	c	A1048			Example 17: Let f (x) = χ[−a,a] (x) = 2a Then fˆ(k) = 2a Z a  2a if x ∈ [−a, a]; otherwise. e−ikx dx = −a sin(ka) . ka This function is a scaled version of the sinc function, sinc(k) = sin k . k It is easy to check by L’Hospital’s rule that sinc(0) = 1.
+M6.28	3	g		A1048		At k → ∞, sinc(k) decays like 1/k, but does so by alternating between positive and negative values.
+M6.29	3	x		A1042 A1048		It is a good exercise to check that sinc is not absolutely integrable.
+M6.30	3	g				It turns out that the Fourier transform can still be defined for it, so lack of integrability is not a major worry.
+M6.31	3	e		A1049		Example 18: Consider the Gaussian function f (x) = e−x /2 .
+M6.32	3	c	A1049			By completing the square and adequately modifying the contour of integration in the complex plane (not part of the material for this class), it can be shown that √ fˆ(k) = 2π e−k /2 .
+M6.33	3	c	A1050			Example 19: The Dirac delta δ(x) has a FT equal to 1 (why?).
+M6.34	3	g		A1051		Another basic property of Fourier transforms is the convolution theorem.
+M6.35	3	c	A950 A1051			Theorem 11: (The convolution theorem.) Denote convolution as f ? g(x) = R∞ f (y)g(x − y) dy. Then −∞ f[ ? g(k) = fˆ(k) ĝ(k). Proof. Let h = f ? g.
+M6.36	4	e		A883 A1051		We can use Fubini below provided every function is integrable. Z Z −ikx ĥ(k) = e f (y)g(x − y) dydx Z Z = e−iky f (y)e−ik(x−y)) g(x − y) dydx Z  Z  −iky −ikx0 = e f (y) dy e g(x ) dx = fˆ(k) ĝ(k).
+M6.37	4	c	A1052	A1046		The Fourier transform is an important tool in the study of linear differential equations because it turns differential problems into algebraic problems. P For instance, consider a polynomial P (x) = an xn , and the ODE   d P u(x) = f (x), x ∈ R, dx P dn u which means an dxn = f . (Such ODE are not terribly relevant in real life because they are posed over the whole real line.)
+M6.38	4	c	A1052 A1053			Upon Fourier transformation, the equation becomes P (ik)û(k) = fˆ(k), which is simply solved as û(k) = fˆ(k) , P (ik) and then Z ∞ fˆ(k) u(x) = eikx dk. 2π −∞ P (ik) Beware the zeros of P when applying this formula!
+M6.39	4	c	A1053			They always carry important physical interpretation.
+M6.40	4	c	A1053			For instance, they could be resonances of a mechanical system. ˆ(k) The formula û(k) = Pf(ik) also lends itself to an application of the convolution theorem.
+M6.41	4	c	A1054			Let K(x) be the inverse Fourier transform of 1/P (ik). Then we have Z u(x) = K(x − y)f (y) dy.
+M6.42	4	c	A1054			The function K is called Green’s function for the original ODE.
+M6.43	5	g		A1055		Sampling and restriction We aim to use Fourier transforms as a concept to help understand the accuracy of representing and manipulating functions on a grid, using a finite number of degrees of freedom.
+M6.44	5	g				We also aim at using a properly discretized Fourier transform as a numerical tool itself.
+M6.45	5	g				For this purpose, x ∈ R and k ∈ R must be replaced by x and k on finite grids.
+M6.46	5	g				Full discretization consists of sampling and restriction.
+M6.47	5	c	A1055			Let us start by sampling x ∈ hZ, i.e., considering xj = jh for j ∈ Z.
+M6.48	5	c	A1056			The important consequence of sampling is that some complex exponential waves eikx for different k will appear to be the same on the grid xj .
+M6.49	5	c	A1056			We call aliases such functions that identify on the grid.
+M6.50	5	c	A1056			Definition 15: (Aliases) The functions eik1 x and eik2 x are aliases on the grid xj = jh if eik1 xj = eik2 xj , ∀j ∈ Z.
+M6.51	5	e		A1056		Aliases happen as soon as k1 jh = k2 jh + 2π × integer(j).
+M6.52	5	c	A1056			Letting j = 1, and calling the integer n, we have k1 − k2 = 2π n, h for some n ∈ Z.
+M6.53	5	c	A1056			To wave numbers k1 , k2 are indistinguishable on the grid if they differ by an integer multiple of 2π/h.
+M6.54	5	c	A1057			For this reason, we restrict without loss of generality the wavenumber to the interval k ∈ [−π/h, π/h].
+M6.55	5	c	A1057			We also call this interval the fundamental cell in frequency (in reference to a similar concept in crytallography.)
+M6.56	5	e		A1056		Real-life examples of aliases are rotating wheels looking like they go backwards in a movie, Moiré patterns on jackets on TV, and stroboscopy.
+M6.57	5	g		A1058		The proper notion of Fourier transform on a grid is the following. Definition 16: Let xj = hj, fj = f (xj ).
+M6.58	6	c	A1058 A1064		The inverse formula carries the factor 1/(2π).	Semidiscrete Fourier transform (SFT): ∞ X fˆ(k) = h e−ikxj fj , k ∈ [−π/h, π/h]. (6.3) j=−∞ Inverse semidiscrete Fourier transform (ISFT): Z π/h fj = eikx fˆ(k) dk. 2π −π/h (6.4) As we saw, sampling in x corresponds to a restriction in k.
+M6.59	6	c	A1064			If one still wanted to peek outside [−π/h, π/h] for the SFT, then the SFT would simply repeat by periodicity: 2nπ ) = fˆ(k). fˆ(k + h (why?).
+M6.60	6	g		A1057		That’s why we restrict it to the fundamental cell.
+M6.61	6	g		A1059		We can now define the proper notion of Fourier analysis for functions that are restricted to x in some interval, namely [−π, π] for convention.
+M6.62	6	c	A1064			Unsurprisingly, the frequency is sampled as a result. the following formulas are dual to those for the SFT.
+M6.63	6	c	A1059 A1060 A1061			Definition 17: Fourier series (FS): Z π ˆ e−ikx f (x) dx. fk = (6.5) −π Inverse Fourier series (IFS) ∞ 1 X ikx ˆ f (x) = e fk , 2π k=−∞ x ∈ [−π, π]. (6.6) If one uses the Fourier series inversion formula (6.6) for x outside of its intended interval [−π, π], then the function simply repeats by periodicity: f (x + 2nπ) = f (x). (again, why?)
+M6.64	6	g				The twoR formulas (6.5) and (6.6) can be justified quite intuitively.
+M6.65	6	c	A1062			The expression f (x)g(x) dx is an inner product on functions.
+M6.66	6	c	A1063			It is easy to see that the complex exponentials r h −ikxj e = vj (k) 2π form an orthonormal set of functions on [−π/h, π/h], for this inner product.
+M6.67	6	c	A1063			Hence, up to normalization constants, (6.5) is simply calculation of the coefficients in an orthobasis (analysis), and (6.6) is the synthesis of the function back from those coefficients.
+M6.68	7	g				We’d have to understand more about the peculiarities of infinite-dimensional linear algebra to make this fully rigorous, but this is typically done in a real analysis class.
+M6.69	7	g				Here’s an example of SFT.
+M6.70	7	e		A1058 A430		Example 20: fj = χ[−a,a] (xj ) 2a Then a h X −ikjh fˆ(k) = e 2a j=−a 2a h ikah X −ikjh = e e 2a j=0 h ikah (e−ikh )2a+1 − 1 e 2a e−ikh − 1 h sin(kh(a + 1/2)) = . 2a sin(kh/2) = (geometric series) This function is called the discrete sinc.
+M6.71	7	g		A1064		It looks like a sinc, but it periodizes smoothly when k = −π/h and k = π/h are identified.
+M6.72	7	c	A1064			Our first slogan is therefore: Sampling in x corresponds to restriction/periodization in k, and restriction/periodization in k corresponds to sampling in x.
+M6.73	7	c	A1065			The DFT and its algorithm, the FFT The discrete Fourier transform is what is left of the Fourier transfom when both space and frequency are sampled and restricted to some interval. Consider xj = jh, j = 1, ... , N.
+M6.74	7	g		A1061		The point j = 0 is identified with j = N by periodicity, so it is not part of the grid.
+M6.75	8	c	A1067			If the endpoints are x0 = 0 and xN = 2π, then N and h relate as h= 2π N ⇒ π N = . h For the dual grid in frequency, consider that N points should be equispaced between the bounds [−π/h, π/h].
+M6.76	8	c	A1067			The resulting grid is k=− k, N N + 1, ... , .
+M6.77	8	g				We have the following definition.
+M6.78	8	c	A1065 A1066			Definition 18: Discrete Fourier transform (DFT): fˆk = h N X e−ikjh fj , N N ,..., . (6.7) j = 1, ... , N. (6.8) k=− j=1 Inverse discrete Fourier transform (IDFT) fj = 2π N/2 X eikjh fˆk , k=−N/2+1 The DFT can be computed as is, by implementing the formula (6.7) directly on a computer.
+M6.79	8	c	A1068			The complexity of this calculation is a O(N 2 ), since there are N values of j, and there are N values of k over which the computation must be repeated.
+M6.80	8	c	A1069			There is, however, a smart algorithm that allows to group the computation of all the fk in complexity O(N log N ).
+M6.81	8	c	A1069			It is called the fast Fourier transform (FFT).
+M6.82	8	g				It is traditionally due to Tukey and Cooley (1965), but the algorithm had been discovered a few times before that by people who are not usually credited as much: Danielson and Lanczos in 1942, and well as Gauss in 1805.
+M6.83	8	c	A1070			The trick of the FFT is to split the samples of f into even samples (j even) and odd samples (j odd).
+M6.84	8	g		A1070		Assume that N is a power of 2.
+M6.85	8	e		A1070		Then fˆk = h N X e−ikjh fj j=1 N/2 =h X −ik(2j)h e f2j + h j=1 =h N/2 X N/2 X e−ik(2j+1)h f2j+1 j=1 −ikj(2h) e ikh f2j + he j=1 N/2 X j=1 e−ikj(2h) f2j+1 .
+M6.86	9	c	A1070			The first term on the last line is simply the DFT of length N/2, on a grid of spacing 2h, of the even samples of f .
+M6.87	9	c	A1070			The second term is, besides the multiplicative factor, the DFT of length N/2, on a grid of spacing 2h, of the odd samples of f .
+M6.88	9	g				Note that those smaller DFTs would normally be only calculated for k = − N4 + 1, ... , N4 , but we need them for k = − N2 + 1, ... , N2 .
+M6.89	9	e		A1064		This is not a big problem: we know that the DFT extends by periodicity outside the standard bounds for k, so all there is to do is copy fˆk by periodicity outside of k = − N4 + 1, ... , N4 .
+M6.90	9	c	A1070			Already, we can see the advantage in this reduction: solving one problem of size N is essentially reduced to solving two problems of size N/2.
+M6.91	9	c	A1071			Even better, the splitting into even and odd samples can be repeated recursively until the DFT are of size 1.
+M6.92	9	g				When N = 1, the DFT is simply multiplication by a scalar.
+M6.93	9	c	A1071			At each stage, there are O(N ) operations to do to put together the summands in the equation of the last line above.
+M6.94	9	c	A1071			Since there are O(log N ) levels, the overall complexity is O(N log N ).
+M6.95	9	g				There are variants of the FFT when N is not a power of 2.
+M6.96	9	g				Smoothness and truncation In this section, we study the accuracy of truncation of Fourier transforms to finite intervals.
+M6.97	9	g				This is an important question not only because reallife numerical Fourier transforms are restricted in k, but also because, as we know, restriction in k serves as a proxy for sampling in x.
+M6.98	9	g				It will be apparent in Chapter 2, section 2.1 that every claim that we make concerning truncation of Fourier transforms will have an implication in terms of accuracy of sampling a function on a grid, i.e., how much information is lost in the process of sampling a function f (x) at points xj = jh.
+M6.99	9	g				We will manipulate functions in the spaces L1 , L2 , and L∞ .
+M6.100	9	g		A1042		We have already encountered L1 . Definition 19: Let 1 ≤ p < ∞.
+M6.101	9	c	A1072			A function f of x ∈ R is said to belong to the space Lp (R) when Z ∞ |f (x)|p dx < ∞. −∞ p Then the norm of f in L (R) is kf kp = R ∞ |f (x)|p dx −∞ 1/p .
+M6.102	10	c	A1073			A function f of x ∈ R is said to belong to L∞ when ess sup |f (x)| < ∞.
+M6.103	10	c	A1073			Then the norm of f in L∞ (R) is ess sup |f (x)|.
+M6.104	10	g				In the definition above, “ess sup” refers to the essential supremum, i.e., the infimum over all dense sets X ⊂ R of the supremum of f over X.
+M6.105	10	g				A set X is dense when R\X has measure zero.
+M6.106	10	g				The notions of supremum and infimum correspond to maximum and minimum respectively, when they are not necessarily attained.
+M6.107	10	g				All these concepts are covered in a real analysis class.
+M6.108	10	c	A1073			For us, it suffices to heuristically understand the L∞ norm as the maximum value of the modulus of the function, except possibly for isolated points of discontinuity which don’t count in calculating the maximum.
+M6.109	10	g				It is an interesting exercise to relate the L∞ norm to the sequence of Lp norms as p → ∞.
+M6.110	10	g				We will need the very important Parseval and Plancherel identitites.
+M6.111	10	g		A1075		They express “conservation of energy” from the physical domain to the frequency domain.
+M6.112	10	c	A1074			Theorem 12: (Parseval’s identity). Let f, g ∈ L1 (R) ∩ L2 (R). Then Z ∞ Z ∞ f (x)g(x) dx = fˆ(k)ĝ(k) dk. 2π −∞ −∞ Proof.
+M6.113	10	e		A950 A1074		Let h be the convolution f ? g̃, where g̃(x) = g(−x).
+M6.114	10	g				It is easy to see that the Fourier transform of g̃ is ĝ(k) (why?).
+M6.115	10	e		A1051		By the convolution theorem (Section 1.1), we have ˆh(k) = fˆ(k) ĝ(k).
+M6.116	10	e		A1045 A1074		If we integrate this relation over k ∈ R, and divide by 2π, we get the IFT at x = 0: Z ∞ h(0) = fˆ(k)ĝ(k) dk. 2π −∞ On the other hand, Z ∞ Z ∞ f (x)g(−(0 − x)) dx = h(0) = −∞ f (x)g(x) dx. −∞
+M6.117	10	c	A1075			Theorem 13: (Plancherel’s identity). Let f ∈ L1 (R) ∩ L2 (R). Then Z ∞ Z ∞ |fˆ(k)|2 dk. |f (x)| dx = 2π −∞ −∞ Proof.
+M6.118	11	c	A1075			Apply Parseval’s identity with g = f . (With the help of these formulas, it is in fact possible to extend their validity and the validity of the FT to f, g ∈ L2 (R), and not simply f, g ∈ L1 (R) ∩ L2 (R).
+M6.119	11	g				This is a classical density argument covered in many good analysis texts.)
+M6.120	11	g				We need one more concept before we get to the study of truncation of Fourier transforms.
+M6.121	11	g				It is the notion of total variation.
+M6.122	11	g		A935		We assume that the reader is familiar with the spaces C k (R) of bounded functions which are k times continuously differentiable.
+M6.123	11	g				Definition 20: (Total variation) Let f ∈ C 1 (R).
+M6.124	11	c	A1076			The total variation of f is the quantity Z ∞ |f 0 (x)| dx. kf kT V = (6.9) −∞ For functions that are not C 1 , the notion of total variation is given by either expression Z ∞ X |f (x) − f (x − h)| kf kT V = lim dx = sup |f (xp+1 )−f (xp )|, h→0 −∞ |h| {xp } finite subset of R p (6.10) These more general expressions reduce to −∞ |f (x)| dx when f ∈ C 1 (R).
+M6.125	11	c	A1077			When a function has finite total variation, we say it is in the space of functions of bounded variation, or BV(R). R∞ The total variation of a piecewise constant function is simply the sum of the absolute value of the jumps it undergoes.
+M6.126	11	g				This property translates to a useful intuition about the total variation of more general functions if we view them as limits of piecewise constant functions.
+M6.127	11	c	A1078			The important meta-property of the Fourier transform is that decay for large |k| corresponds to smoothness in x.
+M6.128	12	g				There are various degrees to which a function can be smooth or rates at which it can decay, so therefore there are several ways that this assertion can be made precise.
+M6.129	12	g				Let us go over a few of them.
+M6.130	12	g				Each assertion either expresses a decay (in k) to smoothness (in x) implication, or the converse implication.
+M6.131	12	c	A1081			Let fˆ ∈ L1 (R) (decay), then f ∈ L∞ (R) and f is continuous (smoothness).
+M6.132	12	e		A1081 A881		That’s because |eikx | = 1, so Z Z ikx ˆ |f (x)| ≤ |e f (k)| dk = |fˆ(k)| dk, 2π 2π which proves boundedness.
+M6.133	12	e		A1081		As for continuity, consider a sequence yn → 0 and the formula Z f (x − yn ) = eik(x−yn ) fˆ(k) dk. 2π The integrand converges pointwise to eikx fˆ(k), and is uniformly bounded in modulus by the integrable function |fˆ(k)|.
+M6.134	12	c	A1081 A1078			Hence Lebesgue’s dominated convergence theorem applies and yields f (x − yn ) → f (x), i.e., continuity in x. Let fˆ(k)(1 + |k|p ) ∈ L1 (R) (decay). Then f ∈ C p (smoothness).
+M6.135	12	g				We saw the case p = 0 above; the justification is analogous in the general case.
+M6.136	12	e		A1046 A1079		We write Z Z (n) ikx nˆ |f (x)| ≤ |e (ik) f (k)| dk ≤ |k|n |fˆ(k)| dk, 2π which needs to be bounded for all 0 ≤ n ≤ p.
+M6.137	12	g				This is obviously the case if fˆ(k)(1 + |k|p ) ∈ L1 (R).
+M6.138	12	c	A1080			Continuity of f (p) is proved like before. Let f ∈ BV(R) (smoothness). Then fˆ(k) ≤ kf kT V |k|−1 (decay).
+M6.139	12	e		A1046 A1080		If f ∈ C 1 ∩ BV (R), then this is justified very simply from (6.9), and Z ˆ ikf (k) = e−ikx f 0 (x) dx.
+M6.140	12	e		A1080		Take a modulus on both sides, and get the desired relation Z ˆ |k||f (k)| ≤ |f 0 (x)|dx = kf kT V < ∞.
+M6.141	13	g				When f ∈ BV (R), but f ∈ / C 1 , either of the more general formulas (6.10) must be used instead.
+M6.142	13	g				It is a great practice exercise to articulate a modified proof using the limh→0 formula, and properly pass to the limit.
+M6.143	13	g				Let f such that f (k) ∈ L2 (R) for 0 ≤ k < p, and assume that f (p) ∈ BV(R) (smoothness).
+M6.144	13	c	A1079		A constant is missing in print: the bound is C\|k\|^(−p−1).	Then there exists C > 0 such that |fˆ(k)| ≤ |k|−p−1 (decay).
+M6.145	13	g				This claim is also formulated as point (a) in Theorem 1 on page 30 of Trefethen’s “Spectral methods in Matlab”.
+M6.146	13	e		A1079		The justification is very simple when f ∈ C p+1 : we then get Z p+1 ˆ (ik) f (k) = e−ikx f (p+1) (x) dx, so p+1 |k| |fˆ(k)| ≤ Z |f (p+1) (x)| dx = kf (p) kT V < ∞.
+M6.147	13	g				Again, it is a good exercise to try and extend this result to functions not in C p+1 .
+M6.148	13	g				(This is the one we’ll use later). (Same proof as above.)
+M6.149	13	c	A1079			In summary, let f have p derivatives in L1 . Then |fˆ(k)| ≤ C|k|−p .
+M6.150	13	g				This is the form we’ll make the most use of in what follows.
+M6.151	13	g		A947		Example 21: The canonical illustrative example for the two statements involving bounded variation is that of the B-splines.
+M6.152	13	e		A1077		Consider s(x) = χ[−1,1] (x), the rectangle-shaped indicator of [−1, 1] (times one half ).
+M6.153	13	g				It is a function in BV (R), but it has no derivative in L2 (R).
+M6.154	13	e		A1080		Accordingly, its Fourier transform ŝ(k) is predicted to decay at a rate ∼ |k|−1 .
+M6.155	13	e		A1080 A1048 A950		This is precisely the case, for we know sin k ŝ(k) = . k Functions with higher regularity can be obtained by auto-convolution of s; for instance s2 = s ? s is a triangle-shaped function which has one derivative in L2 , and such that s02 ∈ BV (R).
+M6.156	14	e		A1051 A1079		We anticipate that sˆ2 (k) would decay like |k|−2 , and this the case since by the convolution theorem sˆ2 (k) = (ŝ(k)) =  sin k k 2 .
+M6.157	14	g		A947		Any number of autoconvolutions s ? s ... ? s can thus be considered: that’s the family of B-splines.
+M6.158	14	g				The parallel between smoothness in x and decay in k goes much further.
+M6.159	14	g		A1079		We have shown that p derivatives in x very roughly corresponds to an inversepolynomial decay |k|−p in k.
+M6.160	14	c	A1082			So C ∞ functions in x have so called superalgebraic decay in k: faster than Cp |k|−p for all p ≥ 0.
+M6.161	14	g				The gradation of very smooth functions goes beyond C ∞ functions to include, in order:
+M6.162	14	c	A1083			analytic functions that can be extended to a strip in the complex plane (like f (x) = 1/(1 + x2 )), corresponding to a Fourier transform decaying exponentially (in this case fˆ(k) = πe−|k| ).
+M6.163	14	g				That’s Paley-Wiener theory, the specifics of which is not material for this course.
+M6.164	14	g		A1049 A1083		analytic functions that can be extended to the whole complex plane with super-exponential growth (like f (x) = e−x /2 ), whosepFourier transform decays faster than exponentially (in this case fˆ(k) = π/2e−k /2 ).
+M6.165	14	c	A1084			analytic functions that can be extended to the whole complex plane with exponential growth at infinity (like f (x) = sinx x ), whose Fourier transform is compactly supported (in this case fˆ(k) = 2πχ[−1,1] (k)).
+M6.166	14	g				That’s Paley-Wiener theory in reverse.
+M6.167	14	c	A1084			Such functions are also called bandlimited.
+M6.168	14	g				More on this in Chapter 4 of Trefethen’s book.
+M6.169	14	c	A1085			An important consequence of a Fourier transform having fast decay is that it can be truncated to some large interval k ∈ [−N, N ] at the expense of an error that decays fast as a function of N .
+M6.170	14	c	A1085			The smoother f , the faster fˆ decays, and the more accurate the truncation to large N in frequency.
+M6.171	14	g		A1086		On the other hand, there may be convergence issues if f (x) is not smooth.
+M6.172	14	g		A1085		To make this quantitative, put fˆN (k) = χ[−N,N ] (k)fˆ(k).
+M6.173	15	e		A1048		Recall that 2π have RN −N x) eikx dx = sin(N .
+M6.174	15	e		A1051 A1085		By the convolution theorem, we therefore πx sin N x ? f (x). πx In the presence of f ∈ L2 (R), letting N → ∞ always gives rise to convergence fN → f in L2 (R).
+M6.175	15	e		A1075 A1085		This is because by Plancherel’s identity, Z ∞ Z ˆ ˆ kf − fN k2 = |fN (k) − f (k)| dk = |fˆ(k)|2 dk . 2π −∞ 2π |k|>N fN (x) = R This quantity tends to zero as N → ∞ since the integral R |fˆ(k)|2 over the whole line is bounded.
+M6.176	15	g		A1086		The story is quite different if we measure convergence in L∞ instead of L , when f has a discontinuity.
+M6.177	15	c	A1086			Generically, L∞ (called uniform) convergence fails in this setting.
+M6.178	15	c	A1086			This phenomenon is called Gibb’s effect, and manifests itself through ripples in reconstructions from truncated Fourier transforms.
+M6.179	15	e		A1086		Let us illustrate this on the Heaviside step function  1 if x ≥ 0; u(x) = 0 if x < 0. (It is not a function in L2 (R) but this is of no consequence to the argument.
+M6.180	15	g				It could be modified into a function in L2 (R) by some adequate windowing.)
+M6.181	15	e		A1080		Since u(x) is discontinuous, we expect the Fourier transform to decay quite slowly.
+M6.182	15	e		A1085		Consider the truncated FT ûN (k) = χ[−N,N ] (k)û(k).
+M6.183	16	e		A1086	Correction: the largest and smallest values are about 1.089 and −0.089 (computed); the notes print half of that overshoot.	Back in the x domain, this is sin N x ? u(x) πx Z ∞ sin N (x − y) = dy π(x − y) Z Nx sin y = dy −∞ πy ≡ s(N x). uN (x) = (Draw picture) The function s(N x) is a sigmoid function going from 0 at −∞ to 1 at ∞, going through s(0) = 1/2, and taking on min. value ≃ −.045 at x = −π/N and max. value ≃ 1.045 at x = π/N .
+M6.184	16	g				The oscillations have near-period π/N .
+M6.185	16	g		A1086		The parameter N is just a dilation index for the sigmoid, it does not change the min. and max. values of the function.
+M6.186	16	c	A1086		The overshoot is about 0.089 for a jump of size 1.	Even as N → ∞, there is no way that the sigmoid would converge to the Heaviside step in a uniform manner: we always have ku − uN k∞ & .045.
+M6.187	16	g		A1086		This example of Gibb’s effect goes to show that truncating Fourier expansions could be a poor numerical approximation if the function is nonsmooth.
+M6.188	16	g				However, if the function is smooth, then everything goes well.
+M6.189	16	g		A1085		Let us study the decay of the approximation error 2N = kf − fN k22 for truncation of the FT to [−N, N ].
+M6.190	16	e		A1075 A1085		Again, we use Plancherel to get Z |fˆ(k)|2 dk N = |k|>N Now assume that fˆ(k) ≤ C|k |−p , a scenario already considered earlier.
+M6.191	16	c	A1085			Then Z N ≤ C |k|−2p ≤ C 0 N −2p+1 , |k|>N so, for some constant C (dependent on p but independent of N , hence called constant), N ≤ C 00 N −p+1/2 .
+M6.192	16	c	A1085			The larger p, the faster the decay as N → ∞.
+M6.193	16	c	A1087			When a function is C ∞ , the above decay rate of the approximation error is valid for all p > 0.
+M6.194	16	c	A1087	A1083		When the function is analytic and the Fourier transform decays exponentially, the decay rate of the approximation error is even faster, itself exponential (a good exercise).
+M6.195	16	c	A1087			In numerical analysis, either such behavior is called spectral accuracy.
+M6.196	16	g				Chebyshev expansions Chebyshev expansions, interpolation, differentiation, and quadrature rules are not part of the material for 18.330 in 2012.
+M6.197	17	g		A1078		In the previous sections, we have seen that smooth functions on the real line have fast decaying Fourier transforms.
+M6.198	17	c	A1088			On a finite interval, a very similar property hold for Fourier series: if a function is smooth in [−π, π] and connects smoothly by periodicity at x = −π and x = π, then its Fourier series (6.5) decays fast.
+M6.199	17	g				Periodicity is essential, because the points x = −π and x = π play no particular role in (6.5).
+M6.200	17	g				They might as well be replaced by x = 0 and x = 2π for the integration bounds.
+M6.201	17	c	A1088			So if a function is to qualify as smooth, it has to be equally smooth at x = 0 as it is at x = −π, identified with x = π by periodicity.
+M6.202	17	c	A1088			For instance if a function f is smooth inside [−π, π], but has f (−π) 6= f (π), then for the purpose of convergence of Fourier series, f is considered discontinuous.
+M6.203	17	e		A1086		We know what happens in this case: the Gibbs effect takes place, partial inverse Fourier series have unwelcome ripples, and convergence does not occur in L∞ .
+M6.204	17	g				If f is smooth and periodic, then it is a good exercise to generalize the convergence results of the previous section, from the Fourier transform to Fourier series.
+M6.205	17	g				How shall we handle smooth functions in intervals [a, b], which do not connect smoothly by periodicity?
+M6.206	17	g				The answer is not unique, but the most standard tool for this in numerical analysis are the Chebyshev polynomials.
+M6.207	17	c	A1089			For simplicity consider x ∈ [−1, 1], otherwise rescale the problem. Take a C k nonperiodic f (x) in [−1, 1].
+M6.208	17	c	A1089			The trick is to view it as g(θ) = f (cos θ).
+M6.209	17	c	A1089			Since cos[0, π] = cos[π, 2π] = [−1, 1], all the values of x ∈ [−1, 1] are covered twice by θ ∈ [0, 2π].
+M6.210	17	c	A1089			Obviously, at any point θ, g inherits the smoothness of f by the chain rule.
+M6.211	17	c	A1089			Furthermore, g is periodic since cos θ is periodic.
+M6.212	17	e		A1059		So g is exactly the kind of function which we expect should have a fast converging Fourier series: Z 2π ĝk = ∞ −ikθ e g(θ) dθ, 1 X ikθ g(θ) = e ĝk , 2π k=−∞ k ∈ Z.
+M6.213	17	g				Since g(θ) is even in θ, we may drop the sin θ terms in the expansion, as well as the negative k: Z 2π gˆk = cos (kθ)g(θ) dθ, ∞ 1X g(θ) = ĝ0 + cos (kθ)ĝk , 2π π k=1 k ∈ Z+ .
+M6.214	18	c	A1090			Back to f , we find Z 1 dx cos (k arccos x)f (x) √ , ĝk = 2 1 − x2 −1 ∞ 1X f (x) = ĝ0 + cos (k arccos x)ĝk , 2π π k=1 The function cos(k arccos x) happens to be a polynomial in x, of order k, called the Chebyshev polynomial of order k.
+M6.215	18	c	A1090			Switch to the letter n as is usually done: Tn (x) = cos(n arccos x), x ∈ [−1, 1].
+M6.216	18	c	A1091			The first few Chebyshev polynomials are T0 (x) = 1, T1 (x) = x, T2 (x) = 2x2 − 1.
+M6.217	18	c	A1092			It is a good exercise (involving trigonometric identities) to show that they obey the recurrence relation Tn+1 (x) = 2xTn (x) − Tn−1 (x).
+M6.218	18	c	A1093		Correction: the two cases are swapped in print; n = 0 gives π and n > 0 gives π/2.	The orthogonality properties of Tn (x) over [−1, 1] follows from those of cos(nθ) over [0, π], but watch the special integration weight: Z 1 dx Tm (x)Tn (x) √ = cn δmn , 1 − x2 −1 with cn = π/2 if n = 0 and cn = π otherwise.
+M6.219	18	c	A1094			The Chebyshev expansion of f is therefore Z 1 hf, Tn i = −1 Tn (x)f (x) √ dx , 1 − x2 f (x) = ∞ 2X hf, T0 i+ Tn (x)hf, Tn i, π π n=1 Under the hood, this expansion is the FS of a periodic function, so we can apply results pertaining to Fourier series and Fourier transforms to obtain fast decay of Chebyshev expansions.
+M6.220	18	c	A1094	A1087		This way, spectral accuracy is restored for nonperiodic functions defined on an interval. k ∈ Z+ . k ∈ Z+
+M7.1	1	g		A920		Spectral Interpolation, Differentiation, Quadrature Interpolation Bandlimited interpolation While equispaced points generally cause problems for polynomial interpolation, as we just saw, they are the natural choice for discretizing the Fourier transform.
+M7.2	1	c	A1102	A1058		For data on xj = jh, j ∈ Z, recall that the semidiscrete Fourier transform (SFT) and its inverse (ISFT) read Z π/h X −ikxj ˆ f (k) = h e fj , fj = eikxj fˆ(k) dk. 2π −π/h j ∈Z The idea of spectral interpolation, or bandlimited interpolation, is to evaluate the ISFT formula above at some point x not equal to one of the xj .
+M7.3	1	g				Definition 21: (Fourier/spectral/bandlimited interpolation on R) Let xj = jh, j ∈ Z.
+M7.4	1	g				Consider f : R 7→ R, its restriction fj = f (xj ), and the SFT fˆ(k) of the samples fj .
+M7.5	1	c	A1102			Then the spectral interpolant is Z π/h eikx fˆ(k) dk. p(x) = 2π −π/h We can view the formula for p(x) as the inverse Fourier transform of the compactly supported function equal to fˆ(k) for k ∈ [−π/h, π/h], and zero otherwise.
+M7.6	2	c	A1084			When the Fourier transform of a function is compactly supported, we say that that function is bandlimited, hence the name of the interpolation scheme. Example 22: Let  fj = δ0j = 1 if j = 0; 0 if j 6= 0.
+M7.7	2	e		A1058		Then the SFT is fˆ(k) = h for k ∈ [−π/h, π/h] as we saw previously.
+M7.8	2	g				Extend it to k ∈ R by zero outside of [−π/h, π/h].
+M7.9	2	e		A1103		Then p(x) = sin(πx/h) = sinc(πx/h). πx/h This function is also called the Dirichlet kernel.
+M7.10	2	c	A1104			It vanishes at xj = jh for j 6= 0, integer.
+M7.11	2	c	A1103			Example 23: In full generality, consider now the sequence X fj = δjk fk . k∈Z By linearity of the integral, p(x) = X fk sinc(π(x − xk )/h). k∈Z The interpolant is a superposition of sinc functions, with the samples fj as weights.
+M7.12	2	c	A1103 A1104			Here sinc is the analogue of the Lagrange elementary polynomials of a previous section, and is called the interpolation kernel.
+M7.13	2	g				For this reason, bandlimited interpolation sometimes goes by the name Fourier-sinc interpolation. (Figure here for the interpolation of a discrete step.)
+M7.14	2	e		A1086		In the example above we interpolate a discontinuous function, and the result is visually not very good.
+M7.15	2	e		A1086		It suffers from the same Gibbs effect that we encountered earlier.
+M7.16	2	c	A1109			The smoother the underlying f (x) which fj are the samples of, however, the more accurate bandlimited interpolation.
+M7.17	2	g				In order to study the approximation error of bandlimited interpolation, we need to return to the link between SFT and FT.
+M7.18	2	g		A1064		The relationship between p(x) and fj is sampling, whereas the relationship between the FT fˆ(k)χ[−π/h,π/h](k) and the SFT fˆ(k) is periodization.
+M7.19	3	g				We have already alluded to this correspondence earlier, and it is time to formulate it more precisely. (Figure here; sampling and periodization)
+M7.20	3	g				Theorem 14: (Poisson summation formula, FT version) Let u : R 7→ R, sufficiently smooth and decaying sufficiently fast at infinity. (We are deliberately imprecise!)
+M7.21	3	c	A1105			Let vj = u(xj ) for xj = jh, j ∈ Z, and Z (F T ), k ∈ R, û(k) = e−ikx u(x) dx, R v̂(k) = h X e−ikxj u(xj ). (SF T ), k ∈ [−π/h, π/h]. j∈Z Then v̂(k) = X û(k + m m∈Z 2π ), h k ∈ [−π/h, π/h] (7.1) In some texts the Poisson summation formula is written as the special case k = 0: X X 2π h u(jh) = û( m). h j∈Z m∈Z Exercise: use what we have already seen concerning translations and Fourier transforms to show that the above equation implies (hence is equivalent to) equation (7.1). Proof.
+M7.22	3	g				Consider the right-hand side in (7.1), and call it φ̂(k) = X û(k + m m∈Z 2π ), h k ∈ [−π/h, π/h].
+M7.23	3	g				It suffices to show that ˆ φ(k) = v̂(k), or equivalently in terms of their ISFT, that φj = vj for j ∈ Z.
+M7.24	4	e		A1058		The ISFT is written φj = 2π Z π/h " X −π/h # û(k + m m∈Z 2π ) eikjh dk. h The function u is smooth, hence integrable, and the sum over m converges fast.
+M7.25	4	e		A882 A1105		So we can interchange sum and integral: 1 X φj = 2π m∈Z Z π/h û(k + m −π /h 2π ikjh )e dk. h Now put k 0 = k + m 2π , and change variable: h 1 X φj = 2π m∈Z Z π −m 2π h h 2π û(k 0 )eik jh e−i h jh dk 0 . −π −m 2π h h 2π The extra exponential factor e−i h jh is equal to 1 because j ∈ Z.
+M7.26	4	g				We are in presence of an integral over R chopped up into pieces corresponding to sub-intervals of length 2π/h.
+M7.27	4	e		A1045 A1105		Piecing them back together, we get Z φj = û(k 0 )eik jh dk 0 , 2π R which is exactly the inverse FT of û evaluated at xj = jh, i.e., φj = u(xj ) = vj .
+M7.28	4	c	A1105			The Poisson summation formula shows that sampling a function at rate h corresponds to periodizing its spectrum (Fourier transform.) with a period 2π/h.
+M7.29	4	c	A1106			So the error made in sampling a function (and subsequently doing bandlimited interpolation) is linked to the possible overlap of the Fourier transform upon periodization. Scenario 1. Assume supp(û) ⊂ [−π/h, π/h].
+M7.30	4	c	A1107			Then no error is made in sampling and interpolating u at rate h, because nothing happens upon 2π/h-periodization and windowing into [−π/h, π/h]: p̂(k) = û(k) ⇒ p(x) = u(x). (Draw picture) Scenario 2.
+M7.31	4	g				Now assume that û(k) is not included in [−π/h, π/h].
+M7.32	4	c	A1106			In general the periodization of û(k) will result in some overlap inside [−π/h, π/h].
+M7.33	4	c	A1106			We call this aliasing.
+M7.34	4	c	A1106			In that case, some information is lost and interpolation will not be exact.
+M7.35	5	c	A1107		Correction: the spacing must be h or smaller, not greater.	Scenario 1 is known as the Shannon sampling theorem: a function bandlimited in [−π/h, π/h] in k space is perfectly interpolated by bandlimited interpolation, on a grid of spacing h or greater.
+M7.36	5	g			The sampling rate is properly 1/h; h is the spacing.	In signal processing h is also called the sampling rate, because x has the interpretation of time.
+M7.37	5	c	A1108			When h is the largest possible rate such that no aliasing occurs, it can be referred to as the Nyquist rate.
+M7.38	5	g		A1109		More generally, the accuracy of interpolation is linked to the smoothness of u(x).
+M7.39	5	g		A1106	Correction: h must be small here, not large; a small h pushes the copies apart.	If the tails û(k) are small and h is large, we can expect that the error due to periodization and overlap won’t be too big.
+M7.40	5	g				The following result is a consequence of the Poisson summation formula.
+M7.41	5	g				Theorem 15: (Error of bandlimited interpolation) Let u have p ≥ 1 derivatives in L1 (R). Let vj = u(xj ) at xj = jh, j ∈ Z.
+M7.42	5	c	A1109			Denote by p(x) the bandlimited interpolant formed form vj . Then, as h → 0, |û(k) − p̂(k)| = O(hp ) |k| ≤ π , h and ku − pk2 = O(hp−1/2 ). Proof.
+M7.43	5	g				Denote by û(k) the FT of u(x), and by v̂(k) the SFT of vj , so that p̂(k) = v̂(k) on [−π/h, π/h].
+M7.44	5	e		A1105 A1079		By the Poisson summation formula (7.1), X 2π v̂(k) − û(k) = û(k + m ), k ∈ [−π/h, π/h]. h m=0 As we saw earlier, the smoothness condition on u imply that |û(k)| ≤ C |k|−p .
+M7.45	5	e		A1079		Since 2π π 2π π 2π ∈ [− + m , + m ], h h h h h 2π π we have |k + m h | ≥ |m h |, hence k+m |û(k + m 2π π )| ≤ C 0 |m |−p , h h for some different constant C 0 .
+M7.46	6	e		A1075 A1109		Summing over m 6= 0, X π π |v̂(k) − û(k)| ≤ C 0 |m|−p ( )−p ≤ C 00 ( )−p ≤ C 000 hp . h h m6=0 One can switch back to the x domain by means of the Plancherel formula ku − pk2L2 = kû(k) − v̂(k)k2L2 (R) . 2π The right-hand side contains the integral of |û(k) − v̂(k)|2 over R.
+M7.47	6	g				Break this integral into two pieces:
+M7.48	6	e		A1109		Over [−π/h, π/h], we have seen that |û(k) − v̂(k)|2 = O(h2p ).
+M7.49	6	e		A1109		The integral is over an interval of length O(1/h), hence the L2 norm squared is O(h2p−1 ).
+M7.50	6	e		A1109		Taking a square root to get the L2 norm, we get O(hp−1/2 ). R
+M7.51	6	e		A1109		For |k| ≥ π/h, we have p̂(k) = 0, so it suffices to bound |k|≥π/h |û(k)|2 dk .
+M7.52	6	e		A1109	The bound is O((π/h)^(−2p+1)), that is O(h^(2p−1)); the notes drop the minus sign.	Since |û(k)| ≤ C |k|−p , this integral is bounded by O((π/h)2p−1 ).
+M7.53	6	e		A1109		Taking a square root, we again obtain a O(hp−1/2 ).
+M7.54	6	g				We have seen how to interpolate a function defined on R, but as a closing remark let us notice that a similar notion exists for functions defined on intervals, notably x ∈ [−π, π] or [0, 2π].
+M7.55	6	g		A1064 A1065		In that case, wavenumbers are discrete, the FT is replaced by the FS, and the SFT is replaced by the DFT.
+M7.56	6	e		A1066 A1102		Evaluating the DFT for x not on the grid would give an interpolant: 2π N/2 X eikx fˆk . k=−N/2+1 Contrast with the formula (6.8) for the IDFT.
+M7.57	6	c	A1110			This is almost what we want, but not quite, because the highest wavenumber k = N/2 is treated asymmetrically.
+M7.58	6	g		A1110		It gives rise to an unnatural complex term, even if fˆk is real and even.
+M7.59	6	c	A1110			To fix this, it is customary to set fˆ−N/2 = fˆN/2 , to extend the sum from −N/2 to N/2, but to halve the terms corresponding to k = −N/2 and N/2.
+M7.60	6	c	A1110			We denote this operation of halving the first and last term of a sum by a double prime after the sum symbol: X00 Itis easy to check that this operation does not change the interpolating property.
+M7.61	6	g				The definition of bandlimited interpolant becomes the following in the case of intervals.
+M7.62	6	g		A1067	h should be 2π/N, as on the next page of the notes.	Definition 22: (Spectral interpolation on [0, 2π]) Let xj = jh, j = 0, ... , N − 1 with h = 1/N .
+M7.63	7	g				Consider f : [0, 2π] 7→ R, its restriction fj = f (xj ), and the DFT fˆk of the samples fj .
+M7.64	7	c	A1111			Then the spectral interpolant is p(x) = 1 X00 N/2 eikx fˆk . k=−N/2 2π Because p(x) is a superposition of “monomials” of the form eikx = (eix )k for k integer, we call it a trigonometric polynomial.
+M7.65	7	g				The theory for interpolation by trigonometric polynomials (inside [0, 2π]) is very similar to that for general bandlimited interpolants.
+M7.66	7	c	A1088			The only important modification is that [0, 2π] is a periodized interval, so a function qualifies as smooth only if it connects smoothly across x = 0 indentified with x = 2π by periodicity.
+M7.67	7	g				The Poisson summation formula is still the central tool, and has a counterpart for Fourier series.
+M7.68	7	g				Theorem 16: (Poisson summation formula, FS version) Let u : [0, 2π] 7→ R, sufficiently smooth.
+M7.69	7	c	A1105 A1109			Let vj = u(θj ) for θj = jh, j = 1, ... , N , h = 2π/N , and Z 2π e−ikθ u(θ) dθ, ûk = (F S), k ∈ Z, v̂k = h N X e−ikθj u(θj ). (DF T ), j =1 Then v̂k = X ûk+mN , k=− m∈Z k=− N N , ... , − 1. N N , ... , − 1. (7.2) (Recall that N = 2π so this formula is completely analogous to (7.1).) h For us, the important consequence is that if u has p derivatives in L1 , over the periodized interval [0, 2π], then the bandlimited interpolation error is a O(hp ) in the pointwise sense in k space, and O(hp−1/2 ) in the L2 sense.
+M7.70	7	c	A1088	A1086		For this result to hold it is important that u has p derivatives at the origin as well (identified by periodicity with 2π), i.e., the function is equally smooth as it straddles the point where the interval wraps around by periodicity.Otherwise, if u(θ) has discontinuities such as. u(2π − ) 6= u(0+ ), interpolation will suffer from the Gibbs effect.
+M7.71	8	g				Chebyshev interpolation Consider now smooth functions inside [−1, P 1] (for illustration), but not necessarily periodic.
+M7.72	8	g				So the periodization j f (x + 2j) may be discontinuous.
+M7.73	8	e		A920 A1086		Polynomial interpolation on equispaced points may fail because of the Runge phenomenon, and bandlimited interpolation will fail due to Gibbs’s effect.
+M7.74	8	c	A1089			A good strategy for interpolation is the same trick as the one we used for truncation in the last chapter: pass to the variable θ such that x = cos θ. Then x ∈ [−1, 1] corresponds to θ ∈ [0, π].
+M7.75	8	c	A1089			We define g(θ) = f (cos θ) with g 2π-periodic and even.
+M7.76	8	e		A1067		We can now consider the bandlimited interpolant of g(θ) on an equispaced grid covering [0, 2π], like for instance θj = πj , N where j = 1, ... , 2N.
+M7.77	8	e		A1110		Using the definition we saw at the end of the last section (with the ”double prime”), we get 1 X0 N q(θ) = eikθ ĝk , k=−N 2π 2N −1 π X −ikθj g(θj ). ĝk = e N j=0 By even symmetry in θ and k (why?), we can write q(θ) = N X cos(kθ)ck , k=0 for some coefficients ck that are formed from the samples g(θj ).
+M7.78	8	c	A1095			Back to x, we get the sample points xj = cos(θj ).
+M7.79	8	c	A1095			They are called Chebyshev points.
+M7.80	8	c	A1096			They are not equispaced anymore, and becauset they are the projection on the x-axis of equispaced points on the unit circle, they cluster near the edges of [−1, 1].
+M7.81	8	c	A1095			There are N + 1 of them, from j = 0 to N , because of the symmetry in θ.
+M7.82	8	g		A1095 A1090		It turns out that the xj are the extremal points of the Chebyshev polynomial TN (x), i.e., the points in [−1, 1] where TN takes its maximum and minimum values.
+M7.83	9	e		A1094		In terms of the variable x, the interpolant can be expressed as p(x) = q(acos x) = N X Tn (x)cn , Tn (x) = cos(n acos x), n=0 with the same cn as above.
+M7.84	9	g		A1097 A915		Since Tn (x) are polynomials of degree 0 ≤ n ≤ N , and p(x) interpolates f (x) at the N + 1 (non-equispaced) points xj , we are in presence of the Lagrange interpolation polynomial for f at xj !
+M7.85	9	g				Now, the interesting conclusion is not so much the new formula for the interpolation polynomial in terms of Tn , but that although this is a polynomial interpolant, the error analysis is inherited straight from Fourier analysis.
+M7.86	9	e		A1087		If f is smooth, then g is smooth and periodic, and we saw that the bandlimited interpolant converges very fast.
+M7.87	9	c	A1097			The Chebyshev interpolant of f is equal to the bandlimited interplant of g so it converges at the exact same rate (in L∞ in k or n space) — for instance O(N −p−1 ) when f has p derivatives (in BV).
+M7.88	9	c	A1097			In particular, we completely bypassed the standard analysis of error of polynomial interpolation, and proved universal convergence for smooth f .
+M7.89	9	c	A1098			The factor N Y πN +1 (x) = (x − xj ) j=0 that was posing problems in the error estimate then does not pose a problem anymore, because of the very special choice of Chebyshev points cos(πj/N ) for the interpolation.
+M7.90	9	c	A1098			Intuitively, clustering the grid points near the edges of the interval [−1, 1] helps giving πN +1 (x) more uniform values throughout [−1, 1], hence reduces the gross errors near the edges. QNLet us now explain the differences in the behavior of the monic polynomial j=0 (x−xj ) for equispaced vs. Chebyshev points, and argue that Chebyshev points are near-ideal for interpolation of smooth functions in intervals.
+M7.91	9	g		A917		The discussion below is mostly taken from Trefethen, p.43. (See also the last problem on homework 2 for an example of different analysis.) Q Let p(z) = N j=0 (z − xj ), where we have extended the definition of the monic polynomial to z ∈ C.
+M7.92	10	c	A1099			We compute log |p(z)| = N X log |z − xj |, j =0 Put φN (z) = (N + 1) −1 N X log |z − xj |. j=0 The function φN is like an electrostatic potential, due to charges at z = xj , each with potential (N + 1)−1 log |z − xj |.
+M7.93	10	g		A1099		Going back to p(z) from φN is easy: p(z) = e(N +1)φN (z) .
+M7.94	10	g		A1099		Already from this formula, we can see that small variations in φN will lead to exponentially larger variations in p(z), particularly for large N .
+M7.95	10	g				Let us now take a limit N → ∞, and try to understand what happens without being too rigorous.
+M7.96	10	c	A1096			What matters most about the Chebyshev points is their density: the Chebyshev points are the projection onto the real-axis of a sequence of equispaced points on a circle.
+M7.97	10	c	A1100			If the density of points on the circle is a constant 1/(2π), then the density of points on [−1, 1] generated by vertical projection is ρCheb (x) = √ . π 1 − x2 (normalized to integrate to 1 on [−1, 1]) (This is a density in the sense that Z b ρCheb (x) dx N a approximately gives the number of points in [a, b].)
+M7.98	10	g		A1100		Contrast with a uniform distribution of points, with density ρequi (x) = .
+M7.99	10	g		A1099		Then the potential corresponding to any given ρ(x) is simply Z 1 φ(z) = ρ(x) log |z − x| dx. −1 The integral can be solved explicitly for both densities introduced above:
+M7.100	10	g				For ρequi , we get φequi (z) = −1 + Re((z + 1) log(z + 1) − (z − 1) log(z − 1)).
+M7.101	10	g				It obeys φequi (0) = −1, φequi (±1) = −1 + log 2.
+M7.102	10	g				For ρCheb , we get φCheb (z) = log |z − √ z 2 − 1| .
+M7.103	11	e		A1098		This function obeys (interesting exercise) φCheb (x) = − log 2 for all x ∈ [−1, 1] on the real axis.
+M7.104	11	g				The level curves of both φequiv and φCheb in the complex plane are shown on page 47 of Trefethen.
+M7.105	11	e		A1098	The second exponent belongs to the Chebyshev potential; the notes print the evenly spaced one twice.	Overlooking the fact that we have passed to a continuum limit for the potentials, we can give a precise estimate on the monic polynomial:  (2/e)N near x = ±1; (N +1)φequi (z) |pequi (z)| ≃ e = (1/e)N near x = 0. whereas |pCheb (z)| ≃ e(N +1)φequi (z) = 2−N , z ∈ [−1, 1].
+M7.106	11	c	A1098			We see that pequi can take on very different values well inside the interval vs. near the edges.
+M7.107	11	c	A1098			On the other hand the values of pCheb are near-constant in [−1, 1].
+M7.108	11	g		A1100		The density ρCheb (x) is the only one that will give rise to this behavior, so there is something special about it.
+M7.109	11	g			It should read (2/e)ᴺ against 2⁻ᴺ.	It is the difference in asymptotic behavior of (2/e)−N vs. 2−N that makes the whole difference for interpolation, as N → ∞.
+M7.110	11	g				One may argue that neither pequi nor pCheb blow up as N → ∞, but it is an interesting exercise to show that if we were interpolating in an interval [−a, a] instead of [−1, 1], then the bounds would be multiplied by aN , by homogeneity.
+M7.111	11	g		A1101		The Chebyshev points are not the only one that correspond to the density ρCheb (x) as N → ∞.
+M7.112	11	c	A1101			For instance, there is also the Chebyshev roots θj0 = π πj + , 2N N j = 0, ... , 2N − 1, which are the roots of TN (x), instead of being the extremal points.
+M7.113	11	c	A1101			They give rise to very good interpolation properties as well.
+M7.114	11	g		A1083		Finally, let us mention that the theory can be pushed further, and that the exponential rate of convergence of Chebyshev interpolation for analytic functions can be linked to the maximum value of φ(z) on the strip in which the extension f (z) of f (x) is analytic.
+M7.115	11	g				We will not pursue this further.
+M7.116	12	g		A928		Differentiation Bandlimited differentiation The idea that a numerical approximation of a derivative can be obtained from differentiating an interpolant can be pushed further.
+M7.117	12	g				In this section we return to bandlimited interpolants.
+M7.118	12	c	A1114			We’ve seen that they are extremely accurate when the function is smooth and periodic; so is the resulting differentiation scheme.
+M7.119	12	c	A1112			It is called bandlimited differentiation, or spectral differentiation.
+M7.120	12	g				First consider the case of x ∈ R and xj = jh, j ∈ Z.
+M7.121	12	g		A1102		As we’ve seen, the bandlimited/spectral interpolant of u(xj ) is p(x) = 2π Z π/h eikx û(k) dk, −π/h where v̂(k) is the SFT of vj = u(xj ).
+M7.122	12	c	A1112			Differentiating p(x) reduces to a multiplication by ik in the Fourier domain.
+M7.123	12	g				Evaluating p0 (xj ) is then just a matter of letting x = xj in the resulting formula.
+M7.124	12	g				The sequence of steps for bandlimited differentiation (x ∈ R) is the following:
+M7.125	12	c	A1112			Obtain the SFT v̂(k) of vj = u(xj ); Multiply v̂(k) by ik;
+M7.126	12	c	A1112			Obtain the ISFT of ŵ(k) = ikv̂(k), call it wj .
+M7.127	12	c	A1112			The numbers wj obtained above are an approximation of u0 (xj ).
+M7.128	12	g				The following result makes this precise.
+M7.129	12	g				Theorem 17: (Accuracy of bandlimited differentiation, see also Theorem 4 in Trefethen’s book) Let u have p derivatives in L1 (R).
+M7.130	12	g				Let vj = u(xj ), and wj = p0 (xj ) be the result of bandlimited differentiation.
+M7.131	12	c	A1114			Then sup |wj − u0 (xj )| = O(hp−2 ). j and ku0 − p0 k2 = O(hp−3/2 ). Proof.
+M7.132	12	e		A1105		The proof hinges on the fact that |v̂(k) − û(k)| = O(hp ).
+M7.133	13	e		A1114		One power of h is lost when differentiating u (because ik is on the order of 1/h over the fundamental cell [−π/h, π/h]).
+M7.134	13	g				Half a power of h is lost in going back to the physical domain (j instead of k) via the L2 norm (why?), and a full power of h is lost when going back to j in the uniform sense (why?).
+M7.135	13	c	A1114			The point of the above theorem is that the order of bandlimited differentiation is directly linked to the smoothness of the function, and can be arbitrarily large.
+M7.136	13	c	A1087			This is called spectral accuracy.
+M7.137	13	g		A1083		One can even push the analysis further and show that, when f is real-analytic, then the rate of convergence of wj towards u0 (xj ) is in fact exponential/geometric.
+M7.138	13	g				Of course in practice we never deal with a function u(x) defined on the real line.
+M7.139	13	g				In order to formulate an algorithm, and not simply a sequence of abstract steps, we need to limit the interval over which u is considered.
+M7.140	13	c	A1112	A1065		Spectral differentiation in the periodic interval [0, 2π] works like before, except DFT are substituted for SFT.
+M7.141	13	g		A1110		For θ ∈ [0, 2π], we’ve seen that the spectral interpolant is defined as p(θ) = 1 X00 N/2 eikθ fˆk . k=−N/2 2π (The double prime is important here.)
+M7.142	13	c	A1112			Again, a derivative can be implemented by multiplying by ik in the Fourier domain.
+M7.143	13	g				The sequence of steps is very similar to what it was before, except that we can now label them as “compute”, and not just “obtain”:
+M7.144	13	c	A1112			Compute the DFT v̂k of vj = u(xj ); Multiply v̂k by ik;
+M7.145	13	c	A1112			Compute the IDFT of ŵk = ikv̂k , call it wj .
+M7.146	13	c	A1114	A1088		The result of accuracy are the same as before, with the provision that u needs to be not only smooth, but also smooth when extended by periodicity.
+M7.147	13	c	A1113			The FFT can be used to yield a fast O(N log N ) algorithm for spectral differentiation.
+M7.148	13	c	A1115			Note that higher derivatives are obtained in the obvious manner, by multiplying in Fourier by the adequate power of ik.
+M7.149	14	c	A1116			Chebyshev differentiation In view of what has been covered so far, the idea of Chebyshev differentiation is natural: it is simply differentiation of the Chebyshev interpolant at the Chebyshev nodes.
+M7.150	14	g		A1116		It proves very useful for those smooth functions on an interval, which do not necessarily extend smoothly by periodicity.
+M7.151	14	g		A1097		Let us recall that the Chebyshev interpolant is q(x) = p(arccos x), where p(θ) is the bandlimited interpolant of u(cos θj ) at the Chebyshev points xj = cos θj .
+M7.152	14	g				As such, a differentiation on q(x) is not the same thing as a differentiation on p(θ).
+M7.153	14	c	A1116			Instead, by the chain rule, q 0 (x) = √ −1 p0 (arccos x). 1 − x2 The algorithm is as follows.
+M7.154	14	e		A1095		Start from the knowledge of u(xj ) at xj = cos θj , θj = jh, h = π/N , and j = 1, ... , N .
+M7.155	14	e		A1089		Perform an even extension of u(xj ) to obtain u(cos θj ) for θj = jh, h = π/N , and j = −N + 1, ... , N .
+M7.156	14	g				Now we have all the equispaced sample of the periodic function u(cos θ) for θj covering [0, 2π], not just [0, π].
+M7.157	14	e		A1065 A1112		Take the DFT of those samples, call it v̂k , Multiply by ik,
+M7.158	14	e		A1066		Take the IDFT of the result ikv̂k , q
+M7.159	14	c	A1116			Multiply by −1/ 1 − x2j to honor the chain rule.
+M7.160	14	c	A1117			At the endpoints xj = −1 or 1, take a special limit to obtain the proper values of p0 (−1) and p(1).
+M7.161	14	g				See Trefethen’s book for the correct values.
+M7.162	14	g		A1113		This is a fast algorithm since we can use the FFT for the DFT and IDFT.
+M7.163	14	g				Since we are only a change of variables away from Fourier analysis in a periodic domain, the accuracy of Chebyshev differentiation is directly inherited from that of bandlimited differentiation.
+M7.164	14	c	A1116	A1087		We also have spectral accuracy.
+M7.165	14	g				Note that higher derivatives can be treated similarly, by applying the chain rule repeatedly.
+M7.166	14	g		A779		In practice, Chebyshev methods are particularly useful for boundaryvalue problems (we’ll come back to this), when all samples of a function are to be determined at once, and when we have the freedom of choosing the sample points.
+M7.167	15	c	A922	A1102		Integration Spectral integration To go beyond methods of finite order, the idea of spectral integration is to integrate a bandlimited interpolant.
+M7.168	15	c	A1118			This strategy yields very high accuracy when the function is smooth and periodic. Consider a function u(θ), θ ∈ [0, 2π].
+M7.169	15	g				Its samples are vj = u(θj ) with θj = jh, h = 2π/N , and j = 1, ... , N .
+M7.170	15	c	A1118			Form the DFT: v̂k = h N X e−ikθj vj , j=1 and the bandlimited interpolant, p(θ) = 1 X00 N/2 eikθ v̂k . k=−N/2 2π Integrating p(θ) gives the remarkably simple following result. Z 2π p(θ) dθ = v̂0 = h N X u(θj ). j=1 We are back to the trapezoidal rule! (The endpoints are identified, θ0 = θN .)
+M7.171	15	g				While we have already encountered this quadrature rule earlier, it is now derived from Fourier analysis.
+M7.172	15	g				So the plot thickens concerning its accuracy properties. R 2π Specifically, we have to compare v̂0 to û0 = 0 u(θ) dθ, where ûk are the Fourier series coefficients of u(θ).
+M7.173	15	e		A1105		The relationship between v̂0 and û0 is the Poisson summation formula (7.2): v̂0 = X ûmN , N= m∈Z 2π . h The most important term in this sum is û0 for m = 0, and our task is again to control the other ones, for m 6= 0.
+M7.174	15	g				The resulting accuracy estimate is the following.
+M7.175	16	c	A1118			Theorem 18: Assume u has p derivatives in L1 [0, 2π], where [0, 2π] is considered a periodic interval. (So it matters that the function connects smoothly by periodicity.) Then Z 2π u(θ) dθ − h N X u(θj ) = O(hp ). j=1 Proof.
+M7.176	16	e		A1105 A1079		By the Poisson summation formula, in the notations of the preceding few paragraphs, X û0 − v̂0 = ûmN . m6=0 We have already seen that the smoothness properties of u are such that |ûk | ≤ C|k|−p . So we have |û0 − v̂0 | ≤ C X (mN )−p ≤ C 0 N −p , m6=0 which is a O(hp ).
+M7.177	16	c	A1118			As a conclusion, the trapezoidal rule is spectrally accurate (error O(hp+1 ) for all p ≥ 0 when u ∈ C ∞ ), provided the function to be integrated in smooth and periodic.
+M7.178	16	c	A1119			If the function is C ∞ in an interval but is for instance discontinuous upon periodization, then we revert to the usual O(h2 ) rate.
+M7.179	16	c	A1119			So the true reason for the trapezoidal rule generally being O(h2 ) and not O(h∞ ) is only the presence of the boundaries!
+M7.180	16	e		A1118		An important example of such periodic smooth function, is a regular C ∞ function multiplied by a C ∞ window that goes smoothly to zero at the endpoints of [a, b], like for instance a member of a partition of unity. (This plays an important role in some electromagnetism solvers, for computing the radar cross-section of scatterers.)
+M7.181	16	c	A1120			Chebyshev integration Like for Chebyshev differentiation, we can warp θ into x by the formula θ = arccos x, and treat smooth functions that are not necessarily periodic.
+M7.182	16	c	A1120			Integrating a Chebyshev interpolant gives rise to Chebyshev integration, also called Clenshaw-Curtis quadrature.
+M7.183	17	g				Assume that f (x) is given for x ∈ [−1, 1], otherwise rescale the x variable.
+M7.184	17	e		A1094		The Chebyshev interpolant is built from the knowledge of f at the Chebyshev nodes xj = cos θj , and takes the form X p(x) = an Tn (x). n≥0 We have seen that an are obtained by even extension of f (xj ), followed by an FFT where the sine terms are dropped.
+M7.185	17	e		A1120		As a result, Z 1 X Z 1 p(x) dx = an Tn (x) dx. −1 n≥0 Z 1 Z π −1 We compute Tn (x) dx = −1 cos(nθ) sin θdθ.
+M7.186	17	c	A1120		For even n the integral of Tₙ is 2/(1 − n²). The notes write "differentiation" here and mean integration.	This integral can be evaluated easily by relating cos and sin to complex exponentials (or see Trefethen’s book for an elegant shortcut via complex functions), and the result is  Z 1 if n is odd; Tn (x) dx = if n is even. −1 1−n2 The algorithm for Chebyshev differentiation is simply: (1) find the coefficients an for 0 ≤ n ≤ N , and (2) form the weighted sum X n even, n≤N an . 1 − n2 The accuracy estimate of Chebyshev integration is the same as that of bandlimited integration, except we do not need periodicity.
+M7.187	17	c	A1120			So the method is spectrally accurate.
+M7.188	17	c	A1121			An important method related to Chebyshev quadrature is Gaussian quadrature, which is similar but somewhat different.
+M7.189	17	c	A1121			It is also spectrally accurate for smooth functions.
+M7.190	17	c	A1121			Instead of using extrema or zeros of Chebyshev polynomials, it uses zeros of Legendre polynomials.
+M7.191	17	g				It is usually derived directly from properties of orthogonal polynomials and their zeros, rather than Fourier analysis.
+M7.192	17	g				This topic is fascinating but would take us a little too far.
+M81.1	1	x		A877 A878		1. (3 pts) Consider the convergent series1 π 1 1 1 = 1 − + − + ... 4 3 5 7
+M81.2	1	x		A876 A877		(a) Is this series absolutely convergent or conditionally convergent? Justify your answer in a rigorous fashion.
+M81.3	1	x		A868 A192		(b) Write a short program (e.g. in Matlab) to compute partial sums. How many terms are needed to obtain 3 correct digits of π/4?
+M81.4	1	x		A871		2. (3 pts) Consider the geometric series 1 + x + x2 + x3 + . . . and its partial sums SN = N X xn . n=0
+M81.5	1	x		A870 A430		(a) When x 6= 1, show by induction that SN = 1 − xN +1 . 1−x
+M81.6	1	x		A871		(b) While the formula above is valid for all x 6= 1, it only implies convergence of the geometric series to the limit 1−1 x in the case |x| <
+M81.7	1	x		A865 A430		1. Explain why the geometric series is always divergent when |x| >
+M81.8	1	x				1.
+M81.9	1	x		A430		(c) Find a formula for SN when x = 1.
+M81.10	1	x		A875		3. (4 pts) Consider the series ∞ X 1 n=1 nq .
+M81.11	1	x		A874 A875		(a) Show rigorously that the series converges when q > 1, by comparing it to an integral.
+M81.12	1	x		A874 A875		(b) Show rigorously that the series diverges when 0 < q < 1, by comparing it to an integral.
+M81.13	1	x		A868 A728 A893	The large terms of opposite sign cancel, and only their roundoff is left.	4. (Bonus, 1 pt. Bonus questions do not bring your score above 10/10.) It turns out that the following series converges for all real x: ∞ X xn ex = , n! n=0 where n! = n · (n − 1) · (n − 2) . . . 2 · 1 is the factorial of n. Write a program to compute the partial sum SN for x = −25, and various values of N . How do you explain that your answer is never close to e−25 , regardless of how you choose N ? 1 It follows from the alternating series test that the series is convergent. One way to check that the limit is π/4 is to consider the Taylor series of atan centered at x = 0, and evaluate it at x = 1.
+M82.1	1	x		A884 A888		1. (1 pt) Let α and β be real numbers. If a quantity f (h) is O(hα ) as h → 0, show that hβ f (h) = O(hα+β ).
+M82.2	1	x		A648 A664		2. (2 pts) Consider the “midpoint rule”, Z 1 f (x) dx ≃ h 0 N −1 X 1 f ((j + )h), 2 j=0 h = 1/N. Draw a picture to explain the “midpoint” interpretation. How accurate is the method, i.e., what is the order of accuracy? Justify your answer. x
+M82.3	1	x		A634 A642 A899		3. (3 pts) Consider the function f (x) = 1+x 4 over the interval [−1, 2]. To integrate this function numerically, write a script to implement the first-order rectangle rule and the second-order trapezoidal rule. (Now is a good time to learn about vector operations and the “sum” command in Matlab, if you do not already know them.)
+M82.4	1	x		A636 A632		• How do you write the quadrature formulas to deal with the fact that the interval is [−1, 2] instead of [0, 1]? In particular, how you relate h to N , and what is your choice of grid points xj ? R2
+M82.5	1	x		A365		• What is the value of −1 f (x) dx, to 10 decimal places?
+M82.6	1	x		A294 A900		• Do a log-log plot of the absolute value of the truncation error of each method as a function of h. (Choose an adequate range of h that spans several orders of magnitude.) Explain how you can spot the order of convergence of each method from your plot.
+M82.7	1	x		A1118 A900		4. (1 pt) Repeat the convergence plots as in question 3, but with the function g(x) = (x + 1)3 (x − 2)2 on [−1, 2]. What order of accuracy do you now observe for each method? (Bonus, 1pt: explain your observation.) x
+M82.8	1	x		A705 A707		5. (3 pts) Consider the same function f (x) = 1+x 4 on [−1, 2]. To differentiate this function numerically, write a script to implement the first-order forward difference and the second-order centered difference. We are interested in computing the derivative not just at one point, but at every point of a fine grid with spacing h (except at the two endpoints). For simplicity, you may want to use the same grid convention as in the previous questions.
+M82.9	1	x		A707		• What is the value of f 0 (1), to 10 decimal places?
+M82.10	1	x		A294 A709 A711		• Do a log-log plot of the truncation error of each method as a function of h. Measure the truncation error as the maximum over all the gridpoints (except the 2 endpoints) of the absolute value of the difference between the numerical derivative and the “exact” derivative. A very accurate numerical derivative is a good substitute for “exact”. Explain how you can spot the order of convergence of each method from your plot. (You are free to use any method when asked about numerical values, including analytical/symbolic, but please mention how you obtained your answer.)
+M83.1	1	x		A931 A928		1. (2.5pts) Design a one-sided second-order accurate finite difference formula to approximate f 0 (0) from the samples f (0), f (h), and f (2h), by differentiating an adequately chosen interpolation polynomial. (Notice that x = 0 is the left endpoint.) Justify your answer either with Taylor expansions or by invoking a result seen in class. Rh
+M83.2	1	x		A924		2. (2.5pts) Consider the [1 4 1] Simpson’s rule seen in class: −h f (x)dx ≃ h3 (f (−h) + 4f (0) + f (h)).
+M83.3	1	x		A924		a) Although Simpson’s rule was derived from parabolas, prove that it integrates all cubic polynomials exactly. Rh
+M83.4	1	x		A925		b) Use this result to prove that the local error of computing −h f (x)dx by Simpson’s rule is O(h5 ) provided f ∈ C 4 [−h, h]. (For your information: the polynomial rule obtained from integrating the cubic interpolant over 4 points yields a different rule called the 3/8 rule, which happens to also have a local error O(h5 ).)
+M83.5	1	x		A616 A942		3. (2.5pts) Implement clamped cubic spline interpolation with zero derivative at the endpoints. Apply it to fit a spline to the data points {xj , yj } with knots xj = j for 0 ≤ j ≤ N , and y0 = 1, yk = 1 for k ≥ 2. y1 = 0, Use N = 10 and plot the result between x0 and x10 (on a fine grid with many more than 10 points.)
+M83.6	1	x		A609		4. (2.5pts) A quadratic spline is a piecewise quadratic interpolant, imposed to have one continuous derivative at the knots xj . For data {xj , yj }, it is given in the interval [xj , xj+1 ] by the formula sj (x) = yj + zj (x − xj ) + zj+1 − zj (x − xj )2 , 2(xj+1 − xj ) where the slopes zj obey the recurrence relation zj+1 = −zj + 2 yj+1 − yj . xj+1 − xj There is only one degree of freedom that the interpolation and continuity conditions do not specify: the value of z0 . In what follows take z0 = 0.
+M83.7	1	x		A609 A191		a) Compute zj , 1 ≤ j ≤ 10, for the same sequence {xj , yj } as considered in question 3.
+M83.8	1	x		A609 A274		b) Plot the quadratic spline between x0 and x10 .
+M83.9	1	x		A609		(c) In one sentence, explain why quadratic splines are inferior to both linear and cubic splines for practical curve fitting.
+M84.1	1	x		A412 A215		1. (1pt) Compute 31/3 to 10 digits of accuracy using Newton’s method. Explain how you obtained your answer.
+M84.2	1	x		A974		2. One method to find the solution of the equation x = φ(x) for some function φ is to use the fixed point iteration xk+1 = φ(xk ).
+M84.3	1	x		A974	A map is contractive when it brings any two points closer together.	a) (1pt) Convergence occurs when φ is a contractive mapping, i.e., for all x 6= y we have |φ(x) − φ(y)| < |x − y|. Show that if |φ0 (x)| < 1 for all x, then φ is a contractive mapping.
+M84.4	1	x		A974		b) (.5pt) Find a function φ for which x = φ(x) has a unique solution, yet the fixed point iteration diverges.
+M84.5	1	x		A974 A412		c) (1pt) Consider a function f (x) with a single root x∗ such that f 0 (x) 6= 0 in a neighborhood of x∗ . Cast Newton’s iteration as a fixed-point iteration xk+1 = φ(xk ). Use part
+M84.6	1	x		A957		a) to find a criterion on f , f 0 , and f 00 in a neighborhood of x∗ , which guarantees that the iteration will converge to a fixed point.
+M84.7	1	x		A544		3. (2.5pts) Use Newton’s method in its multivariable form to find a solution of x21 + x22 + x23 = 100, x1 x2 x3 = 1, x1 − x2 − sin x3 = 0.
+M84.8	1	x		A968 A253		4. Consider Newton’s method for minimizing F (x): xk+1 = xk − F 0 (xk ) . F 00 (xk ) Rx In what follows we’ll take F (x) = 1 + 0 atan(y) dy.
+M84.9	1	x		A967		a) (.5pt) Show that F is strictly convex, i.e. F 00 (x) >
+M84.10	1	x		A964		0. (Strictly convex functions always have a unique minimum.)
+M84.11	1	x		A958 A957		b) (.5pt) Find one value of the starting guess x0 for which Newton’s method converges, and one for which it diverges. (Convexity does not ensure convergence).
+M84.12	1	x		A432 A968		c) (1pt) Explain briefly how you would design a foolproof method for finding the minimum of a convex function F , in an interval [a, b] for which F 0
+M84.13	1	x				(a) < 0 and F 0
+M84.14	1	x				(b) > 0.
+M84.15	1	x		A970 A963		5. (2pts) You would like to precisely determine the resistance of an electrical component. The advertised value is R = 2Ω (Ohms). When connecting the resistance to a battery, you measure the voltage and current with a (cheap) multimeter as V = 2.9V (Volts) and I = 1.4A (Amps) respectively. You figure that Ohm’s law V = RI is not exactly satisfied because there are errors both in the measured values of V, I, and in the advertised value of R. Find the “best” fit for V, I, and R by finding the minimum value of the function F (V, I, R) = (V − RI)2 + 10(R − 2)2 + 10(V − 2.9)2 + 10(I − 1.4)2 using Newton’s method.
+M85.1	1	x		A742 A565		1. (4 pts) Consider the initial-value problem for harmonic oscillations: y 00 (t) + ω 2 y(t) = 0, y(0) = y0 , y 0 (0) = y1 . In what follows, consider y0 = 0, y1 = 1, and ω = 1.
+M85.2	1	x		A739		a) Solve the equation explicitly.
+M85.3	1	x		A743 A744		b) Put this second-order equation in the form of a first-order system of two equations, by using the additional unknown z(t) = y 0 (t).
+M85.4	1	x		A751 A996 A1002		c) Solve this system numerically with the forward Euler method. Find a condition on the time step to ensure stability. Plot your solutions as curves in the (y, z) plane.
+M85.5	1	x		A980 A997		d) Same question for the backward Euler method.
+M85.6	1	x		A982 A1000		e) Same question for the trapezoidal method.
+M85.7	1	x		A982 A1021		f) (Bonus, 1pt) Explain rigorously why the points fall “exactly” on the unit circle for the trapezoidal method.
+M85.8	1	x		A984 A996		2. (3 pts) Consider the leap-frog method yn+1 = yn−1 + 2hf (tn , yn ). It is the simplest two-step method for y 0 = f (t, y). Find its stability zone in the complex hλ-plane.
+M85.9	1	x		A976 A977		3. (3 pts) Consider y 0 (t) = −y 2 (t), y(0) = 100. The exact solution is y(t) = 1/(t + 1/100).
+M85.10	1	x		A751		a) Prove that the forward Euler iterates yn obey yn ≤ 100.
+M85.11	1	x		A992 A995		b) Find a condition on h to ensure the stability of the forward Euler method. Justify your answer.
+M85.12	1	x		A998		c) Run the forward Euler method on this problem for various time steps and check whether or not the numerical behavior matches the theoretical expectation in part b).
+M85.13	1	x		A1005 A1006		c) Is it better to use an explicit or an implicit method for this problem? Why?
+M86.1	1	x		A1008 A1009		1. (7pts) Consider the mixed Neumann-Dirichlet boundary-value problem −u00 = f, x ∈ [0, 1], u0 (0) = 0, u(1) = 0.
+M86.2	1	x		A1032		a) Find the eigenvalues and eigenfunctions for this problem, i.e., find all the possible λn and vn (x) such that −vn00 = λn vn , vn0 (0) = 0, vn (1) =
+M86.3	1	x		A1032		0. Draw (by hand) the first three eigenfunctions. [Hint: the vj are sines or cosines. The boundary conditions determine which ones to consider.]
+M86.4	1	x		A1015 A826		b) Consider the basic finite-difference discretization of the second derivative on the grid xj = jh with h = 1/N , and j = 0, . . . , N −
+M86.5	1	x		A334		1. For simplicity discretize the Neumann condition as U1 − U0 = 0. h Write down the matrix that arises in the discretized system, and show code that creates it in Matlab. We’ll call this matrix T .
+M86.6	1	x		A339 A1032		c) Use Matlab’s eig command to find the eigenvalues and eigenvectors of the matrix T for some reasonably large value of N (larger than 100). Plot the first three eigenvectors. Do they match your theoretical prediction in the continuous case? [Hint: the eigenvalues obtained from eig may not be sorted in increasing order. Make sure you sort the eigenvalues and eigenvectors the same way.]
+M86.7	1	x		A1015		d) Use f (x) = 1 as right-hand side, and discretize it as Fj =
+M86.8	1	x		A119 A1031 A294		1. Solve for U in T U = F (using Matlab’s backslash) for various values of N , and document the order of accuracy by plotting the error in a log-log plot. To measure the error e = u − U , use the quadratic norm v u N −1 u X (u(xj ) − Uj )2 , (notice the presence of h.) ku − U k = th j=0 [Hint: As reference solution, use the U that you obtain form a very fine grid. In order to compare solutions defined on different grids, make sure that those grids are nested.]
+M86.9	1	x		A1030 A1035		e) The local truncation error, as measured in the quadratic norm above, is O(h) because the boundary condition is only first-order accurate. What property of T is needed to justify that the overall error is also O(h) in the same norm?
+M86.10	1	x		A1009		2. (2pts) Consider the Neumann problem   d du − (1 + x2 ) = f, dx dx x ∈ [0, 1], u0 (0) = u0 (1) = 0.
+M86.11	1	x		A1038		a) Prove that if f = 1, then this equation cannot have a solution. [Hint: integrate both sides of the equation.]
+M86.12	1	x		A1038		b) Find a condition on f which guarantees that the equation has a solution.
+M86.13	1	x				3. (1pt) Consider the matrix   2 a A= 1 0
+M86.14	1	x		A501 A547		a) For what values of a is the matrix invertible?
+M86.15	1	x		A1020		b) Without computing the eigenvalues and eigenvectors, find the value of a for which A has an orthonormal basis of eigenvectors. Explain your answer.
+M87.1	1	x		A1044		1. (3pts) Prove the following properties of the Fourier transform (x, k ∈ R):
+M87.2	1	x		A1044		(a) Dilation: if g(x) = f (x/a) for a > 0, then ĝ(k) = afˆ(ak).
+M87.3	1	x		A1044 A026		(b) Conjugation: if g(x) = f (x), then ĝ(k) = fˆ(−k).
+M87.4	1	x		A1044 A030		(c) Symmetry: if f is real and even (f (x) = f (−x)), show that fˆ(k) is also real and even.
+M87.5	1	x		A1044		(d) Symmetry: if f is real and odd (f (x) = f (−x)), show that fˆ(k) is imaginary and odd.
+M87.6	1	x		A1048		2. (3pts) Consider the sinc function sinc(x) = sin x . x
+M87.7	1	x		A1042		(a) Show that sincR is not integrable, i.e. sinc ∈ / L1 (R). [Hint: if f (x) ≥ g(x) ≥ 0 and diverges, then f (x)dx diverges as well.] R g(x)dx
+M87.8	1	x		A1045 A1048		(b) Nevertheless, integrals involving sinc may make sense. From the theory of Fourier transforms, predict the value of Z ∞ sinc(x)dx. −∞
+M87.9	1	x		A1051 A1053		3. (2pts) Consider a kernel K(x), and the integral equation Z ∞ u(x) + K(x − y)u(y)dy = f (x). −∞ Similar looking equations arise for instance in rendering in computer graphics, and in the scattering of radar waves off of planes. Find a formula for the solution u(x) of the above equation, using the Fourier transform. What is the condition on K(x) such that no division by zero occurs?
+M87.10	1	x		A1062 A1063		4. (2pts) Show that the functions vk (x) = ce−ikx , k∈Z R 2π are orthogonal over [0, 2π], for the inner product hf, gi = 0 f (x)g(x)dx. Find the value of c such that these functions are also normalized.
+M88.1	1	x		A1079 A1060		1. Show that a C p periodic function (p ≥ 1) has Fourier series coefficients that decay like |k|−p .
+M88.2	1	x		A1118		2. Show that the error of the trapezoidal rule for integrating a C p periodic function is O(hp ).
+M88.3	1	x		A1114		3. Show that the L2 error of bandlimited differentiation of a C p periodic function is O(hp−3/2 ). 1 −|k| ˆ
+M88.4	1	x		A1083		4. Let f (x) = 1+x . For the purpose of this exercise, assume x ∈ R and k ∈ R 2 , for which f (k) = πe (no boundaries.)
+M88.5	1	x		A1085 A1083		• Find the decay rate (as a function of N ) of the error kf − fN k2 of best approximation by a function fN with Fourier transform supported in [−N, N ].
+M88.6	1	x		A1109		• Find the decay rate (as a function of h) of the error kf − pk2 or bandlimited interpolation form the samples on the grid xj = jh.
+M88.7	1	x		A1114 A1118		• Same question for the error of bandlimited differentiation, and the error of the trapezoidal rule.
+M88.8	1	x		A1051 A1065		5. Formulate and prove the discrete convolution theorem.

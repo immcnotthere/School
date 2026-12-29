@@ -1,0 +1,192 @@
+1	s	Spectral Interpolation, Differentiation, Quadrature Interpolation Bandlimited interpolation While equispaced points generally cause problems for polynomial interpolation, as we just saw, they are the natural choice for discretizing the Fourier transform.
+2	s	For data on xj = jh, j ∈ Z, recall that the semidiscrete Fourier transform (SFT) and its inverse (ISFT) read Z π/h X −ikxj ˆ f (k) = h e fj , fj = eikxj fˆ(k) dk. 2π −π/h j ∈Z The idea of spectral interpolation, or bandlimited interpolation, is to evaluate the ISFT formula above at some point x not equal to one of the xj .
+3	s	Definition 21: (Fourier/spectral/bandlimited interpolation on R) Let xj = jh, j ∈ Z.
+4	s	Consider f : R 7→ R, its restriction fj = f (xj ), and the SFT fˆ(k) of the samples fj .
+5	s	Then the spectral interpolant is Z π/h eikx fˆ(k) dk. p(x) = 2π −π/h We can view the formula for p(x) as the inverse Fourier transform of the compactly supported function equal to fˆ(k) for k ∈ [−π/h, π/h], and zero otherwise.
+6	s	When the Fourier transform of a function is compactly supported, we say that that function is bandlimited, hence the name of the interpolation scheme. Example 22: Let  fj = δ0j = 1 if j = 0; 0 if j 6= 0.
+7	s	Then the SFT is fˆ(k) = h for k ∈ [−π/h, π/h] as we saw previously.
+8	s	Extend it to k ∈ R by zero outside of [−π/h, π/h].
+9	s	Then p(x) = sin(πx/h) = sinc(πx/h). πx/h This function is also called the Dirichlet kernel.
+10	s	It vanishes at xj = jh for j 6= 0, integer.
+11	s	Example 23: In full generality, consider now the sequence X fj = δjk fk . k∈Z By linearity of the integral, p(x) = X fk sinc(π(x − xk )/h). k∈Z The interpolant is a superposition of sinc functions, with the samples fj as weights.
+12	s	Here sinc is the analogue of the Lagrange elementary polynomials of a previous section, and is called the interpolation kernel.
+13	s	For this reason, bandlimited interpolation sometimes goes by the name Fourier-sinc interpolation. (Figure here for the interpolation of a discrete step.)
+14	s	In the example above we interpolate a discontinuous function, and the result is visually not very good.
+15	s	It suffers from the same Gibbs effect that we encountered earlier.
+16	s	The smoother the underlying f (x) which fj are the samples of, however, the more accurate bandlimited interpolation.
+17	s	In order to study the approximation error of bandlimited interpolation, we need to return to the link between SFT and FT.
+18	s	The relationship between p(x) and fj is sampling, whereas the relationship between the FT fˆ(k)χ[−π/h,π/h](k) and the SFT fˆ(k) is periodization.
+19	s	We have already alluded to this correspondence earlier, and it is time to formulate it more precisely. (Figure here; sampling and periodization)
+20	s	Theorem 14: (Poisson summation formula, FT version) Let u : R 7→ R, sufficiently smooth and decaying sufficiently fast at infinity. (We are deliberately imprecise!)
+21	s	Let vj = u(xj ) for xj = jh, j ∈ Z, and Z (F T ), k ∈ R, û(k) = e−ikx u(x) dx, R v̂(k) = h X e−ikxj u(xj ). (SF T ), k ∈ [−π/h, π/h]. j∈Z Then v̂(k) = X û(k + m m∈Z 2π ), h k ∈ [−π/h, π/h] (7.1) In some texts the Poisson summation formula is written as the special case k = 0: X X 2π h u(jh) = û( m). h j∈Z m∈Z Exercise: use what we have already seen concerning translations and Fourier transforms to show that the above equation implies (hence is equivalent to) equation (7.1). Proof.
+22	s	Consider the right-hand side in (7.1), and call it φ̂(k) = X û(k + m m∈Z 2π ), h k ∈ [−π/h, π/h].
+23	s	It suffices to show that ˆ φ(k) = v̂(k), or equivalently in terms of their ISFT, that φj = vj for j ∈ Z.
+24	s	The ISFT is written φj = 2π Z π/h " X −π/h # û(k + m m∈Z 2π ) eikjh dk. h The function u is smooth, hence integrable, and the sum over m converges fast.
+25	s	So we can interchange sum and integral: 1 X φj = 2π m∈Z Z π/h û(k + m −π /h 2π ikjh )e dk. h Now put k 0 = k + m 2π , and change variable: h 1 X φj = 2π m∈Z Z π −m 2π h h 2π û(k 0 )eik jh e−i h jh dk 0 . −π −m 2π h h 2π The extra exponential factor e−i h jh is equal to 1 because j ∈ Z.
+26	s	We are in presence of an integral over R chopped up into pieces corresponding to sub-intervals of length 2π/h.
+27	s	Piecing them back together, we get Z φj = û(k 0 )eik jh dk 0 , 2π R which is exactly the inverse FT of û evaluated at xj = jh, i.e., φj = u(xj ) = vj .
+28	s	The Poisson summation formula shows that sampling a function at rate h corresponds to periodizing its spectrum (Fourier transform.) with a period 2π/h.
+29	s	So the error made in sampling a function (and subsequently doing bandlimited interpolation) is linked to the possible overlap of the Fourier transform upon periodization. Scenario 1. Assume supp(û) ⊂ [−π/h, π/h].
+30	s	Then no error is made in sampling and interpolating u at rate h, because nothing happens upon 2π/h-periodization and windowing into [−π/h, π/h]: p̂(k) = û(k) ⇒ p(x) = u(x). (Draw picture) Scenario 2.
+31	s	Now assume that û(k) is not included in [−π/h, π/h].
+32	s	In general the periodization of û(k) will result in some overlap inside [−π/h, π/h].
+33	s	We call this aliasing.
+34	s	In that case, some information is lost and interpolation will not be exact.
+35	s	Scenario 1 is known as the Shannon sampling theorem: a function bandlimited in [−π/h, π/h] in k space is perfectly interpolated by bandlimited interpolation, on a grid of spacing h or greater.
+36	s	In signal processing h is also called the sampling rate, because x has the interpretation of time.
+37	s	When h is the largest possible rate such that no aliasing occurs, it can be referred to as the Nyquist rate.
+38	s	More generally, the accuracy of interpolation is linked to the smoothness of u(x).
+39	s	If the tails û(k) are small and h is large, we can expect that the error due to periodization and overlap won’t be too big.
+40	s	The following result is a consequence of the Poisson summation formula.
+41	s	Theorem 15: (Error of bandlimited interpolation) Let u have p ≥ 1 derivatives in L1 (R). Let vj = u(xj ) at xj = jh, j ∈ Z.
+42	s	Denote by p(x) the bandlimited interpolant formed form vj . Then, as h → 0, |û(k) − p̂(k)| = O(hp ) |k| ≤ π , h and ku − pk2 = O(hp−1/2 ). Proof.
+43	s	Denote by û(k) the FT of u(x), and by v̂(k) the SFT of vj , so that p̂(k) = v̂(k) on [−π/h, π/h].
+44	s	By the Poisson summation formula (7.1), X 2π v̂(k) − û(k) = û(k + m ), k ∈ [−π/h, π/h]. h m=0 As we saw earlier, the smoothness condition on u imply that |û(k)| ≤ C |k|−p .
+45	s	Since 2π π 2π π 2π ∈ [− + m , + m ], h h h h h 2π π we have |k + m h | ≥ |m h |, hence k+m |û(k + m 2π π )| ≤ C 0 |m |−p , h h for some different constant C 0 .
+46	s	Summing over m 6= 0, X π π |v̂(k) − û(k)| ≤ C 0 |m|−p ( )−p ≤ C 00 ( )−p ≤ C 000 hp . h h m6=0 One can switch back to the x domain by means of the Plancherel formula ku − pk2L2 = kû(k) − v̂(k)k2L2 (R) . 2π The right-hand side contains the integral of |û(k) − v̂(k)|2 over R.
+47	s	Break this integral into two pieces:
+48	s	Over [−π/h, π/h], we have seen that |û(k) − v̂(k)|2 = O(h2p ).
+49	s	The integral is over an interval of length O(1/h), hence the L2 norm squared is O(h2p−1 ).
+50	s	Taking a square root to get the L2 norm, we get O(hp−1/2 ). R
+51	s	For |k| ≥ π/h, we have p̂(k) = 0, so it suffices to bound |k|≥π/h |û(k)|2 dk .
+52	s	Since |û(k)| ≤ C |k|−p , this integral is bounded by O((π/h)2p−1 ).
+53	s	Taking a square root, we again obtain a O(hp−1/2 ).
+54	s	We have seen how to interpolate a function defined on R, but as a closing remark let us notice that a similar notion exists for functions defined on intervals, notably x ∈ [−π, π] or [0, 2π].
+55	s	In that case, wavenumbers are discrete, the FT is replaced by the FS, and the SFT is replaced by the DFT.
+56	s	Evaluating the DFT for x not on the grid would give an interpolant: 2π N/2 X eikx fˆk . k=−N/2+1 Contrast with the formula (6.8) for the IDFT.
+57	s	This is almost what we want, but not quite, because the highest wavenumber k = N/2 is treated asymmetrically.
+58	s	It gives rise to an unnatural complex term, even if fˆk is real and even.
+59	s	To fix this, it is customary to set fˆ−N/2 = fˆN/2 , to extend the sum from −N/2 to N/2, but to halve the terms corresponding to k = −N/2 and N/2.
+60	s	We denote this operation of halving the first and last term of a sum by a double prime after the sum symbol: X00 Itis easy to check that this operation does not change the interpolating property.
+61	s	The definition of bandlimited interpolant becomes the following in the case of intervals.
+62	s	Definition 22: (Spectral interpolation on [0, 2π]) Let xj = jh, j = 0, ... , N − 1 with h = 1/N .
+63	s	Consider f : [0, 2π] 7→ R, its restriction fj = f (xj ), and the DFT fˆk of the samples fj .
+64	s	Then the spectral interpolant is p(x) = 1 X00 N/2 eikx fˆk . k=−N/2 2π Because p(x) is a superposition of “monomials” of the form eikx = (eix )k for k integer, we call it a trigonometric polynomial.
+65	s	The theory for interpolation by trigonometric polynomials (inside [0, 2π]) is very similar to that for general bandlimited interpolants.
+66	s	The only important modification is that [0, 2π] is a periodized interval, so a function qualifies as smooth only if it connects smoothly across x = 0 indentified with x = 2π by periodicity.
+67	s	The Poisson summation formula is still the central tool, and has a counterpart for Fourier series.
+68	s	Theorem 16: (Poisson summation formula, FS version) Let u : [0, 2π] 7→ R, sufficiently smooth.
+69	s	Let vj = u(θj ) for θj = jh, j = 1, ... , N , h = 2π/N , and Z 2π e−ikθ u(θ) dθ, ûk = (F S), k ∈ Z, v̂k = h N X e−ikθj u(θj ). (DF T ), j =1 Then v̂k = X ûk+mN , k=− m∈Z k=− N N , ... , − 1. N N , ... , − 1. (7.2) (Recall that N = 2π so this formula is completely analogous to (7.1).) h For us, the important consequence is that if u has p derivatives in L1 , over the periodized interval [0, 2π], then the bandlimited interpolation error is a O(hp ) in the pointwise sense in k space, and O(hp−1/2 ) in the L2 sense.
+70	s	For this result to hold it is important that u has p derivatives at the origin as well (identified by periodicity with 2π), i.e., the function is equally smooth as it straddles the point where the interval wraps around by periodicity.Otherwise, if u(θ) has discontinuities such as. u(2π − ) 6= u(0+ ), interpolation will suffer from the Gibbs effect.
+71	s	Chebyshev interpolation Consider now smooth functions inside [−1, P 1] (for illustration), but not necessarily periodic.
+72	s	So the periodization j f (x + 2j) may be discontinuous.
+73	s	Polynomial interpolation on equispaced points may fail because of the Runge phenomenon, and bandlimited interpolation will fail due to Gibbs’s effect.
+74	s	A good strategy for interpolation is the same trick as the one we used for truncation in the last chapter: pass to the variable θ such that x = cos θ. Then x ∈ [−1, 1] corresponds to θ ∈ [0, π].
+75	s	We define g(θ) = f (cos θ) with g 2π-periodic and even.
+76	s	We can now consider the bandlimited interpolant of g(θ) on an equispaced grid covering [0, 2π], like for instance θj = πj , N where j = 1, ... , 2N.
+77	s	Using the definition we saw at the end of the last section (with the ”double prime”), we get 1 X0 N q(θ) = eikθ ĝk , k=−N 2π 2N −1 π X −ikθj g(θj ). ĝk = e N j=0 By even symmetry in θ and k (why?), we can write q(θ) = N X cos(kθ)ck , k=0 for some coefficients ck that are formed from the samples g(θj ).
+78	s	Back to x, we get the sample points xj = cos(θj ).
+79	s	They are called Chebyshev points.
+80	s	They are not equispaced anymore, and becauset they are the projection on the x-axis of equispaced points on the unit circle, they cluster near the edges of [−1, 1].
+81	s	There are N + 1 of them, from j = 0 to N , because of the symmetry in θ.
+82	s	It turns out that the xj are the extremal points of the Chebyshev polynomial TN (x), i.e., the points in [−1, 1] where TN takes its maximum and minimum values.
+83	s	In terms of the variable x, the interpolant can be expressed as p(x) = q(acos x) = N X Tn (x)cn , Tn (x) = cos(n acos x), n=0 with the same cn as above.
+84	s	Since Tn (x) are polynomials of degree 0 ≤ n ≤ N , and p(x) interpolates f (x) at the N + 1 (non-equispaced) points xj , we are in presence of the Lagrange interpolation polynomial for f at xj !
+85	s	Now, the interesting conclusion is not so much the new formula for the interpolation polynomial in terms of Tn , but that although this is a polynomial interpolant, the error analysis is inherited straight from Fourier analysis.
+86	s	If f is smooth, then g is smooth and periodic, and we saw that the bandlimited interpolant converges very fast.
+87	s	The Chebyshev interpolant of f is equal to the bandlimited interplant of g so it converges at the exact same rate (in L∞ in k or n space) — for instance O(N −p−1 ) when f has p derivatives (in BV).
+88	s	In particular, we completely bypassed the standard analysis of error of polynomial interpolation, and proved universal convergence for smooth f .
+89	s	The factor N Y πN +1 (x) = (x − xj ) j=0 that was posing problems in the error estimate then does not pose a problem anymore, because of the very special choice of Chebyshev points cos(πj/N ) for the interpolation.
+90	s	Intuitively, clustering the grid points near the edges of the interval [−1, 1] helps giving πN +1 (x) more uniform values throughout [−1, 1], hence reduces the gross errors near the edges. QNLet us now explain the differences in the behavior of the monic polynomial j=0 (x−xj ) for equispaced vs. Chebyshev points, and argue that Chebyshev points are near-ideal for interpolation of smooth functions in intervals.
+91	s	The discussion below is mostly taken from Trefethen, p.43. (See also the last problem on homework 2 for an example of different analysis.) Q Let p(z) = N j=0 (z − xj ), where we have extended the definition of the monic polynomial to z ∈ C.
+92	s	We compute log |p(z)| = N X log |z − xj |, j =0 Put φN (z) = (N + 1) −1 N X log |z − xj |. j=0 The function φN is like an electrostatic potential, due to charges at z = xj , each with potential (N + 1)−1 log |z − xj |.
+93	s	Going back to p(z) from φN is easy: p(z) = e(N +1)φN (z) .
+94	s	Already from this formula, we can see that small variations in φN will lead to exponentially larger variations in p(z), particularly for large N .
+95	s	Let us now take a limit N → ∞, and try to understand what happens without being too rigorous.
+96	s	What matters most about the Chebyshev points is their density: the Chebyshev points are the projection onto the real-axis of a sequence of equispaced points on a circle.
+97	s	If the density of points on the circle is a constant 1/(2π), then the density of points on [−1, 1] generated by vertical projection is ρCheb (x) = √ . π 1 − x2 (normalized to integrate to 1 on [−1, 1]) (This is a density in the sense that Z b ρCheb (x) dx N a approximately gives the number of points in [a, b].)
+98	s	Contrast with a uniform distribution of points, with density ρequi (x) = .
+99	s	Then the potential corresponding to any given ρ(x) is simply Z 1 φ(z) = ρ(x) log |z − x| dx. −1 The integral can be solved explicitly for both densities introduced above:
+100	s	For ρequi , we get φequi (z) = −1 + Re((z + 1) log(z + 1) − (z − 1) log(z − 1)).
+101	s	It obeys φequi (0) = −1, φequi (±1) = −1 + log 2.
+102	s	For ρCheb , we get φCheb (z) = log |z − √ z 2 − 1| .
+103	s	This function obeys (interesting exercise) φCheb (x) = − log 2 for all x ∈ [−1, 1] on the real axis.
+104	s	The level curves of both φequiv and φCheb in the complex plane are shown on page 47 of Trefethen.
+105	s	Overlooking the fact that we have passed to a continuum limit for the potentials, we can give a precise estimate on the monic polynomial:  (2/e)N near x = ±1; (N +1)φequi (z) |pequi (z)| ≃ e = (1/e)N near x = 0. whereas |pCheb (z)| ≃ e(N +1)φequi (z) = 2−N , z ∈ [−1, 1].
+106	s	We see that pequi can take on very different values well inside the interval vs. near the edges.
+107	s	On the other hand the values of pCheb are near-constant in [−1, 1].
+108	s	The density ρCheb (x) is the only one that will give rise to this behavior, so there is something special about it.
+109	s	It is the difference in asymptotic behavior of (2/e)−N vs. 2−N that makes the whole difference for interpolation, as N → ∞.
+110	s	One may argue that neither pequi nor pCheb blow up as N → ∞, but it is an interesting exercise to show that if we were interpolating in an interval [−a, a] instead of [−1, 1], then the bounds would be multiplied by aN , by homogeneity.
+111	s	The Chebyshev points are not the only one that correspond to the density ρCheb (x) as N → ∞.
+112	s	For instance, there is also the Chebyshev roots θj0 = π πj + , 2N N j = 0, ... , 2N − 1, which are the roots of TN (x), instead of being the extremal points.
+113	s	They give rise to very good interpolation properties as well.
+114	s	Finally, let us mention that the theory can be pushed further, and that the exponential rate of convergence of Chebyshev interpolation for analytic functions can be linked to the maximum value of φ(z) on the strip in which the extension f (z) of f (x) is analytic.
+115	s	We will not pursue this further.
+116	s	Differentiation Bandlimited differentiation The idea that a numerical approximation of a derivative can be obtained from differentiating an interpolant can be pushed further.
+117	s	In this section we return to bandlimited interpolants.
+118	s	We’ve seen that they are extremely accurate when the function is smooth and periodic; so is the resulting differentiation scheme.
+119	s	It is called bandlimited differentiation, or spectral differentiation.
+120	s	First consider the case of x ∈ R and xj = jh, j ∈ Z.
+121	s	As we’ve seen, the bandlimited/spectral interpolant of u(xj ) is p(x) = 2π Z π/h eikx û(k) dk, −π/h where v̂(k) is the SFT of vj = u(xj ).
+122	s	Differentiating p(x) reduces to a multiplication by ik in the Fourier domain.
+123	s	Evaluating p0 (xj ) is then just a matter of letting x = xj in the resulting formula.
+124	s	The sequence of steps for bandlimited differentiation (x ∈ R) is the following:
+125	s	Obtain the SFT v̂(k) of vj = u(xj ); Multiply v̂(k) by ik;
+126	s	Obtain the ISFT of ŵ(k) = ikv̂(k), call it wj .
+127	s	The numbers wj obtained above are an approximation of u0 (xj ).
+128	s	The following result makes this precise.
+129	s	Theorem 17: (Accuracy of bandlimited differentiation, see also Theorem 4 in Trefethen’s book) Let u have p derivatives in L1 (R).
+130	s	Let vj = u(xj ), and wj = p0 (xj ) be the result of bandlimited differentiation.
+131	s	Then sup |wj − u0 (xj )| = O(hp−2 ). j and ku0 − p0 k2 = O(hp−3/2 ). Proof.
+132	s	The proof hinges on the fact that |v̂(k) − û(k)| = O(hp ).
+133	s	One power of h is lost when differentiating u (because ik is on the order of 1/h over the fundamental cell [−π/h, π/h]).
+134	s	Half a power of h is lost in going back to the physical domain (j instead of k) via the L2 norm (why?), and a full power of h is lost when going back to j in the uniform sense (why?).
+135	s	The point of the above theorem is that the order of bandlimited differentiation is directly linked to the smoothness of the function, and can be arbitrarily large.
+136	s	This is called spectral accuracy.
+137	s	One can even push the analysis further and show that, when f is real-analytic, then the rate of convergence of wj towards u0 (xj ) is in fact exponential/geometric.
+138	s	Of course in practice we never deal with a function u(x) defined on the real line.
+139	s	In order to formulate an algorithm, and not simply a sequence of abstract steps, we need to limit the interval over which u is considered.
+140	s	Spectral differentiation in the periodic interval [0, 2π] works like before, except DFT are substituted for SFT.
+141	s	For θ ∈ [0, 2π], we’ve seen that the spectral interpolant is defined as p(θ) = 1 X00 N/2 eikθ fˆk . k=−N/2 2π (The double prime is important here.)
+142	s	Again, a derivative can be implemented by multiplying by ik in the Fourier domain.
+143	s	The sequence of steps is very similar to what it was before, except that we can now label them as “compute”, and not just “obtain”:
+144	s	Compute the DFT v̂k of vj = u(xj ); Multiply v̂k by ik;
+145	s	Compute the IDFT of ŵk = ikv̂k , call it wj .
+146	s	The result of accuracy are the same as before, with the provision that u needs to be not only smooth, but also smooth when extended by periodicity.
+147	s	The FFT can be used to yield a fast O(N log N ) algorithm for spectral differentiation.
+148	s	Note that higher derivatives are obtained in the obvious manner, by multiplying in Fourier by the adequate power of ik.
+149	s	Chebyshev differentiation In view of what has been covered so far, the idea of Chebyshev differentiation is natural: it is simply differentiation of the Chebyshev interpolant at the Chebyshev nodes.
+150	s	It proves very useful for those smooth functions on an interval, which do not necessarily extend smoothly by periodicity.
+151	s	Let us recall that the Chebyshev interpolant is q(x) = p(arccos x), where p(θ) is the bandlimited interpolant of u(cos θj ) at the Chebyshev points xj = cos θj .
+152	s	As such, a differentiation on q(x) is not the same thing as a differentiation on p(θ).
+153	s	Instead, by the chain rule, q 0 (x) = √ −1 p0 (arccos x). 1 − x2 The algorithm is as follows.
+154	s	Start from the knowledge of u(xj ) at xj = cos θj , θj = jh, h = π/N , and j = 1, ... , N .
+155	s	Perform an even extension of u(xj ) to obtain u(cos θj ) for θj = jh, h = π/N , and j = −N + 1, ... , N .
+156	s	Now we have all the equispaced sample of the periodic function u(cos θ) for θj covering [0, 2π], not just [0, π].
+157	s	Take the DFT of those samples, call it v̂k , Multiply by ik,
+158	s	Take the IDFT of the result ikv̂k , q
+159	s	Multiply by −1/ 1 − x2j to honor the chain rule.
+160	s	At the endpoints xj = −1 or 1, take a special limit to obtain the proper values of p0 (−1) and p(1).
+161	s	See Trefethen’s book for the correct values.
+162	s	This is a fast algorithm since we can use the FFT for the DFT and IDFT.
+163	s	Since we are only a change of variables away from Fourier analysis in a periodic domain, the accuracy of Chebyshev differentiation is directly inherited from that of bandlimited differentiation.
+164	s	We also have spectral accuracy.
+165	s	Note that higher derivatives can be treated similarly, by applying the chain rule repeatedly.
+166	s	In practice, Chebyshev methods are particularly useful for boundaryvalue problems (we’ll come back to this), when all samples of a function are to be determined at once, and when we have the freedom of choosing the sample points.
+167	s	Integration Spectral integration To go beyond methods of finite order, the idea of spectral integration is to integrate a bandlimited interpolant.
+168	s	This strategy yields very high accuracy when the function is smooth and periodic. Consider a function u(θ), θ ∈ [0, 2π].
+169	s	Its samples are vj = u(θj ) with θj = jh, h = 2π/N , and j = 1, ... , N .
+170	s	Form the DFT: v̂k = h N X e−ikθj vj , j=1 and the bandlimited interpolant, p(θ) = 1 X00 N/2 eikθ v̂k . k=−N/2 2π Integrating p(θ) gives the remarkably simple following result. Z 2π p(θ) dθ = v̂0 = h N X u(θj ). j=1 We are back to the trapezoidal rule! (The endpoints are identified, θ0 = θN .)
+171	s	While we have already encountered this quadrature rule earlier, it is now derived from Fourier analysis.
+172	s	So the plot thickens concerning its accuracy properties. R 2π Specifically, we have to compare v̂0 to û0 = 0 u(θ) dθ, where ûk are the Fourier series coefficients of u(θ).
+173	s	The relationship between v̂0 and û0 is the Poisson summation formula (7.2): v̂0 = X ûmN , N= m∈Z 2π . h The most important term in this sum is û0 for m = 0, and our task is again to control the other ones, for m 6= 0.
+174	s	The resulting accuracy estimate is the following.
+175	s	Theorem 18: Assume u has p derivatives in L1 [0, 2π], where [0, 2π] is considered a periodic interval. (So it matters that the function connects smoothly by periodicity.) Then Z 2π u(θ) dθ − h N X u(θj ) = O(hp ). j=1 Proof.
+176	s	By the Poisson summation formula, in the notations of the preceding few paragraphs, X û0 − v̂0 = ûmN . m6=0 We have already seen that the smoothness properties of u are such that |ûk | ≤ C|k|−p . So we have |û0 − v̂0 | ≤ C X (mN )−p ≤ C 0 N −p , m6=0 which is a O(hp ).
+177	s	As a conclusion, the trapezoidal rule is spectrally accurate (error O(hp+1 ) for all p ≥ 0 when u ∈ C ∞ ), provided the function to be integrated in smooth and periodic.
+178	s	If the function is C ∞ in an interval but is for instance discontinuous upon periodization, then we revert to the usual O(h2 ) rate.
+179	s	So the true reason for the trapezoidal rule generally being O(h2 ) and not O(h∞ ) is only the presence of the boundaries!
+180	s	An important example of such periodic smooth function, is a regular C ∞ function multiplied by a C ∞ window that goes smoothly to zero at the endpoints of [a, b], like for instance a member of a partition of unity. (This plays an important role in some electromagnetism solvers, for computing the radar cross-section of scatterers.)
+181	s	Chebyshev integration Like for Chebyshev differentiation, we can warp θ into x by the formula θ = arccos x, and treat smooth functions that are not necessarily periodic.
+182	s	Integrating a Chebyshev interpolant gives rise to Chebyshev integration, also called Clenshaw-Curtis quadrature.
+183	s	Assume that f (x) is given for x ∈ [−1, 1], otherwise rescale the x variable.
+184	s	The Chebyshev interpolant is built from the knowledge of f at the Chebyshev nodes xj = cos θj , and takes the form X p(x) = an Tn (x). n≥0 We have seen that an are obtained by even extension of f (xj ), followed by an FFT where the sine terms are dropped.
+185	s	As a result, Z 1 X Z 1 p(x) dx = an Tn (x) dx. −1 n≥0 Z 1 Z π −1 We compute Tn (x) dx = −1 cos(nθ) sin θdθ.
+186	s	This integral can be evaluated easily by relating cos and sin to complex exponentials (or see Trefethen’s book for an elegant shortcut via complex functions), and the result is  Z 1 if n is odd; Tn (x) dx = if n is even. −1 1−n2 The algorithm for Chebyshev differentiation is simply: (1) find the coefficients an for 0 ≤ n ≤ N , and (2) form the weighted sum X n even, n≤N an . 1 − n2 The accuracy estimate of Chebyshev integration is the same as that of bandlimited integration, except we do not need periodicity.
+187	s	So the method is spectrally accurate.
+188	s	An important method related to Chebyshev quadrature is Gaussian quadrature, which is similar but somewhat different.
+189	s	It is also spectrally accurate for smooth functions.
+190	s	Instead of using extrema or zeros of Chebyshev polynomials, it uses zeros of Legendre polynomials.
+191	s	It is usually derived directly from properties of orthogonal polynomials and their zeros, rather than Fourier analysis.
+192	s	This topic is fascinating but would take us a little too far.

@@ -1,0 +1,8 @@
+1	x	1. Show that a C p periodic function (p ≥ 1) has Fourier series coefficients that decay like |k|−p .
+2	x	2. Show that the error of the trapezoidal rule for integrating a C p periodic function is O(hp ).
+3	x	3. Show that the L2 error of bandlimited differentiation of a C p periodic function is O(hp−3/2 ). 1 −|k| ˆ
+4	x	4. Let f (x) = 1+x . For the purpose of this exercise, assume x ∈ R and k ∈ R 2 , for which f (k) = πe (no boundaries.)
+5	x	• Find the decay rate (as a function of N ) of the error kf − fN k2 of best approximation by a function fN with Fourier transform supported in [−N, N ].
+6	x	• Find the decay rate (as a function of h) of the error kf − pk2 or bandlimited interpolation form the samples on the grid xj = jh.
+7	x	• Same question for the error of bandlimited differentiation, and the error of the trapezoidal rule.
+8	x	5. Formulate and prove the discrete convolution theorem.

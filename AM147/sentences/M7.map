@@ -1,0 +1,192 @@
+1 g 920
+2 c 1102 < 1058
+3 g
+4 g
+5 c 1102
+6 c 1084
+7 e 1058
+8 g
+9 e 1103
+10 c 1104
+11 c 1103
+12 c 1103 1104
+13 g
+14 e 1086
+15 e 1086
+16 c 1109
+17 g
+18 g 1064
+19 g
+20 g
+21 c 1105
+22 g
+23 g
+24 e 1058
+25 e 882 1105
+26 g
+27 e 1045 1105
+28 c 1105
+29 c 1106
+30 c 1107
+31 g
+32 c 1106
+33 c 1106
+34 c 1106
+35 c 1107 | Correction: the spacing must be h or smaller, not greater.
+36 g | The sampling rate is properly 1/h; h is the spacing.
+37 c 1108
+38 g 1109
+39 g 1106 | Correction: h must be small here, not large; a small h pushes the copies apart.
+40 g
+41 g
+42 c 1109
+43 g
+44 e 1105 1079
+45 e 1079
+46 e 1075 1109
+47 g
+48 e 1109
+49 e 1109
+50 e 1109
+51 e 1109
+52 e 1109 | The bound is O((π/h)^(−2p+1)), that is O(h^(2p−1)); the notes drop the minus sign.
+53 e 1109
+54 g
+55 g 1064 1065
+56 e 1066 1102
+57 c 1110
+58 g 1110
+59 c 1110
+60 c 1110
+61 g
+62 g 1067 | h should be 2π/N, as on the next page of the notes.
+63 g
+64 c 1111
+65 g
+66 c 1088
+67 g
+68 g
+69 c 1105 1109
+70 c 1088 < 1086
+71 g
+72 g
+73 e 920 1086
+74 c 1089
+75 c 1089
+76 e 1067
+77 e 1110
+78 c 1095
+79 c 1095
+80 c 1096
+81 c 1095
+82 g 1095 1090
+83 e 1094
+84 g 1097 915
+85 g
+86 e 1087
+87 c 1097
+88 c 1097
+89 c 1098
+90 c 1098
+91 g 917
+92 c 1099
+93 g 1099
+94 g 1099
+95 g
+96 c 1096
+97 c 1100
+98 g 1100
+99 g 1099
+100 g
+101 g
+102 g
+103 e 1098
+104 g
+105 e 1098 | The second exponent belongs to the Chebyshev potential; the notes print the evenly spaced one twice.
+106 c 1098
+107 c 1098
+108 g 1100
+109 g | It should read (2/e)ᴺ against 2⁻ᴺ.
+110 g
+111 g 1101
+112 c 1101
+113 c 1101
+114 g 1083
+115 g
+116 g 928
+117 g
+118 c 1114
+119 c 1112
+120 g
+121 g 1102
+122 c 1112
+123 g
+124 g
+125 c 1112
+126 c 1112
+127 c 1112
+128 g
+129 g
+130 g
+131 c 1114
+132 e 1105
+133 e 1114
+134 g
+135 c 1114
+136 c 1087
+137 g 1083
+138 g
+139 g
+140 c 1112 < 1065
+141 g 1110
+142 c 1112
+143 g
+144 c 1112
+145 c 1112
+146 c 1114 < 1088
+147 c 1113
+148 c 1115
+149 c 1116
+150 g 1116
+151 g 1097
+152 g
+153 c 1116
+154 e 1095
+155 e 1089
+156 g
+157 e 1065 1112
+158 e 1066
+159 c 1116
+160 c 1117
+161 g
+162 g 1113
+163 g
+164 c 1116 < 1087
+165 g
+166 g 779
+167 c 922 < 1102
+168 c 1118
+169 g
+170 c 1118
+171 g
+172 g
+173 e 1105
+174 g
+175 c 1118
+176 e 1105 1079
+177 c 1118
+178 c 1119
+179 c 1119
+180 e 1118
+181 c 1120
+182 c 1120
+183 g
+184 e 1094
+185 e 1120
+186 c 1120 | For even n the integral of Tₙ is 2/(1 − n²). The notes write "differentiation" here and mean integration.
+187 c 1120
+188 c 1121
+189 c 1121
+190 c 1121
+191 g
+192 g

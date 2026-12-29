@@ -1,0 +1,13 @@
+1	x	1. (3 pts) Consider the convergent series1 π 1 1 1 = 1 − + − + ... 4 3 5 7
+2	x	(a) Is this series absolutely convergent or conditionally convergent? Justify your answer in a rigorous fashion.
+3	x	(b) Write a short program (e.g. in Matlab) to compute partial sums. How many terms are needed to obtain 3 correct digits of π/4?
+4	x	2. (3 pts) Consider the geometric series 1 + x + x2 + x3 + . . . and its partial sums SN = N X xn . n=0
+5	x	(a) When x 6= 1, show by induction that SN = 1 − xN +1 . 1−x
+6	x	(b) While the formula above is valid for all x 6= 1, it only implies convergence of the geometric series to the limit 1−1 x in the case |x| <
+7	x	1. Explain why the geometric series is always divergent when |x| >
+8	x	1.
+9	x	(c) Find a formula for SN when x = 1.
+10	x	3. (4 pts) Consider the series ∞ X 1 n=1 nq .
+11	x	(a) Show rigorously that the series converges when q > 1, by comparing it to an integral.
+12	x	(b) Show rigorously that the series diverges when 0 < q < 1, by comparing it to an integral.
+13	x	4. (Bonus, 1 pt. Bonus questions do not bring your score above 10/10.) It turns out that the following series converges for all real x: ∞ X xn ex = , n! n=0 where n! = n · (n − 1) · (n − 2) . . . 2 · 1 is the factorial of n. Write a program to compute the partial sum SN for x = −25, and various values of N . How do you explain that your answer is never close to e−25 , regardless of how you choose N ? 1 It follows from the alternating series test that the series is convergent. One way to check that the limit is π/4 is to consider the Taylor series of atan centered at x = 0, and evaluate it at x = 1.

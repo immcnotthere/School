@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Joins sentences (L*.tsv), my reading of them (L*.map) and the atoms, and refuses a gap.
+"""Joins sentences (L* and R* textbook, M* MIT 18.330), my reading of them (*.map) and the atoms, and refuses a gap.
 A map line is: <sentence> <kind> <atoms> [< <atoms it needs>] [| <plain words>]
 kinds: c the sentence states these atoms; e it works an example of them; x exercise; g no new idea (signpost, background).
 Writes ledger.tsv: id, printed page, kind, atoms stated, atoms used, plain words, sentence."""
@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ATOMS = HERE.parent / "atomic-knowledge.md"
 BOOK = HERE.parent / "textbooks/Introduction-to-Numerical-Methods-and-MATLAB-Programming-for-Engineers.pdf"
+MIT = Path.home() / "Projects/math-learning-map/materials/ocw/18-330-introduction-to-numerical-analysis-spring-2012"
 WORD = re.compile(r"[a-z]{3,}")
 
 
@@ -43,10 +44,10 @@ def atoms():
     return out
 
 
-def pages():
-    """Printed page -> its words. The printed page is the PDF page less 8."""
-    text = subprocess.run(["pdftotext", str(BOOK), "-"], capture_output=True, text=True, check=True).stdout
-    return {i - 7: Counter(WORD.findall(p.lower())) for i, p in enumerate(text.split("\f"))}
+def pages(pdf=BOOK, less=8):
+    """Printed page -> its words. The printed page of the textbook is the PDF page less 8."""
+    text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    return {i + 1 - less: Counter(WORD.findall(p.lower())) for i, p in enumerate(text.split("\f"))}
 
 
 def lecture_pages():
@@ -59,15 +60,30 @@ def lecture_pages():
     return start
 
 
+def circles(known):
+    """Atoms whose prerequisites are missing or lead back to themselves."""
+    needs = {a: re.findall(r"A\d+", c[3]) for a, c in known.items()}
+    bad = [f"{a} needs {p}, which does not exist" for a in needs for p in needs[a] if p not in needs]
+    done = set()
+    while more := [a for a in needs if a not in done and all(p in done or p not in needs for p in needs[a])]:
+        done.update(more)
+    return bad + [f"{a} is caught in a circle of prerequisites" for a in needs if a not in done]
+
+
+assert circles({"A1": ["", "", "", "A2"], "A2": ["", "", "", "A1"], "A3": ["", "", "", "—"]}) == [
+    "A1 is caught in a circle of prerequisites", "A2 is caught in a circle of prerequisites"]
+
+
 def ledger():
-    known, page, start = atoms(), pages(), lecture_pages()
+    known, book, start = atoms(), pages(), lecture_pages()
     rows, wrong, met, todo = [], [], {}, []
-    for f in sorted(HERE.glob("[LR]*.tsv"), key=lambda f: (f.stem[0] != "L", f.stem)):
+    for f in sorted(HERE.glob("[LRM]*.tsv"), key=lambda f: ("LRM".index(f.stem[0]), f.stem)):
         said = [l.split("\t", 2) for l in f.read_text(encoding="utf-8").splitlines()]
         m = f.with_suffix(".map")
         if not m.exists():
             todo.append((f.stem, len(said)))
             continue
+        page = book
         got = read_map(m.read_text(encoding="utf-8"))
         if set(got) != {n for n, _, _ in said}:
             wrong.append(f"{f.stem}: not the same sentences {sorted(set(got) ^ {n for n, _, _ in said}, key=int)}")
@@ -75,6 +91,10 @@ def ledger():
         n0 = int(f.stem[1:]) if f.stem[0] == "L" else None
         here = start.get(n0, 1)
         last = start.get(n0 + 1, here + 6) - 1 if n0 else 0
+        if f.stem[0] == "M":  # one PDF per MIT chapter or problem set
+            n0, here = 1, 1
+            page = pages(next(MIT.rglob(f"*hw{f.stem[2]}.pdf" if f.stem[2:] else f"*Chapter{f.stem[1]}.pdf")), 0)
+            last = max(page)
         for n, _, text in said:
             kind, states, uses, note = got[n]
             wrong += [f"{f.stem}.{n}: no atom {a}" for a in states + uses if a not in known]
@@ -102,5 +122,6 @@ if __name__ == "__main__":
     print(f"{len(known)} atoms; used before the book states them: {len(early)}; written but cited by no sentence: {len(never)}")
     print(*early, sep="\n")
     print("not read yet:", ", ".join(f"{a} ({n})" for a, n in todo) or "nothing")
+    wrong += circles(known)
     if wrong or never:
         raise SystemExit("\n".join(wrong + never))

@@ -1,0 +1,13 @@
+1	x	1. (4 pts) Consider the initial-value problem for harmonic oscillations: y 00 (t) + ω 2 y(t) = 0, y(0) = y0 , y 0 (0) = y1 . In what follows, consider y0 = 0, y1 = 1, and ω = 1.
+2	x	a) Solve the equation explicitly.
+3	x	b) Put this second-order equation in the form of a first-order system of two equations, by using the additional unknown z(t) = y 0 (t).
+4	x	c) Solve this system numerically with the forward Euler method. Find a condition on the time step to ensure stability. Plot your solutions as curves in the (y, z) plane.
+5	x	d) Same question for the backward Euler method.
+6	x	e) Same question for the trapezoidal method.
+7	x	f) (Bonus, 1pt) Explain rigorously why the points fall “exactly” on the unit circle for the trapezoidal method.
+8	x	2. (3 pts) Consider the leap-frog method yn+1 = yn−1 + 2hf (tn , yn ). It is the simplest two-step method for y 0 = f (t, y). Find its stability zone in the complex hλ-plane.
+9	x	3. (3 pts) Consider y 0 (t) = −y 2 (t), y(0) = 100. The exact solution is y(t) = 1/(t + 1/100).
+10	x	a) Prove that the forward Euler iterates yn obey yn ≤ 100.
+11	x	b) Find a condition on h to ensure the stability of the forward Euler method. Justify your answer.
+12	x	c) Run the forward Euler method on this problem for various time steps and check whether or not the numerical behavior matches the theoretical expectation in part b).
+13	x	c) Is it better to use an explicit or an implicit method for this problem? Why?

@@ -1,0 +1,88 @@
+1 g
+2 g
+3 g
+4 c 861
+5 c 862
+6 g 25
+7 g
+8 g
+9 g
+10 g
+11 g
+12 c 869
+13 g
+14 c 863 | The symbol printed as f in the PDF text is ε.
+15 c 864
+16 c 864
+17 c 865
+18 c 866
+19 e 864
+20 e 864
+21 c 867
+22 e 866
+23 e 866
+24 e 866
+25 e 866 | n ≥ eᵐ.
+26 g
+27 c 868 869
+28 c 865
+29 e 869
+30 c 870 < 868
+31 e 870
+32 e 870
+33 e 870
+34 c 871
+35 c 872 < 892
+36 c 873
+37 e 873
+38 e 874 873
+39 c 874 873
+40 g
+41 g
+42 e 873
+43 c 875 < 874
+44 g 876 877
+45 g
+46 c 876
+47 c 877
+48 c 877
+49 e 877 873
+50 e 877
+51 e 868
+52 e 875
+53 e 868
+54 e 864
+55 g
+56 e 892
+57 g
+58 c 878
+59 c 878 | The notes leave out a condition: the sizes aⱼ must also fall steadily. Terms that go to 0 unevenly can still give a divergent series.
+60 c 879
+61 c 880
+62 c 880
+63 c 880
+64 e 879
+65 e 879
+66 c 881 882
+67 g
+68 c 880
+69 c 881
+70 c 882 883
+71 c 883
+72 g 883
+73 g
+74 g 884 885 886
+75 g
+76 c 890
+77 g
+78 c 884 885
+79 c 886
+80 e 884 885 886 | The PDF text loses the strokes: n² is not Θ(n³).
+81 e 884 885 886 | Both go to 1, so each is O and Θ of the other, and neither is o.
+82 c 887
+83 c 884
+84 c 888
+85 c 888 889
+86 c 888
+87 e 887 888 | The exponential is e^(−a/h).
+88 c 889

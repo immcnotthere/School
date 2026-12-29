@@ -1,0 +1,13 @@
+1 x 877 878
+2 x 876 877
+3 x 868 192
+4 x 871
+5 x 870 430
+6 x 871
+7 x 865 430
+8 x
+9 x 430
+10 x 875
+11 x 874 875
+12 x 874 875
+13 x 868 728 893 | The large terms of opposite sign cancel, and only their roundoff is left.

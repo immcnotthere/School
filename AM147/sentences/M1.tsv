@@ -1,0 +1,88 @@
+1	s	Series and sequences Throughout these notes we’ll keep running into Taylor series and Fourier series.
+2	s	It’s important to understand what is meant by convergence of series before getting to numerical analysis proper.
+3	s	These notes are sef-contained, but two good extra references for this chapter are Tao, Analysis I; and Dahlquist and Bjorck, Numerical methods.
+4	s	A sequence is a possibly infinite collection of numbers lined up in some order: a1 , a2 , a3 , ...
+5	s	A series is a possibly infinite sum: a1 + a2 + a3 + ...
+6	s	We’ll consider real numbers for the time being, but the generalization to complex numbers is a nice exercise which mostly consists in replacing each occurrence of an absolute value by a modulus.
+7	s	The questions we address in this chapter are:
+8	s	What is the meaning of an infinite sum?
+9	s	Is this meaning ever ambiguous?
+10	s	How can we show convergence vs. divergence?
+11	s	When can we use the usual rules for finite sums in the infinite case?
+12	s	Convergence vs. divergence We view infinite sums as limits of partial sums.
+13	s	Since partial sums are sequences, let us first review convergence of sequences.
+14	s	Definition 1: A sequence (aj )∞ j=0 is said to be f-close to a number b if there exists a number N ≥ 0 (it can be very large), such that for all n ≥ N , |aj − b| ≤ f.
+15	s	A sequence (aj )∞ j=0 is said to converge to b if it is f-close to b for all f > 0 (however small).
+16	s	We then write aj → b, or limj→∞ aj = b.
+17	s	If a sequence does not converge we say that it diverges.
+18	s	Unbounded sequences, i.e., sequences that contain arbitrarily large numbers, always diverge. (So we never say “converges to infinity”, although it’s fine to say “diverges to infinity”.) Examples:
+19	s	e−n → 0 as n → ∞, and convergence is very fast.
+20	s	n/(n + 2) → 1 as n → ∞, and convergence is rather slow.
+21	s	(−1)n is bounded, but does not converge.
+22	s	log(n) → ∞ as n → ∞, so the sequence diverges.
+23	s	For a proof that log(n) takes on arbitrarily large values, fix any large integer m.
+24	s	Does there exist an n such that log(n) ≥ m?
+25	s	Yes, it suffices to take n ≥ em .
+26	s	Definition 2: Consider a sequence (aj )∞ j=0 .
+27	s	We define the N -th partial sum SN as N N aj . SN = a0 + a1 + ... + aN = j=0 o of partial sums SN We say that the series j aj converges if the sequence o converges to some number b as N → ∞. We then write ∞ j=0 aj = b.
+28	s	Again, if a series does not converge we say that it diverges.
+29	s	Example 1: Consider o∞ −j j=0 2 , i.e., 1 1 1 + + + .... 2 4 8 This series converges to the limit 2.
+30	s	To prove this, consider the partial sum 1+ SN = N N 2−j . j=0 Let us show by induction that SN = 2 − 2−N .
+31	s	The base case N = 0 is true since 2−0 = 2 − 2−0 .
+32	s	For the induction case, assume SN = 2 − 2−N .
+33	s	We then write SN +1 = SN + 2−(N +1) = (2 − 2−N ) + 2−(N +1) = 2 − 2−(N +1) , the desired conclusion.
+34	s	Example 2: The previous example was the x = 1/2 special case of the socalled geometric series 1 + x + x2 + x3 + ... WIth a similar argument, we obtain the limit as ∞ N xj = j=0 , 1−x provided the condition |x| < 1 holds.
+35	s	This expression can also be seen as the Taylor expansion of 1/(1−x), centered at zero, and with radius of convergence 1.
+36	s	Example 3: Consider the so-called harmonic series 1 1 1 + + + .... 2 3 4 This series diverges.
+37	s	To see this, let us show that the N partial sum is comparable to log(N ).
+38	s	We use the integral test 1+ SN = N N j=1 j N +1 ≥ dx. x (Insert picture here) The latter integral is log(N +1), which diverges as a sequence.
+39	s	The partial sums, which are larger, must therefore also diverge.
+40	s	Example 4: Consider ∞ N j=1 nq , for some q > 0.
+41	s	As a function of q, this is the Riemann zeta function ζ(q). (A fascinating object for number theorists.)
+42	s	We’ve seen above that q = 1 leads to divergence.
+43	s	A similar integral test would show that the series converges when q > 1, while it diverges when q ≤ 1.
+44	s	We now switch to a finer understanding of convergence: certain series are absolutely convergent, while others are conditionally convergent.
+45	s	This will affect what type of algebraic manipulations can be done on them. o o∞
+46	s	Definition 3: A series ∞ j=0 aj is said to be absolutely convergent if j=0 |aj | converges.
+47	s	If a series is not absolutely convergent, but nevertheless converges, we say that it is conditionally convergent.
+48	s	The subtlety with conditional convergence is that alternating plus and minus signs may lead to convergence because of cancelations when summing consecutive terms.
+49	s	Example 5: Consider 1− 1 1 1 1 1 + − + − + .... 2 3 4 5 6 This series is not absolutely convergent, because it reduces to the harmonic series when absolute values of the terms are taken.
+50	s	It is nevertheless convergent, hence conditionally convergent, as the following argument shows.
+51	s	Assume N is even, and let SN = N N (−1)j j=1 j .
+52	s	Terms can be grouped 2-by-2 to obtain, for j ≥ 1, − = . j j+1 j(j + 1) A fortiori, j(j+1) ≤ j12 , so SN ≤ N −1 N , j j=1,3,5,... which we know converges.
+53	s	If on the other hand N is odd, then SN = SN −1 + .
+54	s	Both terms SN and 1/(N + 1) are converging sequences, so their sum N +1 converges as well.
+55	s	This proves convergence.
+56	s	Note that the series converges to 1− 1 1 1 1 1 + − + − + ... = log(2). 2 3 4 5 6 This is the special case x = 1 in the Taylor expansion of log(1 + x) about x = 0.
+57	s	In passing, without proof, here is a useful test to check convergence of alternating series.
+58	s	Theorem 1: (Alternating series test) Consider the series ∞ N (−1)j aj , j=0 where aj > 0.
+59	s	If (aj ) converges to zero (as a sequence), then the series is convergent.
+60	s	The main problem with conditionally convergent series is that if the terms are rearranged, then the series may converge to a different limit.
+61	s	The “safe zone” for handling infinite sums as if they were finite is when convergence is absolute.
+62	s	Theorem 2: Let f : Z+ → Z+ be a bijection, o i.e., f is a rearrangement of the nonnegative integers. Consider a series ∞ j=0 aj .
+63	s	If this series is absolutely convergent, then ∞ ∞ N N af (j) . aj = j=0 j=0 Here is what usually happens when the assumption of absolute convergence is not satisfied.
+64	s	Example 6: Consider again 1 1 1 1 − + − + ... 3 4 5 6 which as we have seen equals log(2) − (1 − 1/2) = log(2) − 1/2 = .193147 ....
+65	s	We can rearrange the terms of the series by assigning two negative terms for each positive term: 1 1 1 1 1 − − + − − + + ... 3 4 6 5 8 10 7 This series is also convergent, but happens to converge to (log(2) − 1)/2 = −.153426 ....
+66	s	Other operations that can be safely performed on absolutely convergent series are passing absolute values inside the sum, and exchanging sums.
+67	s	Again, complications arise if the series is only conditionally convergent. (See Tao, Analysis I, for counter-examples.)
+68	s	Theorem 3: The following operations are legitimate for absolutely convergent series.
+69	s	Passing absolute values inside sums: | ∞ N aj | ≤ j=0 ∞ N |aj |. j=0
+70	s	Swapping sums: ∞ N ∞ N j=0 k=0 aj,k = ∞ N ∞ N aj,k k=0 j=0 Note in passing that the same is true for integrals of unbounded integrands or integrals over unbounded domains: they need to be absolutely convergent (integrability of the absolute value of the function) for the integral swap to be legitimate.
+71	s	This is the content of Fubini’s theorem.
+72	s	Again, there are striking counter-examples when the integrals are not absolutely convergent and the swap doesn’t work (See Tao, Analysis I).
+73	s	The big-O notation Here are a few useful pieces of notation for comparing growth or decay of sequences, used extensively by numerical analysts.
+74	s	They are called the bigO, little-o, and big-Theta notations.
+75	s	Big-O is used much more often than the other two.
+76	s	They occur when comparing decay rates of truncation errors, and runtimes of algorithms.
+77	s	Definition 4: Consider two nonzero sequences fn and gn for n = 0, 1, 2, ....
+78	s	We write fn = O(gn ) when there exists C > 0 such that |fn | ≤ C|gn |. We write fn = o(gn ) when fn /gn → 0 as n → ∞.
+79	s	We write fn = Θ(gn ) when fn = O(gn ) and gn = O(fn ). Examples:
+80	s	fn = n2 and gn = n3 : we have n2 = O(n3 ) and n2 = o(n3 ) but n2 = Θ(n3 ). n n
+81	s	fn = n+2 and gn = n−3 : we have fn = O(gn ) and fn = Θ(gn ), but fn = o(gn ).
+82	s	Exponentials always dominate polynomials: na = o(ebn ) whatever a > 0 and b > 0. Conversely, e−bn = o(n−a ).
+83	s	Out loud, we can read the expression fn = O(gn ) as “fn in on the order of gn ”.
+84	s	The same notations can be used to compare sequences indexed by a parameter that goes to zero, such as (typically) the grid spacing h.
+85	s	The definition above is simply adapted by letting h → 0 rather than n → ∞. Examples:
+86	s	f (h) = h2 and g(h) = h3 : this time we have g(h) = O(f (h)) and g(h) = o(f (h)) when the limit of interest is h → 0.
+87	s	Powers of h don’t converge to zero nearly as fast as this exponential: ea/h = o(hb ) whatever a > 0 and b > 0. SImilarly, we may wish to compare functions f and g of a continuous variable x as either x → ∞ or x → 0; the definition is again modified in the obvious way.
+88	s	Whenever a O(·) or o(·) is written, some underlying limit is understood.

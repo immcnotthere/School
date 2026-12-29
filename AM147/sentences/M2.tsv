@@ -1,0 +1,69 @@
+1	s	Integrals as sums and derivatives as differences We now switch to the simplest methods for integrating or differentiating a function from its function samples.
+2	s	A careful study of Taylor expansions reveals how accurate the constructions are.
+3	s	Numerical integration Consider a function f – we’ll specify which assumptions we need to make about it in a minute.
+4	s	Let us reformulate the integral f (x) dx by breaking up the interval [a, b] into subintervals [xj−1 , xj ], with xj = jh, h = 1/N , and 0 = x0 < x1 < ... < xN = 1.
+5	s	Together, the (xj ) are called a Cartesian grid.
+6	s	Still without approximation, we can write N xj t f (x) dx = f (x) dx. j=1 xj−1 A quadrature is obtained when integrals are approximated by quantities that depend only on the samples f (xj ) of f on the grid xj .
+7	s	For instance, we can approximate the integral over [xj−1 , xj ] by the signed area of the rectangle of height f (xj−1 ) and width h: Z xj f (x) dx ≃ hf (xj−1 ). xj−1 Putting the terms back together, we obtain the rectangle method : Z 1 f (x) dx ≃ h N X f (xj−1 ). j=1 (Insert picture here) To understand the accuracy of this approximation, we need a detour through Taylor expansions.
+8	s	Given a very smooth function f (x), it sometimes makes sense to write an expansion around the point x = a, as f (x) = f (a) + f " (a)(x − a) + f "" (a)(x − a)2 + f """ (a)(x − a)3 + ... 3!
+9	s	As a compact series, this would be written as f (x) = ∞ t n! n=0 f (n) (a)(x − a)n , where n! = n · (n − 1) · ... 2 · 1 is the factorial of n.
+10	s	The word “sometimes” is important: the formula above requires the function to be infinitely differentiable, and even still, we would need to make sure that the series converges (by means of the analysis of the previous chapter).
+11	s	The radius of convergence of the Taylor expansion is the largest R such that, for all x such that |x − a| < R, the series converges.
+12	s	It is also possible to truncate a Taylor series after N terms, as f (x) = N −1 t 1 (n) 1 (N ) f (a)(x − a)n + f (y)(x − a)N , n! N ! n=0 (2.1) where y is some number between x and a.
+13	s	The formula does not specify what the number y is; only that there exists one such that the remainder takes the form of the last term.
+14	s	In spite of the fact that y is unspecified, this is a much more useful form of Taylor expansion than the infinite series:
+15	s	We often only care about the size of the remainder, and write inequalities such as � � 1 (N ) N (N ) max |f (z)| |x − a|N , | f (y)(x − a) | ≤ N! N ! z∈[x,a] or, for short, 1 (N ) f (y)(x − a)N = O(|x − a|N ), N! where all the “constants” are hidden in the O.
+16	s	So, the remainder is on the order of |x − a|N .
+17	s	The limit implicit in the O notation is here x − a → 0.
+18	s	The finite-N formula is valid whenever the function is N times differentiable, not infinitely differentiable!
+19	s	In fact, the Taylor series itself may diverge, but equation (2.1) is still valid. x In order to study the problem of approximating xjj−1 f (x) dx, let us expand f in a (short, truncated) Taylor series near x = xj−1 : f (x) = f (xj−1 ) + f " (y(x))h, where y(x) ∈ [xj−1 , x].
+20	s	We’ve written y(x) to highlight that it depends on x.
+21	s	This works as long as f has one derivative.
+22	s	Integrating on both sides, and recognizing that f (xj−1 ) is constant with respect to x, we get (recall xj − xj−1 = h) Z xj Z xj f (x) dx = hf (xj −1 ) + h xj−1 f 0 (y(x)) dx. xj−1 We don’t know much about y(x), but we can certainly write the inequality Z xj Z xj h| f (y(x)) dx| ≤ h max |f (y)| 1 dx = h2 max |f 0 (y)|. y∈[xj−1 ,xj ] xj −1 xj −1 So, as long as f is differentiable, we have Z xj f (x) dx = hf (xj −1 ) + O(h2 ), xj−1 y ∈[xj−1 ,xj ] where the derivative of f hides in the O sign.
+23	s	The integral over [0, 1] has N such terms, so when they are added up the error compounds to N · O(h2 ) = O(h) (because h = 1/N ).
+24	s	Thus we have just proved that Z 1 f (x) dx r h N t f (xj−1 ) + O(h). j=1 The error is on the order of the grid spacing h itself, so we say the method is first-order accurate (because the exponent of h is one.)
+25	s	Choosing the (signed) height of each rectangle from the left endpoint xj−1 does not sound like the most accurate thing to do.
+26	s	Evaluating the function instead at xj−1/2 = (j − 1/2)h is a better idea, called the midpoint method.
+27	s	It is possible to show that Z 1 f (x) dx r h N t f (xj−1/2 ) + O(h2 ), j=1 provided the function f is twice differentiable (because f "" hides in the O sign).
+28	s	The accuracy is improved, since h2 gets much smaller than h as h → 0.
+29	s	We say the midpoint method is second-order accurate.
+30	s	Another solution to getting order-2 accuracy is to consider trapezoids instead of rectangles for the interval [xj−1 , xj ].
+31	s	The area of the trapezoid spanned by the 4 points (xj−1 , 0); (xj−1 , f (xj−1 )); (xj , f (xj )); (xj , 0) is h(f (xj−1 )+ f (xj ))/2.
+32	s	This gives rise to the so-called trapezoidal method, or trapezoidal rule. (Insert picture here) Let us compare this quantity to the integral of f over the same interval.
+33	s	Consider the truncated Taylor expansions f (x) = f (xj−1 ) + f " (xj−1 )(x − xj−1 ) + O(h2 ), f (xj ) = f (xj−1 ) + f " (xj−1 )h + O(h2 ), where the second derivative of f appears in the O sign.
+34	s	Integrating the first relation gives Z xj h2 f (x) dx = hf (xj−1 ) + f " (xj−1 ) + O(h3 ). xj−1 The area of the trapezoid, on the other hand, is (using the second Taylor relation) h2 h (f (xj−1 ) + f (xj )) = hf (xj−1 ) + f " (xj−1 ) + O(h3 ).
+35	s	Those two equations agree, except for the terms O(h3 ) which usually differ in the two expressions.
+36	s	Hence Z xj h f (x) dx = (f (xj−1 ) + f (xj )) + O(h3 ). xj−1 We can now sum over j (notice that all the terms appear twice, except for the endpoints) to obtain N −1 t h h f (x) dx = f (0) + h f (xj ) + f (1) + O(h2 ). j=1 Z 1 The trapezoidal rule is second-order accurate.
+37	s	All it took is a modification of the end terms to obtain O(h2 ) accuracy in place of O(h). Example: f (x) = x2 in [0, 1]. We have 0 x2 dx = 1/3.
+38	s	For the rectangle rule with N = 4 and h = 1/4, consider the gridpoints x = 0, 1/4, 1/2, 3/4, and 1.
+39	s	Each rectangle has height f (xj−1 ) where xj−1 is the left endpoint.
+40	s	We have Z 1 0+ 2 + 2 + 2 = = .2188... x2 dx r This is quite far (O(h), as we know) from 1/3.
+41	s	For the trapezoidal rule, consider the same grid.
+42	s	We now also consider the grid point at x = 1, but the contribution of both x = 0 and x = 1 is halved. Z 1 1 1 32 1 x2 dx = ·0+ 2 + 2 + 2 + ·1 = = .3438... 4 2 This is much closer (O(h2 ) as a matter of fact) from 1/3.
+43	s	We’ll return to the topic of numerical integration later, after we cover polynomial interpolation.
+44	s	Numerical differentiation The simplest idea for computing an approximation to the derivative u" (xj ) of a function u from the samples uj = u(xj ) is to form finite difference ratios.
+45	s	On an equispaced grid xj = jh, the natural candidates are:
+46	s	the one-sided, forward and backward differences Δ+ uj = uj+1 − uj , h Δ− = uj − uj−1 , h
+47	s	and the two-sided centered difference uj+1 − uj−1 Δ0 uj = . 2h Let us justify the accuracy of these difference quotients at approximating derivatives, as h → 0.
+48	s	The analysis will depend on the smoothness of the underlying function u.
+49	s	Assume without loss of generality that xj−1 = −h, xj = 0, and xj+1 = h.
+50	s	For the forward difference, we can use a Taylor expansion about zero to get u(h) = u(0) + hu" (0) + h2 "" u (ξ), ξ ∈ [0, h]. (The greek letter ξ is “xi”.)
+51	s	When substituted in the formula for the forward difference, we get u(h) − u(0) h = u" (0) + u"" (ξ). h The error is a O(h) as soon as the function has two bounded derivatives.
+52	s	We say that the forward difference is a method of order one.
+53	s	The analysis for the backward difference is very similar.
+54	s	For the centered difference, we now use two Taylor expansions about zero, for u(h) and u(−h), that we write up to order 3: u(±h) = u(0) ± hu" (0) + h2 "" h3 u (0) ± u""" (ξ), with ξ either in [0, h] or [−h, 0] depending on the choice of sign.
+55	s	Subtract u(−h) from u(h) to get (the h2 terms cancel out) u(h) − u(−h) h2 = u" (0) + u""" (ξ). 2h The error is now O(h2 ) provided u is three times differentiable, hence the method is of order 2.
+56	s	The simplest choice for the second derivative is the centered second difference uj+1 − 2uj + uj−1 Δ2 uj = . h2 It turns out that Δ2 = Δ+ Δ− = Δ− Δ+ , i.e., the three-point formula for the second difference can be obtained by calculating the forward difference of the backward difference, or vice-versa. Δ2 is second-order accurate: the error is O(h2 ).
+57	s	To see this, write the Taylor expansions around x = 0 to fourth order: u(±h) = u(0) ± hu" (0) + h3 h4 h2 "" u (0) ± u""" (0) + u"""" (ξ). with ξ either in [0, h] or [−h, 0] depending on the choice of sign.
+58	s	The odd terms all cancel out when calculating the second difference, and what is left is h2 """" uj+1 − 2uj + uj−1 "" = u (0) + u (ξ). h2 So the method really is O(h2 ) only when u is four times differentiable. Example: f (x) = x2 again.
+59	s	We get f " (x) = 2x and f "" (x) = 2. Δ+ f (x) = 2xh + h2 (x + h)2 − x2 = = 2x + h. h h 2xh − h2 x2 − (x − h)2 = = 2x − h. h h 4xh (x + h)2 − (x − h)2 = = 2x. Δ0 f (x) = 2h 2h 2h2 (x + h)2 − 2x2 + (x − h)2 Δ2 f (x) = = = 2. h2 h2 The error is manifestly h for the forward difference, and −h for the backward difference (both are O(h).)
+60	s	Coincidentally, the error is zero for Δ0 and Δ2 : centered differences differentiate parabolas exactly.
+61	s	This is an exception: finite differences are never exact in general.
+62	s	Of course, 0 = O(h2 ) so there’s no contradiction.
+63	s	When u has less differentiability than is required by the remainder in the Taylor expansions, it may happen that the difference schemes may have lower Δ− f (x) = order than advertised.
+64	s	This happens in numerical simulations of some differential equations where the solution is discontinuous, e.g., in fluid dynamics (interfaces between phases).
+65	s	Sometimes, points on the left or on the right of xj are not available because we are at one of the edges of the grid.
+66	s	In that case one should use a one-sided difference formula (such as the backward or forward difference.)
+67	s	You can find tables of high-order one-sided formulas for the first, second, and higher derivatives online.
+68	s	The more systematic way of deriving finite difference formulas is by differentiating a polynomial interpolant.
+69	s	We return to the topics of integration and differentiation in the next chapter.
