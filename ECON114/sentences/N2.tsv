@@ -1,47 +1,47 @@
 1	s	More on FGLS and How to Test for Heteroskedasticity
 2	s	Generalized Least Squares and Feasible GLS
-3	s	Here’s a little more detail on how to perform GLS/FGLS: Suppose you have a standard multivariate model such as y i   0   1 x 1i   2 x 2i   i which satisfies all of the standard assumptions except Var i |x 1i, x 2i  ≠  2.
-4	s	Instead, you are told (or you guess) that Var i |x 1i, x 2i    2 gx 1i, x 2i    2  0   1 |x 1i |   2 |x 2i | This is definitely not the only way to model the standard errors.
+3	s	Here’s a little more detail on how to perform GLS/FGLS: Suppose you have a standard multivariate model such as y i = β 0 + β 1 x 1i + β 2 x 2i + ε i which satisfies all of the standard assumptions except Var(ε i |x 1i, x 2i) ≠ σ 2ε.
+4	s	Instead, you are told (or you guess) that Var(ε i |x 1i, x 2i) = σ 2ε g(x 1i, x 2i) = σ 2ε (α 0 + α 1 |x 1i | + α 2 |x 2i |) This is definitely not the only way to model the standard errors.
 5	s	For example, you can use interactions, higher powers of the x’s, etc. There are two issues to watch out for:
 6	s	All Variances must be positive (the reason for using the exponential function above)
 7	s	You need to believe in your model!
 8	s	In most cases, there is no strong theory as to what the heteroskedasticity should look like.
 9	s	This is why many empirical economists just "punt" and just use robust standard errors.
-10	s	If you are confident in your model and you know  0,  1, and  2, then you can just use generalized least squares.
-11	s	Instead of running the model y i   0   1 x 1i   2 x 2i   i
-12	s	you need to divide all of the variables by gx 1i, x 2i  and regress yi 0  1 x 1i  2 x 2i i     gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i 
+10	s	If you are confident in your model and you know α 0, α 1, and α 2, then you can just use generalized least squares.
+11	s	Instead of running the model y i = β 0 + β 1 x 1i + β 2 x 2i + ε i
+12	s	you need to divide all of the variables by g(x 1i, x 2i) and regress yi β0 β 1 x 1i β 2 x 2i εi = + + + g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i)
 13	s	Now, we have eliminated the heteroskedasticity, since
-14	s	Var i  1 Var i    2 gx 1i, x 2i  gx 1i, x 2i 
-15	s	This procedure is relatively easy, but not feasible since we almost never know the parameters of the variance equation,  0,  1, and  2.
+14	s	Var εi = 1 Var(ε i) = σ 2ε g(x 1i, x 2i) g(x 1i, x 2i)
+15	s	This procedure is relatively easy, but not feasible since we almost never know the parameters of the variance equation, α 0, α 1, and α 2.
 16	s	Hence the need for Feasible Generalized Least Squares.
-17	s	The general idea of FGLS is to use the estimated ̂ i from the standard OLS equation, then estimate ̂ 0, ̂ 1, and ̂ 2 using another OLS regression.
+17	s	The general idea of FGLS is to use the estimated ̂ε i from the standard OLS equation, then estimate α̂ 0, α̂ 1, and α̂ 2 using another OLS regression.
 18	s	The key here is that even though OLS standard errors are wrong, the estimates are still consistent.
 19	s	This means that we can use the estimated errors as consistent estimators of the actual standard errors.
 20	s	FGLS is a straightforward process, but there are more steps:
-21	s	Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals ̂ i.
-22	s	Run the regression ̂ 2i  gx 1i, x 2i , in our case we have ̂ 2i   0   1 |x 1i |   2 |x 2i |    The fitted values from this regression, call them ̂ are our estimated gx 1i, x 2i  (up to a multiplicative constant, which doesn’t matter).
-23	s	We can now use a similar formula as before yi 0  1 x 1i  2 x 2i i     gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  i Computing the actual variance of the new residual is tricky, but suffice to gx 1i,x 2i 
+21	s	Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals ̂ε i.
+22	s	Run the regression ̂ε 2i = g(x 1i, x 2i), in our case we have ̂ε 2i = α 0 + α 1 |x 1i | + α 2 |x 2i | + ν The fitted values from this regression, call them ̂ε are our estimated g(x 1i, x 2i) (up to a multiplicative constant, which doesn’t matter).
+23	s	We can now use a similar formula as before yi β0 β 1 x 1i β 2 x 2i εi = + + + g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) εi Computing the actual variance of the new residual is tricky, but suffice to g(x 1i,x 2i)
 24	s	say that in large samples
-25	s	Var i  Var i  1 Var i    2 gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  which is exactly the same as in GLS, as if we really knew the parameters of gx 1i, x 2i !
+25	s	Var εi = Var εi = 1 Var(ε i) = σ 2ε g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) which is exactly the same as in GLS, as if we really knew the parameters of g(x 1i, x 2i)!
 26	s	How to check for Heteroskedasticity
 27	s	Here are two ways to test for heteroskedasticity, and they use the same concepts as we use above: they test whether the squared estimated residuals are related to the x’s.
 28	s	The Breusch-Pagan Test
-29	s	Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals.
+29	s	Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals.
 30	s	Run the OLS regression of the estimated residuals on the independent variables, that is,
-31	s	Construct and F-test of the joint hypothesis that  1  0 and  2  0, as you would in any other OLS situation.
+31	s	Construct and F-test of the joint hypothesis that α 1 = 0 and α 2 = 0, as you would in any other OLS situation.
 32	s	The White Test
-33	s	Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals
-34	s	Run the OLS regression of the estimated residuals on the independent variables and interactions of the independent variables, that is, ̂ 2i   0   1 x 1i   2 x 2i   3 x 1i x 2i  
-35	s	Construct and F-test of the joint hypothesis that  1  0,  2  0 and  3  0, as you would in any other OLS situation.
+33	s	Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals
+34	s	Run the OLS regression of the estimated residuals on the independent variables and interactions of the independent variables, that is, ̂ε 2i = α 0 + α 1 x 1i + α 2 x 2i + α 3 x 1i x 2i + ν
+35	s	Construct and F-test of the joint hypothesis that α 1 = 0, α 2 = 0 and α 3 = 0, as you would in any other OLS situation.
 36	s	Q: Which of these two tests is better?
 37	s	SAS can automatically compute a variant of the White test using the SPEC option in the model statement.
 38	s	(It uses a Chi-squared LM-type test instead of an F-test to check for joint significance, but it doesn’t really matter which one you use.)
 39	s	Punting with White Standard Errors
-40	s	Finally, recall that if we decide to "punt" and assume general heteroskedasticity just in case it’s there, we simply use the formula ∑ ̃x 1i û i 2 Var̂   s 2̃x 1  2
+40	s	Finally, recall that if we decide to "punt" and assume general heteroskedasticity just in case it’s there, we simply use the formula ∑ ̃x 1i û i 2 Var(β̂) = (s 2̃x 1) 2
 41	s	I put ̃x in there because you need to partial out other variables when doing a multivariate regression.
 42	s	To do this numerically in SAS, you need to use the option ACOV in the MODEL
 43	s	statement.
 44	s	To get the standard errors of each variable, take the square root of each diagonal element of the matrix that turns up in the output.
 45	s	Check out the output on the next page using a standard earnings-schooling regression with both the ACOV and SPEC options:
-46	s	proc reg dataone; model rearningsed_comp exp / acov spec;
+46	s	proc reg data=one; model rearnings=ed_comp exp / acov spec;
 47	s	This was done with Kreuger’s 1984 data from problem set 5.

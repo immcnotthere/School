@@ -3,18 +3,18 @@
 3	s	In lecture we saw the schooling model
 4	s	where y i is log income of individual i, S i is schooling, and A i is unmeasured ability.
 5	s	Since ability is unobservable, the OLS regression becomes
-6	s	where u i  A i   i.
-7	s	From the omitted variables bias formula, the coefficient we estimate has p lim̂      AS, where  AS is the coefficient of the bivarite regression of ability on schooling.
+6	s	where u i = γA i + ε i.
+7	s	From the omitted variables bias formula, the coefficient we estimate has p lim(ρ̂) = ρ + γβ AS, where β AS is the coefficient of the bivarite regression of ability on schooling.
 8	s	One way to deal with this problem is to put in enough covariates so that schooling is no longer correlated with the unobserved error term.
 9	s	This works in some cases, but often you can’t find the appropriate covariates, e.g., how can you measure ability?
 10	s	Some people have used test scores, but these results are not 100% convincing.
 11	s	Instrumental variables estimation gets around the omitted variables bias problem by finding another variable, called an instrument, which affects the variable of interest but nothing else in the regression.
-12	s	More formally, you find some instrument z where covz i, u i   0.
+12	s	More formally, you find some instrument z where cov(z i, u i) = 0.
 13	s	Then, you can back out the parameter of interest using covariances:
-14	s	covy i, z i   cov  S i  u i, z i   covS i, z i  covy i, z i   yz    covS i, z i   Sz
+14	s	cov(y i, z i) = cov(α + ρS i + u i, z i) = ρcov(S i, z i) cov(y i, z i) β yz ⇒ = =ρ cov(S i, z i) β Sz
 15	s	From the law of large numbers, the sample analog will give you a consistent estimate, i.e.,
-16	s	covy i, z i   yz p lim  p lim  covS i, z i   Sz
-17	s	The important assumptions for the instrument z are covz i, S i  ≠ 0 and covz i, u i   0.
+16	s	cov(y i, z i) β yz p lim = p lim =ρ cov(S i, z i) β Sz
+17	s	The important assumptions for the instrument z are cov(z i, S i) ≠ 0 and cov(z i, u i) = 0.
 18	s	In words we can state these two assumptions as:
 19	s	The insturment z is correlated with the endogenous variable S (there is a first stage).
 20	s	The instrument z only affects y through the variable S (exclusion restriction).
@@ -25,10 +25,10 @@
 25	s	Regress S on z
 26	s	Using the estimated parameters, estimate Ŝ
 27	s	Regress y on Ŝ
-28	s	The estimated ̂ is your IV estimator.
-29	s	It turns out that through this process the estimated ̂ is numerically equivalent to covy,z the IV estimator developed above,.
-30	s	Here’s the proof (supressing some hats covz,S and i ′ s to make it easier to read):
-31	s	covy, Ŝ ̂ 2SLS  varŜ covS,z covy, varz z  ̂   covS,z var varz z  ̂  covS,z varz covy, z  2 covS,z varz varz covy, z   ̂ IV covS, z
+28	s	The estimated ρ̂ is your IV estimator.
+29	s	It turns out that through this process the estimated ̂ρ is numerically equivalent to cov(y,z) the IV estimator developed above,.
+30	s	Here’s the proof (supressing some hats cov(z,S) and i ′ s to make it easier to read):
+31	s	cov(y, Ŝ) ρ̂ 2SLS = var(Ŝ) cov(S,z) cov(y, var(z) z + κ̂) = cov(S,z) var(var(z) z + κ̂) cov(S,z) var(z) cov(y, z) = 2 cov(S,z) var(z) var(z) cov(y, z) = = ̂ρ IV cov(S, z)
 32	s	Computing 2SLS Estimates
 33	s	2SLS makes computing IV estimators easy.
 34	s	Here’s an example with SAS.
@@ -38,10 +38,10 @@
 38	s	For his instrument he constructed an indicator for whether the individual lived near a four-year college.
 39	s	The quality of this instrument has been the subject of debate, and you can make your own judgement as to its own validity.
 40	s	To compute 2SLS, we first estimate the first-stage regression:
-41	s	S i     ∗ nearc4 i   i
+41	s	S i = κ + δ ∗ nearc4 i + ν i
 42	s	Then take the fitted values and estimate
 43	s	Note that the standard errors from the second OLS estimation need to be corrected for 2SLS.
-44	s	The basic idea of this is that once we have a consistent estimate of ̂, we use S, not Ŝ, to compute the residuals.
+44	s	The basic idea of this is that once we have a consistent estimate of ρ̂, we use S, not Ŝ, to compute the residuals.
 45	s	SAS does this automatically with PROC SYSLIN.
 46	s	/*2SLS DEMONSTRATION*/
 47	s	data one; set 'card';

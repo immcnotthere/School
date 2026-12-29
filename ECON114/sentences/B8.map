@@ -46,7 +46,7 @@
 46 g
 47 c 55 273
 48 c 55 | The two rows pick out β₂ and β₃ and set both to zero.
-49 e 127 24
+49 e 127 24 289
 50 g
 51 g
 52 c 128
@@ -67,7 +67,7 @@
 67 e 128 74
 68 e 128
 69 e 127 74
-70 e 127 24
+70 e 127 24 289
 71 c 130
 72 c 130
 73 c 130
@@ -147,7 +147,7 @@
 147 g
 148 e 145
 149 e 145
-150 c 271
+150 c 271 301
 151 e 145 146
 152 e 145
 153 e 147
@@ -195,8 +195,8 @@
 195 e 151
 196 e 151
 197 e 151
-198 e 24 | The difference between the two slopes is far from significant.
-199 e 24 22
+198 e 24 289 | The difference between the two slopes is far from significant.
+199 e 24 289 22
 200 g
 201 e 138
 202 g
@@ -227,7 +227,7 @@
 227 e 127
 228 e 127
 229 e 47
-230 e 144 138 | The elasticity at age A is −0.899 + 0.141·ln(A). At age 5 that is −0.67; about −0.28 belongs to age 80. The book's −0.3 mixes the two.
+230 e 144 138 | The elasticity at age A is −0.899 + 0.141·ln(A), so −0.67 at age 5. The book gets −0.3 by adding 0.374·ln(5), which is age's own effect on demand, and by putting ln(1) = 0 where the interaction needs its slope 0.141·ln(5).
 231 g
 232 g
 233 g

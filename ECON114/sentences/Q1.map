@@ -1,7 +1,7 @@
 1 g
 2 g
 3 g
-4 g
+4 g | Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.
 5 g
 6 g
 7 g
@@ -33,8 +33,9 @@
 33 g
 34 g
 35 g
-36 x 22 27 32
-37 x 28 29 32 | With no effect the two shares are equal, so pool them for the variance. With an effect, use each group's own.
-38 g
-39 x 26 23
-40 x 26
+36 g
+37 x 22 27 32
+38 x 28 29 32 | With no effect the two shares are equal, so pool them for the variance. With an effect, use each group's own.
+39 g
+40 x 26 23
+41 x 26

@@ -70,8 +70,8 @@ K9.24	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E172			If the m
 K9.25	Introduction to Econometrics with R, Ch.9 (Key Concepts)	g				Key Concept 9.5.
 K9.26	Introduction to Econometrics with R, Ch.9 (Key Concepts)	g				Sample Selection Bias.
 K9.27	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E178			When the sampling process influences the availability of data and when there is a relation of this sampling process to the dependent variable that goes beyond the dependence on the regressors, we say that there is a sample selection bias.
-K9.28	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E178			This bias is due to correlation between one or more regressors and the error term.
-K9.29	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E178			Sample selection implies both bias and inconsistency of the OLS estimator.
+K9.28	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E293			This bias is due to correlation between one or more regressors and the error term.
+K9.29	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E293			Sample selection implies both bias and inconsistency of the OLS estimator.
 K9.30	Introduction to Econometrics with R, Ch.9 (Key Concepts)	g				Key Concept 9.6.
 K9.31	Introduction to Econometrics with R, Ch.9 (Key Concepts)	g				Simultaneous Causality Bias.
 K9.32	Introduction to Econometrics with R, Ch.9 (Key Concepts)	c	E179			So far we have assumed that the changes in the independent variable $X$ are responsible for the changes in the dependent variable $Y$.
@@ -96,7 +96,7 @@ K11.6	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E189			Thus, $
 K11.7	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E188	E074 E025		Just as in common multiple regression, the $\beta_j$ can be estimated using OLS and the robust standard error formulas can be used for hypothesis testing and computation of confidence intervals.
 K11.8	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E191			In most linear probability models, $R^2$ has no meaningful interpretation since the regression line can never fit the data perfectly if the dependent variable is binary and the regressors are continuous.
 K11.9	Introduction to Econometrics with R, Ch.11 (Key Concepts)	g				This can be seen in the application below.
-K11.10	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E190			It is essential to use robust standard errors since the $u_i$ in a linear probability model are always heteroskedastic.
+K11.10	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E190 E294			It is essential to use robust standard errors since the $u_i$ in a linear probability model are always heteroskedastic.
 K11.11	Introduction to Econometrics with R, Ch.11 (Key Concepts)	c	E188	E268		Linear probability models are easily estimated in R using the function lm().
 K11.12	Introduction to Econometrics with R, Ch.11 (Key Concepts)	g				Key Concept 11.2.
 K11.13	Introduction to Econometrics with R, Ch.11 (Key Concepts)	g				Probit Model, Predicted Probabilities and Estimated Effects.
@@ -169,8 +169,8 @@ K12.51	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E247			Take $
 K12.52	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E247			Run the OLS regression
 K12.53	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E247			\begin{align} \widehat{u}_i^{TSLS} =& \, \delta_0 + \delta_1 Z_{1i} + \dots + \delta_m Z_{mi} + \delta_{m+1} W_{1i} + \dots + \delta_{m+r} W_{ri} + e_i (\#eq:jstatreg) \end{align}
 K12.54	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E247			and test the joint hypothesis $$H_0: \delta_1 = 0, \dots, \delta_{m} = 0,$$ which states that all instruments are exogenous.
-K12.55	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E248			This can be done using the corresponding $F$ -statistic by computing $$J = mF.$$ This test is the overidentifying restrictions test and the statistic is called the $J$ -statistic with $$J \sim \chi^2_{m-k}$$ in large samples under the null and the assumption of homoskedasticity.
-K12.56	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E248 E238			The degrees of freedom $m-k$ state the degree of overidentification since this is the number of instruments $m$ minus the number of endogenous regressors $k$.
+K12.55	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E248 E299			This can be done using the corresponding $F$ -statistic by computing $$J = mF.$$ This test is the overidentifying restrictions test and the statistic is called the $J$ -statistic with $$J \sim \chi^2_{m-k}$$ in large samples under the null and the assumption of homoskedasticity.
+K12.56	Introduction to Econometrics with R, Ch.12 (Key Concepts)	c	E299 E238			The degrees of freedom $m-k$ state the degree of overidentification since this is the number of instruments $m$ minus the number of endogenous regressors $k$.
 K15.1	Introduction to Econometrics with R, Ch.15 (Key Concepts)	g				Key Concept 15.2.
 K15.2	Introduction to Econometrics with R, Ch.15 (Key Concepts)	g				HAC Standard errors.
 K15.3	Introduction to Econometrics with R, Ch.15 (Key Concepts)	g				Problem:
@@ -251,8 +251,8 @@ B5.69	Introduction to Econometrics with R, Ch.5	e		E069		We plot the data and ad
 B5.70	Introduction to Econometrics with R, Ch.5	e		E069		The plot shows that the data are heteroskedastic as the variance of $Y$ grows with $X$.
 B5.71	Introduction to Econometrics with R, Ch.5	e		E073 E074		We next conduct a significance test of the (true) null hypothesis $H_0: \beta_1 = 1$ twice, once using the homoskedasticity-only standard error formula and once with the robust version ( 5.6).
 B5.72	Introduction to Econometrics with R, Ch.5	c	E273			An easy way to do this in `R` is the function `linearHypothesis()` from the package `car`, see `?linearHypothesis`.
-B5.73	Introduction to Econometrics with R, Ch.5	c	E273			It allows to test linear hypotheses about parameters in linear models in a similar way as done with a $t$ -statistic and offers various robust covariance matrix estimators.
-B5.74	Introduction to Econometrics with R, Ch.5	e		E024 E023		We test by comparing the tests' $p$ -values to the significance level of $5\%$.
+B5.73	Introduction to Econometrics with R, Ch.5	c	E273 E302			It allows to test linear hypotheses about parameters in linear models in a similar way as done with a $t$ -statistic and offers various robust covariance matrix estimators.
+B5.74	Introduction to Econometrics with R, Ch.5	e		E024 E289 E023		We test by comparing the tests' $p$ -values to the significance level of $5\%$.
 B5.75	Introduction to Econometrics with R, Ch.5	e		E073		This is a good example of what can go wrong if we ignore heteroskedasticity: for the data set at hand the default method rejects the null hypothesis $\beta_1 = 1$ although it is true.
 B5.76	Introduction to Econometrics with R, Ch.5	e		E074		When using the robust standard error formula the test does not reject the null.
 B5.77	Introduction to Econometrics with R, Ch.5	e		E023		Of course, we could think this might just be a coincidence and both tests do equally well in maintaining the type I error rate of $5\%$.
@@ -312,7 +312,7 @@ B8.45	Introduction to Econometrics with R, Ch.8	c	E273			We provide a hypothesis
 B8.46	Introduction to Econometrics with R, Ch.8	g				This is useful when the coefficients have long names, as is the case here due to using `poly()`, or when the restrictions include multiple coefficients.
 B8.47	Introduction to Econometrics with R, Ch.8	c	E055 E273			How the hypothesis matrix $\mathbf{R}$ is interpreted by `linearHypothesis()` is best seen using matrix algebra:
 B8.48	Introduction to Econometrics with R, Ch.8	c	E055		The two rows pick out β₂ and β₃ and set both to zero.	For the two linear constraints above, we have \begin{align*} \mathbf{R}\boldsymbol{\beta} =& \mathbf{s} \\ \\ \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} \beta_0 \\ \beta_1 \\ \beta_2 \\ \beta_3 \\ \end{pmatrix} =& \begin{pmatrix} 0 \\ 0 \end{pmatrix} => \begin{pmatrix} \beta_2 \\ \beta_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}. \end{align*} `linearHypothesis()` uses the zero vector for $\mathbf{s}$ by default, see `?linearHypothesis`.
-B8.49	Introduction to Econometrics with R, Ch.8	e		E127 E024		The $p$ -value for the test is very small so that we reject the null hypothesis.
+B8.49	Introduction to Econometrics with R, Ch.8	e		E127 E024 E289		The $p$ -value for the test is very small so that we reject the null hypothesis.
 B8.50	Introduction to Econometrics with R, Ch.8	g				However, this does not tell us which $r$ to choose.
 B8.51	Introduction to Econometrics with R, Ch.8	g				In practice, one approach to determine the degree of the polynomial is to use sequential testing:
 B8.52	Introduction to Econometrics with R, Ch.8	c	E128			Estimate a polynomial model for some maximum value $r$.
@@ -333,7 +333,7 @@ B8.66	Introduction to Econometrics with R, Ch.8	e		E074		The reported standard e
 B8.67	Introduction to Econometrics with R, Ch.8	e		E128 E074		Furthermore, the coefficient for `income^3` is now significant at the $5\%$ level.
 B8.68	Introduction to Econometrics with R, Ch.8	e		E128		This means we reject the hypothesis that the regression function is quadratic against the alternative that it is cubic.
 B8.69	Introduction to Econometrics with R, Ch.8	e		E127 E074		Furthermore, we can also test if the coefficients for `income^2` and `income^3` are jointly significant using a robust version of the $F$ -test.
-B8.70	Introduction to Econometrics with R, Ch.8	e		E127 E024		With a $p$ -value of $8.945e-13$, i.e., much less than $0.05$, the null hypothesis of linearity is rejected in favor of the alternative that the relationship is quadratic or cubic.
+B8.70	Introduction to Econometrics with R, Ch.8	e		E127 E024 E289		With a $p$ -value of $8.945e-13$, i.e., much less than $0.05$, the null hypothesis of linearity is rejected in favor of the alternative that the relationship is quadratic or cubic.
 B8.71	Introduction to Econometrics with R, Ch.8	c	E130			The coefficients in the polynomial regressions do not have a simple interpretation. Why?
 B8.72	Introduction to Econometrics with R, Ch.8	c	E130			Think of a quadratic model: it is not helpful to think of the coefficient on $X$ as the expected change in $Y$ associated with a change in $X$ holding the other regressors constant because $X^2$ changes as $X$ varies.
 B8.73	Introduction to Econometrics with R, Ch.8	c	E130			This is also the case for other deviations from linearity, for example in models where regressors and/or the dependent variable are log-transformed.
@@ -413,7 +413,7 @@ B8.146	Introduction to Econometrics with R, Ch.8	e		E045		\begin{align*} HiSTR =
 B8.147	Introduction to Econometrics with R, Ch.8	g				We may use `R` to construct the variables above as follows.
 B8.148	Introduction to Econometrics with R, Ch.8	e		E145		We proceed by estimating the model
 B8.149	Introduction to Econometrics with R, Ch.8	e		E145		\begin{align} TestScore = \beta_0 + \beta_1 \times HiSTR + \beta_2 \times HiEL + \beta_3 \times (HiSTR \times HiEL) + u_i. (\#eq:im) \end{align}
-B8.150	Introduction to Econometrics with R, Ch.8	c	E271			There are several ways to add the interaction term to the `formula` argument when using `lm()` but the most intuitive way is to use `HiEL * HiSTR`.^[Appending `HiEL * HiSTR` to the formula will add `HiEL`, `HiSTR` and their interaction as regressors while `HiEL:HiSTR` only adds the interaction term.]
+B8.150	Introduction to Econometrics with R, Ch.8	c	E271 E301			There are several ways to add the interaction term to the `formula` argument when using `lm()` but the most intuitive way is to use `HiEL * HiSTR`.^[Appending `HiEL * HiSTR` to the formula will add `HiEL`, `HiSTR` and their interaction as regressors while `HiEL:HiSTR` only adds the interaction term.]
 B8.151	Introduction to Econometrics with R, Ch.8	e		E145 E146		The estimated regression model is $$\widehat{TestScore} = \underset{(1.39)}{664.1} - \underset{(1.93)}{1.9} \times HiSTR - \underset{(2.33)}{18.3} \times HiEL - \underset{(3.12)}{3.3} \times (HiSTR \times HiEL),$$ and it predicts that the effect of moving from a school district with a low student-teacher ratio to a district with a high student-teacher ratio, depending on high or low percentage of english learners is $-1.9-3.3\times HiEL$.
 B8.152	Introduction to Econometrics with R, Ch.8	e		E145		So for districts with a low share of english learners ( $HiEL = 0$), the estimated effect is a decrease of $1.9$ points in test scores while for districts with a large fraction of English learners ( $HiEL = 1$), the predicted decrease in test scores amounts to $1.9 + 3.3 = 5.2$ points.
 B8.153	Introduction to Econometrics with R, Ch.8	e		E147		We can also use the model to estimate the mean test score for each possible combination of the included binary variables.
@@ -461,8 +461,8 @@ B8.194	Introduction to Econometrics with R, Ch.8	e		E151		According to (eq:gener
 B8.195	Introduction to Econometrics with R, Ch.8	e		E151		This means that increasing the student-teacher ratio by one unit is expected to deteriorate test scores by $1.11$ points.
 B8.196	Introduction to Econometrics with R, Ch.8	e		E151		For the $75\%$ quantile, the estimated change on $TestScore$ of a one-unit increase in $STR$ is estimated by $-1.12 + 0.0012 \times 23.0 = -1.09$ so the slope is somewhat lower.
 B8.197	Introduction to Econometrics with R, Ch.8	e		E151		The interpretation is that for a school district with a share of $23\%$ English learners, a reduction of the student-teacher ratio by one unit is expected to increase test scores by only $1.09$ points.
-B8.198	Introduction to Econometrics with R, Ch.8	e		E024	The difference between the two slopes is far from significant.	However, the output of `coeftest()` indicates that the difference of the effect for the median and the $75\%$ quantile is not statistically significant.
-B8.199	Introduction to Econometrics with R, Ch.8	e		E024 E022		$H_0: \beta_3 = 0$ cannot be rejected at the $5\%$ level of significance (the $p$ -value is $0.95$).
+B8.198	Introduction to Econometrics with R, Ch.8	e		E024 E289	The difference between the two slopes is far from significant.	However, the output of `coeftest()` indicates that the difference of the effect for the median and the $75\%$ quantile is not statistically significant.
+B8.199	Introduction to Econometrics with R, Ch.8	e		E024 E289 E022		$H_0: \beta_3 = 0$ cannot be rejected at the $5\%$ level of significance (the $p$ -value is $0.95$).
 B8.200	Introduction to Econometrics with R, Ch.8	g				In this section we replicate the empirical example \textit{The Demand for Economic Journals} presented on pages 336 - 337 of the book.
 B8.201	Introduction to Econometrics with R, Ch.8	e		E138		The central question is: how elastic is the demand by libraries for economic journals?
 B8.202	Introduction to Econometrics with R, Ch.8	g				The idea here is to analyze the relationship between the number of subscriptions to a journal at U.S. libraries and the journal's subscription price.
@@ -493,7 +493,7 @@ B8.226	Introduction to Econometrics with R, Ch.8	e		E144 E138		We conclude that 
 B8.227	Introduction to Econometrics with R, Ch.8	e		E127		For model $(III)$ we cannot reject the null hypothesis that the coefficients on $\ln(PricePerCitation)^2$ and $\ln(PricePerCitation)^3$ are both zero using an $F$ -test.
 B8.228	Introduction to Econometrics with R, Ch.8	e		E127		This is evidence compatible with a linear relation between log-subscriptions and log-price.
 B8.229	Introduction to Econometrics with R, Ch.8	e		E047		Demand is greater for Journals with more characters, holding price and age constant.
-B8.230	Introduction to Econometrics with R, Ch.8	e		E144 E138	The elasticity at age A is −0.899 + 0.141·ln(A). At age 5 that is −0.67; about −0.28 belongs to age 80. The book's −0.3 mixes the two.	Altogether our estimates suggest that the demand is very inelastic, i.e., the libraries' demand for economic journals is quite insensitive to the price: using model $(IV)$, even for a young journal ( $Age=5$) we estimate the price elasticity to be $-0.899+0.374\times\ln(5)+0.141\times\left[\ln(1)\times\ln(5)\right] \approx -0.3$ so a one percent increase in price is predicted to reduce the demand by only $0.3$ percent.
+B8.230	Introduction to Econometrics with R, Ch.8	e		E144 E138	The elasticity at age A is −0.899 + 0.141·ln(A), so −0.67 at age 5. The book gets −0.3 by adding 0.374·ln(5), which is age's own effect on demand, and by putting ln(1) = 0 where the interaction needs its slope 0.141·ln(5).	Altogether our estimates suggest that the demand is very inelastic, i.e., the libraries' demand for economic journals is quite insensitive to the price: using model $(IV)$, even for a young journal ( $Age=5$) we estimate the price elasticity to be $-0.899+0.374\times\ln(5)+0.141\times\left[\ln(1)\times\ln(5)\right] \approx -0.3$ so a one percent increase in price is predicted to reduce the demand by only $0.3$ percent.
 B8.231	Introduction to Econometrics with R, Ch.8	g				This finding comes at no surprise since providing the most recent publications is a necessity for libraries.
 B8.232	Introduction to Econometrics with R, Ch.8	g				In this section we will discuss three specific questions about the relationship between test scores and the student-teacher ratio:
 B8.233	Introduction to Econometrics with R, Ch.8	g				Does the effect on test scores of decreasing the student-teacher ratio depend on the fraction of English learners when we control for economic idiosyncrasies of the different districts?
@@ -648,7 +648,7 @@ B9.94	Introduction to Econometrics with R, Ch.9	e		E177		Note that although we d
 B9.95	Introduction to Econometrics with R, Ch.9	c	E178			In the third case we face sample selection bias.
 B9.96	Introduction to Econometrics with R, Ch.9	e		E178	Only cases with high Y are kept.	We can illustrate this by using only observations with $X_i<55$ and $Y_i>100$.
 B9.97	Introduction to Econometrics with R, Ch.9	g				These observations are easily identified using the function `which()` and logical operators: `which(dat$X < 55 & dat$Y > 100)`.
-B9.98	Introduction to Econometrics with R, Ch.9	e		E178		We see that the selection process leads to biased estimation results.
+B9.98	Introduction to Econometrics with R, Ch.9	e		E293		We see that the selection process leads to biased estimation results.
 B9.99	Introduction to Econometrics with R, Ch.9	g				There are methods that allow to correct for sample selection bias.
 B9.100	Introduction to Econometrics with R, Ch.9	g				However, these methods are beyond the scope of the book and are therefore not considered here.
 B9.101	Introduction to Econometrics with R, Ch.9	g				The concept of sample selection bias is summarized in Key Concept 9.5.
@@ -766,7 +766,7 @@ B11.22	Introduction to Econometrics with R, Ch.11	e		E045	The software codes the
 B11.23	Introduction to Econometrics with R, Ch.11	g				Next, we plot the data and the regression line to reproduce Figure 11.1 of the book.
 B11.24	Introduction to Econometrics with R, Ch.11	e		E188 E187		According to the estimated model, a payment-to-income ratio of $1$ is associated with an expected probability of mortgage application denial of roughly $50\%$.
 B11.25	Introduction to Econometrics with R, Ch.11	e		E189		The model indicates that there is a positive relation between the payment-to-income ratio and the probability of a denied mortgage application so individuals with a high ratio of loan payments to income are more likely to be rejected.
-B11.26	Introduction to Econometrics with R, Ch.11	e		E283 E190		We may use `coeftest()` to obtain robust standard errors for both coefficient estimates.
+B11.26	Introduction to Econometrics with R, Ch.11	e		E283 E294		We may use `coeftest()` to obtain robust standard errors for both coefficient estimates.
 B11.27	Introduction to Econometrics with R, Ch.11	e		E188 E022		The estimated regression line is \begin{align} \widehat{deny} = -\underset{(0.032)}{0.080} + \underset{(0.098)}{0.604} P/I \ ratio. (\#eq:lpm) \end{align} The true coefficient on $P/I \ ratio$ is statistically different from $0$ at the $1\%$ level.
 B11.28	Introduction to Econometrics with R, Ch.11	e		E189		Its estimate can be interpreted as follows: a 1 percentage point increase in $P/I \ ratio$ leads to an increase in the probability of a loan denial by $0.604 \cdot 0.01 = 0.00604 \approx 0.6\%$.
 B11.29	Introduction to Econometrics with R, Ch.11	e		E045 E188		Following the book we augment the simple model (eq:denymod1) by an additional regressor $black$ which equals $1$ if the applicant is an African American and equals $0$ otherwise.
@@ -796,7 +796,7 @@ B11.52	Introduction to Econometrics with R, Ch.11	g				Probit regression essenti
 B11.53	Introduction to Econometrics with R, Ch.11	g				We now estimate a simple Probit model of the probability of a mortgage denial.
 B11.54	Introduction to Econometrics with R, Ch.11	g				The estimated model is
 B11.55	Introduction to Econometrics with R, Ch.11	e		E194		\begin{align} \widehat{P(deny\vert P/I \ ratio}) = \Phi(-\underset{(0.19)}{2.19} + \underset{(0.54)}{2.97} P/I \ ratio). (\#eq:denyprobit) \end{align}
-B11.56	Introduction to Econometrics with R, Ch.11	e		E196		Just as in the linear probability model we find that the relation between the probability of denial and the payments-to-income ratio is positive and that the corresponding coefficient is highly significant.
+B11.56	Introduction to Econometrics with R, Ch.11	e		E295		Just as in the linear probability model we find that the relation between the probability of denial and the payments-to-income ratio is positive and that the corresponding coefficient is highly significant.
 B11.57	Introduction to Econometrics with R, Ch.11	g				The following code chunk reproduces Figure 11.2 of the book.
 B11.58	Introduction to Econometrics with R, Ch.11	c	E193			The estimated regression function has a stretched "S"-shape which is typical for the CDF of a continuous random variable with symmetric PDF like that of a normal random variable.
 B11.59	Introduction to Econometrics with R, Ch.11	e		E193 E194		The function is clearly nonlinear and flattens out for large and small values of $P/I \ ratio$.
@@ -806,8 +806,8 @@ B11.62	Introduction to Econometrics with R, Ch.11	e		E197		We find that an incre
 B11.63	Introduction to Econometrics with R, Ch.11	g				We continue by using an augmented Probit model to estimate the effect of race on the probability of a mortgage application denial.
 B11.64	Introduction to Econometrics with R, Ch.11	g				The estimated model equation is
 B11.65	Introduction to Econometrics with R, Ch.11	e		E194		\begin{align} \widehat{P(deny\vert P/I \ ratio, black)} = \Phi (-\underset{(0.18)}{2.26} + \underset{(0.50)}{2.74} P/I \ ratio + \underset{(0.08)}{0.71} black). (\#eq:denyprobit2) \end{align}
-B11.66	Introduction to Econometrics with R, Ch.11	e		E196		While all coefficients are highly significant, both the estimated coefficients on the payments-to-income ratio and the indicator for African American descent are positive.
-B11.67	Introduction to Econometrics with R, Ch.11	e		E196		Again, the coefficients are difficult to interpret but they indicate that, first, African Americans have a higher probability of denial than white applicants, holding the payments-to-income ratio constant and second, applicants with a high payments-to-income ratio face a higher risk of being rejected.
+B11.66	Introduction to Econometrics with R, Ch.11	e		E295		While all coefficients are highly significant, both the estimated coefficients on the payments-to-income ratio and the indicator for African American descent are positive.
+B11.67	Introduction to Econometrics with R, Ch.11	e		E295		Again, the coefficients are difficult to interpret but they indicate that, first, African Americans have a higher probability of denial than white applicants, holding the payments-to-income ratio constant and second, applicants with a high payments-to-income ratio face a higher risk of being rejected.
 B11.68	Introduction to Econometrics with R, Ch.11	e		E201		How big is the estimated difference in denial probabilities between two hypothetical applicants with the same payments-to-income ratio?
 B11.69	Introduction to Econometrics with R, Ch.11	e		E201 E274		As before, we may use `predict()` to compute this difference.
 B11.70	Introduction to Econometrics with R, Ch.11	e		E201 E195		In this case, the estimated difference in denial probabilities is about $15.8\%$.
@@ -820,7 +820,7 @@ B11.76	Introduction to Econometrics with R, Ch.11	e		E200		Both models produce v
 B11.77	Introduction to Econometrics with R, Ch.11	g				Following the book we extend the simple Logit model of mortgage denial with the additional regressor $black$.
 B11.78	Introduction to Econometrics with R, Ch.11	g				We obtain
 B11.79	Introduction to Econometrics with R, Ch.11	e		E199		\begin{align} \widehat{P(deny=1 \vert P/I ratio, black)} = F(-\underset{(0.35)}{4.13} + \underset{(0.96)}{5.37} P/I \ ratio + \underset{(0.15)}{1.27} black). (\#eq:denylogit2) \end{align}
-B11.80	Introduction to Econometrics with R, Ch.11	e		E196		As for the Probit model (eq:denyprobit2) all model coefficients are highly significant and we obtain positive estimates for the coefficients on $P/I \ ratio$ and $black$.
+B11.80	Introduction to Econometrics with R, Ch.11	e		E295		As for the Probit model (eq:denyprobit2) all model coefficients are highly significant and we obtain positive estimates for the coefficients on $P/I \ ratio$ and $black$.
 B11.81	Introduction to Econometrics with R, Ch.11	e		E201		For comparison we compute the predicted probability of denial for two hypothetical applicants that differ in race and have a $P/I \ ratio$ of $0.3$.
 B11.82	Introduction to Econometrics with R, Ch.11	e		E201 E199		We find that the white applicant faces a denial probability of only $7.5\%$, while the African American is rejected with a probability of $22.4\%$, a difference of $14.9\%$ points.
 B11.83	Introduction to Econometrics with R, Ch.11	g				The Probit model and the Logit model deliver only approximations to the unknown population regression function $E(Y\vert X)$.
@@ -837,7 +837,7 @@ B11.93	Introduction to Econometrics with R, Ch.11	c	E205			Instead one relies on
 B11.94	Introduction to Econometrics with R, Ch.11	c	E203			Another approach is estimation by nonlinear least squares (NLS).
 B11.95	Introduction to Econometrics with R, Ch.11	c	E203			Consider the multiple regression Probit model \begin{align} E(Y_i\vert X_{1i}, \dots, X_{ki}) = P(Y_i=1\vert X_{1i}, \dots, X_{ki}) = \Phi(\beta_0 + \beta_1 X_{1i} + \dots + \beta_k X_{ki}). (\#eq:multprobit) \end{align} Similarly to OLS, NLS estimates the parameters $\beta_0,\beta_1,\dots,\beta_k$ by minimizing the sum of squared mistakes $$\sum_{i=1}^n\left[ Y_i - \Phi(b_0 + b_1 X_{1i} + \dots + b_k X_{ki}) \right]^2.$$ NLS estimation is a consistent approach that produces estimates which are normally distributed in large samples.
 B11.96	Introduction to Econometrics with R, Ch.11	g				In `R` there are functions like `nls()` from package `stats` which provide algorithms for solving nonlinear least squares problems.
-B11.97	Introduction to Econometrics with R, Ch.11	c	E203			However, NLS is inefficient, meaning that there are estimation techniques that have a smaller variance which is why we will not dwell any further on this topic.
+B11.97	Introduction to Econometrics with R, Ch.11	c	E296			However, NLS is inefficient, meaning that there are estimation techniques that have a smaller variance which is why we will not dwell any further on this topic.
 B11.98	Introduction to Econometrics with R, Ch.11	c	E205			In MLE we seek to estimate the unknown parameters choosing them such that the likelihood of drawing the sample observed is maximized.
 B11.99	Introduction to Econometrics with R, Ch.11	c	E204			This probability is measured by means of the likelihood function, the joint probability distribution of the data treated as a function of the unknown parameters.
 B11.100	Introduction to Econometrics with R, Ch.11	c	E205			Put differently, the maximum likelihood estimates of the unknown parameters are the values that result in a model which is most likely to produce the observed data.
@@ -862,7 +862,7 @@ B11.118	Introduction to Econometrics with R, Ch.11	g				For example, consider a 
 B11.119	Introduction to Econometrics with R, Ch.11	c	E213			The $\text{pseudo-}R^2$ is given by $$\text{pseudo-}R^2 = 1 - \frac{\ln(f^{max}_{full})}{\ln(f^{max}_{null})}$$ where $f^{max}_j \in [0,1]$ denotes the maximized likelihood for model $j$.
 B11.120	Introduction to Econometrics with R, Ch.11	c	E213	E211		The reasoning behind this is that the maximized likelihood increases as additional regressors are added to the model, similarly to the decrease in $SSR$ when regressors are added in a linear regression model.
 B11.121	Introduction to Econometrics with R, Ch.11	c	E214			If the full model has a similar maximized likelihood as the null model, the full model does not really improve upon a model that uses only the information in the dependent variable, so $\text{pseudo-}R^2 \approx 0$.
-B11.122	Introduction to Econometrics with R, Ch.11	c	E214			If the full model fits the data very well, the maximized likelihood should be close to $1$ such that $\ln(f^{max}_{full}) \approx 0$ and $\text{pseudo-}R^2 \approx 1$.
+B11.122	Introduction to Econometrics with R, Ch.11	c	E214	E297		If the full model fits the data very well, the maximized likelihood should be close to $1$ such that $\ln(f^{max}_{full}) \approx 0$ and $\text{pseudo-}R^2 \approx 1$.
 B11.123	Introduction to Econometrics with R, Ch.11	g				See Appendix 11.2 of the book for more on MLE and pseudo- $R^2$ measures.
 B11.124	Introduction to Econometrics with R, Ch.11	c	E217			`summary()` does not report $\text{pseudo-}R^2$ for models estimated by `glm()` but we can use the entries residual deviance (`deviance`) and null deviance (`null.deviance`) instead.
 B11.125	Introduction to Econometrics with R, Ch.11	c	E216			These are computed as $$\text{deviance} = -2 \times \left[\ln(f^{max}_{saturated}) - \ln(f^{max}_{full}) \right]$$ and
@@ -870,7 +870,7 @@ B11.126	Introduction to Econometrics with R, Ch.11	c	E216 E215		A saturated mode
 B11.127	Introduction to Econometrics with R, Ch.11	c	E217			For models with a binary dependent variable, it holds that $$\text{pseudo-}R^2 = 1 - \frac{\text{deviance}}{\text{null deviance}} = 1- \frac{\ln(f^{max}_{full})}{\ln(f^{max}_{null})}.$$
 B11.128	Introduction to Econometrics with R, Ch.11	e		E217		We now compute the $\text{pseudo-}R^2$ for the augmented Probit model of mortgage denial.
 B11.129	Introduction to Econometrics with R, Ch.11	e		E213 E212		Another way to obtain the $\text{pseudo-}R^2$ is to estimate the null model using `glm()` and extract the maximized log-likelihoods for both the null and the full model using the function `logLik()`.
-B11.130	Introduction to Econometrics with R, Ch.11	e		E196		Models (eq:denyprobit2) and (eq:denylogit2) indicate that denial rates are higher for African American applicants holding constant the payment-to-income ratio.
+B11.130	Introduction to Econometrics with R, Ch.11	e		E295		Models (eq:denyprobit2) and (eq:denylogit2) indicate that denial rates are higher for African American applicants holding constant the payment-to-income ratio.
 B11.131	Introduction to Econometrics with R, Ch.11	e		E058		Both results could be subject to omitted variable bias.
 B11.132	Introduction to Econometrics with R, Ch.11	g				In order to obtain a more trustworthy estimate of the effect of being black on the probability of a mortgage application denial we estimate a linear probability model as well as several Logit and Probit models.
 B11.133	Introduction to Econometrics with R, Ch.11	e		E058		We thereby control for financial variables and additional applicant characteristics which are likely to influence the probability of denial and differ between black and white applicants.
@@ -907,8 +907,8 @@ B11.163	Introduction to Econometrics with R, Ch.11	e		E144		An interesting quest
 B11.164	Introduction to Econometrics with R, Ch.11	e		E144 E149		If the coefficient on `blackyes:pirat` was different from zero, the effect of the payment-to-income ratio on the denial probability would be different for black and white applicants.
 B11.165	Introduction to Econometrics with R, Ch.11	e		E144	`hirat` is housing expense relative to income, not the loan-to-value ratio.	Similarly, a non-zero coefficient on `blackyes:hirat` would indicate that loan officers weight the risk of bankruptcy associated with a high loan-to-value ratio differently for black and white mortgage applicants.
 B11.166	Introduction to Econometrics with R, Ch.11	e		E054 E153		We can test whether these coefficients are jointly significant at the $5\%$ level using an $F$ -Test.
-B11.167	Introduction to Econometrics with R, Ch.11	e		E024 E153		Since $p\text{-value} \approx 0.77$ for this test, the null cannot be rejected.
-B11.168	Introduction to Econometrics with R, Ch.11	e		E054 E024		Nonetheless, we can reject the hypothesis that there is no racial discrimination at all since the corresponding $F$ -test has a $p\text{-value}$ of about $0.002$.
+B11.167	Introduction to Econometrics with R, Ch.11	e		E024 E289 E153		Since $p\text{-value} \approx 0.77$ for this test, the null cannot be rejected.
+B11.168	Introduction to Econometrics with R, Ch.11	e		E054 E024 E289		Nonetheless, we can reject the hypothesis that there is no racial discrimination at all since the corresponding $F$ -test has a $p\text{-value}$ of about $0.002$.
 B11.169	Introduction to Econometrics with R, Ch.11	e		E022 E201		Models (1) to (6) provide evidence that there is an effect of being African American on the probability of a mortgage application denial: in all specifications, the effect is estimated to be positive (ranging from $4\%$ to $5\%$) and is significantly different from zero at the $1\%$ level.
 B11.170	Introduction to Econometrics with R, Ch.11	e		E200		While the linear probability model seems to slightly overestimate this effect, it still can be used as an approximation to an intrinsically nonlinear relationship.
 B11.171	Introduction to Econometrics with R, Ch.11	g				See Chapters 11.4 and 11.5 of the book for a discussion of external and internal validity of this study and some concluding remarks on regression models where the dependent variable is binary.
@@ -943,7 +943,7 @@ B12.28	Introduction to Econometrics with R, Ch.12	c	E228			The second stage prod
 B12.29	Introduction to Econometrics with R, Ch.12	c	E225			For the case of a single instrument one can show that the TSLS estimator of $\beta_1$ is
 B12.30	Introduction to Econometrics with R, Ch.12	c	E225			\begin{align} \widehat{\beta}_1^{TSLS} = \frac{s_{ZY}}{s_{ZX}} = \frac{\frac{1}{n-1}\sum_{i=1}^n(Y_i - \overline{Y})(Z_i - \overline{Z})}{\frac{1}{n-1}\sum_{i=1}^n(X_i - \overline{X})(Z_i - \overline{Z})}, (\#eq:simpletsls) \end{align}
 B12.31	Introduction to Econometrics with R, Ch.12	c	E225			which is nothing but the ratio of the sample covariance between $Z$ and $Y$ to the sample covariance between $Z$ and $X$.
-B12.32	Introduction to Econometrics with R, Ch.12	c	E225			As shown in Appendix 12.3 of the book, (eq:simpletsls) is a consistent estimator for $\beta_1$ in (eq:srm12) under the assumption that $Z$ is a valid instrument.
+B12.32	Introduction to Econometrics with R, Ch.12	c	E298			As shown in Appendix 12.3 of the book, (eq:simpletsls) is a consistent estimator for $\beta_1$ in (eq:srm12) under the assumption that $Z$ is a valid instrument.
 B12.33	Introduction to Econometrics with R, Ch.12	c	E232			Just as for every other OLS estimator we have considered so far, the CLT implies that the distribution of $\widehat{\beta}_1^{TSLS}$ can be approximated by a normal distribution if the sample size is large.
 B12.34	Introduction to Econometrics with R, Ch.12	c	E232			This allows us to use $t$ -statistics and confidence intervals which are also computed by certain `R` functions.
 B12.35	Introduction to Econometrics with R, Ch.12	g				A more detailed argument on the large-sample distribution of the TSLS estimator is sketched in Appendix 12.3 of the book.
@@ -969,7 +969,7 @@ B12.54	Introduction to Econometrics with R, Ch.12	g				$SalesTax$ is measured in
 B12.55	Introduction to Econometrics with R, Ch.12	e		E252 E221		The idea is that $SalesTax$ is a relevant instrument as it is included in the after-tax average price per pack.
 B12.56	Introduction to Econometrics with R, Ch.12	e		E252 E223		Also, it is plausible that $SalesTax$ is exogenous since the sales tax does not influence quantity sold directly but indirectly through the price.
 B12.57	Introduction to Econometrics with R, Ch.12	g				We perform some transformations in order to obtain deflated cross section data for the year 1995.
-B12.58	Introduction to Econometrics with R, Ch.12	e		E012 E017		We also compute the sample correlation between the sales tax and price per pack.
+B12.58	Introduction to Econometrics with R, Ch.12	e		E012 E288 E017		We also compute the sample correlation between the sales tax and price per pack.
 B12.59	Introduction to Econometrics with R, Ch.12	e		E012 E017		The sample correlation is a consistent estimator of the population correlation.
 B12.60	Introduction to Econometrics with R, Ch.12	e		E221		The estimate of approximately $0.614$ indicates that $SalesTax$ and $P_i^{cigarettes}$ exhibit positive correlation which meets our expectations: higher sales taxes lead to higher prices.
 B12.61	Introduction to Econometrics with R, Ch.12	c	E244		Even a clear correlation can be too weak. Test it in the first stage.	However, a correlation analysis like this is not sufficient for checking whether the instrument is relevant.
@@ -1045,7 +1045,7 @@ B12.130	Introduction to Econometrics with R, Ch.12	c	E243			Weak instruments pro
 B12.131	Introduction to Econometrics with R, Ch.12	c	E243			Moreover, weak instruments cause the distribution of the estimator to deviate considerably from a normal distribution even in large samples such that the usual methods for obtaining inference about the true coefficient on $X$ may produce wrong results.
 B12.132	Introduction to Econometrics with R, Ch.12	g				See Chapter 12.3 and Appendix 12.4 of the book for a more detailed argument on the undesirable consequences of using weak instruments in IV regression.
 B12.133	Introduction to Econometrics with R, Ch.12	g				The thumb rule of Key Concept 12.5 is easily implemented in `R`.
-B12.134	Introduction to Econometrics with R, Ch.12	c	E244	E273		Run the first-stage regression using `lm()` and subsequently compute the heteroskedasticity-robust $F$ -statistic by means of `linearHypothesis()`.
+B12.134	Introduction to Econometrics with R, Ch.12	c	E244	E273 E302		Run the first-stage regression using `lm()` and subsequently compute the heteroskedasticity-robust $F$ -statistic by means of `linearHypothesis()`.
 B12.135	Introduction to Econometrics with R, Ch.12	g				This is part of the application to the demand for cigarettes discussed in Chapter (attdfc).
 B12.136	Introduction to Econometrics with R, Ch.12	g				There are two ways to proceed if instruments are weak:
 B12.137	Introduction to Econometrics with R, Ch.12	c	E245			Discard the weak instruments and/or find stronger instruments.
@@ -1055,7 +1055,7 @@ B12.140	Introduction to Econometrics with R, Ch.12	c	E246			If there is correlat
 B12.141	Introduction to Econometrics with R, Ch.12	c	E247			The overidentifying restrictions test (also called the $J$ -test) is an approach to test the hypothesis that additional instruments are exogenous.
 B12.142	Introduction to Econometrics with R, Ch.12	c	E247	E238		For the $J$ -test to be applicable there need to be more instruments than endogenous regressors.
 B12.143	Introduction to Econometrics with R, Ch.12	g			The box is number 12.6.	The $J$ -test is summarized in Key Concept 12.5.
-B12.144	Introduction to Econometrics with R, Ch.12	c	E248			It is important to note that the $J$ -statistic discussed in Key Concept 12.6 is only $\chi^2_{m-k}$ distributed when the error term $e_i$ in the regression (eq:jstatreg) is homoskedastic.
+B12.144	Introduction to Econometrics with R, Ch.12	c	E299			It is important to note that the $J$ -statistic discussed in Key Concept 12.6 is only $\chi^2_{m-k}$ distributed when the error term $e_i$ in the regression (eq:jstatreg) is homoskedastic.
 B12.145	Introduction to Econometrics with R, Ch.12	g				A discussion of the heteroskedasticity-robust $J$ -statistic is beyond the scope of this chapter.
 B12.146	Introduction to Econometrics with R, Ch.12	g				We refer to Section 18.7 of the book for a theoretical argument.
 B12.147	Introduction to Econometrics with R, Ch.12	g				As for the procedure shown in Key Concept 12.6, the application in the next section shows how to apply the $J$ -test using `linearHypothesis()`.
@@ -1086,8 +1086,8 @@ B12.171	Introduction to Econometrics with R, Ch.12	e		E247 E238		We also conduct
 B12.172	Introduction to Econometrics with R, Ch.12	e		E247		To do this we take the residuals stored in `cig_ivreg_diff3` and regress them on both instruments and the presumably exogenous regressor `incomediff`.
 B12.173	Introduction to Econometrics with R, Ch.12	e		E247 E273		We again use `linearHypothesis()` to test whether the coefficients on both instruments are zero which is necessary for the exogeneity assumption to be fulfilled.
 B12.174	Introduction to Econometrics with R, Ch.12	c	E273			Note that with `test = "Chisq"` we obtain a chi-squared distributed test statistic instead of an $F$ -statistic.
-B12.175	Introduction to Econometrics with R, Ch.12	e		E248		Caution: In this case the $p$ -Value reported by `linearHypothesis()` is wrong because the degrees of freedom are set to $2$.
-B12.176	Introduction to Econometrics with R, Ch.12	e		E248		This differs from the degree of overidentification ( $m-k=2-1=1$) so the $J$ -statistic is $\chi^2_1$ distributed instead of following a $\chi^2_2$ distribution as assumed by default in `linearHypothesis()`.
+B12.175	Introduction to Econometrics with R, Ch.12	e		E299		Caution: In this case the $p$ -Value reported by `linearHypothesis()` is wrong because the degrees of freedom are set to $2$.
+B12.176	Introduction to Econometrics with R, Ch.12	e		E299		This differs from the degree of overidentification ( $m-k=2-1=1$) so the $J$ -statistic is $\chi^2_1$ distributed instead of following a $\chi^2_2$ distribution as assumed by default in `linearHypothesis()`.
 B12.177	Introduction to Econometrics with R, Ch.12	g				We may compute the correct $p$ -Value using `pchisq()`.
 B12.178	Introduction to Econometrics with R, Ch.12	e		E249		Since this value is smaller than $0.05$ we reject the hypothesis that both instruments are exogenous at the level of $5\%$.
 B12.179	Introduction to Econometrics with R, Ch.12	c	E249			This means one of the following:
@@ -1121,7 +1121,7 @@ B15.8	Introduction to Econometrics with R, Ch.15	c	E116			As it turns out, using
 B15.9	Introduction to Econometrics with R, Ch.15	g				Therefore, we use a somewhat different estimator.
 B15.10	Introduction to Econometrics with R, Ch.15	c	E116			For a time series $X$ we have $$ \ \overset{\sim}{\rho}_j = \frac{\sum_{t=j+1}^T \hat v_t \hat v_{t-j}}{\sum_{t=1}^T \hat v_t^2}, \ \text{with} \ \hat v= (X_t-\overline{X}) \hat u_t. $$ We implement this estimator in the function `acf_c()` below.
 B15.11	Introduction to Econometrics with R, Ch.15	c	E117			$m$ in (eq:nwhacf) is a truncation parameter to be chosen.
-B15.12	Introduction to Econometrics with R, Ch.15	c	E117			A rule of thumb for choosing $m$ is \begin{align} m = \left \lceil{0.75 \cdot T^{1/3}}\right\rceil. (\#eq:hactruncrot) \end{align}
+B15.12	Introduction to Econometrics with R, Ch.15	c	E292			A rule of thumb for choosing $m$ is \begin{align} m = \left \lceil{0.75 \cdot T^{1/3}}\right\rceil. (\#eq:hactruncrot) \end{align}
 B15.13	Introduction to Econometrics with R, Ch.15	g				We simulate a time series that, as stated above, follows a distributed lag model with autocorrelated errors and then show how to compute the Newey-West HAC estimate of $SE(\widehat{\beta}_1)$ using `R`.
 B15.14	Introduction to Econometrics with R, Ch.15	g				This is done via two separate but, as we will see, identical approaches: at first we follow the derivation presented in the book step-by-step and compute the estimate "manually".
 B15.15	Introduction to Econometrics with R, Ch.15	e		E115 E277		We then show that the result is exactly the estimate obtained when using the function `NeweyWest()`.
@@ -1134,7 +1134,7 @@ N1.1	MIT 14.32 recitation 4/13	g				More on Differences-in-Differences 14.32 Rec
 N1.2	MIT 14.32 recitation 4/13	c	E263		Card and Krueger compare jobs in New Jersey and Pennsylvania before and after New Jersey raised its minimum wage. The equation did not survive the PDF's text layer: job level on state, time and state × time.	In lecture, we went over Card and Kreuger’s estimating equation:
 N1.3	MIT 14.32 recitation 4/13	c	E262 E261			Sometimes it’s useful to use a 2x2 matrix for thinking about DD.
 N1.4	MIT 14.32 recitation 4/13	e		E262		For each of Card and Kreuger’s four state-time categories, the conditional mean of y it is:
-N1.5	MIT 14.32 recitation 4/13	e		E262 E263	The last cell is the difference of the differences, the coefficient on state × time.	T1 T2 Diff across time NJ  0    NJ  1    Diff. across states   
+N1.5	MIT 14.32 recitation 4/13	e		E262 E263	The last cell is the difference of the differences, the coefficient on state × time.	T=1 T=2 Diff across time NJ = 0 α α+δ δ NJ = 1 α+γ α+γ+δ+β δ+β Diff. across states γ γ+β β
 N1.6	MIT 14.32 recitation 4/13	c	E265			Causality The critical assumption in CK is that in the absence of the intervention, both states would have the same time trend.
 N1.7	MIT 14.32 recitation 4/13	c	E266			When using time series such as these, we can test the assumption using pre-trends.
 N1.8	MIT 14.32 recitation 4/13	e		E266		That is, check whether NJ and PA had the same time trend before the minimum wage was raised in NJ.
@@ -1142,67 +1142,67 @@ N1.9	MIT 14.32 recitation 4/13	g				Card and Kreuger don’bt report this in the
 N1.10	MIT 14.32 recitation 4/13	e		E264		Another DD application: Children’s Test Scores: Banerjee, Cole, Duflo and Linden (Forthcoming, Quarterly Journal of Economics) report the results of several randomized experiments in India.
 N1.11	MIT 14.32 recitation 4/13	c	E264			Randomization is considerably more "bulletproof" than cross-state comparisons.
 N1.12	MIT 14.32 recitation 4/13	g				However, it’s expensive collecting your own data and providing your own interventions.
-N1.13	MIT 14.32 recitation 4/13	g				Development economists perform randomized trials a lot because  Experiments are generally cheaper in developing countries  It’s harder to get good data prepackaged from developing countries
+N1.13	MIT 14.32 recitation 4/13	g				Development economists perform randomized trials a lot because • Experiments are generally cheaper in developing countries • It’s harder to get good data prepackaged from developing countries
 N1.14	MIT 14.32 recitation 4/13	e		E264		Computer-assisted learning/balsakhi experiment: schools were randomly assigned an extra teacher ("balsakhi") or were taught using computers (computer-assisted learning, or CAL), both, or nothing.
 N1.15	MIT 14.32 recitation 4/13	e		E264		For the CAL experiment, schools were randomly assigned to either "treatment" (computer) or "control" (no computer) group.
 N1.16	MIT 14.32 recitation 4/13	g				Computer classes were taught two hours a week to fourth graders and focused on math skills.
 N1.17	MIT 14.32 recitation 4/13	e		E267		Students were tested before the program began ("pretest") and after ("posttest").
 N1.18	MIT 14.32 recitation 4/13	e		E064		Data were stacked for the analysis.
 N1.19	MIT 14.32 recitation 4/13	e		E064		That is, each child had two observations, one for the pretest and one for the posttest.
-N1.20	MIT 14.32 recitation 4/13	c	E263			The estimating equation for the effect of the program is test it    treat it  post it  treat it ∗ post it where i, t represent child i, test t, treat  1 if the child was in the treatment group, 0 otherwise post  1 if the test was a posttest, 0 otherwise treat it ∗ post it is the interaction of the two
+N1.20	MIT 14.32 recitation 4/13	c	E263			The estimating equation for the effect of the program is test it = α + γtreat it + δpost it + βtreat it ∗ post it where i, t represent child i, test t, treat = 1 if the child was in the treatment group, 0 otherwise post = 1 if the test was a posttest, 0 otherwise treat it ∗ post it is the interaction of the two
 N1.21	MIT 14.32 recitation 4/13	e		E262		We can create a similar 2x2 matrix as before:
-N1.22	MIT 14.32 recitation 4/13	e		E262 E263		post  0 post  1 Diff across tests treat  0    treat  1    Diff. across treatments   
-N1.23	MIT 14.32 recitation 4/13	x		E265 E264 E267	Random assignment makes equal trends believable. The pretest removes a gap that chance left and adds precision.	Questions:  What is the critical assumption?  How confident are we that the assumption holds?  Was it important to have a pretest?
+N1.22	MIT 14.32 recitation 4/13	e		E262 E263		post = 0 post = 1 Diff across tests treat = 0 α α+δ δ treat = 1 α+γ α+γ+δ+β δ+β Diff. across treatments γ γ+β β
+N1.23	MIT 14.32 recitation 4/13	x		E265 E264 E267	Random assignment makes equal trends believable. The pretest removes a gap that chance left and adds precision.	Questions: • What is the critical assumption? • How confident are we that the assumption holds? • Was it important to have a pretest?
 N2.1	MIT 14.32 recitation 4/20	g				More on FGLS and How to Test for Heteroskedasticity
 N2.2	MIT 14.32 recitation 4/20	g				Generalized Least Squares and Feasible GLS
-N2.3	MIT 14.32 recitation 4/20	e		E068		Here’s a little more detail on how to perform GLS/FGLS: Suppose you have a standard multivariate model such as y i   0   1 x 1i   2 x 2i   i which satisfies all of the standard assumptions except Var i |x 1i, x 2i  ≠  2.
-N2.4	MIT 14.32 recitation 4/20	c	E078			Instead, you are told (or you guess) that Var i |x 1i, x 2i    2 gx 1i, x 2i    2  0   1 |x 1i |   2 |x 2i | This is definitely not the only way to model the standard errors.
+N2.3	MIT 14.32 recitation 4/20	e		E068		Here’s a little more detail on how to perform GLS/FGLS: Suppose you have a standard multivariate model such as y i = β 0 + β 1 x 1i + β 2 x 2i + ε i which satisfies all of the standard assumptions except Var(ε i |x 1i, x 2i) ≠ σ 2ε.
+N2.4	MIT 14.32 recitation 4/20	c	E078			Instead, you are told (or you guess) that Var(ε i |x 1i, x 2i) = σ 2ε g(x 1i, x 2i) = σ 2ε (α 0 + α 1 |x 1i | + α 2 |x 2i |) This is definitely not the only way to model the standard errors.
 N2.5	MIT 14.32 recitation 4/20	g				For example, you can use interactions, higher powers of the x’s, etc. There are two issues to watch out for:
 N2.6	MIT 14.32 recitation 4/20	c	E079			All Variances must be positive (the reason for using the exponential function above)
 N2.7	MIT 14.32 recitation 4/20	c	E078			You need to believe in your model!
 N2.8	MIT 14.32 recitation 4/20	c	E077			In most cases, there is no strong theory as to what the heteroskedasticity should look like.
 N2.9	MIT 14.32 recitation 4/20	c	E077			This is why many empirical economists just "punt" and just use robust standard errors.
-N2.10	MIT 14.32 recitation 4/20	c	E080			If you are confident in your model and you know  0,  1, and  2, then you can just use generalized least squares.
-N2.11	MIT 14.32 recitation 4/20	g				Instead of running the model y i   0   1 x 1i   2 x 2i   i
-N2.12	MIT 14.32 recitation 4/20	c	E080			you need to divide all of the variables by gx 1i, x 2i  and regress yi 0  1 x 1i  2 x 2i i     gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i 
+N2.10	MIT 14.32 recitation 4/20	c	E080			If you are confident in your model and you know α 0, α 1, and α 2, then you can just use generalized least squares.
+N2.11	MIT 14.32 recitation 4/20	g				Instead of running the model y i = β 0 + β 1 x 1i + β 2 x 2i + ε i
+N2.12	MIT 14.32 recitation 4/20	c	E080			you need to divide all of the variables by g(x 1i, x 2i) and regress yi β0 β 1 x 1i β 2 x 2i εi = + + + g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i)
 N2.13	MIT 14.32 recitation 4/20	c	E081			Now, we have eliminated the heteroskedasticity, since
-N2.14	MIT 14.32 recitation 4/20	c	E081			Var i  1 Var i    2 gx 1i, x 2i  gx 1i, x 2i 
-N2.15	MIT 14.32 recitation 4/20	c	E082			This procedure is relatively easy, but not feasible since we almost never know the parameters of the variance equation,  0,  1, and  2.
+N2.14	MIT 14.32 recitation 4/20	c	E081			Var εi = 1 Var(ε i) = σ 2ε g(x 1i, x 2i) g(x 1i, x 2i)
+N2.15	MIT 14.32 recitation 4/20	c	E082			This procedure is relatively easy, but not feasible since we almost never know the parameters of the variance equation, α 0, α 1, and α 2.
 N2.16	MIT 14.32 recitation 4/20	c	E085			Hence the need for Feasible Generalized Least Squares.
-N2.17	MIT 14.32 recitation 4/20	c	E085 E084			The general idea of FGLS is to use the estimated ̂ i from the standard OLS equation, then estimate ̂ 0, ̂ 1, and ̂ 2 using another OLS regression.
+N2.17	MIT 14.32 recitation 4/20	c	E085 E084			The general idea of FGLS is to use the estimated ̂ε i from the standard OLS equation, then estimate α̂ 0, α̂ 1, and α̂ 2 using another OLS regression.
 N2.18	MIT 14.32 recitation 4/20	c	E083	E071		The key here is that even though OLS standard errors are wrong, the estimates are still consistent.
 N2.19	MIT 14.32 recitation 4/20	c	E083		The residuals stand in for the errors themselves, not for standard errors.	This means that we can use the estimated errors as consistent estimators of the actual standard errors.
 N2.20	MIT 14.32 recitation 4/20	g				FGLS is a straightforward process, but there are more steps:
-N2.21	MIT 14.32 recitation 4/20	c	E085			Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals ̂ i.
-N2.22	MIT 14.32 recitation 4/20	c	E084			Run the regression ̂ 2i  gx 1i, x 2i , in our case we have ̂ 2i   0   1 |x 1i |   2 |x 2i |    The fitted values from this regression, call them ̂ are our estimated gx 1i, x 2i  (up to a multiplicative constant, which doesn’t matter).
-N2.23	MIT 14.32 recitation 4/20	c	E085			We can now use a similar formula as before yi 0  1 x 1i  2 x 2i i     gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  i Computing the actual variance of the new residual is tricky, but suffice to gx 1i,x 2i 
+N2.21	MIT 14.32 recitation 4/20	c	E085			Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals ̂ε i.
+N2.22	MIT 14.32 recitation 4/20	c	E084			Run the regression ̂ε 2i = g(x 1i, x 2i), in our case we have ̂ε 2i = α 0 + α 1 |x 1i | + α 2 |x 2i | + ν The fitted values from this regression, call them ̂ε are our estimated g(x 1i, x 2i) (up to a multiplicative constant, which doesn’t matter).
+N2.23	MIT 14.32 recitation 4/20	c	E085			We can now use a similar formula as before yi β0 β 1 x 1i β 2 x 2i εi = + + + g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) εi Computing the actual variance of the new residual is tricky, but suffice to g(x 1i,x 2i)
 N2.24	MIT 14.32 recitation 4/20	c	E086			say that in large samples
-N2.25	MIT 14.32 recitation 4/20	c	E086			Var i  Var i  1 Var i    2 gx 1i, x 2i  gx 1i, x 2i  gx 1i, x 2i  which is exactly the same as in GLS, as if we really knew the parameters of gx 1i, x 2i !
+N2.25	MIT 14.32 recitation 4/20	c	E086			Var εi = Var εi = 1 Var(ε i) = σ 2ε g(x 1i, x 2i) g(x 1i, x 2i) g(x 1i, x 2i) which is exactly the same as in GLS, as if we really knew the parameters of g(x 1i, x 2i)!
 N2.26	MIT 14.32 recitation 4/20	g				How to check for Heteroskedasticity
 N2.27	MIT 14.32 recitation 4/20	c	E087			Here are two ways to test for heteroskedasticity, and they use the same concepts as we use above: they test whether the squared estimated residuals are related to the x’s.
 N2.28	MIT 14.32 recitation 4/20	g				The Breusch-Pagan Test
-N2.29	MIT 14.32 recitation 4/20	c	E088			Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals.
+N2.29	MIT 14.32 recitation 4/20	c	E088			Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals.
 N2.30	MIT 14.32 recitation 4/20	c	E088		Regress the squared residuals, not the residuals: OLS residuals are never related to the regressors.	Run the OLS regression of the estimated residuals on the independent variables, that is,
-N2.31	MIT 14.32 recitation 4/20	c	E088	E054		Construct and F-test of the joint hypothesis that  1  0 and  2  0, as you would in any other OLS situation.
+N2.31	MIT 14.32 recitation 4/20	c	E088	E054		Construct and F-test of the joint hypothesis that α 1 = 0 and α 2 = 0, as you would in any other OLS situation.
 N2.32	MIT 14.32 recitation 4/20	g				The White Test
-N2.33	MIT 14.32 recitation 4/20	c	E089			Run the OLS Regression y i   0   1 x 1i   2 x 2i   i to get the estimated residuals
-N2.34	MIT 14.32 recitation 4/20	c	E089		The full White test also has the squares of the regressors, and the squared residual is on the left.	Run the OLS regression of the estimated residuals on the independent variables and interactions of the independent variables, that is, ̂ 2i   0   1 x 1i   2 x 2i   3 x 1i x 2i  
-N2.35	MIT 14.32 recitation 4/20	c	E089	E054		Construct and F-test of the joint hypothesis that  1  0,  2  0 and  3  0, as you would in any other OLS situation.
+N2.33	MIT 14.32 recitation 4/20	c	E089			Run the OLS Regression y i = β 0 + β 1 x 1i + β 2 x 2i + ε i to get the estimated residuals
+N2.34	MIT 14.32 recitation 4/20	c	E089		The full White test also has the squares of the regressors, and the squared residual is on the left.	Run the OLS regression of the estimated residuals on the independent variables and interactions of the independent variables, that is, ̂ε 2i = α 0 + α 1 x 1i + α 2 x 2i + α 3 x 1i x 2i + ν
+N2.35	MIT 14.32 recitation 4/20	c	E089	E054		Construct and F-test of the joint hypothesis that α 1 = 0, α 2 = 0 and α 3 = 0, as you would in any other OLS situation.
 N2.36	MIT 14.32 recitation 4/20	x		E088 E089	White's catches more patterns. Breusch-Pagan uses fewer terms, so it is sharper when the simple pattern is right.	Q: Which of these two tests is better?
 N2.37	MIT 14.32 recitation 4/20	c	E282			SAS can automatically compute a variant of the White test using the SPEC option in the model statement.
 N2.38	MIT 14.32 recitation 4/20	c	E090			(It uses a Chi-squared LM-type test instead of an F-test to check for joint significance, but it doesn’t really matter which one you use.)
 N2.39	MIT 14.32 recitation 4/20	g				Punting with White Standard Errors
-N2.40	MIT 14.32 recitation 4/20	c	E076 E074			Finally, recall that if we decide to "punt" and assume general heteroskedasticity just in case it’s there, we simply use the formula ∑ ̃x 1i û i 2 Var̂   s 2̃x 1  2
+N2.40	MIT 14.32 recitation 4/20	c	E076 E074			Finally, recall that if we decide to "punt" and assume general heteroskedasticity just in case it’s there, we simply use the formula ∑ ̃x 1i û i 2 Var(β̂) = (s 2̃x 1) 2
 N2.41	MIT 14.32 recitation 4/20	c	E076			I put ̃x in there because you need to partial out other variables when doing a multivariate regression.
 N2.42	MIT 14.32 recitation 4/20	c	E287			To do this numerically in SAS, you need to use the option ACOV in the MODEL
 N2.43	MIT 14.32 recitation 4/20	g				statement.
 N2.44	MIT 14.32 recitation 4/20	c	E287	E010		To get the standard errors of each variable, take the square root of each diagonal element of the matrix that turns up in the output.
 N2.45	MIT 14.32 recitation 4/20	e		E282 E287		Check out the output on the next page using a standard earnings-schooling regression with both the ACOV and SPEC options:
-N2.46	MIT 14.32 recitation 4/20	e		E287 E282		proc reg dataone; model rearningsed_comp exp / acov spec;
+N2.46	MIT 14.32 recitation 4/20	e		E287 E282		proc reg data=one; model rearnings=ed_comp exp / acov spec;
 N2.47	MIT 14.32 recitation 4/20	g				This was done with Kreuger’s 1984 data from problem set 5.
 N3.1	MIT 14.32 recitation 4/27	g				Serial Correlation 14.32 Spring 2007
-N3.2	MIT 14.32 recitation 4/27	e		E040		Consider the generic model y t    x t   t
-N3.3	MIT 14.32 recitation 4/27	c	E092			where all of the normal assumptions hold EXCEPT for random sampling, i.e., E i  j  ≠ 0.
+N3.2	MIT 14.32 recitation 4/27	e		E040		Consider the generic model y t = α + βx t + ε t
+N3.3	MIT 14.32 recitation 4/27	c	E092			where all of the normal assumptions hold EXCEPT for random sampling, i.e., E(ε i ε j) ≠ 0.
 N3.4	MIT 14.32 recitation 4/27	c	E096	E053		This violates the Gauss-Markov assumptions, so OLS estimators will not be BLUE.
 N3.5	MIT 14.32 recitation 4/27	c	E094		Unbiased only if the regressors are exogenous in all periods. A lagged Y on the right breaks it.	BUT, they are still unbiased (or consistent in large samples), a feature we depend on for creating "good-guy" standard errors.
 N3.6	MIT 14.32 recitation 4/27	g				How to deal with standard errors under serial correlation?
@@ -1213,50 +1213,50 @@ N3.10	MIT 14.32 recitation 4/27	c	E101			Model the serial correlation (GLS or FG
 N3.11	MIT 14.32 recitation 4/27	c	E106			Just as with heteroskedasticity, the value of this procedure for correction will only be as good as the error model you use.
 N3.12	MIT 14.32 recitation 4/27	c	E097			Unlike heteroskedasticity, however, serial correlation usually involves some sort of autoregressive process, i.e.,
 N3.13	MIT 14.32 recitation 4/27	c	E097			A specific (and intuitive) case that we often deal with is first-order autoregression, AR(1)
-N3.14	MIT 14.32 recitation 4/27	c	E097			where we (conveniently) assume that  t has the properties we like, i.e., homoskedasticity and no serial correlation.
-N3.15	MIT 14.32 recitation 4/27	x		E098 E099 E100	The three signs lost in the text are ρ < 1, ρ = 1 and ρ > 1: shocks fade, stay, or grow.	Aside: Macro-economists often think of the  t as "shocks." What sort of processes are implied when   1,   1,   1 in an AR(1) model?
+N3.14	MIT 14.32 recitation 4/27	c	E097			where we (conveniently) assume that ξ t has the properties we like, i.e., homoskedasticity and no serial correlation.
+N3.15	MIT 14.32 recitation 4/27	x		E098 E099 E100	The three signs lost in the text are ρ < 1, ρ = 1 and ρ > 1: shocks fade, stay, or grow.	Aside: Macro-economists often think of the ε t as "shocks." What sort of processes are implied when ρ < 1, ρ = 1, ρ > 1 in an AR(1) model?
 N3.16	MIT 14.32 recitation 4/27	g				GLS (Quasi-Differencing)
 N3.17	MIT 14.32 recitation 4/27	g				GLS with serial correlation involves a very similar process to the one we used with heteroskedasticity.
 N3.18	MIT 14.32 recitation 4/27	c	E101			We use the form of the standard errors to convert the model to one with a well-behaved error term.
 N3.19	MIT 14.32 recitation 4/27	c	E101			In the case of AR(1), we can subtract a multiple of observation t − 1 from observation t:
 N3.20	MIT 14.32 recitation 4/27	c	E103			Aside: Prais-Winston and "getting back" the first observation.
-N3.21	MIT 14.32 recitation 4/27	c	E101			If we know , we can convert the variables using the process above, and estimate using OLS.
+N3.21	MIT 14.32 recitation 4/27	c	E101			If we know ρ, we can convert the variables using the process above, and estimate using OLS.
 N3.22	MIT 14.32 recitation 4/27	c	E102 E103			The transformed equation now satisfies all of the G-M assumptions and will be BLUE (technically, you have to use the first observation for it to be BLUE, but it doesn’t matter much).
 N3.23	MIT 14.32 recitation 4/27	g				It will also be asymptotically efficient in large samples.
-N3.24	MIT 14.32 recitation 4/27	c	E105		ρ is almost never known.	Without  (as is normally the case), we have to rely on FGLS.
+N3.24	MIT 14.32 recitation 4/27	c	E105		ρ is almost never known.	Without ρ (as is normally the case), we have to rely on FGLS.
 N3.25	MIT 14.32 recitation 4/27	g				FGLS
 N3.26	MIT 14.32 recitation 4/27	c	E083	E094		Just like with heteroskedasticity, FGLS relies on the fact that OLS estimators are consistent under serial correlation.
-N3.27	MIT 14.32 recitation 4/27	c	E104			We can therefore consistently estimate  using a the estimated OLS residuals.
+N3.27	MIT 14.32 recitation 4/27	c	E104			We can therefore consistently estimate ρ using a the estimated OLS residuals.
 N3.28	MIT 14.32 recitation 4/27	g				The full process is as follows:
-N3.29	MIT 14.32 recitation 4/27	c	E105			Run the normal OLS regression and collect the residuals ̂ t.
-N3.30	MIT 14.32 recitation 4/27	c	E104			Estimate the regression ̂ t  ̂ t−1   t
-N3.31	MIT 14.32 recitation 4/27	c	E104			using OLS and get the estimate ̂.
-N3.32	MIT 14.32 recitation 4/27	c	E105			Use the estimated ̂p to construct ̃y t  y t − ̂y t−1 and ̃x t  x t − ̂x t−1
+N3.29	MIT 14.32 recitation 4/27	c	E105			Run the normal OLS regression and collect the residuals ̂ε t.
+N3.30	MIT 14.32 recitation 4/27	c	E104			Estimate the regression ̂ε t = ρε̂ t−1 + ξ t
+N3.31	MIT 14.32 recitation 4/27	c	E104			using OLS and get the estimate ̂ρ.
+N3.32	MIT 14.32 recitation 4/27	c	E105			Use the estimated ̂p to construct ̃y t = y t − ̂ρy t−1 and ̃x t = x t − ̂ρx t−1
 N3.33	MIT 14.32 recitation 4/27	c	E105			Run the OLS regression
 N3.34	MIT 14.32 recitation 4/27	g				...and you’re done!
 N3.35	MIT 14.32 recitation 4/27	c	E106			FGLS will be asymptotically efficient, and the standard errors you get will be valid.
 N3.36	MIT 14.32 recitation 4/27	g				Iterating
-N3.37	MIT 14.32 recitation 4/27	c	E107			If you are just thinking about asymptotics, the process above will be just fine.
-N3.38	MIT 14.32 recitation 4/27	c	E107			In small samples, however, you could end up with very inefficient estimates of .
-N3.39	MIT 14.32 recitation 4/27	c	E107			Iterating helps to produce more efficient estimates.
+N3.37	MIT 14.32 recitation 4/27	c	E291			If you are just thinking about asymptotics, the process above will be just fine.
+N3.38	MIT 14.32 recitation 4/27	c	E291			In small samples, however, you could end up with very inefficient estimates of β.
+N3.39	MIT 14.32 recitation 4/27	c	E291			Iterating helps to produce more efficient estimates.
 N3.40	MIT 14.32 recitation 4/27	g				A.
-N3.41	MIT 14.32 recitation 4/27	c	E107			Run steps 1-4 above and collect the estimated ̂.
+N3.41	MIT 14.32 recitation 4/27	c	E107			Run steps 1-4 above and collect the estimated β̂.
 N3.42	MIT 14.32 recitation 4/27	g				B.
-N3.43	MIT 14.32 recitation 4/27	c	E108			Use that ̂ to get the estimated residuals ̂ t from the original estimating equation.
-N3.44	MIT 14.32 recitation 4/27	c	E108			Note: do not simply collect residuals from the transformed equation, as those are estimates of  t and not  t !
+N3.43	MIT 14.32 recitation 4/27	c	E108			Use that β̂ to get the estimated residuals ̂ε t from the original estimating equation.
+N3.44	MIT 14.32 recitation 4/27	c	E108			Note: do not simply collect residuals from the transformed equation, as those are estimates of ξ t and not ε t !
 N3.45	MIT 14.32 recitation 4/27	g				C.
-N3.46	MIT 14.32 recitation 4/27	c	E107			Use the new ̂ t and repeat steps 2-4 above.
+N3.46	MIT 14.32 recitation 4/27	c	E107			Use the new ̂ε t and repeat steps 2-4 above.
 N3.47	MIT 14.32 recitation 4/27	g				D.
 N3.48	MIT 14.32 recitation 4/27	c	E107		Read "steps B and C": step A is done only once.	Repeat steps A and B as many times as you like.
-N3.49	MIT 14.32 recitation 4/27	c	E107			Eventually, your estimates of ̂ and ̂ should converge, i.e., after some point they won’t change much if you iterate again.
+N3.49	MIT 14.32 recitation 4/27	c	E107			Eventually, your estimates of ̂ρ and ̂β should converge, i.e., after some point they won’t change much if you iterate again.
 N3.50	MIT 14.32 recitation 4/27	g				That’s often a good time to stop.
 N3.51	MIT 14.32 recitation 4/27	g				We have seen that in SAS, the command for iterative quasi-differenced strategy (keeping the first observation) is
-N3.52	MIT 14.32 recitation 4/27	c	E280			proc autoreg dataone; model yx / iter nlag1;
-N3.53	MIT 14.32 recitation 4/27	c	E280			Note that changing the nlag option allows you to model a higher-order processes.
+N3.52	MIT 14.32 recitation 4/27	c	E280 E303 E304			proc autoreg data=one; model y=x / iter nlag=1;
+N3.53	MIT 14.32 recitation 4/27	c	E303			Note that changing the nlag= option allows you to model a higher-order processes.
 N3.54	MIT 14.32 recitation 4/27	g				Testing for Serial Correlation
-N3.55	MIT 14.32 recitation 4/27	c	E109			The above discussion suggests a very simple strategy for testing for serial correlation: check the magnitude and significance level of your estimated .
+N3.55	MIT 14.32 recitation 4/27	c	E109			The above discussion suggests a very simple strategy for testing for serial correlation: check the magnitude and significance level of your estimated ρ.
 N3.56	MIT 14.32 recitation 4/27	c	E110			Economists that deal with time-series data often prefer the sophisticated-yet-unintuitive Durbin-Watson Statistic.
-N3.57	MIT 14.32 recitation 4/27	c	E111			It turns out that the D-W statistic is more or less a transform of ̂:
+N3.57	MIT 14.32 recitation 4/27	c	E111			It turns out that the D-W statistic is more or less a transform of ̂ρ:
 N3.58	MIT 14.32 recitation 4/27	c	E112		The wrong way round. A value close to 2 means no sign of serial correlation; one far from 2 rejects.	We can reject serially uncorrelated errors if the DW statistic is close enough to 2.
 N3.59	MIT 14.32 recitation 4/27	c	E113			The annoying thing about DW is that there is a range of values for the DW statistic where we can neither reject or fail to reject.
 N3.60	MIT 14.32 recitation 4/27	c	E113			Part of the reason for this is that the underlying distribution changes based on the values of the of regressors in the original equation.
@@ -1265,18 +1265,18 @@ N4.2	MIT 14.32 recitation 5/4	g				Review of IV
 N4.3	MIT 14.32 recitation 5/4	e		E066 E040		In lecture we saw the schooling model
 N4.4	MIT 14.32 recitation 5/4	e		E066		where y i is log income of individual i, S i is schooling, and A i is unmeasured ability.
 N4.5	MIT 14.32 recitation 5/4	e		E058 E066		Since ability is unobservable, the OLS regression becomes
-N4.6	MIT 14.32 recitation 5/4	e		E041		where u i  A i   i.
-N4.7	MIT 14.32 recitation 5/4	c	E059 E066			From the omitted variables bias formula, the coefficient we estimate has p lim̂      AS, where  AS is the coefficient of the bivarite regression of ability on schooling.
+N4.6	MIT 14.32 recitation 5/4	e		E041		where u i = γA i + ε i.
+N4.7	MIT 14.32 recitation 5/4	c	E059 E066			From the omitted variables bias formula, the coefficient we estimate has p lim(ρ̂) = ρ + γβ AS, where β AS is the coefficient of the bivarite regression of ability on schooling.
 N4.8	MIT 14.32 recitation 5/4	c	E058			One way to deal with this problem is to put in enough covariates so that schooling is no longer correlated with the unobserved error term.
 N4.9	MIT 14.32 recitation 5/4	g				This works in some cases, but often you can’t find the appropriate covariates, e.g., how can you measure ability?
 N4.10	MIT 14.32 recitation 5/4	e		E066		Some people have used test scores, but these results are not 100% convincing.
 N4.11	MIT 14.32 recitation 5/4	c	E220 E223			Instrumental variables estimation gets around the omitted variables bias problem by finding another variable, called an instrument, which affects the variable of interest but nothing else in the regression.
-N4.12	MIT 14.32 recitation 5/4	c	E222			More formally, you find some instrument z where covz i, u i   0.
+N4.12	MIT 14.32 recitation 5/4	c	E222			More formally, you find some instrument z where cov(z i, u i) = 0.
 N4.13	MIT 14.32 recitation 5/4	c	E224			Then, you can back out the parameter of interest using covariances:
-N4.14	MIT 14.32 recitation 5/4	c	E224	E011		covy i, z i   cov  S i  u i, z i   covS i, z i  covy i, z i   yz    covS i, z i   Sz
-N4.15	MIT 14.32 recitation 5/4	c	E225	E017		From the law of large numbers, the sample analog will give you a consistent estimate, i.e.,
-N4.16	MIT 14.32 recitation 5/4	c	E225			covy i, z i   yz p lim  p lim  covS i, z i   Sz
-N4.17	MIT 14.32 recitation 5/4	c	E221 E222			The important assumptions for the instrument z are covz i, S i  ≠ 0 and covz i, u i   0.
+N4.14	MIT 14.32 recitation 5/4	c	E224	E011		cov(y i, z i) = cov(α + ρS i + u i, z i) = ρcov(S i, z i) cov(y i, z i) β yz ⇒ = =ρ cov(S i, z i) β Sz
+N4.15	MIT 14.32 recitation 5/4	c	E298	E017		From the law of large numbers, the sample analog will give you a consistent estimate, i.e.,
+N4.16	MIT 14.32 recitation 5/4	c	E298			cov(y i, z i) β yz p lim = p lim =ρ cov(S i, z i) β Sz
+N4.17	MIT 14.32 recitation 5/4	c	E221 E222			The important assumptions for the instrument z are cov(z i, S i) ≠ 0 and cov(z i, u i) = 0.
 N4.18	MIT 14.32 recitation 5/4	g				In words we can state these two assumptions as:
 N4.19	MIT 14.32 recitation 5/4	c	E221			The insturment z is correlated with the endogenous variable S (there is a first stage).
 N4.20	MIT 14.32 recitation 5/4	c	E223			The instrument z only affects y through the variable S (exclusion restriction).
@@ -1287,10 +1287,10 @@ N4.24	MIT 14.32 recitation 5/4	g				To run 2SLS:
 N4.25	MIT 14.32 recitation 5/4	c	E226			Regress S on z
 N4.26	MIT 14.32 recitation 5/4	c	E226			Using the estimated parameters, estimate Ŝ
 N4.27	MIT 14.32 recitation 5/4	c	E228			Regress y on Ŝ
-N4.28	MIT 14.32 recitation 5/4	c	E228			The estimated ̂ is your IV estimator.
-N4.29	MIT 14.32 recitation 5/4	c	E229			It turns out that through this process the estimated ̂ is numerically equivalent to covy,z the IV estimator developed above,.
-N4.30	MIT 14.32 recitation 5/4	c	E229			Here’s the proof (supressing some hats covz,S and i ′ s to make it easier to read):
-N4.31	MIT 14.32 recitation 5/4	c	E229	E044 E013		covy, Ŝ ̂ 2SLS  varŜ covS,z covy, varz z  ̂   covS,z var varz z  ̂  covS,z varz covy, z  2 covS,z varz varz covy, z   ̂ IV covS, z
+N4.28	MIT 14.32 recitation 5/4	c	E228			The estimated ρ̂ is your IV estimator.
+N4.29	MIT 14.32 recitation 5/4	c	E229			It turns out that through this process the estimated ̂ρ is numerically equivalent to cov(y,z) the IV estimator developed above,.
+N4.30	MIT 14.32 recitation 5/4	c	E229			Here’s the proof (supressing some hats cov(z,S) and i ′ s to make it easier to read):
+N4.31	MIT 14.32 recitation 5/4	c	E229	E044 E013		cov(y, Ŝ) ρ̂ 2SLS = var(Ŝ) cov(S,z) cov(y, var(z) z + κ̂) = cov(S,z) var(var(z) z + κ̂) cov(S,z) var(z) cov(y, z) = 2 cov(S,z) var(z) var(z) cov(y, z) = = ̂ρ IV cov(S, z)
 N4.32	MIT 14.32 recitation 5/4	g				Computing 2SLS Estimates
 N4.33	MIT 14.32 recitation 5/4	g				2SLS makes computing IV estimators easy.
 N4.34	MIT 14.32 recitation 5/4	g				Here’s an example with SAS.
@@ -1300,10 +1300,10 @@ N4.37	MIT 14.32 recitation 5/4	c	E253			His insight was that people who live clo
 N4.38	MIT 14.32 recitation 5/4	e		E253 E045		For his instrument he constructed an indicator for whether the individual lived near a four-year college.
 N4.39	MIT 14.32 recitation 5/4	e		E253 E223		The quality of this instrument has been the subject of debate, and you can make your own judgement as to its own validity.
 N4.40	MIT 14.32 recitation 5/4	g				To compute 2SLS, we first estimate the first-stage regression:
-N4.41	MIT 14.32 recitation 5/4	e		E226 E253		S i     ∗ nearc4 i   i
+N4.41	MIT 14.32 recitation 5/4	e		E226 E253		S i = κ + δ ∗ nearc4 i + ν i
 N4.42	MIT 14.32 recitation 5/4	e		E228		Then take the fitted values and estimate
 N4.43	MIT 14.32 recitation 5/4	c	E230			Note that the standard errors from the second OLS estimation need to be corrected for 2SLS.
-N4.44	MIT 14.32 recitation 5/4	c	E231			The basic idea of this is that once we have a consistent estimate of ̂, we use S, not Ŝ, to compute the residuals.
+N4.44	MIT 14.32 recitation 5/4	c	E231			The basic idea of this is that once we have a consistent estimate of ρ̂, we use S, not Ŝ, to compute the residuals.
 N4.45	MIT 14.32 recitation 5/4	c	E281			SAS does this automatically with PROC SYSLIN.
 N4.46	MIT 14.32 recitation 5/4	g				/*2SLS DEMONSTRATION*/
 N4.47	MIT 14.32 recitation 5/4	g				data one; set 'card';
@@ -1354,22 +1354,22 @@ N4.91	MIT 14.32 recitation 5/4	e		E231 E281	The same slope, 0.188, now with the 
 N5.1	MIT 14.32 recitation 5/11	g				Additional Notes on 2SLS and Simultaneous Equations 14.32, Spring 2007 Recitation 5/11/07
 N5.2	MIT 14.32 recitation 5/11	c	E255			Consider the generic model
 N5.3	MIT 14.32 recitation 5/11	c	E237	E256	Each equation leaves out one outside variable that is in the other.	In this system, both the supply and demand equations are exactly identified.
-N5.4	MIT 14.32 recitation 5/11	c	E258			We can estimate  1 and  1 using indirect least squares or two-stage least squares.
-N5.5	MIT 14.32 recitation 5/11	g				To obtain the 2SLS estimate of  1:
+N5.4	MIT 14.32 recitation 5/11	c	E258 E300			We can estimate α 1 and β 1 using indirect least squares or two-stage least squares.
+N5.5	MIT 14.32 recitation 5/11	g				To obtain the 2SLS estimate of α 1:
 N5.6	MIT 14.32 recitation 5/11	c	E257 E234			Regress p on x and z
 N5.7	MIT 14.32 recitation 5/11	c	E226			Collect the predicted values ̂p
-N5.8	MIT 14.32 recitation 5/11	c	E228 E235		In the second stage p̂ replaces p, and the leftover β₁(p − p̂) joins the error.	Regress q d   0   1 ̂p   2 x    p − ̂p
+N5.8	MIT 14.32 recitation 5/11	c	E228 E235		In the second stage p̂ replaces p, and the leftover β₁(p − p̂) joins the error.	Regress q d = α 0 + α 1 ̂p + α 2 x + ε + (p − ̂p)
 N5.9	MIT 14.32 recitation 5/11	c	E234		The instrument for the demand equation is z. The sheet prints x.	The important thing to notice is that in the first stage of 2SLS, we regress p on all exogenous variables, not just the instrument x.
 N5.10	MIT 14.32 recitation 5/11	g				The only explanation for this is mechanical, and it’s quite tedious to show why.
 N5.11	MIT 14.32 recitation 5/11	g				But here’s a sketch of how the mechanics work in our simple example.
-N5.12	MIT 14.32 recitation 5/11	g				Going back to the derivation of instrumental variables, the IV estimator for  1 is
-N5.13	MIT 14.32 recitation 5/11	c	E235 E224			Covq̃, ̃z 1  Covp̃, ̃z
+N5.12	MIT 14.32 recitation 5/11	g				Going back to the derivation of instrumental variables, the IV estimator for α 1 is
+N5.13	MIT 14.32 recitation 5/11	c	E235 E224			Cov(q̃, ̃z) α1 = Cov(p̃, ̃z)
 N5.14	MIT 14.32 recitation 5/11	c	E235	E048		Note that we have to partial out the effect of x in the demand equation before we can derive the IV estimator.
 N5.15	MIT 14.32 recitation 5/11	c	E235			In order for the 2SLS estimator to equal this IV estimator, we must also parital out the effects of x from all variables.
-N5.16	MIT 14.32 recitation 5/11	c	E235	E229		 Covq̃, ̃p  ̂ 1,2SLS   Varp̃  ̃ Covp,z̃ Covq̃, varz̃ z̃    Covp̃,z̃ Var varz̃ ̃z   Covp̃,z̃ varz̃ Covq̃, ̃z  2 Covp̃,z̃ varz̃ z Varz̃  Covq̃, ̃z    1,IV Covq̃, ̃z
+N5.16	MIT 14.32 recitation 5/11	c	E235	E229		Cov(q̃, ̃p) α̂ 1,2SLS = Var(p̃) ̃ Cov(p,z̃) Cov(q̃, var(z̃) z̃ + κ) = Cov(p̃,z̃) Var(var(z̃) ̃z + κ) Cov(p̃,z̃) var(z̃) Cov(q̃, ̃z) = 2 Cov(p̃,z̃) var(z̃) z Var(z̃) Cov(q̃, ̃z) = = α 1,IV Cov(q̃, ̃z)
 N5.17	MIT 14.32 recitation 5/11	c	E234			Even though x is not technically an instrument, we still must include it in the first stage.
 N5.18	MIT 14.32 recitation 5/11	c	E284			To make matters more confusing, we have to define x as an instrument PROC SYSLIN:
-N5.19	MIT 14.32 recitation 5/11	e		E281 E284		proc syslin dataone 2sls; endogenous p; instruments x z; model qpx;
+N5.19	MIT 14.32 recitation 5/11	e		E281 E284		proc syslin data=one 2sls; endogenous p; instruments x z; model q=p+x;
 N5.20	MIT 14.32 recitation 5/11	c	E235 E284			Including only z as an "instrument" will give you the wrong answer!
 N5.21	MIT 14.32 recitation 5/11	c	E234			As a rule of thumb, don’t forget to include all exogenous variables in your first stage.
 N5.22	MIT 14.32 recitation 5/11	c	E220		The instrument is the variable in the first stage that is left out of the second.	The instrument is the excluded variable in the 2nd stage.
@@ -1399,17 +1399,17 @@ Q0.23	MIT 14.32 problem set 0	x		E022 E027 E032		Construct separate t-tests comp
 Q0.24	MIT 14.32 problem set 0	x		E023		Did the treatments have statistically significant effects?
 Q0.25	MIT 14.32 problem set 0	g				If so, in what direction?
 Q0.26	MIT 14.32 problem set 0	x		E022 E027		Test whether the employment rates in the two treatment groups differ from each other.
-Q0.27	MIT 14.32 problem set 0	x		E025 E027		Construct 95% confidence intervals for the two treatment-control contrasts.
+Q0.27	MIT 14.32 problem set 0	x		E025 E290 E027		Construct 95% confidence intervals for the two treatment-control contrasts.
 Q0.28	MIT 14.32 problem set 0	x		E031		Footnote 11 reports a chi-square statistic for independence between group (tax credit, rebate, and control) and job placement.
 Q0.29	MIT 14.32 problem set 0	x		E030 E031		Explain how this was constructed.
 Q0.30	MIT 14.32 problem set 0	g				E.
-Q0.31	MIT 14.32 problem set 0	g				From Wooldridge: B.3, B.5, B.6, B.10, C.1
+Q0.31	MIT 14.32 problem set 0	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: B.3, B.5, B.6, B.10, C.1
 Q0.32	MIT 14.32 problem set 0	g				Gary Burtless, “Are Targeted Wage Subsidies Harmful?
 Q0.33	MIT 14.32 problem set 0	g				Evidence from a Wage Voucher Experiment,” Industrial and Labor Relations Review 39 (October 1985), 105-111.
 Q1.1	MIT 14.32 problem set 1	g				Problem Set I MIT 14.32 Spring 2007
 Q1.2	MIT 14.32 problem set 1	g				Due: Th, Feb 22
 Q1.3	MIT 14.32 problem set 1	g				A.
-Q1.4	MIT 14.32 problem set 1	g				From Wooldridge: C.2, C.3, C.4, C.5, C.8, C.10
+Q1.4	MIT 14.32 problem set 1	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: C.2, C.3, C.4, C.5, C.8, C.10
 Q1.5	MIT 14.32 problem set 1	g				B.
 Q1.6	MIT 14.32 problem set 1	g				Additional problems
 Q1.7	MIT 14.32 problem set 1	g				This problem asks you to use SAS to conduct a series of sampling experiments.
@@ -1431,7 +1431,7 @@ Q1.22	MIT 14.32 problem set 1	g				a.
 Q1.23	MIT 14.32 problem set 1	x		E033		Find the choice of proportion treated, p=n1/n, that minimizes the sampling variance of the difference in employment rates between treatment and controls.
 Q1.24	MIT 14.32 problem set 1	g				(Treat n as a known constant).
 Q1.25	MIT 14.32 problem set 1	g				b.
-Q1.26	MIT 14.32 problem set 1	x		E034		Now assume that it costs " dollars to collect data on anyone in your experiment and that the job search assistance provided to the experimental group costs $ dollars.
+Q1.26	MIT 14.32 problem set 1	x		E034		Now assume that it costs α dollars to collect data on anyone in your experiment and that the job search assistance provided to the experimental group costs β dollars.
 Q1.27	MIT 14.32 problem set 1	x		E034		You can choose any sample size (n) but you must spend no more than R dollars on the experiment.
 Q1.28	MIT 14.32 problem set 1	x		E034		Again, maintaining the assumption that there is no treatment effect, solve for the value of p which minimizes the variance of the treatment/control contrast given the experimenter’s budget constraint.
 Q1.29	MIT 14.32 problem set 1	x		E034 E033	With costs c + d per treated person and c per control, n₁/n₂ = √(c/(c + d)), below one: fewer people get the costly treatment.	Interpret your result and compare to part (a).
@@ -1439,24 +1439,25 @@ Q1.30	MIT 14.32 problem set 1	g				c.
 Q1.31	MIT 14.32 problem set 1	x		E033 E021	Under the null both groups have the same variance, which gives a clean answer before any data exist.	Why is it useful to do exercises like (a) and (b) while assuming there is actually no treatment effect?
 Q1.32	MIT 14.32 problem set 1	g				Table 3 in the Woodbury and R.G.
 Q1.33	MIT 14.32 problem set 1	g				Spiegelman, paper on the reading list reports the results of two social experiments examining the relationship between Unemployment Insurance (UI) and the length of time unemployed.
-Q1.34	MIT 14.32 problem set 1	g				In the Employer Experiment, any UI recipient finding employment for at least 4 months received a voucher worth $500 to his or her employer. In the Claimant Experiment, any UI recipient finding employment for at least 4 months received $ 500 directly.
-Q1.35	MIT 14.32 problem set 1	g				a.
-Q1.36	MIT 14.32 problem set 1	x		E022 E027 E032		For each experiment, test the hypothesis that bonuses increased the proportion of UI claimants returning to work (i.e., ending benefits) within 11 weeks.
-Q1.37	MIT 14.32 problem set 1	x		E028 E029 E032	With no effect the two shares are equal, so pool them for the variance. With an effect, use each group's own.	For the employer experiment, compute the test statistic under two scenarios: (i) the experiment has no effect; (ii) the experiment has an effect.
-Q1.38	MIT 14.32 problem set 1	g				b.
-Q1.39	MIT 14.32 problem set 1	x		E026 E023		For each experiment, pick a significance level and test the hypothesis that the experiment reduced weeks of insured unemployment in the benefit year using a one-tailed and two-tailed test.
-Q1.40	MIT 14.32 problem set 1	x		E026		Which test seems to make more sense in this case?
+Q1.34	MIT 14.32 problem set 1	g				In the Employer Experiment, any UI recipient finding employment for at least 4 months received a voucher worth $500 to his or her employer.
+Q1.35	MIT 14.32 problem set 1	g				In the Claimant Experiment, any UI recipient finding employment for at least 4 months received $500 directly.
+Q1.36	MIT 14.32 problem set 1	g				a.
+Q1.37	MIT 14.32 problem set 1	x		E022 E027 E032		For each experiment, test the hypothesis that bonuses increased the proportion of UI claimants returning to work (i.e., ending benefits) within 11 weeks.
+Q1.38	MIT 14.32 problem set 1	x		E028 E029 E032	With no effect the two shares are equal, so pool them for the variance. With an effect, use each group's own.	For the employer experiment, compute the test statistic under two scenarios: (i) the experiment has no effect; (ii) the experiment has an effect.
+Q1.39	MIT 14.32 problem set 1	g				b.
+Q1.40	MIT 14.32 problem set 1	x		E026 E023		For each experiment, pick a significance level and test the hypothesis that the experiment reduced weeks of insured unemployment in the benefit year using a one-tailed and two-tailed test.
+Q1.41	MIT 14.32 problem set 1	x		E026		Which test seems to make more sense in this case?
 Q2.1	MIT 14.32 problem set 2	g				Problem Set II
 Q2.2	MIT 14.32 problem set 2	g				MIT (14.32) Spring 2007
 Q2.3	MIT 14.32 problem set 2	g				due: March 8, 2007
 Q2.4	MIT 14.32 problem set 2	g				A.
-Q2.5	MIT 14.32 problem set 2	g				From Wooldridge: B.10 (more on expectation), 2.4, 2.8, 2.9 (bivariate regression basics)
+Q2.5	MIT 14.32 problem set 2	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: B.10 (more on expectation), 2.4, 2.8, 2.9 (bivariate regression basics)
 Q2.6	MIT 14.32 problem set 2	g				B.
 Q2.7	MIT 14.32 problem set 2	g				Additional problems
 Q2.8	MIT 14.32 problem set 2	x		E045 E004		Consider E[Y| X] where X is a dummy variable that equals one with probability p and is zero otherwise.
 Q2.9	MIT 14.32 problem set 2	x		E046		Prove that the CEF and the regression of Y on X are the same in this case.
-Q2.10	MIT 14.32 problem set 2	x		E046 E044		Do this by showing that for Bernoulli X:
-Q2.11	MIT 14.32 problem set 2	x		E046 E044		$ = COV(X,Y)/V(X) = (E[Y| X=1]-E[Y| X=0])
+Q2.10	MIT 14.32 problem set 2	x		E046 E044		Do this by showing that for Bernoulli X: α = E(Y) − βE(X) = E[Y| X=0]
+Q2.11	MIT 14.32 problem set 2	x		E046 E044		β = COV(X,Y)/V(X) = (E[Y| X=1]-E[Y| X=0])
 Q2.12	MIT 14.32 problem set 2	g				The 14.32 web page contains a data set with observations on Log(Usual weekly earnings), Sex, Age and Education for respondents aged 25-29 in the March 1992 CPS.
 Q2.13	MIT 14.32 problem set 2	g				a.
 Q2.14	MIT 14.32 problem set 2	g				Run PROC CONTENTS and PROC MEANS to verify the contents of the data set.
@@ -1476,9 +1477,9 @@ Q2.27	MIT 14.32 problem set 2	g				The same data set includes information on rai
 Q2.28	MIT 14.32 problem set 2	g				The major determinant of wine quality is vintage (i.e., time passed since the wine was bottled.)
 Q2.29	MIT 14.32 problem set 2	x		E037		This suggests that wine prices should increase with age.
 Q2.30	MIT 14.32 problem set 2	g				Let t be the year a bottle of wine is bottled and T be the year that it is sold at auction.
-Q2.31	MIT 14.32 problem set 2	g				When sold, the wine is J = T-t years old.
-Q2.32	MIT 14.32 problem set 2	g				Suppose the unknown price of a wine aged J is an increasing concave function f(J).
-Q2.33	MIT 14.32 problem set 2	x		E035		The present value of wine in the year it is bottled is therefore v(J) = f(J)/(1 + r)J,
+Q2.31	MIT 14.32 problem set 2	g				When sold, the wine is τ = T-t years old.
+Q2.32	MIT 14.32 problem set 2	g				Suppose the unknown price of a wine aged τ is an increasing concave function f(τ).
+Q2.33	MIT 14.32 problem set 2	x		E035		The present value of wine in the year it is bottled is therefore v(τ) = f(τ)/(1 + r)^τ,
 Q2.34	MIT 14.32 problem set 2	x		E035		where r is the discount (interest) rate used by investors to evaluate future prospects. f(0) is the price of the wine in the year it is bottled.
 Q2.35	MIT 14.32 problem set 2	g				Like financial investors holding a treasury bond, vintners and wine investors can sell their wine now or hold it and sell it at a later date.
 Q2.36	MIT 14.32 problem set 2	c	E036			One theory of asset pricing in financial markets is that market forces will set prices to equalize the present value of an asset sold on different dates.
@@ -1492,7 +1493,7 @@ Q3.1	MIT 14.32 problem set 3	g				Problem Set III
 Q3.2	MIT 14.32 problem set 3	g				MIT (14.32) Spring 2007
 Q3.3	MIT 14.32 problem set 3	g				Due: March 20, 2007
 Q3.4	MIT 14.32 problem set 3	g				A.
-Q3.5	MIT 14.32 problem set 3	g				From Wooldridge: 3.4, 3.10, 3.11, 3.13, 4.5, 4.8, 4.9, 4.10
+Q3.5	MIT 14.32 problem set 3	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: 3.4, 3.10, 3.11, 3.13, 4.5, 4.8, 4.9, 4.10
 Q3.6	MIT 14.32 problem set 3	g				B.
 Q3.7	MIT 14.32 problem set 3	g				Additional problems
 Q3.8	MIT 14.32 problem set 3	g				More on wine
@@ -1505,20 +1506,20 @@ Q3.14	MIT 14.32 problem set 3	g				a.
 Q3.15	MIT 14.32 problem set 3	x		E042		For comparison with what follows, re-estimate equation (1) using observations from the 1952 and later subsample only.
 Q3.16	MIT 14.32 problem set 3	g				b.
 Q3.17	MIT 14.32 problem set 3	x		E039		Suppose that f(0), the price of wine when first bottled, is a Cobb-Douglas function of the weather:
-Q3.18	MIT 14.32 problem set 3	x		E039		(2) f(0) = *tWt$Ht(, for a wine bottled in year t,
-Q3.19	MIT 14.32 problem set 3	g				where Wt is the average rainfall in August and September Ht is the average temperature in July and August *t is an unobserved random shock that is independent of Wt and Ht
-Q3.20	MIT 14.32 problem set 3	x		E047 E039		Estimate and $ and r assuming ( = 0.
+Q3.18	MIT 14.32 problem set 3	x		E039		(2) f(0) = δt Wt^β Ht^γ, for a wine bottled in year t,
+Q3.19	MIT 14.32 problem set 3	g				where Wt is the average rainfall in August and September Ht is the average temperature in July and August δt is an unobserved random shock that is independent of Wt and Ht
+Q3.20	MIT 14.32 problem set 3	x		E047 E039		Estimate and β and r assuming γ = 0.
 Q3.21	MIT 14.32 problem set 3	x		E058 E059		What impact does the inclusion of data on rainfall have on your estimate of r? Why?
 Q3.22	MIT 14.32 problem set 3	g				c.
-Q3.23	MIT 14.32 problem set 3	x		E047		Estimate r, $, and ( together.
+Q3.23	MIT 14.32 problem set 3	x		E047		Estimate r, β, and γ together.
 Q3.24	MIT 14.32 problem set 3	x		E058 E059		How does your estimate of r change? Why?
 Q3.25	MIT 14.32 problem set 3	g				d.
-Q3.26	MIT 14.32 problem set 3	x		E054		Construct an F-test of the joint hypothesis: $=0 and (=0.
+Q3.26	MIT 14.32 problem set 3	x		E054		Construct an F-test of the joint hypothesis: β=0 and γ=0.
 Q3.27	MIT 14.32 problem set 3	g				e.
 Q3.28	MIT 14.32 problem set 3	x		E061		Use your model and the 1984 and 1985 weather data to forecast the price of 1984 and 1985 vintages in the year when they are bottled.
 Q4.1	MIT 14.32 problem set 4	g				Problem Set IV MIT (14.32) Spring 2007 due: April 12
 Q4.2	MIT 14.32 problem set 4	g				A.
-Q4.3	MIT 14.32 problem set 4	g				From Wooldridge: 5.1, C5.2, 6.4, 7.3, 7.5, C7.10
+Q4.3	MIT 14.32 problem set 4	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: 5.1, C5.2, 6.4, 7.3, 7.5, C7.10
 Q4.4	MIT 14.32 problem set 4	g				B.
 Q4.5	MIT 14.32 problem set 4	g				The 14.32 web page contains an ASCII data set (PS4.DAT) with observations on log weekly wages, log hourly wages, age, sex (1=male), race (1=White, 2=Black, 3=Amer.
 Q4.6	MIT 14.32 problem set 4	g				Indian, 4= Asian or Pacific Islander, 5=Other), and years of schooling for men and women aged 25-50 in the March 1992 CPS.
@@ -1556,13 +1557,13 @@ Q4.37	MIT 14.32 problem set 4	x		E061 E147		Using your coefficients, calculate t
 Q5.1	MIT 14.32 problem set 5	g				Problem Set V
 Q5.2	MIT 14.32 problem set 5	g				MIT (14.32) Spring 2007
 Q5.3	MIT 14.32 problem set 5	g				A.
-Q5.4	MIT 14.32 problem set 5	g				From Wooldridge: 8.1, 8.2, 8.5, C8.5, 10.1, C10.5, 12.1, C12.10
+Q5.4	MIT 14.32 problem set 5	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	From Wooldridge: 8.1, 8.2, 8.5, C8.5, 10.1, C10.5, 12.1, C12.10
 Q5.5	MIT 14.32 problem set 5	g				B.
 Q5.6	MIT 14.32 problem set 5	g				Additional problems:
 Q5.7	MIT 14.32 problem set 5	g				This problem set asks you to replicate Krueger’s 1993 QJE paper, “How Computers Have Changed the Wage Structure.”
 Q5.8	MIT 14.32 problem set 5	g				The paper can be downloaded from JSTOR.
 Q5.9	MIT 14.32 problem set 5	g				CPS extracts similar to those Krueger used are posted on the course website in SAS format.
-Q5.10	MIT 14.32 problem set 5	g				Many variables are constructed already, but you should note that Krueger uses sample restrictions (e.g. age, work status, maximum/minimum wages allowed in sample, etc.) that you will need to replicate (see Appendix A of his paper for details, but note that the $999 vs. $ 1,923 top-coding issue is already taken care of).
+Q5.10	MIT 14.32 problem set 5	g				Many variables are constructed already, but you should note that Krueger uses sample restrictions (e.g. age, work status, maximum/minimum wages allowed in sample, etc.) that you will need to replicate (see Appendix A of his paper for details, but note that the $999 vs. $1,923 top-coding issue is already taken care of).
 Q5.11	MIT 14.32 problem set 5	g				You should attempt to reproduce the results as closely as possible.
 Q5.12	MIT 14.32 problem set 5	g				Note, however, that you should not expect to get exactly the same results/sample size as Krueger – there are simply too many choices to make on an empirical research project!
 Q5.13	MIT 14.32 problem set 5	g				But all coefficients should be of the same sign, significance, and close in magnitude to Krueger’s.
@@ -1597,13 +1598,13 @@ Q5.41	MIT 14.32 problem set 5	g				How might you have expected the computer-use 
 Q6.1	MIT 14.32 problem set 6	g				Problem Set VI
 Q6.2	MIT 14.32 problem set 6	g				MIT (14.32) Spring 2007
 Q6.3	MIT 14.32 problem set 6	g				A.
-Q6.4	MIT 14.32 problem set 6	g				Wooldridge, problems 15.2, 15.3, 15.7, 15.10
+Q6.4	MIT 14.32 problem set 6	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	Wooldridge, problems 15.2, 15.3, 15.7, 15.10
 Q6.5	MIT 14.32 problem set 6	g				B.
 Q6.6	MIT 14.32 problem set 6	x		E254 E228 E042		Use the data set on the course web site to replicate the OLS and IV estimates of the returns to schooling for the 1980 Census reported in Table V, Columns 1 through 4, of the paper by Angrist and Krueger (1991).
 Q6.7	MIT 14.32 problem set 6	g				Organize your results into a table that has the same layout as Table V.
 Q6.8	MIT 14.32 problem set 6	g				Show both your results and the Angrist and Krueger results side by side.
 Q6.9	MIT 14.32 problem set 6	g				C.
-Q6.10	MIT 14.32 problem set 6	g				Wooldridge, problems 16.1, 16.2, 16.6
+Q6.10	MIT 14.32 problem set 6	g			Problems in Wooldridge's textbook. There is no copy on this machine, so they were not read.	Wooldridge, problems 16.1, 16.2, 16.6
 Q6.11	MIT 14.32 problem set 6	g				D.
 Q6.12	MIT 14.32 problem set 6	g				Data from Graddy’s paper on the Fulton Fish Market.
 Q6.13	MIT 14.32 problem set 6	x		E138 E228 E256		Combine the data for Asians and Whites and construct 2SLS estimates of the elasticity of overall demand for whiting.

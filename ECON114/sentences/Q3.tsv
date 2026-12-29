@@ -15,14 +15,14 @@
 15	x	For comparison with what follows, re-estimate equation (1) using observations from the 1952 and later subsample only.
 16	x	b.
 17	x	Suppose that f(0), the price of wine when first bottled, is a Cobb-Douglas function of the weather:
-18	x	(2) f(0) = *tWt$Ht(, for a wine bottled in year t,
-19	x	where Wt is the average rainfall in August and September Ht is the average temperature in July and August *t is an unobserved random shock that is independent of Wt and Ht
-20	x	Estimate and $ and r assuming ( = 0.
+18	x	(2) f(0) = δt Wt^β Ht^γ, for a wine bottled in year t,
+19	x	where Wt is the average rainfall in August and September Ht is the average temperature in July and August δt is an unobserved random shock that is independent of Wt and Ht
+20	x	Estimate and β and r assuming γ = 0.
 21	x	What impact does the inclusion of data on rainfall have on your estimate of r? Why?
 22	x	c.
-23	x	Estimate r, $, and ( together.
+23	x	Estimate r, β, and γ together.
 24	x	How does your estimate of r change? Why?
 25	x	d.
-26	x	Construct an F-test of the joint hypothesis: $=0 and (=0.
+26	x	Construct an F-test of the joint hypothesis: β=0 and γ=0.
 27	x	e.
 28	x	Use your model and the 1984 and 1985 weather data to forecast the price of 1984 and 1985 vintages in the year when they are bottled.

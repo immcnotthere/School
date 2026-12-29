@@ -7,7 +7,7 @@
 7	x	This problem set asks you to replicate Krueger’s 1993 QJE paper, “How Computers Have Changed the Wage Structure.”
 8	x	The paper can be downloaded from JSTOR.
 9	x	CPS extracts similar to those Krueger used are posted on the course website in SAS format.
-10	x	Many variables are constructed already, but you should note that Krueger uses sample restrictions (e.g. age, work status, maximum/minimum wages allowed in sample, etc.) that you will need to replicate (see Appendix A of his paper for details, but note that the $999 vs. $ 1,923 top-coding issue is already taken care of).
+10	x	Many variables are constructed already, but you should note that Krueger uses sample restrictions (e.g. age, work status, maximum/minimum wages allowed in sample, etc.) that you will need to replicate (see Appendix A of his paper for details, but note that the $999 vs. $1,923 top-coding issue is already taken care of).
 11	x	You should attempt to reproduce the results as closely as possible.
 12	x	Note, however, that you should not expect to get exactly the same results/sample size as Krueger – there are simply too many choices to make on an empirical research project!
 13	x	But all coefficients should be of the same sign, significance, and close in magnitude to Krueger’s.

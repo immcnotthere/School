@@ -23,7 +23,7 @@
 23	x	Find the choice of proportion treated, p=n1/n, that minimizes the sampling variance of the difference in employment rates between treatment and controls.
 24	x	(Treat n as a known constant).
 25	x	b.
-26	x	Now assume that it costs " dollars to collect data on anyone in your experiment and that the job search assistance provided to the experimental group costs $ dollars.
+26	x	Now assume that it costs α dollars to collect data on anyone in your experiment and that the job search assistance provided to the experimental group costs β dollars.
 27	x	You can choose any sample size (n) but you must spend no more than R dollars on the experiment.
 28	x	Again, maintaining the assumption that there is no treatment effect, solve for the value of p which minimizes the variance of the treatment/control contrast given the experimenter’s budget constraint.
 29	x	Interpret your result and compare to part (a).
@@ -31,10 +31,11 @@
 31	x	Why is it useful to do exercises like (a) and (b) while assuming there is actually no treatment effect?
 32	x	Table 3 in the Woodbury and R.G.
 33	x	Spiegelman, paper on the reading list reports the results of two social experiments examining the relationship between Unemployment Insurance (UI) and the length of time unemployed.
-34	x	In the Employer Experiment, any UI recipient finding employment for at least 4 months received a voucher worth $500 to his or her employer. In the Claimant Experiment, any UI recipient finding employment for at least 4 months received $ 500 directly.
-35	x	a.
-36	x	For each experiment, test the hypothesis that bonuses increased the proportion of UI claimants returning to work (i.e., ending benefits) within 11 weeks.
-37	x	For the employer experiment, compute the test statistic under two scenarios: (i) the experiment has no effect; (ii) the experiment has an effect.
-38	x	b.
-39	x	For each experiment, pick a significance level and test the hypothesis that the experiment reduced weeks of insured unemployment in the benefit year using a one-tailed and two-tailed test.
-40	x	Which test seems to make more sense in this case?
+34	x	In the Employer Experiment, any UI recipient finding employment for at least 4 months received a voucher worth $500 to his or her employer.
+35	x	In the Claimant Experiment, any UI recipient finding employment for at least 4 months received $500 directly.
+36	x	a.
+37	x	For each experiment, test the hypothesis that bonuses increased the proportion of UI claimants returning to work (i.e., ending benefits) within 11 weeks.
+38	x	For the employer experiment, compute the test statistic under two scenarios: (i) the experiment has no effect; (ii) the experiment has an effect.
+39	x	b.
+40	x	For each experiment, pick a significance level and test the hypothesis that the experiment reduced weeks of insured unemployment in the benefit year using a one-tailed and two-tailed test.
+41	x	Which test seems to make more sense in this case?

@@ -2,7 +2,7 @@
 2	s	In lecture, we went over Card and Kreuger’s estimating equation:
 3	s	Sometimes it’s useful to use a 2x2 matrix for thinking about DD.
 4	s	For each of Card and Kreuger’s four state-time categories, the conditional mean of y it is:
-5	s	T1 T2 Diff across time NJ  0    NJ  1    Diff. across states   
+5	s	T=1 T=2 Diff across time NJ = 0 α α+δ δ NJ = 1 α+γ α+γ+δ+β δ+β Diff. across states γ γ+β β
 6	s	Causality The critical assumption in CK is that in the absence of the intervention, both states would have the same time trend.
 7	s	When using time series such as these, we can test the assumption using pre-trends.
 8	s	That is, check whether NJ and PA had the same time trend before the minimum wage was raised in NJ.
@@ -10,14 +10,14 @@
 10	s	Another DD application: Children’s Test Scores: Banerjee, Cole, Duflo and Linden (Forthcoming, Quarterly Journal of Economics) report the results of several randomized experiments in India.
 11	s	Randomization is considerably more "bulletproof" than cross-state comparisons.
 12	s	However, it’s expensive collecting your own data and providing your own interventions.
-13	s	Development economists perform randomized trials a lot because  Experiments are generally cheaper in developing countries  It’s harder to get good data prepackaged from developing countries
+13	s	Development economists perform randomized trials a lot because • Experiments are generally cheaper in developing countries • It’s harder to get good data prepackaged from developing countries
 14	s	Computer-assisted learning/balsakhi experiment: schools were randomly assigned an extra teacher ("balsakhi") or were taught using computers (computer-assisted learning, or CAL), both, or nothing.
 15	s	For the CAL experiment, schools were randomly assigned to either "treatment" (computer) or "control" (no computer) group.
 16	s	Computer classes were taught two hours a week to fourth graders and focused on math skills.
 17	s	Students were tested before the program began ("pretest") and after ("posttest").
 18	s	Data were stacked for the analysis.
 19	s	That is, each child had two observations, one for the pretest and one for the posttest.
-20	s	The estimating equation for the effect of the program is test it    treat it  post it  treat it ∗ post it where i, t represent child i, test t, treat  1 if the child was in the treatment group, 0 otherwise post  1 if the test was a posttest, 0 otherwise treat it ∗ post it is the interaction of the two
+20	s	The estimating equation for the effect of the program is test it = α + γtreat it + δpost it + βtreat it ∗ post it where i, t represent child i, test t, treat = 1 if the child was in the treatment group, 0 otherwise post = 1 if the test was a posttest, 0 otherwise treat it ∗ post it is the interaction of the two
 21	s	We can create a similar 2x2 matrix as before:
-22	s	post  0 post  1 Diff across tests treat  0    treat  1    Diff. across treatments   
-23	s	Questions:  What is the critical assumption?  How confident are we that the assumption holds?  Was it important to have a pretest?
+22	s	post = 0 post = 1 Diff across tests treat = 0 α α+δ δ treat = 1 α+γ α+γ+δ+β δ+β Diff. across treatments γ γ+β β
+23	s	Questions: • What is the critical assumption? • How confident are we that the assumption holds? • Was it important to have a pretest?
